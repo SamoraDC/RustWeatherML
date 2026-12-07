@@ -1,5 +1,5 @@
 {
-  "count": 1309,
+  "count": 1310,
   "dir": "monitoring_history",
   "files": [
     "2026-04-15.json",
@@ -1310,6 +1310,7 @@
     "2026-12-06T00Z.json",
     "2026-12-06T05Z.json",
     "2026-12-06T15Z.json",
-    "2026-12-07T00Z.json"
+    "2026-12-07T00Z.json",
+    "2026-12-07T06Z.json"
   ]
 }
