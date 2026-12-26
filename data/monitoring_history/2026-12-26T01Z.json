@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "2026-12-26T01:04:25.619248007+00:00",
+  "n_observations": 2352,
+  "n_cities": 14,
+  "max_psi": 0.8769025063420702,
+  "any_drift": true,
+  "features": {
+    "clearness_index": {
+      "psi": 0.11035746362734122,
+      "ks": 0.08125308616780041,
+      "current_mean": 0.284,
+      "current_std": 0.41,
+      "mean_shift_in_ref_std": -0.106,
+      "n_observations": 2352,
+      "status": "moderate"
+    },
+    "cloudcover": {
+      "psi": 0.1358832018351281,
+      "ks": 0.1610463356009071,
+      "current_mean": 52.528,
+      "current_std": 42.471,
+      "mean_shift_in_ref_std": -0.239,
+      "n_observations": 2352,
+      "status": "moderate"
+    },
+    "dewpoint_2m": {
+      "psi": 0.8769025063420702,
+      "ks": 0.35141014739229026,
+      "current_mean": 7.547,
+      "current_std": 10.058,
+      "mean_shift_in_ref_std": -0.472,
+      "n_observations": 2352,
+      "status": "severe"
+    },
+    "precipitation": {
+      "psi": 0.012560412910491798,
+      "ks": 0.03375758956916097,
+      "current_mean": 0.104,
+      "current_std": 0.679,
+      "mean_shift_in_ref_std": -0.059,
+      "n_observations": 2352,
+      "status": "ok"
+    },
+    "pressure_msl": {
+      "psi": 0.3690771380810304,
+      "ks": 0.20625708616780047,
+      "current_mean": 1018.075,
+      "current_std": 9.129,
+      "mean_shift_in_ref_std": 0.505,
+      "n_observations": 2352,
+      "status": "severe"
+    },
+    "relativehumidity_2m": {
+      "psi": 0.11648583835205291,
+      "ks": 0.12831632653061226,
+      "current_mean": 69.548,
+      "current_std": 20.829,
+      "mean_shift_in_ref_std": -0.354,
+      "n_observations": 2352,
+      "status": "moderate"
+    },
+    "temp_lag24h": {
+      "psi": 0.5492192597328381,
+      "ks": 0.27374226526768897,
+      "current_mean": 13.906,
+      "current_std": 10.755,
+      "mean_shift_in_ref_std": -0.296,
+      "n_observations": 2016,
+      "status": "severe"
+    },
+    "temperature_2m": {
+      "psi": 0.515609047764224,
+      "ks": 0.2737528344671202,
+      "current_mean": 13.902,
+      "current_std": 10.682,
+      "mean_shift_in_ref_std": -0.296,
+      "n_observations": 2352,
+      "status": "severe"
+    },
+    "vpd": {
+      "psi": 0.048916452349511585,
+      "ks": 0.041106859410430685,
+      "current_mean": 6.957,
+      "current_std": 8.658,
+      "mean_shift_in_ref_std": 0.089,
+      "n_observations": 2352,
+      "status": "ok"
+    },
+    "windspeed_10m": {
+      "psi": 0.19037800746552946,
+      "ks": 0.17084750566893414,
+      "current_mean": 8.751,
+      "current_std": 6.338,
+      "mean_shift_in_ref_std": -0.366,
+      "n_observations": 2352,
+      "status": "moderate"
+    }
+  }
+}
