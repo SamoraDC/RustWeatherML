@@ -1,0 +1,10 @@
+"""(c) L1 trees on the raw table plus memory features, same rows and folds. usage: trees2.py k set seed [rows=keep one row in n] [trees] [lr]     set: raw | reg (regime means) | ridge (ridge forecasts) | all"""
+import os, sys, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lib import *; import lightgbm as lgb, memfeat as Mf
+k, fs, seed = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]); keep = int(sys.argv[4]) if len(sys.argv) > 4 else 1; nt = int(sys.argv[5]) if len(sys.argv) > 5 else 500; lr = float(sys.argv[6]) if len(sys.argv) > 6 else .05
+cols = {'raw': [], 'reg': [3, 4, 5, 6, 7, 8, 9, 10], 'ridge': [0, 1, 2, 3], 'all': list(range(len(Mf.NAMES)))}[fs]; t = time.time(); m = meta('raw'); X = np.load(f'{A.R}/linhas_pool/cru_temp_p3/X.npy', mmap_mode='r'); r = np.load(f'{C}/rows_raw.npz'); i, d, q, h, y = r['i'], r['d'], r['q'], r['h'], r['y']; E = np.load(f'{C}/memfeat_raw.npy', mmap_mode='r') if cols else None
+tr, te = (np.isin(np.arange(541), a) for a in m['folds'][k]); j = np.flatnonzero((h < LIM * 24) & tr[i]); j = j[(d[j] + i[j]) % keep == 0] if keep > 1 else j
+def get(j): a = np.asarray(X[j]); return a if E is None else np.concatenate([a, E[i[j], d[j], q[j]][:, cols]], 1)
+p = {**A.GBDT, 'objective': 'regression_l1', 'seed': seed, 'num_threads': int(os.environ.get('FIOS', 2)), 'learning_rate': lr}; XX = get(j)
+with A.vaga(): t1 = time.time(); c0 = time.process_time(); f = lgb.train(p, lgb.Dataset(XX, y[j], free_raw_data=True), nt); c1 = time.process_time() - c0
+del XX; g = np.flatnonzero(te[i]); P = f.predict(get(g), num_threads=p['num_threads']).astype(np.float32); D = np.full((541, 731, 8), np.nan, np.float32); D[i[g], d[g], q[g]] = P; s = np.flatnonzero(te); name = f'tree2_{fs}_{k}_s{seed}_r{keep}_{nt}_{lr}'; np.savez(f'{OUT}/{name}.npz', st=s, P=D[s]); f.save_model(f'{OUT}/{name}.txt')
+e = np.abs(arr('Y', 'raw')[s] - D[s]); print(f'{name}: rows {len(j)}, waited {t1 - t:.0f}s, fit {c1:.0f} CPU s, total {time.time() - t:.0f}s | year-2 MAE rows {np.nanmean(e[:, DAY2:]):.4f} stations {np.nanmean(np.nanmean(e[:, DAY2:], (1, 2))):.4f}', flush=True)
