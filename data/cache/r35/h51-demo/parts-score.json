@@ -1,0 +1,1989 @@
+{
+  "features": [
+    "constant",
+    "lead",
+    "lead2",
+    "uncertainty",
+    "dispersion",
+    "incomplete",
+    "stretch",
+    "cloud",
+    "shortwave",
+    "calm",
+    "dry",
+    "missing_physics",
+    "abs_teacher",
+    "abs_members",
+    "abs_analog",
+    "teacher",
+    "members",
+    "analog",
+    "skew",
+    "aifs",
+    "teacher_lead",
+    "teacher_dispersion",
+    "teacher_cloud",
+    "teacher_shortwave",
+    "members_dry",
+    "analog_calm"
+  ],
+  "groups": {
+    "environment": [
+      3,
+      12
+    ],
+    "level": [
+      0,
+      3
+    ],
+    "magnitude": [
+      12,
+      15
+    ],
+    "signed": [
+      15,
+      26
+    ]
+  },
+  "hashes": {
+    "fit.json": "d07059699c821e880032efed725902dd19dcfaa6357b879fb9abf633512766c2",
+    "forecast0.bin": "b4e97ae29a04ddb8574abcf0813b059421b09515a89ad7c57a3d82f557af8d16",
+    "forecast1.bin": "d54058d53dfa8c2fa4942fb400da7289c7bcaf06150546875dcd2a4433a5341e",
+    "full.flux": "abe60e199ddc3de2916a94e498794b479ed440bfad2715b4682759b9adf8b755",
+    "input-8760-0.bin": "6fc13a0dbdfd183266ebeb1cba5958e7e5cc2022f9dedfd03651514dd6b909fc",
+    "input-8760-1.bin": "9f1c9b789b437dce9cd8ba1714e6b72d8f56c390035c6d9164baa843bbc19756",
+    "parts-forecast.json": "022b2d8aee43cacc04644ed2dfecc33af6efbd8a6767026a6641f33a217505c4",
+    "parts-score0.bin": "f9ad5803589f16f0c798610dc3b3acf9bf2538eecc8ea737b54fc47e2fd0b786",
+    "parts-score1.bin": "4f9a8e2d5b33fb81f810f422cc28953806aa81d24ad66262fe6838c6e448c825",
+    "scores0.bin": "56c344e5fa0d529100b2cb918f068d02392694356392a97eb8d98637bcff5e16",
+    "scores1.bin": "b7c2b9cd344c0e3fc1a8a9ea78857e31ad3ab25eba48a8e1af4089df4a36e1ed",
+    "software-test.json": "4e3f634f4d14ce15f54664d7da66a67cb17914905b4a0e7989cd70e67621cce1",
+    "thermometer-8760.bin": "d66a4d4bd4717b25fdea734c594f83a36ad25752b717f52d28d4cca66e0427b5"
+  },
+  "mode": "simulated",
+  "results": [
+    {
+      "all": {
+        "abs_analog": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "abs_members": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "abs_teacher": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "aifs": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "analog": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "analog_calm": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "calm": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "cloud": {
+          "gross": 0.05115519259402458,
+          "mean": -0.045648514156986425,
+          "mean_abs": 0.05115519259402458
+        },
+        "constant": {
+          "gross": 0.04080428474008851,
+          "mean": -0.032060258898031574,
+          "mean_abs": 0.04080428474008851
+        },
+        "dispersion": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "dry": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "environment": {
+          "gross": 0.05115519259402458,
+          "mean": -0.045648514156986425,
+          "mean_abs": 0.05115519259402458
+        },
+        "incomplete": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "lead": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "lead2": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "level": {
+          "gross": 0.04080428474008851,
+          "mean": -0.032060258898031574,
+          "mean_abs": 0.04080428474008851
+        },
+        "magnitude": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "members": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "members_dry": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "missing_physics": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "shortwave": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "signed": {
+          "gross": 0.022761903202213968,
+          "mean": -0.019376744040906252,
+          "mean_abs": 0.022761903202213968
+        },
+        "skew": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "stretch": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher": {
+          "gross": 0.022761903202213968,
+          "mean": -0.019376744040906252,
+          "mean_abs": 0.022761903202213968
+        },
+        "teacher_cloud": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_dispersion": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_lead": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_shortwave": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "total": {
+          "gross": 0.11472138053632705,
+          "mean": -0.09708551709592425,
+          "mean_abs": 0.10001829668570103
+        },
+        "uncertainty": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        }
+      },
+      "by_city": [
+        {
+          "abs_analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_teacher": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "aifs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog_calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cloud": [
+            -0.04628882087445916,
+            0.050447223820103686,
+            0.050447223820103686
+          ],
+          "constant": [
+            -0.02935291304682179,
+            0.03963002427498093,
+            0.03963002427498093
+          ],
+          "dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "environment": [
+            -0.04628882087445916,
+            0.050447223820103686,
+            0.050447223820103686
+          ],
+          "incomplete": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level": [
+            -0.02935291304682179,
+            0.03963002427498093,
+            0.03963002427498093
+          ],
+          "magnitude": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members_dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "missing_physics": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed": [
+            -0.018635387441643954,
+            0.021839410314335353,
+            0.021839410314335353
+          ],
+          "skew": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stretch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher": [
+            -0.018635387441643954,
+            0.021839410314335353,
+            0.021839410314335353
+          ],
+          "teacher_cloud": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total": [
+            -0.09427712136292489,
+            0.09660809684177571,
+            0.11191665840941996
+          ],
+          "uncertainty": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "abs_analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_teacher": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "aifs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog_calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cloud": [
+            -0.0450082074395137,
+            0.051863161367945484,
+            0.051863161367945484
+          ],
+          "constant": [
+            -0.03476760474924135,
+            0.04197854520519609,
+            0.04197854520519609
+          ],
+          "dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "environment": [
+            -0.0450082074395137,
+            0.051863161367945484,
+            0.051863161367945484
+          ],
+          "incomplete": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level": [
+            -0.03476760474924135,
+            0.04197854520519609,
+            0.04197854520519609
+          ],
+          "magnitude": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members_dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "missing_physics": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed": [
+            -0.020118100640168553,
+            0.023684396090092583,
+            0.023684396090092583
+          ],
+          "skew": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stretch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher": [
+            -0.020118100640168553,
+            0.023684396090092583,
+            0.023684396090092583
+          ],
+          "teacher_cloud": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total": [
+            -0.0998939128289236,
+            0.10342849652962635,
+            0.11752610266323414
+          ],
+          "uncertainty": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "city_counts": [
+        8943,
+        8943
+      ],
+      "extra": 0,
+      "leads": [
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.05167548330514407,
+            "mean": -0.038197735048805644,
+            "mean_abs": 0.05167548330514407
+          },
+          "constant": {
+            "gross": 0.028137986954954647,
+            "mean": -0.0044239187308156265,
+            "mean_abs": 0.028137986954954647
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.05167548330514407,
+            "mean": -0.038197735048805644,
+            "mean_abs": 0.05167548330514407
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.028137986954954647,
+            "mean": -0.0044239187308156265,
+            "mean_abs": 0.028137986954954647
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.02667147899315614,
+            "mean": -0.019020100782859206,
+            "mean_abs": 0.02667147899315614
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.02667147899315614,
+            "mean": -0.019020100782859206,
+            "mean_abs": 0.02667147899315614
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.10648494925325486,
+            "mean": -0.06164175456248047,
+            "mean_abs": 0.07044009333181084
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.05100474747233371,
+            "mean": -0.04972794026530562,
+            "mean_abs": 0.05100474747233371
+          },
+          "constant": {
+            "gross": 0.03649669791964326,
+            "mean": -0.035572572606460656,
+            "mean_abs": 0.03649669791964326
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.05100474747233371,
+            "mean": -0.04972794026530562,
+            "mean_abs": 0.05100474747233371
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.03649669791964326,
+            "mean": -0.035572572606460656,
+            "mean_abs": 0.03649669791964326
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.019719711927597708,
+            "mean": -0.017597500466274237,
+            "mean_abs": 0.019719711927597708
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.019719711927597708,
+            "mean": -0.017597500466274237,
+            "mean_abs": 0.019719711927597708
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.10722115731957466,
+            "mean": -0.10289801333804052,
+            "mean_abs": 0.10289801333804052
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.050785347004595985,
+            "mean": -0.049019867156848015,
+            "mean_abs": 0.050785347004595985
+          },
+          "constant": {
+            "gross": 0.057778169345667624,
+            "mean": -0.056184285356818416,
+            "mean_abs": 0.057778169345667624
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.050785347004595985,
+            "mean": -0.049019867156848015,
+            "mean_abs": 0.050785347004595985
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.057778169345667624,
+            "mean": -0.056184285356818416,
+            "mean_abs": 0.057778169345667624
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.02189451868588805,
+            "mean": -0.021512630873585313,
+            "mean_abs": 0.02189451868588805
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.02189451868588805,
+            "mean": -0.021512630873585313,
+            "mean_abs": 0.02189451868588805
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.13045803503615166,
+            "mean": -0.12671678338725173,
+            "mean_abs": 0.12671678338725173
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        }
+      ],
+      "max_error": [
+        2.220446049250313e-16,
+        6.661338147750939e-16,
+        3.3306690738754696e-16,
+        1.6653345369377348e-16,
+        2.498001805406602e-16
+      ],
+      "n": 17886
+    },
+    {
+      "all": {
+        "abs_analog": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "abs_members": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "abs_teacher": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "aifs": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "analog": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "analog_calm": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "calm": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "cloud": {
+          "gross": 0.051132735724494005,
+          "mean": -0.0456379762461779,
+          "mean_abs": 0.051132735724494005
+        },
+        "constant": {
+          "gross": 0.04084994763584904,
+          "mean": -0.03223691426103793,
+          "mean_abs": 0.04084994763584904
+        },
+        "dispersion": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "dry": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "environment": {
+          "gross": 0.051132735724494005,
+          "mean": -0.0456379762461779,
+          "mean_abs": 0.051132735724494005
+        },
+        "incomplete": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "lead": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "lead2": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "level": {
+          "gross": 0.04084994763584904,
+          "mean": -0.03223691426103793,
+          "mean_abs": 0.04084994763584904
+        },
+        "magnitude": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "members": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "members_dry": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "missing_physics": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "shortwave": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "signed": {
+          "gross": 0.022757105481873985,
+          "mean": -0.01937379051107707,
+          "mean_abs": 0.022757105481873985
+        },
+        "skew": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "stretch": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher": {
+          "gross": 0.022757105481873985,
+          "mean": -0.01937379051107707,
+          "mean_abs": 0.022757105481873985
+        },
+        "teacher_cloud": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_dispersion": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_lead": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "teacher_shortwave": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        },
+        "total": {
+          "gross": 0.11473978884221703,
+          "mean": -0.0972486810182929,
+          "mean_abs": 0.10015234829651487
+        },
+        "uncertainty": {
+          "gross": 0.0,
+          "mean": 0.0,
+          "mean_abs": 0.0
+        }
+      },
+      "by_city": [
+        {
+          "abs_analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_teacher": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "aifs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog_calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cloud": [
+            -0.046267745052842105,
+            0.050402310081042526,
+            0.050402310081042526
+          ],
+          "constant": [
+            -0.029706223772834512,
+            0.039721350066501994,
+            0.039721350066501994
+          ],
+          "dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "environment": [
+            -0.046267745052842105,
+            0.050402310081042526,
+            0.050402310081042526
+          ],
+          "incomplete": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level": [
+            -0.029706223772834512,
+            0.039721350066501994,
+            0.039721350066501994
+          ],
+          "magnitude": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members_dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "missing_physics": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed": [
+            -0.01862948038198559,
+            0.02182981487365539,
+            0.02182981487365539
+          ],
+          "skew": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stretch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher": [
+            -0.01862948038198559,
+            0.02182981487365539,
+            0.02182981487365539
+          ],
+          "teacher_cloud": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total": [
+            -0.09460344920766221,
+            0.0968762000634034,
+            0.1119534750211999
+          ],
+          "uncertainty": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "abs_analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "abs_teacher": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "aifs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analog_calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "calm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cloud": [
+            -0.0450082074395137,
+            0.051863161367945484,
+            0.051863161367945484
+          ],
+          "constant": [
+            -0.03476760474924135,
+            0.04197854520519609,
+            0.04197854520519609
+          ],
+          "dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "environment": [
+            -0.0450082074395137,
+            0.051863161367945484,
+            0.051863161367945484
+          ],
+          "incomplete": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lead2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level": [
+            -0.03476760474924135,
+            0.04197854520519609,
+            0.04197854520519609
+          ],
+          "magnitude": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "members_dry": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "missing_physics": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed": [
+            -0.020118100640168553,
+            0.023684396090092583,
+            0.023684396090092583
+          ],
+          "skew": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stretch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher": [
+            -0.020118100640168553,
+            0.023684396090092583,
+            0.023684396090092583
+          ],
+          "teacher_cloud": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_dispersion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_lead": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "teacher_shortwave": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total": [
+            -0.0998939128289236,
+            0.10342849652962635,
+            0.11752610266323414
+          ],
+          "uncertainty": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "city_counts": [
+        8943,
+        8943
+      ],
+      "extra": 1,
+      "leads": [
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.0516316956338431,
+            "mean": -0.03818000658840644,
+            "mean_abs": 0.0516316956338431
+          },
+          "constant": {
+            "gross": 0.028107806280074657,
+            "mean": -0.004560919141091161,
+            "mean_abs": 0.028107806280074657
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.0516316956338431,
+            "mean": -0.03818000658840644,
+            "mean_abs": 0.0516316956338431
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.028107806280074657,
+            "mean": -0.004560919141091161,
+            "mean_abs": 0.028107806280074657
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.026645235302971505,
+            "mean": -0.018997584546957588,
+            "mean_abs": 0.026645235302971505
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.026645235302971505,
+            "mean": -0.018997584546957588,
+            "mean_abs": 0.026645235302971505
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.10638473721688926,
+            "mean": -0.06173851027645519,
+            "mean_abs": 0.07044951211112113
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.05098541329914415,
+            "mean": -0.049713452154998145,
+            "mean_abs": 0.05098541329914415
+          },
+          "constant": {
+            "gross": 0.03656831236850294,
+            "mean": -0.03576067049029841,
+            "mean_abs": 0.03656831236850294
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.05098541329914415,
+            "mean": -0.049713452154998145,
+            "mean_abs": 0.05098541329914415
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.03656831236850294,
+            "mean": -0.03576067049029841,
+            "mean_abs": 0.03656831236850294
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.019727292536533627,
+            "mean": -0.01760544987054576,
+            "mean_abs": 0.019727292536533627
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.019727292536533627,
+            "mean": -0.01760544987054576,
+            "mean_abs": 0.019727292536533627
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.1072810182041807,
+            "mean": -0.10307957251584232,
+            "mean_abs": 0.10307957251584232
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        },
+        {
+          "abs_analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "abs_teacher": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "aifs": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "analog_calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "calm": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "cloud": {
+            "gross": 0.050781098240494774,
+            "mean": -0.0490204699951291,
+            "mean_abs": 0.050781098240494774
+          },
+          "constant": {
+            "gross": 0.057873724258969535,
+            "mean": -0.05638915315172423,
+            "mean_abs": 0.057873724258969535
+          },
+          "dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "environment": {
+            "gross": 0.050781098240494774,
+            "mean": -0.0490204699951291,
+            "mean_abs": 0.050781098240494774
+          },
+          "incomplete": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "lead2": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "level": {
+            "gross": 0.057873724258969535,
+            "mean": -0.05638915315172423,
+            "mean_abs": 0.057873724258969535
+          },
+          "magnitude": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "members_dry": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "missing_physics": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "signed": {
+            "gross": 0.021898788606116826,
+            "mean": -0.021518337115727863,
+            "mean_abs": 0.021898788606116826
+          },
+          "skew": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "stretch": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher": {
+            "gross": 0.021898788606116826,
+            "mean": -0.021518337115727863,
+            "mean_abs": 0.021898788606116826
+          },
+          "teacher_cloud": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_dispersion": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_lead": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "teacher_shortwave": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          },
+          "total": {
+            "gross": 0.1305536111055811,
+            "mean": -0.12692796026258119,
+            "mean_abs": 0.12692796026258119
+          },
+          "uncertainty": {
+            "gross": 0.0,
+            "mean": 0.0,
+            "mean_abs": 0.0
+          }
+        }
+      ],
+      "max_error": [
+        3.3306690738754696e-16,
+        6.661338147750939e-16,
+        3.3306690738754696e-16,
+        1.6653345369377348e-16,
+        2.498001805406602e-16
+      ],
+      "n": 17886
+    }
+  ],
+  "task": "score"
+}
