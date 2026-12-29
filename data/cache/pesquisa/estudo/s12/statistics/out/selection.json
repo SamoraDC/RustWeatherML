@@ -1,0 +1,262 @@
+{
+ "all | every single recipe saved": {
+  "K": 43,
+  "mean": 1.0233038257088107,
+  "q95": 2.2570038910111605,
+  "q999": 3.876993786806685,
+  "best": "raw seen",
+  "gain": 1.5830892324447632,
+  "p": 0.1698,
+  "others": {
+   "raw seen": [
+    1.5830892324447632,
+    0.1698
+   ]
+  }
+ },
+ "all | single recipes within 2 % of v3": {
+  "K": 20,
+  "mean": 0.5563372797798959,
+  "q95": 1.3032615386668525,
+  "q999": 1.990737677760456,
+  "best": "raw seen",
+  "gain": 1.5830892324447632,
+  "p": 0.01515,
+  "others": {
+   "raw seen": [
+    1.5830892324447632,
+    0.01515
+   ]
+  }
+ },
+ "all | versions of the new model": {
+  "K": 8,
+  "mean": 0.2287485371659984,
+  "q95": 0.8266750505232531,
+  "q999": 1.3767430182174625,
+  "best": "raw seen",
+  "gain": 1.5830892324447632,
+  "p": 0.00015,
+  "others": {
+   "raw seen": [
+    1.5830892324447632,
+    0.00015
+   ]
+  }
+ },
+ "all | every half-half blend with v3": {
+  "K": 44,
+  "mean": 0.38254130954332466,
+  "q95": 0.7738572868481512,
+  "q999": 1.1975084043378719,
+  "best": "v3 + filter-MA seen",
+  "gain": 2.7518627643585205,
+  "p": 0.0,
+  "others": {
+   "v3 + raw seen": [
+    2.4998648166656494,
+    0.0
+   ],
+   "four old models": [
+    1.702346682548523,
+    0.0
+   ]
+  }
+ },
+ "all | blends within 3 % of v3": {
+  "K": 39,
+  "mean": 0.2900592001318625,
+  "q95": 0.596142274573042,
+  "q999": 1.0101175953123522,
+  "best": "v3 + filter-MA seen",
+  "gain": 2.7518627643585205,
+  "p": 0.0,
+  "others": {
+   "v3 + raw seen": [
+    2.4998648166656494,
+    0.0
+   ],
+   "four old models": [
+    1.702346682548523,
+    0.0
+   ]
+  }
+ },
+ "Brazil | every single recipe saved": {
+  "K": 43,
+  "mean": 1.1623149535263488,
+  "q95": 2.597740375566188,
+  "q999": 4.15896147242915,
+  "best": "l1 rede_real_v3",
+  "gain": 1.150810718536377,
+  "p": 0.42475,
+  "others": {
+   "raw seen": [
+    0.9570181369781494,
+    0.52435
+   ]
+  }
+ },
+ "Brazil | single recipes within 2 % of v3": {
+  "K": 20,
+  "mean": 0.6095838361793349,
+  "q95": 1.4503651576308556,
+  "q999": 2.478016363253294,
+  "best": "l1 rede_real_v3",
+  "gain": 1.150810718536377,
+  "p": 0.113,
+  "others": {
+   "raw seen": [
+    0.9570181369781494,
+    0.1834
+   ]
+  }
+ },
+ "Brazil | versions of the new model": {
+  "K": 8,
+  "mean": 0.31587115768372315,
+  "q95": 1.461254554150208,
+  "q999": 2.501663631970287,
+  "best": "raw seen",
+  "gain": 0.9570181369781494,
+  "p": 0.16515,
+  "others": {
+   "raw seen": [
+    0.9570181369781494,
+    0.16515
+   ]
+  }
+ },
+ "Brazil | every half-half blend with v3": {
+  "K": 44,
+  "mean": 0.5361728479412529,
+  "q95": 1.1918536357909453,
+  "q999": 1.9294332519961672,
+  "best": "four old models",
+  "gain": 2.2108540534973145,
+  "p": 0.00035,
+  "others": {
+   "v3 + raw seen": [
+    1.8687353134155273,
+    0.0018
+   ],
+   "four old models": [
+    2.2108540534973145,
+    0.00035
+   ]
+  }
+ },
+ "Brazil | blends within 3 % of v3": {
+  "K": 39,
+  "mean": 0.46798511596372416,
+  "q95": 1.0645570243231612,
+  "q999": 1.8319228319701304,
+  "best": "four old models",
+  "gain": 2.2108540534973145,
+  "p": 0.0,
+  "others": {
+   "v3 + raw seen": [
+    1.8687353134155273,
+    0.00075
+   ],
+   "four old models": [
+    2.2108540534973145,
+    0.0
+   ]
+  }
+ },
+ "pool | all arms against the trees on absolute error": {
+  "K": 22,
+  "mean": 0.1719590862732183,
+  "q95": 0.5473092780449237,
+  "best": "new_phys",
+  "gain": 2.827045202255249,
+  "p": 0.0
+ },
+ "pool | variants of the new model against its first version": {
+  "K": 13,
+  "mean": 0.10530173398956072,
+  "q95": 0.26084633848565375,
+  "best": "new_phys",
+  "gain": 0.5525510311126709,
+  "p": 0.0
+ },
+ "studentized": {
+  "all 43 single recipes": {
+   "raw seen": [
+    3.78,
+    0.00095
+   ],
+   "filter-MA seen": [
+    3.11,
+    0.0107
+   ]
+  },
+  "all 44 blends": {
+   "v3 + raw seen": [
+    12.42,
+    0.0
+   ],
+   "four old models": [
+    8.13,
+    0.0
+   ]
+  },
+  "all all 87": {
+   "raw seen": [
+    3.83,
+    0.0007
+   ],
+   "filter-MA seen": [
+    3.11,
+    0.0141
+   ],
+   "v3 + raw seen": [
+    12.47,
+    0.0
+   ],
+   "four old models": [
+    8.05,
+    0.0
+   ]
+  },
+  "Brazil 43 single recipes": {
+   "raw seen": [
+    1.54,
+    0.5204
+   ],
+   "filter-MA seen": [
+    1.31,
+    0.66925
+   ]
+  },
+  "Brazil 44 blends": {
+   "v3 + raw seen": [
+    5.4,
+    0.0
+   ],
+   "four old models": [
+    5.82,
+    0.0
+   ]
+  },
+  "Brazil all 87": {
+   "raw seen": [
+    1.54,
+    0.5713
+   ],
+   "filter-MA seen": [
+    1.31,
+    0.715
+   ],
+   "v3 + raw seen": [
+    5.38,
+    5e-05
+   ],
+   "four old models": [
+    5.82,
+    5e-05
+   ]
+  }
+ }
+}
