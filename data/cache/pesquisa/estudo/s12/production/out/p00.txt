@@ -1,0 +1,48 @@
+cities, % of hours missing by month, lead 1 | 2 | 3
+ecmwf_ifs025              10   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |  17   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+gfs_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+icon_seamless              0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+gem_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+jma_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+meteofrance_seamless       0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1
+ecmwf_aifs025_single     100 100 100 100 100 100 100 100 100 100 100 100  61   0   0   0   0   0   0   0   0   0   0   0 | 100 100 100 100 100 100 100 100 100 100 100 100  68   0   0   0   0   0   0   0   0   0   0   0
+longest gap (h) after the series starts, per model, lead 1, over cities; number of gaps >= 6 h, >= 24 h, >= 72 h
+  ecmwf_ifs025             lead 1: first hour 72..72, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  ecmwf_ifs025             lead 2: first hour 96..96, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  ecmwf_ifs025             lead 3: first hour 120..120, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gfs_seamless             lead 1: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gfs_seamless             lead 2: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gfs_seamless             lead 3: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  icon_seamless            lead 1: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  icon_seamless            lead 2: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  icon_seamless            lead 3: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gem_seamless             lead 1: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gem_seamless             lead 2: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  gem_seamless             lead 3: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  jma_seamless             lead 1: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  jma_seamless             lead 2: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  jma_seamless             lead 3: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  meteofrance_seamless     lead 1: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  meteofrance_seamless     lead 2: first hour 0..0, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  meteofrance_seamless     lead 3: first hour 0..0, longest 5, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps [np.int64(5)]
+  ecmwf_aifs025_single     lead 1: first hour 9192..9192, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  ecmwf_aifs025_single     lead 2: first hour 9216..9216, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+  ecmwf_aifs025_single     lead 3: first hour 9240..9240, longest 0, >=6 h 0, >=24 h 0, >=72 h 0; Sao Paulo gaps []
+I_dew    missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_cloud  missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_ws     missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_wd     missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_gust   missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_pres   missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+I_rad    missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+G_cape   missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+G_cloud  missing % lead 1-3 [0.0, 0.0, 0.0] by month lead 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+observed temperature missing % by city {'sao_paulo': 0.1, 'rio_de_janeiro': 0.0, 'sao_jose_dos_campos': 22.8, 'campinas': 0.0, 'new_york': 0.3, 'los_angeles': 0.1, 'london': 0.0, 'berlin': 0.0, 'oslo': 0.4, 'tokyo': 0.0, 'shanghai': 0.0, 'chongqing': 0.0, 'nanjing': 0.0, 'dubai': 0.1}
+pool, % missing by month, every 6th usable station 91
+ecmwf_ifs025               7   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+gfs_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+icon_seamless              0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+gem_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+jma_seamless               0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+meteofrance_seamless       0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+ecmwf_aifs025_single     100 100 100 100 100 100 100 100 100 100 100 100  57   0   0   0   0   0   0   0   0   0   0   0
