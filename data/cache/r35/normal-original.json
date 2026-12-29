@@ -1,0 +1,19 @@
+{
+  "derivative_outside_unit": 5684,
+  "descending": 8042,
+  "largest_at": 5.707,
+  "largest_p": 1.000000529740086,
+  "max_error_cdf": 5.354893252423302e-07,
+  "max_error_derivative": 1.0709786504303764e-06,
+  "max_relative_density": 3.097083441066119e+259,
+  "max_relative_left_tail": 717043792.5211363,
+  "out_of_range": 5684,
+  "passes": false,
+  "rows": 156001,
+  "smallest_at": -5.707,
+  "smallest_p": -5.297400861303814e-07,
+  "source_sha256": "4b4e51a989da558659247da78949f11298f6d119457ba55bd7805a017330be4a",
+  "special": 48,
+  "stream_sha256": "f2768078330a1e060d5bb4adc85c250e1c0779c1d21a0e78819d0f2a9996eaba",
+  "symmetry": 1.1102230246251565e-16
+}
