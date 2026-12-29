@@ -1,0 +1,9 @@
+#!/bin/bash
+# roda cpu|gpu command... : runs the command inside pesquisa.slice (children pesquisa-cpu.slice, CPU capped by freio.py, and pesquisa-gpu.slice, one core for the process that feeds the card), low priority, few threads. gpu = one job at a time; freio.py freezes it while the card is hot.
+tipo=$1; shift; aq=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); v=$aq/../estudo/.vagas; mkdir -p "$v"; f=${FIOS:-2}
+export FIOS=$f OMP_NUM_THREADS=$f NUMBA_NUM_THREADS=$f MKL_NUM_THREADS=$f OPENBLAS_NUM_THREADS=$f
+# all cores: pinning everything to one chip concentrated the heat (99 C)
+n=${NUCLEOS:-0-31}
+lim=(taskset -c "$n" systemd-run --user --scope --quiet --collect --slice=pesquisa-$tipo.slice --nice=10 -p MemoryMax=${MEM:-14G})
+if [ "$tipo" = gpu ]; then lim+=(-p CPUWeight=900); exec 9>"$v/gpu_fila"; flock 9; "${lim[@]}" "$@" 9>&- & p=$!; echo $p > "$v/gpu_em_uso"; trap 'kill -CONT $p 2>/dev/null; kill $p 2>/dev/null' TERM INT; wait $p; r=$?; rm -f "$v/gpu_em_uso"; exit $r
+else export CUDA_VISIBLE_DEVICES=''; exec "${lim[@]}" "$@"; fi
