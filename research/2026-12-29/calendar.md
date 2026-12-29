@@ -1,0 +1,7 @@
+# Amendment 36 — 2026-12-29 UTC. Calendar before fitting the open trial
+
+The existing normalization for the isolated pool uses observations through 2025-01-24 inclusive. Its scale would leak information into a 252-day rehearsal ending at the current embargo. Keep the external comparison and its 126 days unchanged. Fix the internal rehearsal to 232 days, from 2025-02-01 through 2025-09-20 inclusive. Training for the two sets of three networks ends on 2025-01-24 and 2025-09-20 inclusive. The supervised tree fit also ends on 2025-09-20. The online state may subsequently learn from observations available at issue. Dates in this amendment refer to UTC. The four blocked internal folds train the historical comparators. An expanding-past-only diagnostic will test their optimism separately.
+
+No extra search over bins or random seeds. For native trees use up to 127 nonmissing bins, plus missing, with split points based only on each fit, seed 7 and the existing loss and tree limits. A deterministic finite-column or missing-only split is permitted. The goal is to measure the native replacement as a new model. Numerical equality to the former optimizer is outside the claim.
+
+For the six diagnostic checks transferred from the owner's ML guide, use the same open dates and cities wherever available. Include negative controls, a synthetic planted future value, drift, single features, errors by city and by seed, and a list of the 20 worst open days. None of these checks can select a new recipe on the scored period.
