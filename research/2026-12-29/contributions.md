@@ -1,0 +1,24 @@
+# Amendment 51u — 2026-12-29 UTC. How much of the correction comes from each input?
+
+## Question and use
+
+Does conditioning the correction on the sign of disagreements have a measurable effect in the fit, or does the model shift almost every median in the same way? Decompose the single function from 51 arithmetically. Also study how the difference in CRPS relative to the unadjusted logistic pilot is distributed. The test of the signal's usefulness remains the prespecified comparison with the fit without sign information and with the permutations. The exercise below cannot replace that comparison.
+
+H35 has already been examined. H48 is on the first of six networks. No H51 weather weights or results are available. Make no new estimates, select no hours, drop no rows, promote no methods, and change no comparator. This descriptive analysis uses only the frozen H51 vectors. Preserve version 0.5.0 and the version actually used for measurement. Explanations will never serve as forecaster inputs.
+
+## Quantile
+
+The pilot has center m and logistic scale a. At rank v, let Dᵢ(v) denote the integral of the ith profile multiplied by its corresponding input. The rank transformation is R(v) = v + Σ Dᵢ(v). For a quantile p between 0 and 1, find v such that R(v) = p. The contribution of i to the mean density in the region below v is lᵢ = Dᵢ(v)/v. Above v it is rᵢ = −Dᵢ(v)/(1−v). The budget places the sum on each side in [−0.9, 0.9]. Let L and T denote the totals below and above, respectively. Thus p = v(1+L) and 1−p = (1−v)(1+T).
+
+Define b(z) = log(1+z)/z, with b(0) = 1. The proposed contribution is a [rᵢ b(T) − lᵢ b(L)]. The contributions sum to the adjusted quantile minus the pilot quantile. Each contribution has the opposite sign to Dᵢ(v). This approach leaves features in place and measures no causal importance. It allocates the correction by choosing the rank in the initial distribution that actually corresponds to the adjusted quantile. At the extremes, avoid dividing by a probability that rounds to zero. When the sum is zero, individual inputs may act in opposite directions.
+
+## Distributional error
+
+For the same vectors zᵢ of 19 node shifts, let z be their sum. Hold the observation y and inputs fixed without refitting weights. By the quadratic form of CRPS, the contribution of i is a times the inner product of zᵢ with 2 L(y) + H z. Here L(y) is the linear vector from 51a and H is the matrix of integrals of products of triangular basis functions. A positive sign indicates increased loss. Giving each participant half the cross term equals the average of introducing i first and introducing it last. For this loss function it also equals the average over every order of inclusion. The game holds all included inputs fixed and sets the remaining ones to zero, including the constant when excluded. These quantities measure neither conditional values nor refitting effects.
+
+## Verification and reporting
+
+1. Prove the transformation identity, the sum of the contributions, the division of cross products, and a nonidentification example in Lean. In Rust, test sign reversal, a tie, no effect, duplicate features, reordered inputs, invalid inputs, and extreme ranks. Check CRPS over every permutation of at least four inputs in synthetic training. Never redistribute a numerical residual to force equality.
+2. Before joining observations, export the contributions to the median of **every** full-arm forecast under both clocks. Compare medians byte for byte with the recorded forecast. After the decision in 51, export the CRPS contributions separately, retaining positions with no reading. Any difference from the frozen forecasts halts the explanation. A failed decomposition provides no grounds for recomputing the experiment.
+3. Check in Python without using the allocation formula from the Rust program. For the median, use the secant slope of the logit and its derivative when ranks coincide. For CRPS, use the difference between quadratic functions with the feature entering first and last. Check all contributions, their sum, keys, and totals within an absolute tolerance of 10⁻⁸ °C for weather data and the regular simulation. For extreme library tests, control reconstruction error relative to 1 + absolute pilot value + absolute forecast value.
+4. Report the 26 columns and four blocks in schema order throughout. Columns 1–3 cover level and lead. Columns 4–12 cover spread, availability, and physics. Columns 13–15 cover deviation magnitudes. Columns 16–26 cover signed deviations and their interactions. Show the mean shift, the mean absolute net shift of each block, and the mean change in CRPS, weighting cities equally. Distinguish a small mean due to cancellation from a consistently small adjustment. Absolute values do not add up. Never use this explanation to devise a new attempt in this period.
