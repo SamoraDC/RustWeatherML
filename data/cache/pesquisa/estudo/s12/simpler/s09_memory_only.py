@@ -1,0 +1,9 @@
+"""The memory forecast without any global model or training (plain mean + mean of two online ridges + what they missed in similar weather), and (e) plain averages of cheap models."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lib import *; import memfeat2 as Mf
+E = np.load(f'{C}/memfeat2_raw.npy', mmap_mode='r'); B = arr('B', 'raw')[:, DAY2:]; e = np.asarray(E[:, DAY2:]); w = Mf.NAMES.index; mem = B + .5 * e[..., 0] + .5 * e[..., 1] + e[..., w('sim')]; np.save(f'{OUT}/abs_memory_only.npy', mem); del e
+nm, tf, tf1, bnet, atr = saved('sem_aprendiz', 'filt'), trees_filter(), trees_filter((1,)), np.load(f'{OUT}/b_net_ridge.npz')['F'], np.load(f'{OUT}/a_trees_ridge.npz')['F']; mf1, mf3, mrl, mr = saved('base', 'filt'), saved('base', 'filt', (1, 2, 3)), saved('longo', 'raw'), saved('base', 'raw')
+S = {'filter': arr('B', 'filt')[:, DAY2:], 'no-memory net (filter)': nm, 'trees L1 (filter, 3 seeds)': tf}
+for n, a in S.items(): log(script='s09', name=f'{n} -> memory only', **cmp(a, mem, f'{n} -> memory only, no training'))
+for n, b in (('MA raw, 1800 steps', mrl), ('MA filter, 3 seeds', mf3)): log(script='s09', name=f'memory only -> {n}', **cmp(mem, b, f'memory only -> {n}'))
+P = {'memory only + trees L1 filter (3)': (mem + tf) / 2, 'memory only + (no-memory net + ridge)': (mem + bnet) / 2, 'memory only + (trees raw + ridge)': (mem + atr) / 2, '(net + ridge) + (trees raw + ridge)': (bnet + atr) / 2, 'mean of memory only, net + ridge, trees raw + ridge': (mem + bnet + atr) / 3, 'mean of memory only, net + ridge, trees L1 filter': (mem + bnet + tf) / 3}
+for n, p in P.items(): log(script='s09', name=f'trees L1 filter (3) -> {n}', **cmp(tf, p, f'trees filter -> avg {n}')); log(script='s09', name=f'{n} -> MA raw 1800', **cmp(p, mrl, '      that -> MA raw, 1800 steps')); log(script='s09', name=f'{n} -> MA filter 3 seeds', **cmp(p, mf3, '      that -> MA filter, 3 seeds'))
