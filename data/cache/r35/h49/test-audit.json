@@ -1,0 +1,27 @@
+{
+  "Directed": {
+    "rows": 47302,
+    "design_error": 8.512635041313388e-14,
+    "sha256": "fec17b8e808e5bf912549fe17aa1debbb5bbe391f5cd200b5d659a2888dfaf3d"
+  },
+  "Radial": {
+    "rows": 47302,
+    "design_error": 7.153999614928352e-14,
+    "sha256": "adb079c054f70808afed621694cec8ef6c9724f5e83cde46ad92f6f8830a792c"
+  },
+  "Permuted": {
+    "rows": 47302,
+    "design_error": 7.921441280700492e-14,
+    "sha256": "d3c3e52bdfd9baaeeae6a152d2e50a2f5101720b850015bfc2794e22a36844e0"
+  },
+  "Old": {
+    "rows": 47302,
+    "design_error": 7.950584635096902e-14,
+    "sha256": "aadff079c1d93548cdcf33087ed3ff6661accfffaf5d9918ead2f25c44bf0afd"
+  },
+  "Lag3": {
+    "rows": 47302,
+    "design_error": 7.409350910592138e-14,
+    "sha256": "babdcb7d8a2a163236b5fd08750f4e45427ecc7a963dc1b6b11ef6b7a4de546a"
+  }
+}
