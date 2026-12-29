@@ -1,0 +1,6 @@
+"""Fair comparator of the new model: boosted trees on the SAME table, rows, folds and training period. usage: arvores_tab.py var seed [l1]. Saves in the layout of fold_ma.py"""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import dados_ma as D,numpy as np,json,time
+A,Q=D.A,D.Q; var,sem=sys.argv[1],int(sys.argv[2]); l1=len(sys.argv)>3 and sys.argv[3]=='l1'; nome='arvl1' if l1 else 'arv'; t=time.time(); d=f'{A.R}/linhas_pool/explora_pool_{var}_p3/'; X=np.load(d+'X.npy',mmap_mode='r'); y,s,h=(np.load(d+k+'.npy') for k in('y','s','h')); U=np.unique(s); F,cel=D.folds(U); pos=np.full(int(s.max())+1,-1); pos[U]=np.arange(len(U)); i_s=pos[s]; nd=int(h.max())//24+1; P=np.full((len(U),nd,8),np.nan,np.float32)
+for k,(tr,te) in enumerate(F):
+    a=np.zeros(len(U),bool); a[tr]=True; b=np.zeros(len(U),bool); b[te]=True; i=np.flatnonzero((h<D.LIM*24)&a[i_s]); f=Q.treina_mista(np.asarray(X[i]),y[i],par=dict(seed=sem,**(dict(objective='regression_l1') if l1 else {}))); j=np.flatnonzero((h>=D.A0)&b[i_s]); p=f.predict(np.asarray(X[j]),num_threads=6); P[i_s[j],h[j]//24,(h[j]%24)//3]=p; print(f"{var} s{sem} {nome} regiao {k}: filtro {np.abs(y[j]).mean():.4f} arvores {np.abs(y[j]-p).mean():.4f} ({100*(1-np.abs(y[j]-p).mean()/np.abs(y[j]).mean()):+.2f}%) {time.time()-t:.0f}s",flush=True)
+np.save(f's8/{nome}_{var}_s{sem}.npy',P[:,D.A0//24:])
