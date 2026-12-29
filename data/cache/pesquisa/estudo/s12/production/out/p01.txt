@@ -1,0 +1,12 @@
+mc_cru_temp_base_s1_8784 inputs 50 dead inputs ['d_ecmwf_aifs025_single'] ey 1.5656 half-life d 157.8 kappa 0.282 kw {'passos': 600} dtype torch.float32
+mc_cru_temp_base_s1_11664 inputs 50 dead inputs ['d_ecmwf_aifs025_single'] ey 1.5656 half-life d 157.9 kappa 0.283 kw {'passos': 600} dtype torch.float32
+mc_cru_temp_base_s1_14592 inputs 50 dead inputs ['d_ecmwf_aifs025_single'] ey 1.5656 half-life d 153.8 kappa 0.287 kw {'passos': 600} dtype torch.float32
+mc_temp_base_s1_14592 inputs 54 dead inputs ['dc_ecmwf_aifs025_single'] ey 1.1667 half-life d 159.2 kappa 0.244 kw {'passos': 600} dtype torch.float32
+m_cru_temp_base_s1_k0 ['est', 'kw'] half-life d 159.6 kappa 0.285 first layer (64, 50) {'passos': 600}
+m_cru_temp_longo_s1_k0 ['est', 'kw'] half-life d 54.6 kappa 0.208 first layer (64, 50) {'passos': 1800}
+m_cru_temp_longo_s1_k1 ['est', 'kw'] half-life d 55.3 kappa 0.209 first layer (64, 50) {'passos': 1800}
+m_cru_temp_longo_s1_k2 ['est', 'kw'] half-life d 55.2 kappa 0.199 first layer (64, 50) {'passos': 1800}
+m_cru_temp_longo_s1_k3 ['est', 'kw'] half-life d 54.6 kappa 0.212 first layer (64, 50) {'passos': 1800}
+m_cru_temp_longo_s1_k4 ['est', 'kw'] half-life d 55.5 kappa 0.205 first layer (64, 50) {'passos': 1800}
+exported JSON holds NaN tokens: 2 size 143432 bytes
+strict JSON parser: strict parser refuses NaN
