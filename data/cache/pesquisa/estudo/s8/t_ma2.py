@@ -1,0 +1,6 @@
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import torch,ma,ma2,time
+torch.manual_seed(0); torch.set_default_dtype(torch.float64); torch.set_num_threads(4); ph=torch.randn(2,7,3,4,requires_grad=True); w=(torch.rand(2,7,3)+.1).requires_grad_(); r=torch.randn(2,7,3,requires_grad=True); tx=torch.tensor(-2.,requires_grad=True); viva=torch.ones(2,7); viva[1,:2]=0
+assert torch.autograd.gradcheck(lambda a,b,c,d:ma2.Memoria.apply(a,b,c,d,viva,2,None),(ph,w,r,tx),eps=1e-6,atol=1e-7); print('hand-derived gradient of the whole memory = finite differences (float64): ok')
+Z=torch.randn(4,40,8,7); Y=torch.randn(4,40,8); M=(torch.rand(4,40,8)<.9).double(); a=ma.MA(7,H=16,p=6).eval(); c=ma2.MA(7,H=16,p=6).eval(); c.load_state_dict(a.state_dict()); ini=torch.tensor([0,5,20,0]); o=[]
+for m in(a,c): u,s=m(Z,Y,M,ini); l=((u-Y).abs()*M).mean()+ma.crps(u,s,Y).mean(); g=torch.autograd.grad(l,list(m.parameters())); o.append((u,s,g))
+assert torch.allclose(o[0][0],o[1][0],atol=1e-12) and torch.allclose(o[0][1],o[1][1],atol=1e-12) and all(torch.allclose(x,y,atol=1e-12) for x,y in zip(o[0][2],o[1][2])); print('same forecasts and same gradient of all parameters as the automatic version: ok')
