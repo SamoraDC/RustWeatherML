@@ -1,0 +1,5 @@
+#!/bin/bash
+# prova file.lean ... : type-checks Lean files inside the thermal brake; at most two at a time on the whole machine. "prova build" builds the project.
+source ~/.elan/env; v=/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/.vagas; cd /home/samoradc/SamoraDC/RustWeatherML/formal || exit 1
+while :; do for i in 0 1; do exec 8>"$v/lean$i"; if flock -n 8; then
+  if [ "$1" = build ]; then MEM=9G FIOS=2 ../data/cache/pesquisa/codigo/roda cpu lake build 2>&1 | grep -v "designed for use with the module system"; r=${PIPESTATUS[0]}; else r=0; for f in "$@"; do MEM=7G FIOS=2 ../data/cache/pesquisa/codigo/roda cpu timeout 600 lake env lean "$f" 2>&1 | grep -v "designed for use with the module system"; [ ${PIPESTATUS[0]} -ne 0 ] && r=1; done; fi; exit $r; fi; done; sleep 1; done
