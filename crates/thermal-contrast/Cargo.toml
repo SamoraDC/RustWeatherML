@@ -1,0 +1,12 @@
+[package]
+name = "thermal-contrast"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Learn bounded temperature corrections from paired thermal and humidity forecasts"
+
+[features]
+default = []
+# Isolate forecasts with proxy issue timestamps from production inputs.
+research = []
