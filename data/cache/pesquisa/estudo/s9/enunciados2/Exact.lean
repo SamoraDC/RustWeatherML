@@ -1,0 +1,118 @@
+import Formal.Apprentice
+import Formal.Evidence
+
+/-!
+# Programs that run, with exact arithmetic
+
+The other files speak about real numbers. These definitions are programs over rational numbers: no rounding anywhere.
+They are used in two ways. `solve` is the reference against which the Rust code is tested with random histories.
+`certifiedGain` reads real forecasts and observations in hundredths of a degree and returns the guaranteed advantage of
+the new model. The theorems say that the programs compute what the mathematics means.
+-/
+
+open MeasureTheory Finset
+
+namespace Exact
+
+open MasterApprentice MasterApprentice.Memory
+
+/-- One past hour in rational numbers. -/
+structure ObsQ (p : ℕ) where
+  dir : Vector ℚ p
+  weight : ℚ
+  resid : ℚ
+
+/-- The state of a station in rational numbers. -/
+structure MemoryQ (p : ℕ) where
+  S : Vector (Vector ℚ p) p
+  b : Vector ℚ p
+
+variable {p : ℕ}
+
+/-- The same hour as real numbers. -/
+noncomputable def ObsQ.toReal (o : ObsQ p) : Obs p := ⟨fun i => (o.dir[i] : ℝ), o.weight, o.resid⟩
+
+/-- The same state as real numbers. -/
+noncomputable def MemoryQ.toReal (m : MemoryQ p) : Memory p :=
+  ⟨Matrix.of fun i j => (m.S[i][j] : ℝ), fun i => (m.b[i] : ℝ)⟩
+
+def MemoryQ.empty : MemoryQ p := ⟨Vector.replicate p (Vector.replicate p 0), Vector.replicate p 0⟩
+
+def MemoryQ.learn (m : MemoryQ p) (o : ObsQ p) : MemoryQ p :=
+  ⟨Vector.ofFn fun i => Vector.ofFn fun j => m.S[i][j] + o.weight * (o.dir[i] * o.dir[j]),
+   Vector.ofFn fun i => m.b[i] + o.weight * o.resid * o.dir[i]⟩
+
+def MemoryQ.fade (γ : ℚ) (m : MemoryQ p) : MemoryQ p :=
+  ⟨Vector.ofFn fun i => Vector.ofFn fun j => γ * m.S[i][j], Vector.ofFn fun i => γ * m.b[i]⟩
+
+/-- The memory after a list of days, starting from a new station. -/
+def runQ (γ : ℚ) (days : List (List (ObsQ p))) : MemoryQ p :=
+  days.foldl (fun m hours => hours.foldl MemoryQ.learn (m.fade γ)) MemoryQ.empty
+
+/-- Does `d` solve `(1 + S) d = b` exactly? -/
+def solves (m : MemoryQ p) (d : Vector ℚ p) : Bool :=
+  (List.finRange p).all fun i => d[i] + ((List.finRange p).map fun j => m.S[i][j] * d[j]).sum == m.b[i]
+
+/-- Plain Gauss-Jordan elimination on `[1 + S | b]`. It is not proved: its result is checked by `solves`. -/
+def eliminate (m : MemoryQ p) : Vector ℚ p := Id.run do
+  let mut a : Array (Array ℚ) := Array.ofFn fun i : Fin p =>
+    (Array.ofFn fun j : Fin p => m.S[i][j] + if i = j then 1 else 0).push m.b[i]
+  for k in [0:p] do
+    let pivot := (a[k]!)[k]!
+    let row := (a[k]!).map fun x => x / pivot
+    a := a.mapIdx fun i r => if i = k then row else r.mapIdx fun j x => x - r[k]! * row[j]!
+  return Vector.ofFn fun i => (a[(i : ℕ)]!)[p]!
+
+/-- The correction coefficients of a station, or nothing if the check fails. -/
+def solve (m : MemoryQ p) : Option (Vector ℚ p) := if solves m (eliminate m) then some (eliminate m) else none
+
+/-- The program follows the definition of the memory step by step. -/
+theorem runQ_correct (γ : ℚ) (days : List (List (ObsQ p))) :
+    (runQ γ days).toReal = run (γ : ℝ) (days.map fun hours => hours.map ObsQ.toReal) := by
+  sorry
+
+/-- **What the program returns is exactly the correction of the theory.** -/
+theorem solve_correct {γ : ℚ} (hγ : 0 ≤ γ) {days : List (List (ObsQ p))} (hw : ∀ hours ∈ days, ∀ o ∈ hours, 0 ≤ o.weight)
+    {d : Vector ℚ p} (h : solve (runQ γ days) = some d) (i : Fin p) :
+    (d[i] : ℝ) = (run (γ : ℝ) (days.map fun hours => hours.map ObsQ.toReal)).coef i := by
+  sorry
+
+/-- One case in hundredths of a degree, as published. -/
+structure CaseZ where
+  old : ℤ
+  new : ℤ
+  obs : ℤ
+
+noncomputable def CaseZ.toReal (k : CaseZ) : Evidence.Case := ⟨k.old, k.new, k.obs⟩
+
+/-- Gain of one day; `c` is in hundredths of a degree. -/
+def gainQ (c : ℚ) (day : List CaseZ) : ℚ :=
+  ((day.map fun k => |k.old - k.obs| - |k.new - k.obs|).sum : ℤ) / day.length /
+    max c (((day.map fun k => |k.old - k.new|).sum : ℤ) / day.length)
+
+theorem gainQ_correct (c : ℚ) (day : List CaseZ) :
+    (gainQ c day : ℝ) = Evidence.gain c (day.map CaseZ.toReal) := by
+  sorry
+
+/-- Guaranteed total advantage at the 5 % level with bets of size 1/2, in units of `c`. The two constants are
+rational upper bounds of `log 20` and of `price (1/2) = log 2 - 1/2`. -/
+def certifiedGain (c : ℚ) (days : List (List CaseZ)) : ℚ :=
+  (days.map (gainQ c)).sum - 2 * (3 + 1931471808 / 10000000000 * (days.map fun d => gainQ c d ^ 2).sum)
+
+/-- The rational program never promises more than the theorem allows. -/
+theorem certifiedGain_le (c : ℚ) (day : ℕ → List CaseZ) (t : ℕ) :
+    (certifiedGain c ((List.range t).map day) : ℝ) ≤
+      Evidence.lowerBound (1 / 2) (1 / 20) (fun i => (gainQ c (day i) : ℝ)) t := by
+  sorry
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
+
+/-- **The number printed by the scoreboard is a guarantee.** With probability at least 95 %, at every time at once, the
+true total advantage of the new model is larger than what the program prints. -/
+theorem certifiedGain_valid [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {c : ℚ} (hc : 0 < c)
+    (day : ℕ → Ω → List CaseZ) (hm : ∀ i, StronglyMeasurable[ℱ (i + 1)] fun ω => (gainQ c (day i ω) : ℝ)) :
+    μ {ω | ∃ t, ∑ i ∈ range t, (μ[fun ω => (gainQ c (day i ω) : ℝ) | ℱ i]) ω ≤
+      (certifiedGain c ((List.range t).map fun i => day i ω) : ℝ)} ≤ ENNReal.ofReal (1 / 20) := by
+  sorry
+
+end Exact
