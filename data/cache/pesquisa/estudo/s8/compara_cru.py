@@ -1,0 +1,10 @@
+"""H-M4: raw inputs against filter inputs, same stations, hours and folds; errors in the unit of the variable. usage: compara_cru.py var seeds"""
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import arnes as A,numpy as np,json
+var,S=sys.argv[1],sys.argv[2].split(',')
+def le(v,S,rot='base'): z=[np.load(f's8/p_{v}_{rot}_s{s}.npz') for s in S]; ey=float(z[0]['ey']); return z[0]['Y'],z[0]['M'],np.mean([a['P'][...,0] for a in z],0)*ey,z[0]['cel'],z[0]['U']
+def esc(v):
+    d=f"{A.R}/linhas_pool/"+(f'{v}_p3' if v.startswith('cru_') else f'explora_pool_{v}_p3')+'/'; s,h,e=(np.load(d+k+'.npy') for k in('s','h','esc')); U=np.unique(s); Z=np.full((len(U),h.max()//24+1,8),np.nan,np.float32); Z[np.searchsorted(U,s),h//24,(h%24)//3]=e; return Z
+Yf,Mf,Pf,cel,U=le(var,S); Yc,Mc,Pc,_,Uc=le('cru_'+var,S); assert (U==Uc).all(); a2=Yf.shape[1]; ef,ec=esc(var)[:,-a2:],esc('cru_'+var)[:,-a2:]; arv=np.mean([np.load(f's8/arv_{var}_s{s}.npy') for s in(1,2,3) if os.path.exists(f's8/arv_{var}_s{s}.npy')],0); ok=Mf&Mc; print('linhas em comum',ok.sum(),'so filtro',(Mf&~Mc).sum(),'so cru',(Mc&~Mf).sum())
+E={'cadeia antiga (filtro+arvores)':np.abs(Yf-arv)*ef,'filtro sozinho':np.abs(Yf)*ef,'media dos modelos':np.abs(Yc)*ec,'mestre-aprendiz sobre o filtro':np.abs(Yf-Pf)*ef,'mestre-aprendiz cru':np.abs(Yc-Pc)*ec}; E['media dos dois']=np.abs(.5*(Yf-Pf)*ef+.5*(Yc-Pc)*ec); ok&=np.all([np.isfinite(e) for e in E.values()],0); W=a2//7; f=lambda e:np.where(ok,e,0.)[:,:W*7].reshape(len(e),W,-1).sum(2)
+for k,e in E.items(): print(f'{k:34} MAE {e[ok].mean():.4f}')
+for a,b in(('filtro sozinho','mestre-aprendiz cru'),('cadeia antiga (filtro+arvores)','mestre-aprendiz cru'),('mestre-aprendiz sobre o filtro','mestre-aprendiz cru'),('mestre-aprendiz sobre o filtro','media dos dois')): r=A.ganho_pool(f(E[a]),f(E[b]),cel); print(f"{a} -> {b}: {r['ganho']:+.2f}% {r['ic']} p={r['p']:.4f} melhor em {100*r['melhoram']:.0f}% de {r['estacoes']}"); A.registra(f's8_cru_{var}_{a}_x_{b}',sementes=len(S),**r)
