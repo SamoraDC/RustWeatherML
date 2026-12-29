@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'crates/**', 'examples/**', 'tests/**', 'Cargo.toml', 'Cargo.lock', '.github/workflows/ci.yml']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ${{ runner.os }}-ci-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --all --check
+      # Only the inference build is tested here. Full training tests run locally.
+      - run: cargo clippy --locked --no-default-features -p rust_weather_ml --all-targets -- -D warnings
+      - run: cargo test --release --locked --no-default-features -p rust_weather_ml
