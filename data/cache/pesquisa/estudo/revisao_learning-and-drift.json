@@ -1,0 +1,177 @@
+{
+ "findings": [
+  {
+   "claim": "'previous_dayN' is not one fixed lead time. For each time step it keeps the newest run at least 24N h old, so each model has a different true lead, and hours filled by interpolation contain runs younger than 24N h.",
+   "evidence": "Open-Meteo writer code (main branch, read 2026-12-24): every run skips its first N x 24 h and later runs overwrite. Leads I derived from it (hours; day 1 | 2 | 3): GFS and ICON global 24-29 | 48-53 | 72-77; GEM (3-hourly feed) 24-33 | 48-57 | 72-81; IFS 0.25 24-27 | 48-51 | 72-75 (day 3 was 72-81 before 14 Nov 2024, when 06/18 UTC runs grew from 90 to 144 h); AIFS and JMA GSM exactly 24 | 48 | 72 at their 6-hourly points; UKMO global 24-29 | 48-59 | 72-83; HRRR and ICON-D2 day 1 only. Hourly values are made at read time with a 4-point Hermite curve over points from different runs. For 6-hourly models, 20 of 24 hours of the day use a run started less than 24 h before the valid hour (next point down to 19 h, slope point down to 13 h); for 3-hourly IFS, 16 of 24 (22 h and 19 h). Older archive files were written by earlier code versions that I did not audit.",
+   "source": "https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/OmFileSplitter.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/Interpolation.swift ; https://github.com/open-meteo/open-meteo/commit/f634ca2f6.diff",
+   "why_it_matters_here": "The protocol assumes 24-29 h for all models. In fact AIFS and JMA enter day 1 at about 24.0 h on average, GFS and ICON at 26.5 h, GEM at 28.5 h. With this study's own error growth (0.67 C at 0-6 h to 0.83 C at day 1, about 0.007 C per hour), 2.5 h is worth about 0.017 C for a member, or 2 % of MAE: four times the 0.5 % decision threshold. Any result that re-weights members is tilted toward AIFS and JMA, and the run-based vault will not reproduce that part.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Four of the seven v3 members are not hourly models. Their hourly curves are interpolated from 3- or 6-hourly points.",
+   "evidence": "Native step in the code: JMA GSM 6 h on a 0.5 degree grid; AIFS 6 h; IFS 0.25 3 h; GEM global 3 h until the new 15 km feed was merged on 28 May 2026 (hourly to 84 h). GFS, ICON and ARPEGE are hourly at day 1. Temperature, wind speed and also gusts use the Hermite curve; rain totals are split equally over the hours. The public docs mention interpolation only in general terms. The 6-hourly points fall at 21, 03, 09 and 15 h local time in Sao Paulo. In solar time (hours, modulo 6) the points sit at 4.1 in Los Angeles, 3.7 in Dubai, 3.3 in Tokyo, 2.9-3.1 in the Brazilian cities and 0.0-2.1 elsewhere.",
+   "source": "https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/JMA/JmaDownloader.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Ecmwf/EcmwfDomain.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Gem/GemDomain.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/Interpolation.swift ; https://open-meteo.com/en/docs",
+   "why_it_matters_here": "A 6-hourly curve cuts the daily maximum and minimum by an amount that depends on longitude, so today's model can only learn it per city. The two cities with the largest leave-a-city-out loss (Los Angeles 63 %, Dubai 40 %) are also the two at the extreme of this phase. That may be coincidence, since both are also dry and coastal, but it is testable (hypothesis 3). For rain, one 6 h total becomes six equally wet hours.",
+   "confidence": "high"
+  },
+  {
+   "claim": "ECMWF changed its 2 m temperature twice inside the study: a large improvement in cycle 49r1 (12 Nov 2024) and a small cold shift over tropical land in cycle 50r1 (12 May 2026).",
+   "evidence": "49r1, ensemble scores, northern winter: 2 m temperature CRPS better by 11 % at day 1 and 2 % at day 10; 10 m wind CRPS by 12 % and 6 %. It added the first 2 m temperature assimilation in 4D-Var, an urban canopy tile and a new 10 m wind diagnostic. 50r1: 2 m temperature in the tropics 1-2 % worse in RMSE and CRPS because of a shift to slightly colder than observed over land; precipitation and 10 m wind RMSE 1-2 % better; ensemble spread of 10 m wind cut by 15 %.",
+   "source": "https://www.ecmwf.int/sites/default/files/elibrary/102024/81618-ifs-upgrade-improves-near-surface-wind-and-temperature-forecasts.pdf ; https://www.ecmwf.int/node/29231 ; https://www.ecmwf.int/sites/default/files/elibrary/102025/81686-upgrade-to-ifs-cycle-50r1.pdf ; https://www.ecmwf.int/en/about/media-centre/news/2026/ifs-cycle-50r1-aifsv2-live",
+   "why_it_matters_here": "IFS is a v3 member. Data before Nov 2024 come from a model without cities. Since then, 0-6 h forecasts are pulled toward assimilated stations, so the measured 0.67 C floor is optimistic as an estimate of pure site error. The 50r1 shift falls in the middle of the confirm period. The Brazilian targets are at 23 S, just outside ECMWF's 20 S limit for the tropics, so its size there must be measured, not assumed.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Two AI-related changes landed within two weeks in May 2026: AIFS v2 (12 May) and the Canadian GDPS 10.0.0 (26 May), which nudges GEM toward an AI forecast.",
+   "evidence": "GDPS 10.0.0, from the 12 UTC run of 26 May 2026: large-scale spectral nudging of GEM toward the AI model GEML; the agency reports the largest gains from day 3 to day 10 and more modest ones in the first 2-3 days. GDPS 9.0.0 dates from 11 Jun 2024. ECMWF: errors of AIFS v1 rose by up to 20 % when started from 50r1 analyses, so v2 was fine-tuned on 50r1 test data. Open-Meteo merged the new Canadian feed on 28 May 2026.",
+   "source": "https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdps/changelog_gdps/ ; https://www.ecmwf.int/en/newsletter/187/news/implementation-aifs-v2 ; https://huggingface.co/ecmwf/aifs-single-2.0",
+   "why_it_matters_here": "Three of the seven members (IFS, AIFS, GEM) changed between 12 and 26 May 2026. GEM now carries an AI model's large-scale flow, so member errors may become more alike and disagreement between members may mean less, mainly at day 3. The last four months of confirm and the whole vault are after these changes.",
+   "confidence": "high"
+  },
+  {
+   "claim": "ICON, which supplies most of v3's dew point, wind, cloud, pressure and radiation inputs, changed its near-surface physics five times inside explore. One of those changes was largest in Brazil.",
+   "evidence": "DWD notices. 22 May 2024: retuned soil-moisture adjustment, largest benefit in northern South America, primarily Brazil: RMS error of 2 m relative humidity down more than 5 % in the dry season, 2 m temperature 1-3 %. 4 Dec 2024: adaptive soil and albedo tuning; tropical 2 m humidity and dew point errors down 3-5 %. 23 Jul 2025: dissipative heating (smaller winter cold bias) and an ocean warm layer (coastal temperature). 24 Sep 2025: smaller cold and moist bias in late afternoon and evening. 2 Dec 2025: new bare-soil evaporation, which changes the daily cycle of 2 m humidity. Then a prognostic aerosol scheme on 2 Sep 2026, inside confirm.",
+   "source": "https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/nwv_aenderungen_icon_gesamt.html ; https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/icon/pdf_2024/pdf_icon_22_05_2024.html",
+   "why_it_matters_here": "The physics inputs (worth 2.6 % of MAE) come mainly from the member that changes most often. A simple robustness check is to take dew point, cloud and radiation from GFS, or from a multi-model mean, and see whether the 2.6 % survives.",
+   "confidence": "high"
+  },
+  {
+   "claim": "GFS is the only v3 member with no major version change across explore, confirm and vault. UKMO changed 11 days before explore ends.",
+   "evidence": "US notice of 28 Oct 2026: the GFS v16 to v17 upgrade, previously listed for October 2026, is now planned for late 2027. Met Office: Operational Suite 47 with global configuration GC5 scheduled live on 21 Jan 2026. JMA: latest GSM version dated 18 Mar 2025 (GSM2503). Meteo-France announced a new forecasting chain including ARPEGE on 19 Mar 2026, without cycle number or exact switch date. Not checked: minor GFS v16 updates, Met Office suite 46, the AIFS v1.1 date.",
+   "source": "https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf ; https://datahub.metoffice.gov.uk/support/changes-and-updates ; https://www.jma.go.jp/jma/jma-eng/jma-center/nwp/outline2026-nwp/pdf/outline2026_03.pdf ; https://meteofrance.com/presse/des-modeles-meteorologiques-plus-performants",
+   "why_it_matters_here": "GFS can act as the untreated control for measuring every other model's change (hypothesis 4). A UKMO predictor would be trained almost only on the old model and confirmed only on the new one.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Open-Meteo changed how values are computed inside the vault period. Interpolation, height correction and rounding are applied when data are read, so the download date matters as well as the valid date.",
+   "evidence": "Merged code: 3 Oct 2026 native ICON grid; 26 Nov hourly rain shares no longer rounded (before, 0.3 mm in 6 h came out as 0.6 mm); 30 Nov ICON names prefer native cells, as DWD ends regular-grid ICON-EU and D2; 16 Dec IFS 9 km height fix: when model and station height differed by 100 m or less, the old code treated them as equal and skipped the 0.65 C per 100 m correction, an error of up to 0.65 C. Releases: 1.7.0 (16 Oct), 1.9.0 (14 Dec), 1.10.0 (22 Dec). The IFS fix touches only the 9 km Gaussian grid, not v3's 0.25 degree inputs. Dates when the public servers switched are not published.",
+   "source": "https://api.github.com/repos/open-meteo/open-meteo/releases ; https://github.com/open-meteo/open-meteo/pull/2451.diff ; https://api.github.com/repos/open-meteo/open-meteo/pulls/2361 ; https://api.github.com/repos/open-meteo/open-meteo/pulls/2371 ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/Reader/GenericReader.swift ; https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html",
+   "why_it_matters_here": "v3 counts a member as wet at 0.1 mm per hour. After the rain fix a 6-hourly member needs about 0.6 mm in 6 h to vote wet, where 0.3 mm was enough before (my derivation), so the rain inputs shift in production and between download batches. Station files bought before and after mid-December 2026 are not the same product.",
+   "confidence": "high"
+  },
+  {
+   "claim": "The 'seamless' inputs are a hidden city label: the same column is a different model in different cities and on different days.",
+   "evidence": "Code: gfs_seamless adds HRRR in the US, but HRRR reaches only previous_day1, so day 1 is HRRR and days 2-3 are GFS. gem_seamless adds the regional RDPS and HRDPS in North America. icon_seamless adds ICON-EU and ICON-D2 in Europe. meteofrance_seamless adds ARPEGE Europe and AROME, whose grid covers London and Berlin. jma_seamless adds the 5 km MSM, whose grid starts at 120 E and so covers Tokyo and also Shanghai. The Brazilian cities and Dubai get only the global models.",
+   "source": "https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Controllers/ForecastapiController.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/JMA/JmaDownloader.swift ; https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/MeteoFrance/MeteoFranceDomain.swift",
+   "why_it_matters_here": "With Los Angeles left out, only New York can teach the model what HRRR errors look like in the 'gfs' column. This may inflate the 14.7 % loss and works against a city-agnostic model. Free check with data on disk: if the blend matters, the leave-out loss in US cities should fall from day 1 to days 2-3 more than elsewhere.",
+   "confidence": "high"
+  },
+  {
+   "claim": "A teacher that sees privileged data does not reliably improve the student. Documented gains come from small samples or under-trained models.",
+   "evidence": "Provodin et al. 2024, four real datasets, 10 seeds: plain model vs generalized distillation 63.13 vs 62.88 and 61.64 vs 61.11 (normalised AUC), 90.28 vs 90.29 and 69.05 vs 69.09 (accuracy, %), although the teacher itself was clearly better (73.23 vs 63.13 on the first). Lopez-Paz et al. 2016, 200 training samples: clean labels as privileged data help (88 to 95 %) and so does knowing the relevant features (89 to 97 %), but clean versions of noisy inputs do not (68 +/- 1 vs 70 +/- 1 %, reported as not significant).",
+   "source": "https://ar5iv.labs.arxiv.org/html/2408.14319 ; https://ar5iv.labs.arxiv.org/html/1511.03643",
+   "why_it_matters_here": "A teacher fed with 0-6 h forecasts is exactly the 'clean version of a noisy input' case, the one that did not help. Distillation can only remove label noise, which matters little for the pooled model (seed 0.2 %, noise features 1.1 %) and more for a new station with days of data. I found no weather post-processing study that tests this, so a clean null result would be publishable as one section, not as the headline.",
+   "confidence": "high"
+  },
+  {
+   "claim": "There is one provable way to use the future in training: chain the steps (inputs today, later state, outcome). It is never worse than direct regression on average, but only for linear Markov systems, and it lost at 24 h on real hourly data.",
+   "evidence": "Karlsson et al. 2022 (LuPTS). Theorem: under linear-Gaussian Markov dynamics its expected error is at most that of ordinary least squares. Hourly PM2.5 in Chinese cities: better than the baseline at 6 h for all sample sizes, consistently worse at 24 h (figures shown for Shenyang), which the authors attribute to bias compounding over steps. A direct path from input to outcome also biases it.",
+   "source": "https://ar5iv.labs.arxiv.org/html/2110.14993",
+   "why_it_matters_here": "Here the chain is day-1 forecast, then 0-6 h forecast of the same hour, then station. The second link can use hundreds of cheap stations. The first link needs no station at all, only model fields anywhere on Earth. The Markov condition is doubtful, because assimilation pulls 0-6 h values toward some stations, so it must be tested first (hypothesis 7).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "Online aggregation of post-processed forecasts is well documented for station temperature, and it works best with about a year of history.",
+   "evidence": "Meteo-France, 33 stations, 2020-03-30 to 2023-09-03, leads 6-84 h: RMSE 1.24 C with BOA, against 1.37 for the best single expert, 1.41 for the plain average and 1.31 for the US National Blend weighting. With the gradient trick MLpol also gives 1.24 and EWA and MLprod 1.25; without it MLpol falls to 1.38. RMSE drops strongly at windows of about 360 days, because they contain the same season. Letting biased quantile experts 'wake up' gives 1.21, but that method was tuned on data later than its test period. For 10 m wind over France (267 grid points, 2011-2014, 6-48 h): CRPS 0.47 vs 0.49 m/s for the best expert.",
+   "source": "https://arxiv.org/html/2506.15217 ; https://arxiv.org/html/2506.15216 ; https://ar5iv.labs.arxiv.org/html/2005.03540",
+   "why_it_matters_here": "Their experts came from three models corrected separately; v3 already mixes seven models nonlinearly, so expect far less than their 9 %. Its real value here is as a safety net: weights react when a member changes version, before the GBDT is retrained. The cost is negligible (about 1 minute for 2500 stations and 32 leads), so it fits the CI runner.",
+   "confidence": "high"
+  },
+  {
+   "claim": "After a model upgrade, keep the old data and give the new data more weight. Do not restart the training set.",
+   "evidence": "Canadian UMOS system, about 200 stations (abstracts only): blending old and new model data kept equations stable through a major change, and most biases were corrected with relatively little data from the new version. Neural post-processing of GDPS at 1066 METAR stations, trained on 2019-2020 across the July 2019 upgrade: removing older forecasts slightly lowered the validation score (size not given). A physics-based correction of MOS coefficients (Demaeyer and Vannitsem 2020) works to about 4 days in a toy model but needs the tangent model, so it is not usable here. Analog forecasts beat a Kalman filter by 20 % for 10 m wind (400 US stations, 6 months, one model; abstract only), but that baseline is far weaker than a pooled GBDT.",
+   "source": "https://api.openalex.org/works/doi:10.1175/1520-0434(2002)017<0206:TCUMOS>2.0.CO;2 ; https://api.openalex.org/works/doi:10.1175/1520-0434(2003)018<0288:TCUMOS>2.0.CO;2 ; https://ar5iv.labs.arxiv.org/html/2406.02141 ; https://npg.copernicus.org/articles/27/307/2020/ ; https://api.openalex.org/works/doi:10.1175/2011MWR3653.1",
+   "why_it_matters_here": "Supports one growing training set plus a short-memory bias term, rather than short rolling windows for the whole model. The short memory is what should absorb the May 2026 shifts.",
+   "confidence": "medium"
+  }
+ ],
+ "hypotheses": [
+  {
+   "name": "H1. Audit: day-1 scores contain younger runs through interpolation",
+   "mechanism": "Between two 6-hourly points, AIFS and JMA values use the next point, stored from a run up to 5 h younger than the 24 h rule allows, and a slope point up to 11 h younger. IFS has the same problem on a smaller scale (2 h and 5 h).",
+   "test": "In explore, rebuild hourly AIFS, JMA and IFS for day 1, replacing every point that comes from a run younger than 24 h before the target hour with its previous_day2 value. This is a pessimistic bound. Refit and score v3 walk-forward on (a) the data as they are and (b) the pessimistic version. Report hours at the 6-hourly points (00, 06, 12, 18 UTC) and other hours separately. The exact size can only be measured in the vault, with real runs.",
+   "metric": "Paired temperature MAE at day 1, by hour class, equal weight per city.",
+   "expected_effect": "(b) is 0.5-1.5 % worse away from the points and unchanged at them. The true leak lies between 0 and that value.",
+   "kill_criterion": "If (b) is less than 0.3 % worse away from the points, the leak is irrelevant: declare it in the paper and move on. Otherwise re-score every member-weighting result at 00/06/12/18 UTC only.",
+   "data": "Fixed-offset series for the 14 cities, already on disk.",
+   "overfitting_risk": "None: it is an audit and nothing is tuned.",
+   "priority": 5
+  },
+  {
+   "name": "H2. Self-normalised member anomalies, with no observations needed",
+   "mechanism": "A member's distance from the ensemble mean has a fixed part for each place and hour (cell height, coast, HRRR instead of GFS, interpolation), and it jumps when that model is upgraded. So it acts as a hidden city label and a hidden date label. Subtracting the member's own trailing 30-day mean anomaly at the same hour leaves today's unusual disagreement, which should mean the same thing everywhere.",
+   "test": "Same GBDT, folds and seeds with (a) raw anomalies as in v3, (b) anomalies minus their trailing 30-day same-hour mean, using only values available at issue time, (c) both. Score with the city in training, with the city left out, and in the 45 days after each upgrade inside the test period (JMA 18 Mar 2025; ICON 23 Jul, 24 Sep and 2 Dec 2025). Negative control: subtract the trailing mean of a random other city.",
+   "metric": "MAE at days 1-3; extra loss when the city is left out.",
+   "expected_effect": "Leave-out loss falls from 14.7 % to about 10-12 %; known cities within +/-0.3 %; 0.5-1 % better in the post-upgrade windows.",
+   "kill_criterion": "Leave-out loss falls by less than 1 point, or known cities get worse by more than 0.5 %.",
+   "data": "On disk for the 14 cities; repeat on pool stations as they arrive.",
+   "overfitting_risk": "Low: a single window length, fixed at 30 days in advance and not tuned.",
+   "priority": 5
+  },
+  {
+   "name": "H3. Rebuild 3- and 6-hourly members with the daily shape of the hourly ones",
+   "mechanism": "The difference between two models is smoother in time than temperature itself. So interpolate the difference: member(t) = R(t) + interpolated (member - R), where R is the mean of GFS, ICON and ARPEGE at the same lead. This restores the clipped maximum and minimum and removes an error tied to UTC hour and longitude.",
+   "test": "Same GBDT with (a) v3 inputs, (b) AIFS, JMA, IFS and GEM rebuilt this way, using linear interpolation of the difference, (c) hourly members only. Score by distance to the nearest native point, with the city in training and left out. Also check whether the leave-out loss across the 14 cities follows the solar phase of the 6-hourly points.",
+   "metric": "MAE of the raw mean, MAE after the GBDT, and error of the daily maximum and minimum.",
+   "expected_effect": "Raw mean 2-4 % better at 2-3 h from a native point and unchanged at the points. After the GBDT, 0.3-0.8 % in known cities and 1-3 % in left-out cities, largest in Los Angeles and Dubai.",
+   "kill_criterion": "After-GBDT gain below 0.3 % in known cities and below 1 % in left-out cities, or a gain just as large at the native points, which would mean another mechanism.",
+   "data": "Fixed-offset series, already on disk.",
+   "overfitting_risk": "Low: no tuned parameter. It keeps the look-ahead of H1, so run H1 first and test on both data versions.",
+   "priority": 4
+  },
+  {
+   "name": "H4. Upgrades as natural experiments, with GFS as the control",
+   "mechanism": "A dated upgrade shifts one member's bias. GFS kept its version, so the member-minus-GFS error removes most of the weather.",
+   "test": "For each change (GEM 11 Jun 2024; IFS 12 Nov 2024; ICON 22 May and 4 Dec 2024, 23 Jul, 24 Sep and 2 Dec 2025; JMA 18 Mar 2025), take the station-mean error of member minus GFS by local hour, 45 days after minus 45 days before, and compare it with 500 random dates away from any change. Include ICON dew point, cloud and radiation. Then compare training policies: (a) keep all data, (b) drop that member's older data, (c) keep all data plus H2.",
+   "metric": "Shift in C with a 95 % placebo band; MAE in the 60 days after each change.",
+   "expected_effect": "0.1-0.4 C for IFS in cities, under 0.2 C for ICON temperature, clearer in ICON dew point. Policy (b) loses 0.5-1.5 %; (c) beats (a) by 0-0.5 %.",
+   "kill_criterion": "No member leaves the placebo band. Then upgrades can be ignored and the May 2026 split of confirm needs no special reading.",
+   "data": "Fixed offsets since Feb 2024 and stitched 0-6 h series since 2022-2024, all before 2026-02, on disk.",
+   "overfitting_risk": "Moderate: many member, date and variable cells. Freeze the list now and control the false discovery rate.",
+   "priority": 4
+  },
+  {
+   "name": "H5. BOA on top of v3, started from weights pooled over stations",
+   "mechanism": "Weights follow each expert's recent loss, so a member or model that degrades loses weight within weeks and before any retraining. Pooled starting weights give a new station a sensible prior.",
+   "test": "Experts, fixed in advance: v3; the same GBDT trained on the last 365 days; the seven bias-corrected members; GBDT quantiles 10, 30, 70 and 90 %. BOA with the gradient trick on absolute loss, one run per station, lead day and 3-hour block. Update only with hours already observed at issue time. Compare with v3 alone, the plain average of the same experts, and weights frozen after the first year.",
+   "metric": "MAE first, CRPS later; share of station-lead pairs improved.",
+   "expected_effect": "0.3-1.0 % over v3 in known cities; 1-3 % in left-out cities and in the 60 days after an upgrade.",
+   "kill_criterion": "Less than 0.5 % over v3 in the walk-forward, or not at least 0.2 % better than the frozen weights, which would show that adapting online adds nothing.",
+   "data": "On disk. Also score at 00/06/12/18 UTC only, because of H1.",
+   "overfitting_risk": "Low for the method, whose learning rate adapts itself; moderate for the choice of experts, so fix the list first.",
+   "priority": 4
+  },
+  {
+   "name": "H6. Soft targets from a teacher that sees the future (null result expected)",
+   "mechanism": "A teacher fed with 0-6 h forecasts and nearby observations removes label noise. With this study's errors (0.83 C from day-1 inputs, 0.67 C from 0-6 h inputs) a perfect teacher could remove about 65 % of the noise variance (0.67 squared over 0.83 squared). That only reduces estimation error, which is small in a pooled model.",
+   "test": "Out-of-fold teacher predictions. Student target = (1-w) x observation + w x teacher, with w = 0, 0.5 and 1, under squared loss. Train on the 14 cities with 30, 90, 365 and 700 days. Controls: a teacher that sees only the student's inputs, and teacher predictions shuffled across days.",
+   "metric": "Student MAE at days 1-3 by training length.",
+   "expected_effect": "At most 0.3 % with 365 days or more; 1-2 % with 30-90 days.",
+   "kill_criterion": "Gain below 0.5 % at every length, or the same gain from the teacher without future inputs. Then report the null result and drop the idea.",
+   "data": "Day-1 inputs and stitched 0-6 h series, on disk.",
+   "overfitting_risk": "Leak risk if teacher predictions are not strictly out-of-fold.",
+   "priority": 2
+  },
+  {
+   "name": "H7. Chained training: site part from 0-6 h data, drift part from model fields anywhere",
+   "mechanism": "obs - day1 = (obs - F0) + (F0 - day1), where F0 is the 0-6 h forecast for the same hour. The first term is site and model bias and can be learned on hundreds of cheap stations. The second needs no observation, so it can be learned at thousands of points worldwide.",
+   "test": "Step 1, Markov check: do day-1 inputs improve the prediction of (obs - F0) beyond F0 inputs? Step 2, at withheld stations: (a) direct model trained on N stations with fixed-lead data against (b) the chain, with the first term from 300+ stations and the second from 1000+ points, for N = 14, 40 and 150. Report before and after 12 Nov 2024 separately, because IFS then began to assimilate 2 m temperature. This extends the earlier short-lead transfer idea, which used stations for both parts.",
+   "metric": "MAE and CRPS at withheld stations, days 1-3.",
+   "expected_effect": "Chain 2-4 % better at N = 14-40, equal at N = 150, no better at day 3.",
+   "kill_criterion": "Day-1 inputs cut the MAE of (obs - F0) by more than 1 %, or the chain does not beat the direct model at N = 40.",
+   "data": "Stitched 0-6 h pool series on disk; fixed offsets being bought; the drift term needs forecast series at extra points without stations.",
+   "overfitting_risk": "Moderate: two models and two feature sets. Fix both before looking at withheld stations.",
+   "priority": 3
+  }
+ ],
+ "pitfalls": [
+  "Confirm is not a clean repeat of explore. Changes inside it: ICON 18 Feb, 18 Mar, 28 Apr, 30 Jun and 2 Sep; new ARPEGE chain announced 19 Mar; IFS 50r1 and AIFS v2 12 May; GEM 10.0.0 26 May 2026. Declare now, before opening it, three separate reports: 1 Feb-11 May, 12 May-9 Jun (transition) and 10 Jun-21 Sep. A candidate that fails only after 12 May failed to transfer, which is not the same as overfitting.",
+  "The '7-model mean' is not one object over time. AIFS Single entered the Open-Meteo code on 20 Feb 2025 and UKMO on 12 Aug 2024. Store the member count and each member's model version next to the data.",
+  "Do not mix download batches blindly. Re-download a small fixed sample already on disk and compare it before joining files bought before and after mid-December 2026. The 9 km IFS from the API may differ by up to 0.65 C and light rain by the rounding rule. The study's own S3 reader always applies the height correction, so it agrees with the API only after the 16 Dec fix.",
+  "Vault inputs differ by construction: native ICON cells there, regridded 0.125 degree cells in explore and confirm, so the cell and its height can change per station. Write the rule into the protocol before freezing, including whether forecast-against-forecast comparison in the vault, without observations, is allowed.",
+  "Gust labels are not the same quantity. US ASOS METAR reports the highest gust of the last 10 minutes, and only when it passes a reporting rule. The INMET archive paper says only 'maximum wind gust', with no window. Open-Meteo defines the maximum of the preceding hour, but for 3-hourly models it draws a curve through 3-hourly values. Never pool networks without a network flag; hourly maxima may exceed 10-minute ones by roughly 5-20 % (my estimate, unmeasured).",
+  "Rain from 3- and 6-hourly models is smeared evenly over the hours. Score occurrence and amount over 3 h and 6 h windows as well as hourly, or hourly scores will mix model skill with this artefact.",
+  "INMET needs its own quality control. A 2000-2025 archive of 616 station codes counts a median of 13,015 failed hours per station for temperature, 17,925 for rain and 16,539 for gusts, and about 11 stations have implausible coordinates. It does not cover clogged gauges, stuck zero wind or station moves. Hourly maximum and minimum temperature refer to the previous hour. (Source: arxiv.org/html/2605.08701)",
+  "Leaks specific to these methods: teacher predictions used as targets must be out-of-fold; aggregation weights for lead day N may use only forecasts already verified at issue time; trailing means in H2 must stop at the issue time. Add all three to the test that corrupts future inputs."
+ ]
+}
