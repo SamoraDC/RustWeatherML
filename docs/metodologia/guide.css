@@ -1,0 +1,19 @@
+/* Each section retains the source page number used in the study records. */
+.contents a { line-height: 1.33; margin-top: 2pt; }
+.contents .level1 { margin-left: 0; font-weight: bold; margin-top: 5pt; }
+.chapter h2:first-child, .chapter h3:first-child { margin-top: 0; }
+.chapter table td, .chapter table th { text-align: left; }
+.chapter pre { padding: 8pt; background: #eef2f6; white-space: pre-wrap; }
+.chapter pre code { font-size: 7.9pt; }
+.chapter p img { display: block; width: 100%; }
+.chapter ol, .chapter ul { padding-left: 17pt; }
+.chapter li { margin-bottom: 3pt; }
+.chapter .badge { font: bold 7.5pt "Noto Sans"; color: #1f4e79; }
+.chapter a { text-decoration: none; }
+.chapter blockquote p { margin: 3pt 0; }
+.refs p { font: 8.3pt/1.3 "Noto Sans"; margin: 5pt 0; padding-left: 23pt; text-indent: -23pt; }
+.refs a { font: 7.2pt "Noto Sans Mono"; overflow-wrap: anywhere; text-decoration: none; }
+#page58 a { text-decoration: underline; }
+#page4 > p:nth-child(-n+4) { font: 8.5pt/1.4 "Noto Sans"; color: #3d4a57; }
+#page4 th:first-child { width: 18%; }
+#page56 li { list-style: none; }
