@@ -1,0 +1,12 @@
+"""First look at wind with the hierarchical filter. Provisional prior: 23 external points, 0-6 h series, before Feb 2025. Test: 14 cities, Feb 2025..Jan 2026: (a) 0-6 h series, (b) fixed leads 1-3 (archive starts 2024-12-25, so the filter has little history there)."""
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+import arnes as A,kalman as K,vento as W,numpy as np,json
+Z=A.carrega(chaves=['Z_T','Z_RH','Z_U','Z_V','Z_C','Z_G','OBS_todos','WS','WD','I_ws','I_wd','I_gust','I_cloud','I_dew','T','obs']); j=json.load(open(A.R+'/explora/pontos.json')); la,lo=np.array(j['lat']),np.array(j['lon']); T=Z['Z_T'][...,2]; rh=Z['Z_RH'][...,2]; g=np.log(np.clip(rh,1,100)/100)+17.625*T/(243.04+T); gap=T-243.04*g/(17.625-g); O=Z['OBS_todos']; h1=A.hora(2025,2,1)-A.EMBARGO; ext=np.arange(14,37); a=A.hora(2025,2,1)
+def avalia(nome,U,V,cl,gp,gu,o,la,lo,L,prs=None):
+    X,e,m,esc=W.velocidade(U,V,cl,gp,gu,o[...,2],la,lo); (Xu,eu,u),(Xv,ev,v),es2=W.componentes(U,V,cl,gp,o[...,2],o[...,3],la,lo)
+    if prs is None: prs=[K.prior(x[ext],y[ext],h1=h1) for x,y in((X,e),(Xu,eu),(Xv,ev))]; print('R0',[round(p['R0'],2) for p in prs])
+    p=np.maximum(0,m+esc*K.filtra(X[:14],e[:14],prs[0],L,270.)[0]) if X.shape[0]==14 else np.maximum(0,m+esc*K.filtra(X,e,prs[0],L,270.)[0]); cu=u+es2*K.filtra(Xu,eu,prs[1],L,270.)[0]; cv=v+es2*K.filtra(Xv,ev,prs[2],L,270.)[0]; ob=o[:14]; f=lambda x:np.nanmean(x[:14,a:],1); A1,A2=f(np.abs(o[...,2]-m)),f(np.abs(o[...,2]-p)); d0,d1=W.direcao(u,v),W.direcao(cu,cv); k=(np.hypot(u,v)>=2)&np.isfinite(o[...,3]); q=lambda d:np.array([W.erro_ang(o[c,a:,3],d[c,a:])[k[c,a:]].mean() for c in range(14)]); D0,D1=q(d0),q(d1)
+    print(f'{nome}: velocidade MAE cru {A1.mean():.3f} -> filtro {A2.mean():.3f} ({100*(1-A2/A1).mean():+.1f}%) | Brasil {A1[:4].mean():.3f} -> {A2[:4].mean():.3f} | direcao {D0.mean():.1f} -> {D1.mean():.1f} graus, Brasil {D0[:4].mean():.1f} -> {D1[:4].mean():.1f}'); print('   vel',A2.round(2),'\n   dir',D0.round(0),'->',D1.round(0)); return prs
+prs=avalia('0-6 h',Z['Z_U'],Z['Z_V'],Z['Z_C'][...,2],gap,Z['Z_G'][...,2],O,la,lo,24); kk=3.6 if np.nanmean(Z['I_ws'])>6 else 1.
+for l in range(3):
+    ws,wd=Z['WS'][:,:,l,:7].copy(),Z['WD'][:,:,l,:7].copy(); ws[...,2]=Z['I_ws'][:,:,l,0]/kk; wd[...,2]=Z['I_wd'][:,:,l,0]; U,V=W.uv(ws,wd); avalia(f'dia {l+1}',U,V,Z['I_cloud'][:,:,l,0],Z['T'][:,:,l,2]-Z['I_dew'][:,:,l,0],Z['I_gust'][:,:,l,0]/kk,Z['obs'],A.LAT,A.LON,24*(l+1),prs)
