@@ -1,0 +1,58 @@
+{
+  "compared": 204,
+  "largest": 8.326672684688674e-17,
+  "profile_sha256": "1d595a9888b55bbc7ba11d4b6e766d1ed5b9ba2c63a6439ec0036fb1c78aa3fd",
+  "regions": {
+    "all": {
+      "adverse": 22,
+      "adverse_by_level": [
+        6,
+        4,
+        4,
+        2,
+        6
+      ],
+      "cells": 30,
+      "dominates": false,
+      "mae": {
+        "candidate": 0.18165571775390485,
+        "critical": {
+          "Ratio": 507.7264570405067
+        },
+        "gain": 0.15376470147513668,
+        "reference": 0.33542041922904153,
+        "worst": [
+          0.1537647014751367,
+          0.1536888396865234,
+          0.15346125432068344,
+          0.15255091285732358
+        ]
+      },
+      "station_hours": 5962,
+      "stations": 2,
+      "wis": {
+        "candidate": 0.13630096921039928,
+        "critical": {
+          "Ratio": 569.8154882195622
+        },
+        "gain": 0.06768631259498634,
+        "reference": 0.20398728180538553,
+        "worst": [
+          0.06768631259498634,
+          0.06765656379506932,
+          0.06756731739531825,
+          0.067210331796314
+        ]
+      }
+    }
+  },
+  "segments": 268258,
+  "source_sha256": {
+    "decision-candidate.bin": "cf8ff4622efcba5cc63967f2d21d4bd61014a41e8397affdf0dd90d8df3c63a9",
+    "decision-targets.bin": "bb290c96251f9d8beb9aacfb3772444dd7293620b742e11867fbead720d54cf0",
+    "forecast0.bin": "b4e97ae29a04ddb8574abcf0813b059421b09515a89ad7c57a3d82f557af8d16",
+    "input-8760-0.bin": "6fc13a0dbdfd183266ebeb1cba5958e7e5cc2022f9dedfd03651514dd6b909fc",
+    "thermometer-8760.bin": "d66a4d4bd4717b25fdea734c594f83a36ad25752b717f52d28d4cca66e0427b5"
+  },
+  "trial": "simulated"
+}
