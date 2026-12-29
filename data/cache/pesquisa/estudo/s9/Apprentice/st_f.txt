@@ -1,0 +1,364 @@
+@MasterApprentice.run_eq_batch : ∀ {p : Nat} (γ : Real) (days : List.{0} (List.{0} (MasterApprentice.Obs p))),
+  And
+    (@Eq.{1} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@MasterApprentice.Memory.S p (@MasterApprentice.Memory.run p γ days))
+      (@Finset.sum.{0, 0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days))
+        (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@Matrix.addCommMonoid.{0, 0, 0} (Fin p) (Fin p) Real Real.instAddCommMonoid)
+        (@Finset.univ.{0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days))
+          (Fin.fintype (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)))
+        fun (i : Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)) =>
+        @HSMul.hSMul.{0, 0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@instHSMul.{0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@Matrix.smul.{0, 0, 0, 0} (Fin p) (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) γ
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Fin.val (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days) i)))
+          (@MasterApprentice.gram p (@List.get.{0} (List.{0} (MasterApprentice.Obs p)) days i))))
+    (@Eq.{1} (Fin p → Real) (@MasterApprentice.Memory.b p (@MasterApprentice.Memory.run p γ days))
+      (@Finset.sum.{0, 0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)) (Fin p → Real)
+        (@Pi.addCommMonoid.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instAddCommMonoid)
+        (@Finset.univ.{0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days))
+          (Fin.fintype (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)))
+        fun (i : Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)) =>
+        @HSMul.hSMul.{0, 0, 0} Real (Fin p → Real) (Fin p → Real)
+          (@instHSMul.{0, 0} Real (Fin p → Real)
+            (@Function.hasSMul.{0, 0, 0} (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) γ
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Fin.val (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days) i)))
+          (@MasterApprentice.rhs p (@List.get.{0} (List.{0} (MasterApprentice.Obs p)) days i))))
+@MasterApprentice.run_posSemidef : ∀ {p : Nat} {γ : Real}
+  (hγ : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ)
+  {days : List.{0} (List.{0} (MasterApprentice.Obs p))} (hw : @MasterApprentice.NonnegWeights p days),
+  @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+    (@MasterApprentice.Memory.S p (@MasterApprentice.Memory.run p γ days))
+@MasterApprentice.system_posDef : ∀ {p : Nat} {γ : Real}
+  (hγ : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ)
+  {days : List.{0} (List.{0} (MasterApprentice.Obs p))} (hw : @MasterApprentice.NonnegWeights p days),
+  @Matrix.PosDef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+    (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+      (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 1)
+        (@One.toOfNat1.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@Matrix.one.{0, 0} (Fin p) Real (instDecidableEqFin p) Real.instZero Real.instOne)))
+      (@MasterApprentice.Memory.S p (@MasterApprentice.Memory.run p γ days)))
+@MasterApprentice.coef_unique_minimiser : ∀ {p : Nat} {γ : Real}
+  (hγ : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ)
+  {days : List.{0} (List.{0} (MasterApprentice.Obs p))} (hw : @MasterApprentice.NonnegWeights p days) {d : Fin p → Real}
+  (hd : @Ne.{1} (Fin p → Real) d (@MasterApprentice.Memory.coef p (@MasterApprentice.Memory.run p γ days))),
+  @LT.lt.{0} Real Real.instLT
+    (@MasterApprentice.loss p γ days (@MasterApprentice.Memory.coef p (@MasterApprentice.Memory.run p γ days)))
+    (@MasterApprentice.loss p γ days d)
+@MasterApprentice.coef_bounded : ∀ {p : Nat} {m : MasterApprentice.Memory p}
+  (hS :
+    @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+      (@MasterApprentice.Memory.S p m)),
+  @LE.le.{0} Real Real.instLE
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid
+      (@MasterApprentice.Memory.coef p m) (@MasterApprentice.Memory.coef p m))
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid
+      (@MasterApprentice.Memory.b p m) (@MasterApprentice.Memory.b p m))
+@MasterApprentice.certificate : ∀ {p : Nat} {m : MasterApprentice.Memory p}
+  (hS :
+    @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+      (@MasterApprentice.Memory.S p m))
+  (d : Fin p → Real),
+  @LE.le.{0} Real Real.instLE
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid
+      (@HSub.hSub.{0, 0, 0} (Fin p → Real) (Fin p → Real) (Fin p → Real)
+        (@instHSub.{0} (Fin p → Real)
+          (@Pi.instSub.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instSub))
+        d (@MasterApprentice.Memory.coef p m))
+      (@HSub.hSub.{0, 0, 0} (Fin p → Real) (Fin p → Real) (Fin p → Real)
+        (@instHSub.{0} (Fin p → Real)
+          (@Pi.instSub.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instSub))
+        d (@MasterApprentice.Memory.coef p m)))
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid
+      (@HSub.hSub.{0, 0, 0} (Fin p → Real) (Fin p → Real) (Fin p → Real)
+        (@instHSub.{0} (Fin p → Real)
+          (@Pi.instSub.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instSub))
+        (@Matrix.mulVec.{0, 0, 0} (Fin p) (Fin p) Real
+          (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                (@CommRing.toNonUnitalCommRing.{0} Real Real.commRing))))
+          (Fin.fintype p)
+          (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+              (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+            (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 1)
+              (@One.toOfNat1.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+                (@Matrix.one.{0, 0} (Fin p) Real (instDecidableEqFin p) Real.instZero Real.instOne)))
+            (@MasterApprentice.Memory.S p m))
+          d)
+        (@MasterApprentice.Memory.b p m))
+      (@HSub.hSub.{0, 0, 0} (Fin p → Real) (Fin p → Real) (Fin p → Real)
+        (@instHSub.{0} (Fin p → Real)
+          (@Pi.instSub.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instSub))
+        (@Matrix.mulVec.{0, 0, 0} (Fin p) (Fin p) Real
+          (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                (@CommRing.toNonUnitalCommRing.{0} Real Real.commRing))))
+          (Fin.fintype p)
+          (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+              (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+            (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 1)
+              (@One.toOfNat1.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+                (@Matrix.one.{0, 0} (Fin p) Real (instDecidableEqFin p) Real.instZero Real.instOne)))
+            (@MasterApprentice.Memory.S p m))
+          d)
+        (@MasterApprentice.Memory.b p m)))
+@MasterApprentice.share_nonneg : ∀ {p : Nat} {m : MasterApprentice.Memory p}
+  (hS :
+    @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+      (@MasterApprentice.Memory.S p m))
+  (φ : Fin p → Real),
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (@MasterApprentice.Memory.share p m φ)
+@MasterApprentice.share_le_new_station : ∀ {p : Nat} {m : MasterApprentice.Memory p}
+  (hS :
+    @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+      (@MasterApprentice.Memory.S p m))
+  (φ : Fin p → Real),
+  @LE.le.{0} Real Real.instLE (@MasterApprentice.Memory.share p m φ)
+    (@MasterApprentice.Memory.share p (@MasterApprentice.Memory.empty p) φ)
+@MasterApprentice.share_learn_le : ∀ {p : Nat} {m : MasterApprentice.Memory p}
+  (hS :
+    @Matrix.PosSemidef.{0, 0} (Fin p) Real Real.instRing Real.partialOrder instStarRingReal
+      (@MasterApprentice.Memory.S p m))
+  {o : MasterApprentice.Obs p}
+  (ho :
+    @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (@MasterApprentice.Obs.weight p o))
+  (φ : Fin p → Real),
+  @LE.le.{0} Real Real.instLE (@MasterApprentice.Memory.share p (@MasterApprentice.Memory.learn p m o) φ)
+    (@MasterApprentice.Memory.share p m φ)
+@MasterApprentice.causal : ∀ {p : Nat} (γ : Real) {days days' : List.{0} (List.{0} (MasterApprentice.Obs p))} {D : Nat}
+  (h :
+    ∀ (i : Nat),
+      @LT.lt.{0} Nat instLTNat i
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) D
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        @Eq.{1} (Option.{0} (List.{0} (MasterApprentice.Obs p)))
+          (@GetElem?.getElem?.{0, 0, 0} (List.{0} (List.{0} (MasterApprentice.Obs p))) Nat
+            (List.{0} (MasterApprentice.Obs p))
+            (fun (as : List.{0} (List.{0} (MasterApprentice.Obs p))) (i : Nat) =>
+              @LT.lt.{0} Nat instLTNat i (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) as))
+            (@List.instGetElem?NatLtLength.{0} (List.{0} (MasterApprentice.Obs p))) days i)
+          (@GetElem?.getElem?.{0, 0, 0} (List.{0} (List.{0} (MasterApprentice.Obs p))) Nat
+            (List.{0} (MasterApprentice.Obs p))
+            (fun (as : List.{0} (List.{0} (MasterApprentice.Obs p))) (i : Nat) =>
+              @LT.lt.{0} Nat instLTNat i (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) as))
+            (@List.instGetElem?NatLtLength.{0} (List.{0} (MasterApprentice.Obs p))) days' i))
+  (f : Real) (φ : Fin p → Real),
+  @Eq.{1} Real (@MasterApprentice.issue p γ days D f φ) (@MasterApprentice.issue p γ days' D f φ)
+@MasterApprentice.new_city_gets_master : ∀ {p : Nat} (γ f : Real) (φ : Fin p → Real) (D : Nat),
+  @Eq.{1} Real (@MasterApprentice.issue p γ (@List.nil.{0} (List.{0} (MasterApprentice.Obs p))) D f φ) f
+MasterApprentice.global_model_is_special_case : ∀
+  (m : MasterApprentice.Memory (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) (f : Real)
+  (φ : Fin (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) → Real),
+  @Eq.{1} Real (@MasterApprentice.Memory.forecast (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m f φ) f
+@MasterApprentice.run_append : ∀ {p : Nat} (γ : Real) (days : List.{0} (List.{0} (MasterApprentice.Obs p)))
+  (today : List.{0} (MasterApprentice.Obs p)),
+  @Eq.{1} (MasterApprentice.Memory p)
+    (@MasterApprentice.Memory.run p γ
+      (@HAppend.hAppend.{0, 0, 0} (List.{0} (List.{0} (MasterApprentice.Obs p)))
+        (List.{0} (List.{0} (MasterApprentice.Obs p))) (List.{0} (List.{0} (MasterApprentice.Obs p)))
+        (@instHAppendOfAppend.{0} (List.{0} (List.{0} (MasterApprentice.Obs p)))
+          (@List.instAppend.{0} (List.{0} (MasterApprentice.Obs p))))
+        days
+        (@List.cons.{0} (List.{0} (MasterApprentice.Obs p)) today (@List.nil.{0} (List.{0} (MasterApprentice.Obs p))))))
+    (@MasterApprentice.Memory.day p γ (@MasterApprentice.Memory.run p γ days) today)
+def MasterApprentice.Memory.empty : {p : Nat} → MasterApprentice.Memory p :=
+fun {p : Nat} =>
+  @MasterApprentice.Memory.mk p
+    (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@Matrix.zero.{0, 0, 0} (Fin p) (Fin p) Real Real.instZero)))
+    (@OfNat.ofNat.{0} (Fin p → Real) (nat_lit 0)
+      (@Zero.toOfNat0.{0} (Fin p → Real)
+        (@Pi.instZero.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instZero)))
+def MasterApprentice.Memory.learn : {p : Nat} →
+  (m : MasterApprentice.Memory p) → (o : MasterApprentice.Obs p) → MasterApprentice.Memory p :=
+fun {p : Nat} (m : MasterApprentice.Memory p) (o : MasterApprentice.Obs p) =>
+  @MasterApprentice.Memory.mk p
+    (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+      (@MasterApprentice.Memory.S p m)
+      (@HSMul.hSMul.{0, 0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@instHSMul.{0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@Matrix.smul.{0, 0, 0, 0} (Fin p) (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+        (@MasterApprentice.Obs.weight p o)
+        (@Matrix.vecMulVec.{0, 0, 0} (Fin p) (Fin p) Real Real.instMul (@MasterApprentice.Obs.dir p o)
+          (@MasterApprentice.Obs.dir p o))))
+    (@HAdd.hAdd.{0, 0, 0} (Fin p → Real) (Fin p → Real) (Fin p → Real)
+      (@instHAdd.{0} (Fin p → Real)
+        (@Pi.instAdd.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instAdd))
+      (@MasterApprentice.Memory.b p m)
+      (@HSMul.hSMul.{0, 0, 0} Real (Fin p → Real) (Fin p → Real)
+        (@instHSMul.{0, 0} Real (Fin p → Real)
+          (@Function.hasSMul.{0, 0, 0} (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@MasterApprentice.Obs.weight p o)
+          (@MasterApprentice.Obs.resid p o))
+        (@MasterApprentice.Obs.dir p o)))
+def MasterApprentice.Memory.fade : {p : Nat} →
+  (γ : Real) → (m : MasterApprentice.Memory p) → MasterApprentice.Memory p :=
+fun {p : Nat} (γ : Real) (m : MasterApprentice.Memory p) =>
+  @MasterApprentice.Memory.mk p
+    (@HSMul.hSMul.{0, 0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@instHSMul.{0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@Matrix.smul.{0, 0, 0, 0} (Fin p) (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+      γ (@MasterApprentice.Memory.S p m))
+    (@HSMul.hSMul.{0, 0, 0} Real (Fin p → Real) (Fin p → Real)
+      (@instHSMul.{0, 0} Real (Fin p → Real)
+        (@Function.hasSMul.{0, 0, 0} (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+      γ (@MasterApprentice.Memory.b p m))
+def MasterApprentice.Memory.day : {p : Nat} →
+  (γ : Real) →
+    (m : MasterApprentice.Memory p) → (hours : List.{0} (MasterApprentice.Obs p)) → MasterApprentice.Memory p :=
+fun {p : Nat} (γ : Real) (m : MasterApprentice.Memory p) (hours : List.{0} (MasterApprentice.Obs p)) =>
+  @List.foldl.{0, 0} (MasterApprentice.Memory p) (MasterApprentice.Obs p) (@MasterApprentice.Memory.learn p)
+    (@MasterApprentice.Memory.fade p γ m) hours
+def MasterApprentice.Memory.run : {p : Nat} →
+  (γ : Real) → (days : List.{0} (List.{0} (MasterApprentice.Obs p))) → MasterApprentice.Memory p :=
+fun {p : Nat} (γ : Real) (days : List.{0} (List.{0} (MasterApprentice.Obs p))) =>
+  @List.foldl.{0, 0} (MasterApprentice.Memory p) (List.{0} (MasterApprentice.Obs p)) (@MasterApprentice.Memory.day p γ)
+    (@MasterApprentice.Memory.empty p) days
+def MasterApprentice.Memory.coef : {p : Nat} → (m : MasterApprentice.Memory p) → Fin p → Real :=
+fun {p : Nat} (m : MasterApprentice.Memory p) =>
+  @Matrix.mulVec.{0, 0, 0} (Fin p) (Fin p) Real
+    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+          (@CommRing.toNonUnitalCommRing.{0} Real Real.commRing))))
+    (Fin.fintype p)
+    (@Inv.inv.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@Matrix.inv.{0, 0} (Fin p) Real (Fin.fintype p) (instDecidableEqFin p) Real.commRing)
+      (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+        (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 1)
+          (@One.toOfNat1.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@Matrix.one.{0, 0} (Fin p) Real (instDecidableEqFin p) Real.instZero Real.instOne)))
+        (@MasterApprentice.Memory.S p m)))
+    (@MasterApprentice.Memory.b p m)
+def MasterApprentice.Memory.share : {p : Nat} → (m : MasterApprentice.Memory p) → (φ : Fin p → Real) → Real :=
+fun {p : Nat} (m : MasterApprentice.Memory p) (φ : Fin p → Real) =>
+  @dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid φ
+    (@Matrix.mulVec.{0, 0, 0} (Fin p) (Fin p) Real
+      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+            (@CommRing.toNonUnitalCommRing.{0} Real Real.commRing))))
+      (Fin.fintype p)
+      (@Inv.inv.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@Matrix.inv.{0, 0} (Fin p) Real (Fin.fintype p) (instDecidableEqFin p) Real.commRing)
+        (@HAdd.hAdd.{0, 0, 0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@instHAdd.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd))
+          (@OfNat.ofNat.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (nat_lit 1)
+            (@One.toOfNat1.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+              (@Matrix.one.{0, 0} (Fin p) Real (instDecidableEqFin p) Real.instZero Real.instOne)))
+          (@MasterApprentice.Memory.S p m)))
+      φ)
+def MasterApprentice.Memory.forecast : {p : Nat} →
+  (m : MasterApprentice.Memory p) → (f : Real) → (φ : Fin p → Real) → Real :=
+fun {p : Nat} (m : MasterApprentice.Memory p) (f : Real) (φ : Fin p → Real) =>
+  @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) f
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid φ
+      (@MasterApprentice.Memory.coef p m))
+def MasterApprentice.gram : {p : Nat} →
+  (hours : List.{0} (MasterApprentice.Obs p)) → Matrix.{0, 0, 0} (Fin p) (Fin p) Real :=
+fun {p : Nat} (hours : List.{0} (MasterApprentice.Obs p)) =>
+  @List.sum.{0} (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (@Matrix.add.{0, 0, 0} (Fin p) (Fin p) Real Real.instAdd)
+    (@Matrix.zero.{0, 0, 0} (Fin p) (Fin p) Real Real.instZero)
+    (@List.map.{0, 0} (MasterApprentice.Obs p) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (fun (o : MasterApprentice.Obs p) =>
+        @HSMul.hSMul.{0, 0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+          (@instHSMul.{0, 0} Real (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+            (@Matrix.smul.{0, 0, 0, 0} (Fin p) (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+          (@MasterApprentice.Obs.weight p o)
+          (@Matrix.vecMulVec.{0, 0, 0} (Fin p) (Fin p) Real Real.instMul (@MasterApprentice.Obs.dir p o)
+            (@MasterApprentice.Obs.dir p o)))
+      hours)
+def MasterApprentice.rhs : {p : Nat} → (hours : List.{0} (MasterApprentice.Obs p)) → Fin p → Real :=
+fun {p : Nat} (hours : List.{0} (MasterApprentice.Obs p)) =>
+  @List.sum.{0} (Fin p → Real) (@Pi.instAdd.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instAdd)
+    (@Pi.instZero.{0, 0} (Fin p) (fun (a : Fin p) => Real) fun (i : Fin p) => Real.instZero)
+    (@List.map.{0, 0} (MasterApprentice.Obs p) (Fin p → Real)
+      (fun (o : MasterApprentice.Obs p) =>
+        @HSMul.hSMul.{0, 0, 0} Real (Fin p → Real) (Fin p → Real)
+          (@instHSMul.{0, 0} Real (Fin p → Real)
+            (@Function.hasSMul.{0, 0, 0} (Fin p) Real Real (@instSMulOfMul.{0} Real Real.instMul)))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@MasterApprentice.Obs.weight p o)
+            (@MasterApprentice.Obs.resid p o))
+          (@MasterApprentice.Obs.dir p o))
+      hours)
+def MasterApprentice.NonnegWeights : {p : Nat} → (days : List.{0} (List.{0} (MasterApprentice.Obs p))) → Prop :=
+fun {p : Nat} (days : List.{0} (List.{0} (MasterApprentice.Obs p))) =>
+  ∀ (hours : List.{0} (MasterApprentice.Obs p)),
+    @Membership.mem.{0, 0} (List.{0} (MasterApprentice.Obs p)) (List.{0} (List.{0} (MasterApprentice.Obs p)))
+        (@List.instMembership.{0} (List.{0} (MasterApprentice.Obs p))) days hours →
+      ∀ (o : MasterApprentice.Obs p),
+        @Membership.mem.{0, 0} (MasterApprentice.Obs p) (List.{0} (MasterApprentice.Obs p))
+            (@List.instMembership.{0} (MasterApprentice.Obs p)) hours o →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@MasterApprentice.Obs.weight p o)
+def MasterApprentice.loss : {p : Nat} →
+  (γ : Real) → (days : List.{0} (List.{0} (MasterApprentice.Obs p))) → (d : Fin p → Real) → Real :=
+fun {p : Nat} (γ : Real) (days : List.{0} (List.{0} (MasterApprentice.Obs p))) (d : Fin p → Real) =>
+  @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid d d)
+    (@Finset.sum.{0, 0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)) Real Real.instAddCommMonoid
+      (@Finset.univ.{0} (Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days))
+        (Fin.fintype (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)))
+      fun (i : Fin (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)) =>
+      @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) γ
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+              (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (@Fin.val (@List.length.{0} (List.{0} (MasterApprentice.Obs p)) days) i)))
+        (@List.sum.{0} Real Real.instAdd Real.instZero
+          (@List.map.{0, 0} (MasterApprentice.Obs p) Real
+            (fun (o : MasterApprentice.Obs p) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (@MasterApprentice.Obs.weight p o)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@MasterApprentice.Obs.resid p o)
+                    (@dotProduct.{0, 0} (Fin p) Real (Fin.fintype p) Real.instMul Real.instAddCommMonoid
+                      (@MasterApprentice.Obs.dir p o) d))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@List.get.{0} (List.{0} (MasterApprentice.Obs p)) days i))))
+def MasterApprentice.issue : {p : Nat} →
+  (γ : Real) →
+    (days : List.{0} (List.{0} (MasterApprentice.Obs p))) → (D : Nat) → (f : Real) → (φ : Fin p → Real) → Real :=
+fun {p : Nat} (γ : Real) (days : List.{0} (List.{0} (MasterApprentice.Obs p))) (D : Nat) (f : Real)
+    (φ : Fin p → Real) =>
+  @MasterApprentice.Memory.forecast p
+    (@MasterApprentice.Memory.run p γ
+      (@List.take.{0} (List.{0} (MasterApprentice.Obs p))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) D
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        days))
+    f φ
