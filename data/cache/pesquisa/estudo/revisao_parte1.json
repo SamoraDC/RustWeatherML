@@ -1,0 +1,1070 @@
+[
+ {
+  "key": "research:practice",
+  "findings": [
+   {
+    "claim": "Calibrated ceiling: money-weighted temperature markets beat the best national blend by about 10 % in day-ahead max-temperature RMSE, but beat a plain combination of free public products by only about 2-4 %.",
+    "evidence": "7 US cities (incl. Central Park and LAX), 7,590 city-days, Jan 2022 to 12 Aug 2026. RMSE in F, market / NBM / out-of-sample combination of 6 public products: 11:00 ET day before 2.44/2.70/2.45; 19:00 local day before 2.21/2.45/2.25; target morning 1.88/2.12/1.90. Market lead over the combination 3.1 %, 4.3 %, 3.0 % on common days (last one only p<0.10; without liquidity screens 1.9 %, 3.2 %, 0.7 %). Equal weights matched or beat fitted weights (2.43 vs 2.45 at opening). A concurrent study is cited there as also finding a much smaller margin over a de-biased combination.",
+    "source": "https://arxiv.org/html/2609.23969v1",
+    "why_it_matters_here": "After a calibrated multi-model consensus, the best-incentivised forecasters add a few percent, not 20 %. Plan for 1-5 % steps, prefer equal or strongly shrunk weights, and use this table as an external yardstick for two of our stations.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Inside the last 24-36 h, fresher runs plus live observations give the largest documented error drop, larger than any change of statistical method.",
+    "evidence": "Same study: NBM RMSE falls 2.70 -> 2.45 -> 2.12 F (-9 %, then -21 % in total) from 11:00 ET the day before to the target-morning bulletin. Observation-conditioned LAMP improves the public stack most during the day: dropping it widens the market's lead over the combination from 3.0 to 6.4 % at the final bulletin. DWD MOSMIX refreshes hours +1..+24 every hour with the latest observations and +25..+240 four times a day.",
+    "source": "https://arxiv.org/pdf/2609.23969 ; https://www.dwd.de/EN/ourservices/met_application_mosmix/met_application_mosmix.html",
+    "why_it_matters_here": "v3 is trained on fixed 24/48/72 h offsets. Its own scores (0.79 at day 1, 0.97 at day 3) imply about 0.004 C per hour of lead, so newest-run inputs (roughly 15 h fresher for the first 6 h, 7 h averaged over the first 24 h) are worth roughly 7 % and 3 %. If live v3 already reads newer runs than it was trained on, its corrections and ranges suffer training-serving skew.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Choosing 'the latest run issued before time X' is look-ahead. Point-in-time storage needs publication time, finalisation time and an explicit action margin; the leak can be as large as the gains we are hunting.",
+    "evidence": "128,656 forecast runs, 10 configurations, GB power gates 2022-2026. Median issue-to-publication delay: ICON 2.76 h, GFS 3.55 h, GFS-ENS 3.86 h, ECMWF 5.78 h, ECMWF-ENS 6.72 h; finalisation adds up to 2.7 h. The naive rule picked an unpublished run on >99 % of days for 6 of 10 configurations at one of two gates. Apparent accuracy gain from the leak: -9 % to +24 % (wind 0 to 11 %). A 5-minute margin can cost a full 6-h cycle. Delays drift: ICON 06 UTC went 2.68 -> 3.20 h, ECMWF fell 0.6-1.4 h. One vendor, preprint.",
+    "source": "https://arxiv.org/pdf/2610.25389",
+    "why_it_matters_here": "We hold true publication times only since 2026-09-22; everything older needs assumed conservative delays. Store per value: init, valid, published, finalised, first seen by us; select with finalised + margin <= issue time; log the age of every input used.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "NOAA's National Blend v5.0 replaced decaying-average bias correction of hourly temperature and dew point by quantile mapping, takes point and probabilistic values from the same distribution, added two AI models, and no longer issues the mean for wind and gust.",
+    "evidence": "Service Change Notice 26-24 (last version read: scheduled for 30 Apr 2026). Station daily max/min and dew point = mean of the quantile-mapped distribution. Wind speed and gust use 'percentile picking', moving away from the mean according to where it lies in the model distribution and past climatology. ECMWF AIFS and AIGFS enter temperature, wind and rain; ECMWF inputs go from 0.25 to 0.10 degree. Runs hourly, hourly guidance out to 48 h. The notice gives no skill numbers and no temperature training window; the detailed documents returned 403.",
+    "source": "https://www.weather.gov/media/notification/pdf_2026/scn26-24_Updated_NBM_V5.0_aac.pdf",
+    "why_it_matters_here": "The stated reason is coherent probabilities, not lower MAE. Copy the principle: derive point value, 80 % range, max/min and exceedance odds from one distribution, and never publish a mean gust. NBM station bulletins are archived publicly and give a free operational benchmark for Central Park and LAX.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For temperature RMSE, quantile mapping is slightly worse than a decaying average; regression that stacks several corrections is best beyond about 1.5 days, and the best bias memory is shorter at short lead.",
+    "evidence": "GEFSv12 control vs ERA5, contiguous US, trained 2000-2018, validated 2019, 12-120 h. Decaying average gained 1-3 days of lead over raw (3-day corrected about equal to 1-day raw); quantile mapping had slightly higher RMSE; univariate and multivariate MOS were significantly better after 1.5 days, multivariate (raw + decaying average + quantile mapping) lowest. Error only slightly sensitive to the decay weight. Meteo-France: training quantile forests on errors from the ensemble mean instead of raw observations gave about 7 % better mean CRPS (>2,000 stations, 2 years).",
+    "source": "https://repository.library.noaa.gov/view/noaa/45318/noaa_45318_DS1.pdf ; https://npg.copernicus.org/articles/27/329/2020/",
+    "why_it_matters_here": "v3 already has both good ideas (error target, rolling bias inside a regression). Do not swap to quantile mapping for temperature. A cheap leftover is several bias memories (about 3, 10, 30, 90 days) interacting with lead; expect <=1 %.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Performance-based dynamic weighting pays mainly in the medium range; at day 1 good models get nearly equal weights.",
+    "evidence": "Australian Bureau of Meteorology, 4 global inputs (ECMWF-ENS, ECMWF-HRES, ACCESS-G, ACCESS-GE), 6-240 h, Dec 2023-Feb 2024 and Jun-Aug 2024, gridded analysis plus up to 746 stations. Inverse RMSE over a rolling 30 days gives about 25 % each at short lead and >30 % to ECMWF-ENS over broad regions at long lead; gains are largest at lead day 7. Without any bias correction it nearly matches the calibrated operational blend (IMPROVER) for temperature and dew point, but not for wind speed. Percent gains appear only in figures. IMPROVER docs: older, time-lagged runs can enter the blend with lower weight.",
+    "source": "https://connectsci.au/es/article-split/76/3/ES25065/275918/Performance-based-weighting-improves-forecast ; https://improver.readthedocs.io/en/stable/about.html",
+    "why_it_matters_here": "Do not spend the 1-3 day budget on dynamic weights; try them, shrunk to equal, only if we extend to 7 days. For the new wind product, station calibration matters more than weighting.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "DWD MOSMIX, the closest operational analogue (worldwide station MOS), differs from v3 in hourly observation updates, upstream ('advection') and remote-sensing predictors, very long training, and correcting each model before blending.",
+    "evidence": "About 5,400 sites: 2,800 with own coefficients, 2,600 interpolated horizontally, vertically and in time from neighbours. Regression separately on ICON and IFS, then a linear blend; logistic regression for probabilities. >300 predictors, training up to 20 years (2001-2020); observation-based, remote-sensing and, in some systems, advection predictors give a seamless nowcast-to-medium-range transition. Advantage over raw ICON is clear for temperature, less so for rain, gusts and long leads (no scores published there).",
+    "source": "https://www.ecmwf.int/sites/default/files/elibrary/2021/20157-application-and-verification-ecmwf-products-2021-germany.pdf ; https://www.dwd.de/EN/ourservices/met_application_mosmix/met_application_mosmix.html ; https://meetingorganizer.copernicus.org/EMS2017/EMS2017-378-1.pdf",
+    "why_it_matters_here": "We use only the target station's last report. Upstream-station errors are the clearest untested input, and INMET supplies them for the four Brazilian cities. Correct-then-blend also tolerates late models: v3 corrects the mean, so a missing member shifts its bias.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Dense neighbouring stations gave the largest documented short-range gain of any national service.",
+    "evidence": "MET Norway, Nordic countries, private stations about 40 times denser than official ones: temperature-nowcast MAE -30 %, errors above 3 C halved, checked at independent conventional stations; benefit carries into the forecast 'especially' up to 12 h. Quality control treats stations as a network; >80 % of private stations were usable (the WMO note states large errors cut by a factor of three, not two).",
+    "source": "https://meetingorganizer.copernicus.org/EGU2019/EGU2019-14985.pdf ; https://wmo.int/sites/default/files/2024-05/PPE_MET-Netatmo-WMO-2020-03-16.pdf",
+    "why_it_matters_here": "That gain comes from very high density in complex terrain and serves places without their own station. We already use the station's own report and INMET is far sparser, so expect 1-3 % at 1-6 h for our cities, but a real gain for a place with no station.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Forecast-error memory depends on the hour of day; a lead-by-lead regression on the latest observed errors beats leaving the trajectory alone, and an updated old run beats the new run for about 2 h.",
+    "evidence": "UK MOGREPS-UK, 150 sites, test Jan 2015-Jun 2016 (11.3 M pairs). RMSE at 1-12/13-24/25-36 h: raw 1.205/1.254/1.343, EMOS (40-day rolling training) 1.054/1.131/1.204 K. The update (RAFT) cuts RMSE by up to 20 % in the next few hours (Heathrow, 03 UTC run), falls back to EMOS after about 5 h, with a small second gain 14-18 h ahead. Significant error correlation lasts 4-5 h for midday targets but 15-27 h for early-morning targets.",
+    "source": "https://arxiv.org/pdf/1910.05101",
+    "why_it_matters_here": "A constant AR(1) cannot represent this. Night and early-morning hours, hence daily minima, should gain. Also argues for blending old and new runs instead of switching at once.",
+    "confidence": "high"
+   },
+   {
+    "claim": "ECMWF's ecPoint drops location from calibration entirely: errors are pooled worldwide by weather type, learned from short-lead control forecasts of a single year.",
+    "evidence": "12-h rainfall: about 1.7 M gauge matches in one year -> 214 mapping functions (about 8,000 cases each). Stated assumptions: bias does not depend on lead (first week or so) nor on geographic location; first 3 forecast hours excluded. Predictors kept: convective fraction, rain total, 700 hPa wind, CAPE, 24-h clear-sky solar radiation. An earlier test gave site separation 2 % weight. Lead-time gain in ROC area vs raw ensemble: about 1, 2 and 8 days for 0.2, 10 and 50 mm/12 h.",
+    "source": "https://arxiv.org/pdf/2003.14397",
+    "why_it_matters_here": "Direct support for the city-agnostic goal and a cheap trick for our rate limit: learn the station correction on the stitched 0-6 h series at hundreds of stations, then apply it at 24-72 h. The size of the gains does not transfer: they are against a raw ensemble.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Trading-firm weather teams: team size and hiring focus are documented; methods and skill are not. Their visible focus is commodities and sub-seasonal range, not hourly station temperature.",
+    "evidence": "Fact (job ad, removed 6 Jul 2026): Jane Street's weather team sits in the commodities desk and asks for sub-seasonal predictability, data assimilation and NWP, tropical variability, renewable-energy forecasting, and gridded, observational and satellite data. Press, partly anonymous: Citadel about two dozen specialists (hired the head of Cumulus plus about 20 people in 2018), Millennium 5-10, Squarepoint at least 6, DV Trading hired a former NOAA PhD. 'Billions' of revenue is an FT claim relayed by Fortune; Citadel declined to comment. I found no published method, score or data design from Citadel, Jane Street, Jump or DRW, and nothing confirming that they trade city-temperature contracts.",
+    "source": "https://www.hedgeweek.com/hedge-funds-hiring-meteorologists-to-weather-market-volatility/ ; https://builtin.com/job/senior-weather-analyst-ml-researcher/8609426 ; https://fortune.com/2024/06/02/meterology-finance-climate-science-forecasting-citadel-commodities-energy/",
+    "why_it_matters_here": "There is no recipe to copy, and claims of a secret method should not steer the design. The transferable discipline is point-in-time data and speed, which is documented elsewhere (see the timing and freshness findings).",
+    "confidence": "medium"
+   },
+   {
+    "claim": "A new site can be learned from 30-90 days of history, and pooled models with terrain descriptors can serve unseen sites.",
+    "evidence": "NCAR DICast (hub-height wind, 1,976 turbines, Sep-Dec 2010): per-model dynamic MOS is usable with 30 days, stronger up to 90, diminishing returns beyond; refit weekly; the blend cuts error about 10-15 % vs the best single model. MeteoSwiss: >500 stations, >4 years hourly, 3 NWP systems, 50 m terrain features, network trained on CRPS and tested on unseen stations and times: better CRPS than raw NWP (no number given), but many gust peaks missed. Its EMOS/ML methods gain up to 30 % CRPS vs the raw local model.",
+    "source": "https://studio.m-anage.com/ams/91Annual/webprogram/Manuscript/Paper187355/myers%20AMS%20AI%201.2.pdf ; https://meetingorganizer.copernicus.org/EGU21/EGU21-9849.html ; https://meetingorganizer.copernicus.org/EMS2021/EMS2021-288.html",
+    "why_it_matters_here": "Gives the cold-start protocol for the city-agnostic model: score it with 0, 7, 30 and 90 days of local history and expect saturation near 90 days.",
+    "confidence": "medium"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "H1 Newest finalised run with continuous lead time",
+    "mechanism": "Random error grows with lead. At issue time the newest usable run is about 3-12 h old, while v3 is trained on fixed 24/48/72 h offsets. Matching the correction to the true lead uses fresher information and removes training-serving skew.",
+    "test": "At each of the 4 daily issue times since 2026-09-22, same 14 stations and valid hours 1-72, v3 frozen, every model first debiased by its own trailing 30-day same-hour error. (A) 24/48/72 h offsets as now; (B) per model the newest run with finalisation + 15 min <= issue time, plus a linear lead-dependent shrink fitted on earlier weeks only; (C) B plus change from the previous run. Run with the nowcast off and on.",
+    "metric": "Hourly temperature MAE and CRPS at 1-6, 7-12, 13-24, 25-48, 49-72 h; coverage of the 80 % range; paired bootstrap in 7-day blocks, all cities resampled together.",
+    "expected_effect": "My estimate: B vs A -4 to -7 % MAE at 1-12 h without nowcast, -2 to -4 % with it, -1 to -3 % at 13-72 h; C adds <=0.5 %.",
+    "kill_criterion": "With the nowcast on, mean gain over 1-24 h below 1.5 % or 95 % interval includes 0.",
+    "data": "Single runs of 27 models with real publication times since 2026-09-22; METAR and INMET truth.",
+    "overfitting_risk": "Low: one pre-registered comparison and very few fitted numbers. But about 90 days and one season; confirm on Jan-Mar 2027 before adopting.",
+    "priority": 5
+   },
+   {
+    "name": "H2 Short-lead calibration transfer for the city-agnostic model",
+    "mechanism": "At short lead, observation minus forecast is mostly representativeness error (height, coast, urban surface) conditional on weather type. ecPoint assumes this part barely changes with lead in week 1, so it can be learned cheaply at hundreds of stations without any location identity.",
+    "test": "Train one GBDT without id, lat or lon on the stitched shortest-lead series at 300-600 INMET + METAR stations, dropping hours with lead <3 h; inputs: model anomalies, weather-type variables, height difference, distance to coast, own trailing bias if available. Apply to 24/48/72 h with one shrink factor per lead. Leave out whole climate regions and all 14 cities. Compare (A) raw 7-model mean, (B) trailing 30-day bias only, (C) v3 with identity, (D) transfer model with 0, 7, 30 and 90 days of local history.",
+    "metric": "Skill recovered = (MAE_A - MAE_D)/(MAE_A - MAE_C); CRPS; 80 % coverage per station.",
+    "expected_effect": "My estimate: 90-100 % of v3's gain with >=30 days of history (MAE within 0-3 % of v3), 50-70 % with none; 2-4 % better than B.",
+    "kill_criterion": "Below 80 % recovered at 30 days, or not at least 1.5 % better than B on left-out regions.",
+    "data": "Stitched series since 2022-2024 (cheap for hundreds of points), INMET, METAR, fixed offsets since 2024-02 for the test stations only, static covariates.",
+    "overfitting_risk": "Medium: random station splits look too good because neighbours are correlated, so block by region. Fix the predictor list from physics beforehand. METAR sites are often assimilated by the models, which can make short-lead errors look too small there.",
+    "priority": 5
+   },
+   {
+    "name": "H3 External yardstick and consensus with operational station forecasts",
+    "mechanism": "National systems use inputs we lack (km-scale models, live observations). Errors of separately post-processed forecasts are partly independent, so a plain average should beat both.",
+    "test": "Central Park and LAX: NBM station bulletins as issued vs v3 at identical issue time (last bulletin posted before our issue), same days, same max/min definition, only after the v5.0 switch, to Dec 2026; then a fixed 50/50 average. Start now to archive, with first-seen timestamps, MOSMIX and MET Norway point forecasts for the other cities (their coverage of our stations is not verified; check station list and terms first).",
+    "metric": "RMSE and MAE of daily max and min, hourly MAE; Diebold-Mariano with Newey-West plus block bootstrap.",
+    "expected_effect": "My estimate: v3 within +/-5 % of NBM at day 1; the 50/50 average 3-6 % better than the better one.",
+    "kill_criterion": "v3 more than 5 % worse than NBM at both stations: the design lacks information, so fix freshness and observations first. Average gains <1 %: keep it as benchmark only, not as input.",
+    "data": "Public NBM text-bulletin archive, Iowa Mesonet for LAMP and GFS MOS, own METAR truth; small new downloads.",
+    "overfitting_risk": "Very low: nothing is fitted. Only 2 stations and about 8 months, so intervals will be wide.",
+    "priority": 4
+   },
+   {
+    "name": "H4 Hour-of-day error memory instead of constant AR(1)",
+    "mechanism": "Midday mixing erases near-surface errors in 4-5 h; stable night layers and cloud or humidity errors keep them 15-27 h. The error at the same hour of the previous day also carries information.",
+    "test": "Same v3 base forecast; replace AR(1) by a pooled ridge regression of the error at (issue hour, lead) on the latest 1, 2 and 3 h errors and the error 24 h earlier, coefficients smooth in local solar time and lead, shared by all stations; its residual variance sets the interval. Fit on 2024-2025, score once on 2026.",
+    "metric": "MAE and CRPS at 1-6, 7-12, 13-24 h; MAE of the daily minimum for evening issues.",
+    "expected_effect": "My estimate: -2 to -4 % MAE at 1-6 h, -1 to -2 % at 13-24 h for early-morning targets, daily minimum about -2 %, nothing at midday.",
+    "kill_criterion": "Gain vs AR(1) below 1 % at 1-6 h and below 0.5 % at 13-24 h, or intervals include 0.",
+    "data": "v3 out-of-fold forecasts since 2024-02 and hourly station reports.",
+    "overfitting_risk": "Low: about 20-30 shared coefficients. Report latency must be simulated.",
+    "priority": 4
+   },
+   {
+    "name": "H5 Neighbour and upstream station errors",
+    "mechanism": "Model errors are coherent in space and are advected. A front arriving early or late is visible as an error at upstream stations hours before it reaches the target.",
+    "test": "On top of H4 add (a) distance-weighted mean error of up to 10 stations within 300 km and (b) the error at the station nearest the point 3 h and 6 h upwind. Two modes: own station available, and own station withheld to mimic a new place. Delay neighbour data by the measured INMET latency.",
+    "metric": "MAE at 1-6 and 7-12 h; share of errors above 3 C, also on frontal days defined in advance.",
+    "expected_effect": "My estimate: own station available -1 to -3 % MAE at 1-6 h and -5 to -10 % of large errors on frontal days; own station withheld -8 to -15 % at 1-6 h; near 0 after 12 h.",
+    "kill_criterion": "Below 1 % at 1-6 h with own station and below 5 % without it.",
+    "data": "INMET hourly plus stitched model series at the neighbours; other METAR sites abroad.",
+    "overfitting_risk": "Medium: many possible neighbour definitions. Fix one in advance and never pick neighbours per city by score.",
+    "priority": 3
+   },
+   {
+    "name": "H6 Location-free point-rain distribution by weather type",
+    "mechanism": "Within a grid box, rain spread depends on convective fraction, moisture, CAPE and steering wind. Models and ensembles miss dry spots and local heavy totals in a way that depends on weather type, not on the city.",
+    "test": "On about 500 INMET gauges, blocked by region, fit an ecPoint-like tree or quantile forest (at most 5 predictors, at least 200 cases per leaf) for (observed - forecast)/forecast at short lead; apply to each model at 24-72 h and pool. Baseline: current logistic GBDT for occurrence plus a gamma or censored regression for amount, same inputs.",
+    "metric": "CRPS and threshold-weighted CRPS (>=10, >=25 mm/day), Brier at 0.2/10/25 mm, reliability on left-out gauges.",
+    "expected_effect": "My estimate: CRPS of daily amount -3 to -6 %, Brier at 25 mm -3 to -8 %, rain-day Brier <=1 %.",
+    "kill_criterion": "No CRPS gain at 95 % confidence on left-out regions, or worse reliability than the baseline.",
+    "data": "INMET hourly rain 2022-2026; stitched rain, convective rain, CAPE and 700 hPa wind where a model provides them.",
+    "overfitting_risk": "Low to medium: choose breakpoints by physical reasoning and one validation year. Few heavy-rain days, so pool gauges and block by day.",
+    "priority": 3
+   },
+   {
+    "name": "H7 Exposure-aware wind and gust mapping from the last 30-90 days",
+    "mechanism": "Anemometer height, roughness and shelter cause a persistent, multiplicative, direction-dependent bias. An additive rolling bias misses it and city identity cannot transfer it. Issuing quantiles avoids the smoothed mean.",
+    "test": "Features: ratio of observed to modelled wind at the 50 % and 90 % quantile over the last 30 and 90 days in 4 direction sectors, shrunk to the pooled ratio by sample size, plus modelled gust factor. On left-out stations compare with (A) additive rolling bias and (B) the identity-based GBDT.",
+    "metric": "CRPS of wind speed; Brier for gust >=50 km/h; 80 % coverage; direction error when speed >2 m/s.",
+    "expected_effect": "My estimate: -4 to -8 % CRPS vs additive bias on unseen stations, -1 to -2 % where identity was available; little gain beyond 90 days of history.",
+    "kill_criterion": "Below 2 % CRPS on unseen stations, or no better gust Brier.",
+    "data": "METAR wind and gust, INMET wind and gust, stitched model wind and gust.",
+    "overfitting_risk": "Low: a few shrunk numbers per station. Watch calm reports, whole-knot rounding and ageing INMET anemometers.",
+    "priority": 3
+   }
+  ],
+  "pitfalls": [
+   "Fixed 24 h offsets are not automatically point-in-time. A run started about 24 h before the valid time was not yet published for the last hours of a 24 h window (delays 2.8-6.7 h, finalised up to about 7.7 h). Audit which hold-out hours used runs that did not exist at issue time before trusting the day-1 score.",
+   "The stitched 0-6 h series is future information for any day-ahead target. Use it only for valid times before issue time minus delay, or to learn station corrections offline as in H2.",
+   "The maximum of hourly mean forecasts is not the expected daily maximum. In the US study this construction (hourly sampling and grid averaging included) ran cold by 1-2 F for LAMP and 1-5 F for ECMWF, and on 4.6 % of days the high fell outside the daytime window. Fix the day window (local standard time or not) and the sampling (hourly report or continuous maximum) before comparing with anyone.",
+   "Headline gains (30 % MET Norway, 30 % MeteoSwiss, 10-15 % DICast, 8 days ecPoint) are against raw or single-model baselines. Effect sizes in my hypotheses are my own estimates for an already corrected 7-model blend, not literature values.",
+   "Estimated weights often lose to equal weights. Shrink any learned weighting to equal and require it to beat the plain average out of sample.",
+   "Trading-firm lore and vendor accuracy claims are weak evidence. I could not open the ForecastWatch provider tables, the NBM v5.0 technical documents or the Bloomberg article itself, so I give no commercial error numbers.",
+   "Truth has its own errors: whole-degree METARs add rounding noise and set a floor for MAE and interval width, so score on the reported scale. Contract stations can attract tampering: the press reports a police inquiry at a Paris CDG station (https://www.insurancejournal.com/news/international/2026/08/28/883211.htm). Check each report against neighbours and models.",
+   "Samples are short and partly reused: about 93 days of single runs cover one season, and Apr-Dec 2026 already served to choose v3. Write down each test before running it, count all tests, keep a new hold-out from Jan 2027 plus left-out regions, and flag model upgrades (NBM v5.0 was scheduled for 30 Apr 2026)."
+  ]
+ },
+ {
+  "key": "research:predictability",
+  "findings": [
+   {
+    "claim": "The standard growth estimator uses run-to-run differences only: D_j = RMS(day-j forecast minus day-(j-1) forecast, same valid time). Fit (D_{j+1}-D_j) against the pair mean with dE/dt = g + aE - bE^2 (weights 1/E). Doubling time = ln2/(a + g/E).",
+    "evidence": "ECMWF 500 hPa height, extratropical N. Hemisphere, days 1-4. Doubling times: DJF 2000/01 1.14/1.42/1.62/1.76 d; JJA 2001 1.23/1.33/1.39/1.42 d. The two-parameter Lorenz fit became poor for recent winters. The linear term g is needed even for run differences, so it cannot be read as model error. The authors warn against giving the parameters much physical meaning.",
+    "source": "https://www.ecmwf.int/sites/default/files/elibrary/2001/12238-some-aspects-improvement-skill-numerical-weather-prediction.pdf",
+    "why_it_matters_here": "It can be run on the 24-168 h offset archive with no observations, so it also works at places without a station. Doubling times shift with model upgrades, so refit per model version.",
+    "confidence": "high"
+   },
+   {
+    "claim": "There is no single 'Lyapunov exponent of the atmosphere'. The value depends on norm, error size, scale and lead. Real mean error growth is far from the asymptotic exponent.",
+    "evidence": "ECMWF Z500 1986-2011: largest exponent estimated at 0.32-0.41 per day (doubling 1.7-2.2 d); the paper also reports non-zero 'model error' terms in run-difference curves, where theory expects zero. Low-order model review: leading exponent 0.23/day, mean error growth peaks at 0.53/day after 1.34 d, SD of local exponents 0.41/day. That variability falls as model resolution rises.",
+    "source": "https://gmd.copernicus.org/articles/14/7377/2021/ ; https://arxiv.org/pdf/1703.04284",
+    "why_it_matters_here": "Report a finite-time or finite-size growth rate with its norm, lead window and amplitude stated. Expect flow-dependence to be weaker in realistic models than toy models suggest.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Practical midlatitude skill is about 9-10 days against an intrinsic limit near 2 weeks, but small scales saturate within the product's own range.",
+    "evidence": "9 km ECMWF, 10 members, only 6 start dates, 500 hPa wind. Error saturates in under 3 d for scales <200 km, <5 d for <400 km, <10 d for <1000 km. Cutting initial error by about 20% gains about 1 day, by about 50% about 2 days. Independent ICON study (12 cases, abstract only): perfect initial conditions gain 4-5 days, mostly reached at a 90% reduction.",
+    "source": "https://adapt.psu.edu/ZHANG/papers/Zhangetal2019JAS.pdf ; https://api.openalex.org/works/doi:10.1175/JAS-D-21-0271.1",
+    "why_it_matters_here": "At 1-3 days the intrinsic limit is not the binding constraint for synoptic flow. Sea-breeze, convective and cloud detail at day 3 can only be given as a distribution.",
+    "confidence": "high"
+   },
+   {
+    "claim": "'The tropics are more predictable' holds for large scales at long leads, not for days 1-7. Tropical short-range error is tied more to model error.",
+    "evidence": "One storm-resolving experiment (abstract only): tropics >20 d, midlatitudes and polar a little over 2 weeks; the author says generality must be tested. Identical-twin GCM: normalised wind error variance in the tropics is similar to higher latitudes on days 1-7 and slower only afterwards. NMC model (abstract only): large external (model) error growth in the tropics, linked to deep convection at 200 mb. That GCM paper notes older models gave faster tropical growth, so sources disagree.",
+    "source": "https://api.openalex.org/works/doi:10.1175/JAS-D-19-0116.1 ; https://storage.googleapis.com/jnl-su-j-tadmo-files/journals/1/articles/750/submission/proof/750-1-40190-1-10-20220824.pdf ; https://api.openalex.org/works/doi:10.1175/1520-0493(1994)122<1281:REGING>2.0.CO;2",
+    "why_it_matters_here": "In tropical and wet-season Brazil, run differences and spread may understate real error because models share the same convection and cloud errors. One targeted search found no published spread-error study of 2 m temperature at Brazilian stations: a possible paper angle, novelty not exhaustively checked.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "AI weather models lack realistic small-error growth and must not be used to estimate growth rates or predictability limits.",
+    "evidence": "Pangu vs ICON, difference kinetic energy, 72 h. At current analysis uncertainty: ICON about 1.7/day (about 0.8 d amplitude doubling, my conversion), Pangu 2.2/day only after 24 h, after an initial decay that leaves 1.9 times less energy at 72 h. With perturbations scaled to 0.1%, Pangu is about five orders of magnitude too low.",
+    "source": "https://epub.ub.uni-muenchen.de/110134/1/Geophysical_Research_Letters_-_2023_-_Selz_-_Can_Artificial_Intelligence%E2%80%90Based_Weather_Prediction_Models_Simulate_the__1_.pdf",
+    "why_it_matters_here": "Keep AIFS and AIGFS in the mean forecast, but leave them out of D_k fits, growth rates and revision-size predictors, or test them separately. Only Pangu was read in detail; extension to AIFS is an inference.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For 2 m temperature, most day-1 error after correction is a static or local floor, not growing synoptic error.",
+    "evidence": "ECMWF over Belgium (abstract only): initial-condition growth dominates the free atmosphere, while model error and systematic initial bias dominate at 2 m. Melbourne daily max, 2,159 days: day-1 error SD 1.69 C, but daily revisions between days 5 and 1 only 0.70-0.97 C. My calculation from the project's hold-out MAE (Gaussian, doubling 1.5-2.5 d): growing part = 7-17% of day-1 and 31-39% of day-3 error variance in Brazil; 9-25% and 40-50% for all cities.",
+    "source": "https://api.openalex.org/works?search=Dynamical%20Properties%20of%20Model%20Output%20Statistics%20Forecasts%20Vannitsem%20Nicolis&per-page=2&select=doi,title,publication_year,abstract_inverted_index (doi 10.1175/2008WAF2222126.1) ; https://crawford.anu.edu.au/sites/default/files/2025-01/67_2017_goodwin_tian.pdf",
+    "why_it_matters_here": "It explains why more NWP models and ensembles gave about 0 for temperature MAE. Spread, jumpiness and Lyapunov-type quantities can only act on the growing part. Whole-degree METAR rounding alone adds 1/12 = 0.083 C^2.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Even a perfect ensemble has a low spread-error correlation. The ceiling depends only on how much the true error SD varies from day to day (beta = SD of log sigma).",
+    "evidence": "Theory: limit sqrt(2/pi) = 0.80 for infinite beta. Observed beta in dynamical ensembles is 0.3-0.5; reported correlations rarely exceed 0.6-0.7, and station-based checks were weaker. My simulation of the log-normal model, beta 0.1/0.2/0.3/0.4: max correlation 0.13/0.25/0.36/0.45; max gain in 80% interval score 0.8/3.0/6.4/10.3%; max CRPS gain 0.25/1.0/2.1/3.6%.",
+    "source": "https://studio.m-anage.com/ams/pdfpapers/70714.pdf ; https://api.openalex.org/works/doi:10.1175/MWR-D-12-00111.1",
+    "why_it_matters_here": "The roughly 4% interval-score gain already measured in Brazil corresponds to an explained beta of about 0.23. Judge new predictors against this ceiling, not against correlation 1.",
+    "confidence": "high"
+   },
+   {
+    "claim": "At stations, after statistical correction, ensemble spread adds little beyond the ensemble mean for temperature.",
+    "evidence": "Heathrow, 1 year, 51-member ECMWF: log-likelihood gain 10-70 from the mean, 0-10 from the spread (ratio 4-100). N. America, 335 verification stations, 3 cool seasons: CRPS of spread-dependent vs fixed-spread calibration not significantly different at most leads. Only 50-95% of 2,303 stations passed even a lenient p<0.25 slope test; weakest at west-coast and marine sites, for night minima and at short leads; best at 74-192 h. Swiss local forecasts: weak relation for all upper-air spread measures (Scherrer 2004, abstract only).",
+    "source": "https://arxiv.org/pdf/physics/0310059 ; https://www.weather.gov/media/mdl/Veenhuis2013SpreadCalibration.pdf",
+    "why_it_matters_here": "Expect the gain in interval score and day 2-7 calibration, not in MAE. Expect the least at coastal sites (Santos Dumont, LAX) and at night.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Run-to-run jumpiness is only weakly linked to forecast error, and extrapolating the trend of successive runs does not help.",
+    "evidence": "ECMWF ensemble, Z500, NW Europe, 9 summer months: error barely differs between cases with 0, 1, 2 or 3 flips, while ensemble spread separates errors clearly. NCEP frozen model, 850 hPa temperature, 2,070 days (abstract only): trend extrapolation has little value and lagged discrepancy carries only a small amount of accuracy information.",
+    "source": "https://www.ecmwf.int/sites/default/files/elibrary/2009/13219-forecast-inconsistencies-how-often-do-forecast-jumps-occur-models.pdf ; https://api.openalex.org/works/doi:10.1175/1520-0434(2003)018<0933:EFROTA>2.0.CO;2",
+    "why_it_matters_here": "The last revision is a low-prior feature. Test it once, after multi-model and ensemble spread are already in the scale model.",
+    "confidence": "high"
+   },
+   {
+    "claim": "The value of older runs is a computable number from the cross-lead error covariance, and a well-made blend may leave almost nothing to gain within a week.",
+    "evidence": "Theory: optimal lag weights depend on the cross-lead error covariance; they turn negative when errors grow fast and are highly correlated across leads, and are non-monotonic when MSE is flat with lead. Melbourne max temperature blend: within 7 days, >90% of revision variance is new information (noise SD 0.010-0.027 C); beyond 8 days most of it is noise (SD 0.5-1.2 C).",
+    "source": "https://repository.library.noaa.gov/view/noaa/25298/noaa_25298_DS1.pdf ; https://crawford.anu.edu.au/sites/default/files/2025-01/67_2017_goodwin_tian.pdf",
+    "why_it_matters_here": "A closed form for two runs replaces guesswork about lagged features (hypothesis 3). Single models may still have noisy revisions even if the 7-model mean does not.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Lyapunov exponents from one station's time series (Wolf, Rosenstein, Kantz) are not trustworthy: linear coloured noise gives the same 'positive exponent'.",
+    "evidence": "Review: exponent estimates are 'unstable' and very sensitive to free parameters, data length and noise. Noise with power-law spectrum slope a in 1-3 yields finite dimension 2/(a-1) and converging entropy; phase-randomised surrogates are the recommended check. My simulation, 20,000 hourly points, Rosenstein-type slope: pure AR(1) (0.97) gives +4.0/day at embedding 4 and +1.25/day at 8, the same as its surrogates (3.98-4.05; 1.22-1.25). A diurnal cycle plus AR(1) rounded to 1 C gives 34.5/day at embedding 4.",
+    "source": "https://arxiv.org/pdf/1503.07493 ; https://www.lse.ac.uk/CATS/Assets/PDFs/Publications/Papers/1999-and-before/15-Distinguishing-between-low-dimensional-dynamics-1992.pdf",
+    "why_it_matters_here": "Do not build station-series Lyapunov features. If the owner wants one shown, show it as a negative control with surrogates.",
+    "confidence": "high"
+   },
+   {
+    "claim": "The finite-size Lyapunov exponent (FSLE) is the right generalisation for forecast archives, and its shape separates exponential growth from noise-like growth.",
+    "evidence": "Definition for discrete sampling: lambda(d) = <ln(S(tau*)/d)> / <tau*>, with tau* the first time S >= r*d and r typically sqrt(2) or 2. A plateau at small d means exponential growth; lambda proportional to d^-2 means diffusion. Averaging at fixed time instead of fixed size can create spurious regimes. The value depends on the norm.",
+    "source": "https://arxiv.org/pdf/nlin/0101029",
+    "why_it_matters_here": "It can be computed from pairs of successive runs in the hour-by-hour single-run archive (since 2026-09-22) and gives a built-in artefact check.",
+    "confidence": "high"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "H1. Error budget: static floor plus growing part",
+    "mechanism": "Station error variance = R^2 (representativeness, boundary-layer and cloud error, rounding) + G_k (synoptic error growing with lead). Only G_k can respond to spread, revisions or growth rates.",
+    "test": "Per station x 6-h day part x season, after past-only same-hour bias removal. E2_k = mean (f_k - o)^2 and D_k = RMS(f_k - f_{k+1}), k = 1..7 days, same model and cycle. (1) Fit a, b on D only: D_{k+1}-D_k = (a*Dm + b)(1 - Dm/ginf), Dm = pair mean, weights 1/Dm, ginf^2 = 2 x climatological anomaly variance. (2) With a, b, ginf fixed, fit R^2 and G_1 in E2_k = R^2 + G_k on k = 1-5. (3) Predict E2_6 and E2_7. Exclude AI models from the D fit. Confidence intervals: bootstrap 7-day blocks shared by all stations.",
+    "metric": "G_1/E2_1 and G_3/E2_3 with 95% CI; percent error of predicted E2_6 and E2_7; doubling time.",
+    "expected_effect": "Growing share <=20% at day 1 and 30-45% at day 3 in Brazil. Doubling 1.3-2.5 d in the subtropics, poorly defined in the deep tropics. Diagnostic only: no direct score gain, but it decides where effort can pay.",
+    "kill_criterion": "Predicted E2_6 or E2_7 off by >10% at more than a third of stations, or the CI for the day-1 growing share lies above 40%. In the second case growth predictors deserve top priority instead.",
+    "data": "24-168 h offsets since 2024-02, temperature only, 5 physics models: 35 columns x 40 stations x 2.8 years, about 2 days of quota. INMET truth (0.1 C) first, METAR second.",
+    "overfitting_risk": "Low: 4 parameters. Main risk is identifiability. My simulation (1,000 days, 4-day dependence, true a = 0.40/day): 5-95% range 0.21-0.59 with leads 1-3 only, 0.35-0.44 with leads 1-7. Do not fit with fewer than 5 leads.",
+    "priority": 5
+   },
+   {
+    "name": "H2. City-agnostic interval width = local floor + model-derived growth",
+    "mechanism": "At a never-seen place, growth can be read from run-to-run and between-model differences at that point, with no observations. The floor depends on terrain, coast and hour, and is learned quickly from a few weeks of local residuals.",
+    "test": "Leave-one-station-out and leave-one-climate-zone-out. sigma^2(s,h,k) = R^2(s,h) + c*G_k(s), G_k from the H1 D-fit. Prior for R^2 from elevation mismatch, sub-grid relief, coast distance, hour, season, diurnal range. Update: R^2 = (n0*prior + neff*sample)/(n0 + neff), neff = days/4. Compare at 0, 7, 30 and 90 days of local data: B0 pooled residual quantiles by hour/lead/season; B1 = B0 + static covariates; B2 = B1 + G_k.",
+    "metric": "80% interval score, CRPS, SD across stations of 80% coverage; loss differences clustered by date.",
+    "expected_effect": "B2 vs B0 at zero days: -2 to -4% interval score, station-coverage SD down by about a third. B2 vs B1: -0.5 to -1.5%. Advantage gone after about 30-60 days of local data.",
+    "kill_criterion": "At zero days, B2 improves on B1 by <0.5% and coverage SD falls by <25% vs B0. Then drop G_k and keep static covariates only.",
+    "data": "200+ INMET stations over several climates plus 38 METAR airports; T and wind at 24-96 h offsets from 4 models for 1 year (about 3-4 days of quota).",
+    "overfitting_risk": "Medium: neighbours share weather, so block folds by station and by date together. Fix the covariate list beforehand. Keep one climate zone and the last 3 months untouched until the end.",
+    "priority": 5
+   },
+   {
+    "name": "H3. Revision efficiency: closed-form weight for the previous run",
+    "mechanism": "If the newest run partly reacts to analysis noise, its revision is partly noise and the older run deserves weight. If revisions are pure new information, the weight is 0. If errors shared by both runs grow with lead, it is negative.",
+    "test": "Bias-corrected f1 (newer) and f2 (24 h older), D2 = mean (f2-f1)^2. w* = 1/2 - (E2_older - E2_newer)/(2*D2); MSE gain = w*^2 * D2. Equivalent check: slope of (f1 - o) on (f2 - f1) equals -w*. For several lags: w = C^-1 1/(1' C^-1 1), C = cross-lead error covariance. Estimate on 2024-02 to 2025-12, pooled over cities by model, lead and variable; freeze; test on 2026 (a) for each model input and (b) for the final v3 output.",
+    "metric": "MAE and MSE on the 2026 hold-out; block-bootstrap CI of w*.",
+    "expected_effect": "Final temperature output: w 0-0.15, MAE gain 0-0.5%. Single models: w 0.1-0.3, gain 1-2%. Wind, gust and rain amount: 1-3%. More at days 5-7.",
+    "kill_criterion": "95% CI of w* includes 0, or hold-out MAE gain <0.3% on the final output. Then drop all lagged-run features from the mean model.",
+    "data": "Fixed-offset archive already being collected; no new sources.",
+    "overfitting_risk": "Low: one number per model and lead, but noisy. My simulation gives SD of w about 0.11 with 250 independent cases, so pool and shrink towards 0. Do not choose lags by hold-out score.",
+    "priority": 4
+   },
+   {
+    "name": "H4. Nested test of what predicts today's error size",
+    "mechanism": "Flow instability changes G_k from day to day. Between-model spread, ensemble spread, last revision and growth rate are competing, overlapping measures of it.",
+    "test": "Step 0 (today, existing out-of-fold residuals): within station x hour x season x lead, kurtosis K gives an upper bound beta_max = 0.5*sqrt(ln(K/3)) (K = 3.5 -> 0.20, 4 -> 0.27, 5 -> 0.36). Step 1: freeze the mean forecast and fit log sigma^2: M0 hour, season, lead, floor; M1 + log between-model variance; M2 + log ensemble variance; M3 + log revision^2 (norm over >=5 variables and about 25 nearby points, not one scalar); M4 + growth rate from H6. Null: 999 circular shifts of 7-day blocks of the new predictor within station x month x lead; Holm across steps.",
+    "metric": "80% interval score and CRPS; r(sigma,|e|)/rmax with rmax = sqrt(2/pi)*sqrt((1-q)/(1-2q/pi)), q = mean(sigma)^2/mean(sigma^2).",
+    "expected_effect": "Interval score, temperature: M1 -1 to -2% at day 1, -2 to -4% at days 2-3; M2 a further -1 to -3% in Brazil; M3 0 to -0.7%; M4 about 0. CRPS gains about a third of these. Roughly double for wind, gust and rain. Weakest at coastal sites and at night.",
+    "kill_criterion": "Stop at step 0 if beta_max <0.15. Otherwise drop any step that adds <0.5% interval score on the untouched hold-out or has permutation p >0.01.",
+    "data": "7-model forecasts and residuals on disk; ensemble mean/spread since 2026-03 (short); fixed-offset archive for revisions.",
+    "overfitting_risk": "Medium-high: many spread definitions. Preregister one definition per step. Unstratified correlations are inflated by season, hour and station.",
+    "priority": 4
+   },
+   {
+    "name": "H5. Spread and run differences inform only where baroclinic growth matters",
+    "mechanism": "Southern and south-eastern Brazil in winter: frontal timing differs between runs and models. Deep tropics and wet season: errors come from shared convection, cloud and surface physics, so runs agree and are wrong together.",
+    "test": "INMET by climate class x season. (a) rho_k = D2_k/(E2_{k+1} - E2_k): 1 = efficient, <1 = shared growing model error, >1 = noisy revisions (w* = 1/2 - 1/(2*rho)). (b) Regress log e^2 on log between-model variance with station random slopes. (c) Leave-one-station-out: common slope vs slope x climatological growing share from H1, which needs no city identity.",
+    "metric": "Between-climate variance of slope; r(sigma,|e|) by climate; interval-score gain of (c).",
+    "expected_effect": "Day-3 temperature r about 0.20-0.30 in the South/Southeast winter vs 0.05-0.12 in the Amazon/Northeast. Interaction worth -0.3 to -1% interval score.",
+    "kill_criterion": "Slope variance not different from 0 (date-clustered bootstrap p >0.01), or out-of-station gain <0.3%. Then use one global slope.",
+    "data": "Same archive as H2 with stations stratified by climate; pressure-level wind shear or frontal flags only if (b) succeeds.",
+    "overfitting_risk": "Medium: climate classes and seasons multiply comparisons. Use at most 4 classes x 2 seasons, fixed in advance.",
+    "priority": 3
+   },
+   {
+    "name": "H6. Forecast-based finite-time growth rate is real, not an artefact",
+    "mechanism": "This is the legitimate 'Lyapunov' quantity: how fast two nearby model states, successive runs, separate. If flow controls it, independent models must agree on which days are unstable.",
+    "test": "S_i(tau) = sqrt(mean over ~25 points and >=5 variables of [(run_i - run_{i-1})(tau)/c]^2), c = climatological SD of differences by lead, hour and season; 24-h averages cancel the diurnal cycle. lambda_i = ln(S_i(72 h)/S_i(24 h))/2 per day. FSLE: thresholds d_n = d_0*sqrt(2)^n, lambda(d) = <ln(S(tau*)/d)>/<tau*>. Artefact tests: (i) partial correlation of lambda_i between disjoint physics groups (IFS+ICON vs GFS+GEM+ARPEGE), controlling season and ln S_i(24 h), which enters lambda with a minus sign; (ii) null from pairing dates shifted 14-60 days; (iii) plateau vs d^-2 slope of lambda(d).",
+    "metric": "Partial r between model groups with date-shift p; FSLE slope; added interval score in H4 step M4.",
+    "expected_effect": "Pooled amplitude doubling 1-2.5 d. Between-group partial r 0.1-0.3 in the subtropics, lower in the tropics. Added skill beyond spread <=0.3%.",
+    "kill_criterion": "Partial r <0.1 or p >0.01: publish only the climatological doubling time, no daily 'Lyapunov index'.",
+    "data": "Single runs since 2026-09-22: enough for a pooled rate, but only about 25-30 independent weather episodes, too few for flow-dependence before about mid-2027. The 24-h-lag version works now from 2024-02 offsets.",
+    "overfitting_risk": "High: norm, region, leads and thresholds are all free. Fix one configuration before computing; report others only as sensitivity.",
+    "priority": 3
+   },
+   {
+    "name": "H7. Negative control: station-series Lyapunov exponent carries no information",
+    "mechanism": "Hourly station series are high-dimensional, noisy, rounded and strongly autocorrelated. Neighbour-divergence slopes reflect the spectrum, not chaos.",
+    "test": "Rosenstein/Kantz slope on INMET hourly anomalies (annual and diurnal cycles removed), embedding 4, 6, 8, 10, delay 6 h, exclusion window >=72 h, vs 99 IAAFT surrogates per station (same spectrum and distribution). Then add the exponent as one feature to H4 model M0.",
+    "metric": "Share of stations outside the surrogate 95% range; variation of the exponent with embedding; interval-score change.",
+    "expected_effect": "Mostly inside the surrogate range; exponent changes by more than 2x with embedding; score change 0 +/- 0.2%.",
+    "kill_criterion": "Reverse this view only if >20% of stations fall outside the surrogates in the same direction AND the feature gains >=0.5% out of sample. Rejection alone shows nonlinearity or nonstationarity, not chaos.",
+    "data": "INMET hourly series on disk; about one afternoon of CPU.",
+    "overfitting_risk": "Low if used as a control; high if parameters are tuned until an exponent 'looks right'.",
+    "priority": 1
+   }
+  ],
+  "pitfalls": [
+   "Order of work: H4 step 0 (kurtosis ceiling, no new data), then H1, then H2 and H3. H1 and the ceiling can cancel most of the rest cheaply.",
+   "Fixed-offset archives mix leads. A '24 h' offset can be a real lead of 24 h plus the age of the run, varying by hour and model. I did not check the archive's documentation: verify it, store the true lead, compare the same cycle, and stratify by hour, or lead and diurnal cycle are confounded.",
+   "Compute D_k on bias-corrected but not regression-damped forecasts. Damping towards climatology shrinks D_k and lowers saturation from 2x to 1x climatological variance, which biases growth rates low. Averaging 7 models also shrinks D_k, so fit per model.",
+   "Effective sample size is days, not hours. Errors persist for several days and are shared by nearby stations, so 9 months of ensemble spread is only some tens of independent episodes. Cluster by date and never quote p-values from hourly counts.",
+   "Spread-error correlation is a poor target: a perfect ensemble gives only about 0.36 at beta = 0.3. Raw correlations are inflated by season, hour and station. Use proper scores inside strata.",
+   "Model upgrades change both error and growth rate. Mark version changes, fit on rolling windows, and do not read a trend as climate or predictability change.",
+   "Hype for this setting: local dimension and persistence indices. According to PubMed (PMC6551166, https://doi.org/10.1126/sciadv.aau0936) the evidence is qualitative, and the forecast check used five snow events, which the authors call insufficient. Also hype: d(prog)/dt trend extrapolation, and quoting '>20 days in the tropics' for 2 m temperature at days 1-3.",
+   "Source limits: Judt 2020, Selz 2022, Reynolds 1994, Hamill 2003, Hopson 2014, Scherrer 2004 and Vannitsem 2008 were read as abstracts only. The ECMWF user guide page on jumpiness and a 2024 tropical-cyclone jumpiness paper could not be opened and are not used. All 'my simulation' and 'my calculation' numbers are synthetic or derived from the MAEs in the brief, not from project data. Expected effects are judgement."
+  ]
+ },
+ {
+  "key": "research:postproc-rain",
+  "findings": [
+   {
+    "claim": "Raw global ensembles are weak at saying whether it rains at a place in the tropics/subtropics. Simple post-processing repairs most of that over the Americas.",
+    "evidence": "1-day forecasts vs an extended climatology (satellite rain 2009-17, 30S-30N). Share of grid boxes with positive ECMWF skill, raw -> EMOS: Tropical Americas occurrence (0.2 mm) 44 -> 93 %, CRPS 69 -> 100 %, >20 mm 51 -> 99 %; Temperate climates 34 -> 83 %, 66 -> 99 %, 61 -> 96 %. Raw skill is better in southern Brazil and often negative in coastal and mountainous eastern Brazil. Disagreement: a newer abstract (EGU24-12420) finds skill in all models over most of tropical Africa, where this paper found almost none, with the multi-model best.",
+    "source": "https://publikationen.bibliothek.kit.edu/1000124265/135973022 ; https://meetingorganizer.copernicus.org/EGU24/EGU24-12420.html",
+    "why_it_matters_here": "Our stored hold-out shows the same pattern. My calculation of BSS against sample climatology, Brazil day 1: raw share of the 7 models scores 0.41 for the day and -0.02 for 3-h windows; the current model scores 0.61 and 0.42. Most of the easy gain is already taken.",
+    "confidence": "high"
+   },
+   {
+    "claim": "In Brazil, raw global ensembles help in the east and southeast and have no skill in the Amazon and Pantanal. Doing post-processing matters more than which method is used. Precipitable water did not help there.",
+    "evidence": "GEFS and ECMWF, 1.5-5.5 days, event >2.5 mm/day, 1-degree gridded gauges, reforecasts 1985-2010. Post-processed mean BSS mostly below 0.3. Differences among methods were smaller than raw vs processed. Logistic regression trained on a short archive was the worst method for BSS in 33 of 72 cases, and the analog version weighted most on precipitable water in 28 of 72. ECMWF was more underdispersed at 1.5 than at 5.5 days.",
+    "source": "https://repositorio.usp.br/directbitstream/36282696-f4ed-4c16-a0a7-93c9717e3b04/2945364-Comparing%20GEFS,%20E...",
+    "why_it_matters_here": "This is the closest published benchmark, but it is old, coarse and gridded. In four searches (not exhaustive) I found no 2024-26 study using INMET gauges with proper scores for southeast Brazil, so a station-level, leave-region-out study could be a real contribution.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For warm-season convection, column moisture adds information and ensemble spread does not. Training length matters more than model sophistication.",
+    "evidence": "CSGD regression, US, 12-h rain, 2002-13. All refinements together add only 0.01-0.015 CRPSS. Precipitable water helps in the warm season only. The spread term helps in the cool season and gives nothing, or harms, in the warm season. Training on 1 year instead of 11 costs up to 0.1 BSS at 12-24 h; 19 similar supplemental sites recover part of it. A larger neighbourhood gives a gain similar to or larger than the regression refinements. In northern tropical Africa (24-h rain, July-Sept) adding total column water vapour improved the occurrence Brier score by about 5 %; K-index and 700-hPa humidity gave <1 % each.",
+    "source": "https://repository.library.noaa.gov/view/noaa/14608/noaa_14608_DS1.pdf ; https://arxiv.org/html/2401.03746v1",
+    "why_it_matters_here": "The rain model has CAPE from GFS only: no column water vapour, CIN, lifted index or convective fraction. Under 3 years of fixed-lead archive per city is the regime where pooling stations should pay. Evidence on precipitable water conflicts (Brazil: no; US and Africa: yes), so test it once as a pre-registered block.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Point-rain calibration can work with no location information, by pooling the world by weather type (ecPoint).",
+    "evidence": "Calibrated on 1 year of global gauges against short-range control forecasts: about 1.7 million pairs, 214 weather types. Predictors in order: convective fraction, forecast total, 700-hPa wind, CAPE, clear-sky solar radiation. In independent 1-year verification of 12-h rain, the lead-time gain in ROC area over the raw ensemble was about 1, 2 and 8 days at 0.2, 10 and 50 mm, and somewhat larger in the tropics. Caveats: I read the preprint (the journal page returned errors); the 50-mm gain comes largely from probabilities of a few percent; diurnal-cycle errors remained.",
+    "source": "https://arxiv.org/pdf/2003.14397",
+    "why_it_matters_here": "This is the strongest precedent for the city-agnostic goal, and its five predictors are cheap to obtain. The untested question is whether it still adds value on top of a corrected 7-model blend at Brazilian gauges.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "A large part of rain error at a point is irreducible: a gauge differs from the grid-box mean even when the forecast is perfect.",
+    "evidence": "ECMWF ensemble (18 km), 24-h rain, Europe, JJA 2018: representativeness is up to 45 % of total spread at day 1, falling to about 15 % after day 10. Accounting for it improves CRPS by 12 % and the 1-mm Brier score by up to 22 % at day 1. Fitted law: point rain has mean about x and SD about 2*sqrt(x) mm for box mean x. My calculation from it: x = 1 mm gives a 50 % chance of >=0.2 mm at the point; 80 % ranges are 0-5.4 mm for x = 2, 3.2-18.5 mm for x = 10 and 9.8-32 mm for x = 20. A radar/3-km-model fit gives a smaller factor (1.5 instead of 2).",
+    "source": "https://repository.library.noaa.gov/view/noaa/31105/noaa_31105_DS1.pdf",
+    "why_it_matters_here": "It gives a floor for the width of any honest rain-amount interval and a zero-parameter baseline that every learned model must beat. The coefficients are European and for 24 h; convective subtropics and shorter windows are probably wider.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Hourly convective rain decorrelates within about 30 km, so a gauge tens of km away is neither truth nor a good nowcast predictor for an airport.",
+    "evidence": "36 gauges in a 50 x 50 km area of southeast India, 3 years: 1-h correlation is <0.2 beyond about 30 km in both monsoon seasons. Correlation rises with accumulation time up to 12 h and hardly changes after that. Scatter is large even at short distances.",
+    "source": "https://hess.copernicus.org/articles/20/1719/2016/hess-20-1719-2016.pdf",
+    "why_it_matters_here": "Brazilian METARs give rain as present weather, not amounts, so amounts for the 4 priority cities must come from INMET gauges at other sites. Train and verify amounts at the gauge itself, and use the airports only to verify occurrence. Transfer from India to Sao Paulo is plausible but not verified.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Observations beat calibrated NWP for thunder/convection only in the first 1-3 h and add nothing beyond about 6 h, even with radar and lightning data. After calibration, a 3-km model is no better than global-model MOS; combining them helps clearly.",
+    "evidence": "US LAMP guidance, 1-h/20-km events, 216-246 days in 2012-16. Observation-only skill exceeds HRRR-based skill at 1-3 h, HRRR leads from 4 h, and observations add little or nothing beyond about 6 h. HRRR and MOS predictors have similar BSS at most lead times and together give a clear boost. Skill is lowest in summer. Regional equations beat one pooled equation slightly in the east and more in the west. In a Rio de Janeiro study, adding 19 INMET stations alone to ERA5 left heavy-rain F1 at 0.",
+    "source": "https://repository.library.noaa.gov/view/noaa/22118/noaa_22118_DS1.pdf ; https://arxiv.org/html/2505.19258v2",
+    "why_it_matters_here": "Radar plus lightning is the ceiling for a station-only nowcast. The existing station update already cuts the 3-h rain Brier by about 9 % right after a report (0.0675 -> 0.0613 all cities, 0.0817 -> 0.0739 Brazil). Expect small further gains, limited to about 3 h.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For thunder, lifted index and convective precipitation are the main single-point predictors, and surrounding-area information adds real skill.",
+    "evidence": "Europe, ERA5 at 0.25 degrees, hourly lightning (base rate about 0.4 %), 13-fold leave-one-year-out. A U-Net using spatial context beat logistic regression, GAM, XGBoost and MLP on all metrics (p < 1e-5), with a characteristic radius of about 300 km. The final model has ROC-AUC 0.970 but PR-AUC only 0.179. Preprint, and reanalysis rather than forecasts.",
+    "source": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-4363/egusphere-2026-4363.pdf",
+    "why_it_matters_here": "It supports adding lifted index, convective rain and a few neighbourhood summaries to the GBDT instead of a deep network. It also shows why ROC-AUC flatters rare-event models; judge by Brier and PR-AUC.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "ECMWF lightning density has usable day 1-3 signal for areas, but over-forecasts, peaks too early, and is not listed in the free feed.",
+    "evidence": "India, March-May 2020, IFS HRES days 1-3, 0.3-degree boxes: detection above 0.8, frequency bias above 1 in all regions, diurnal peak 2-3 h early. ECMWF reports useful skill to at least day 3 over Europe but calls tens of km within an hour very challenging. The open-data page lists total column water vapour, most-unstable CAPE and convective precipitation, but not lightning density, CIN or K-index.",
+    "source": "https://mdpi.com/2073-4433/13/9/1520 ; https://www.ecmwf.int/node/25347 ; https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "why_it_matters_here": "Do not plan on lightning density. Convective precipitation, CAPE and column water are the free substitutes. The early peak supports letting the model see rain in the hours around the target window.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "ECMWF changed its convection scheme inside our hold-out: IFS cycle 50r1 and AIFS v2 went live together on 12 May 2026.",
+    "evidence": "Much of the convective rain is now passed to the cloud scheme, where it is advected and can evaporate. Pre-operational tests: about 1 % more rain with a shift toward light amounts, precipitation RMSE 1-2 % better, ensemble precipitation CRPS up to 3 % worse (half of that vanishes once representativeness is counted). Ensemble 10-m wind spread falls 15 %. Tropical 2-m temperature is 1-2 % worse, with a cold shift over land.",
+    "source": "https://www.ecmwf.int/sites/default/files/elibrary/102025/81686-upgrade-to-ifs-cycle-50r1.pdf ; https://forum.ecmwf.int/t/confirmation-ifs-cycle-50r1-and-aifs-v2-joint-implementation-on-12-may-2026/14937",
+    "why_it_matters_here": "The hold-out runs 15 Apr to 22 Dec 2026, so 89 % of it lies after the change while training lies before it. Two of the 7 blend members changed the same day. This can bias every ablation, including temperature and wind intervals.",
+    "confidence": "high"
+   },
+   {
+    "claim": "The choice of distribution family for rain amount matters little; a two-part model with a proper tail is enough.",
+    "evidence": "87 French stations, 6-h rain, 2012-15, CRPS gain over the raw ensemble: censored gamma EMOS 10.0 %, quantile forest 10.3 %, gradient forest 11.9 %, with heavy tail 12.1 %, analogs -12 to -15 %. Rain/no-rain discrimination was not improved. At 4 European airports (24-h rain, about 700 test days each) censored logistic regression had the best CRPS and isotonic distributional regression was close. The isotonic method was better for rain probability at days 1-2 without using spread, but cannot exceed the largest training amount.",
+    "source": "https://www.arxiv.org/pdf/1711.10937 ; https://arxiv.org/pdf/1909.03725",
+    "why_it_matters_here": "Pick the lightest option that runs in Rust. Spend effort on pooled data, predictors and the no-rain mass, not on distribution shopping.",
+    "confidence": "high"
+   },
+   {
+    "claim": "An honest rain-amount interval should be equal-tailed quantiles plus the chance of no rain, scored on all days. Shortest intervals, and scores computed only on wet days, are invalid.",
+    "evidence": "The equal-tailed interval has consistent scoring functions (the Winkler score is the unique choice under natural invariances); the shortest interval has none for practically relevant distribution classes (abstract read). Restricting a proper score to observed extremes makes it improper: in a simulation the perfect forecast has CRPS 0.46 vs 2.05 for an always-extreme forecaster, but on extreme cases only the ranking flips (0.96 vs 0.79).",
+    "source": "https://arxiv.org/abs/2007.05709 ; https://ar5iv.labs.arxiv.org/html/1512.09244",
+    "why_it_matters_here": "With rain on about 47 % of days at the Brazilian airports, the 10 % quantile is usually 0. Publish P(rain), the median and a one-sided 90 % upper bound, plus P(>=10 mm) and P(>=25 mm). Check coverage by forecast-probability class, never by observed rain.",
+    "confidence": "high"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "H1 Regime break: IFS 50r1 / AIFS v2 shifted the rain inputs",
+    "mechanism": "Since 12 May 2026 convective rain is handed to the cloud scheme, advected and evaporated, so the frequency of light rain and its inland spread should change in ECMWF inputs only. A GBDT trained before the date then sees shifted inputs.",
+    "test": "At >=300 INMET stations, use the stitched shortest-lead series. Difference-in-differences of ECMWF and AIFS against GFS, ICON, GEM, ARPEGE and JMA, 12 May-Dec 2026 vs the same months of 2024 and 2025. Placebo: move the break date by +/-60 days. Then compare the blend with and without per-model rolling 60-90-day quantile mapping pooled over stations.",
+    "metric": "Change in log frequency bias of hours >=0.2, >=1 and >=5 mm; Brier of a per-model logistic calibration; Brier of the blend.",
+    "expected_effect": "Log frequency-bias change of 0.03-0.10 at 0.2 mm for ECMWF; under 1 % on the blend's Brier.",
+    "kill_criterion": "All 95 % intervals lie within +/-0.03, or the placebo dates give effects as large. Then ignore the break and use the full training window.",
+    "data": "On disk or cheap: stitched series 2024-26 and INMET hourly rain. No fixed-lead quota needed.",
+    "overfitting_risk": "Very low: 2 treated models x 3 thresholds fixed in advance, nothing tuned.",
+    "priority": 5
+   },
+   {
+    "name": "H2 City-agnostic rain model pooled over hundreds of gauges",
+    "mechanism": "The link from grid-box rain to point rain depends on weather type (convective fraction, steering wind, CAPE, amount), which recurs everywhere. ecPoint needs no location, and single-site fits on 1 year lose up to 0.1 BSS. Counter-evidence: LAMP found regional equations slightly better than pooled, so a small penalty is expected, to be recovered by the station's own recent past.",
+    "test": "Same GBDT settings, same days. A: current features with city, lat, elevation on 14 stations. B: A without identity. C: B plus about 150 INMET stations at fixed leads, with a gauge-vs-present-weather flag. D: C plus static covariates (distance to coast, terrain roughness, station-minus-model height). Folds: spatial blocks >=300 km crossed with forward time; leave-city-out for the 14 cities; 20 % of INMET stations sealed until the end.",
+    "metric": "Brier and BSS vs station-month climatology for day and 3-h windows, paired bootstrap by day; reliability and resolution terms.",
+    "expected_effect": "C vs B at unseen stations: Brier 3-6 % lower. C on an unseen city vs A on a seen one: between 1 % better and 2 % worse. D vs C: under 1 %.",
+    "kill_criterion": "C on unseen cities is more than 3 % worse than A, or C improves on B by less than 1 % at the sealed stations.",
+    "data": "INMET hourly rain from 2024-02 plus fixed 24/48/72 h archives: 150 stations x 2.9 years = 435 station-years, about 4-5 days of quota.",
+    "overfitting_risk": "Moderate: neighbouring stations share weather, so random station folds would leak. Spatial blocks and one sealed evaluation are essential.",
+    "priority": 5
+   },
+   {
+    "name": "H3 Rain amount: a dressed blend is nearly as good as a learned distribution",
+    "mechanism": "Point rain given box rain is wide and skewed (SD about 2*sqrt(x) mm), and distribution families differ by only about 2 points of CRPSS. The two-part structure and pooled calibration should therefore carry most of the skill.",
+    "test": "On unseen gauges, for 3-, 6- and 24-h windows, compare: (0) station-month climatology; (1) each model's amount dressed with a gamma of mean 0.02+x and SD 2*sqrt(x), equal-weight mixture, no fitting; (2) the same with 3-5 pooled parameters (bias and SD factor by convective fraction, no-rain mass); (3) P(rain) from the GBDT times conditional quantiles with a gamma or Pareto-type tail; (4) isotonic distributional regression on the calibrated mean. Refit the SD factor below 24 h.",
+    "metric": "CRPS in mm; Brier at 1, 10, 25 mm; pinball loss and coverage of the 50, 80, 90 % quantiles by forecast-probability class; randomised PIT.",
+    "expected_effect": "(1) vs the raw 7-model ensemble: CRPS 8-12 % lower. (2) vs (1): 3-6 % lower. (3) or (4) vs (2): at most 2-3 % lower.",
+    "kill_criterion": "(3) and (4) are not at least 2 % better than (2) on sealed stations: ship (2). If 90 % upper-bound coverage leaves 88-92 % in any probability class, do not publish amounts.",
+    "data": "INMET gauges and US hourly gauge amounts. Brazilian METARs carry no amounts, and the other foreign cities have no clean hourly truth, so label those as unverified.",
+    "overfitting_risk": "Low for (1) and (2). High in the tail for (3): events above 25 mm are few, so share tail parameters across all stations.",
+    "priority": 4
+   },
+   {
+    "name": "H4 Convective ingredients improve thunder, and only in the warm season",
+    "mechanism": "Given model rain, what remains uncertain in summer is whether convection triggers, which is governed by moisture, buoyancy and inhibition. Lifted index and convective precipitation lead in lightning models; column water helps rain in the warm season in the US and Africa but failed in one Brazilian analog study.",
+    "test": "Add one pre-registered block, once: column water vapour, CIN, lifted index, 700-hPa wind, 500-850 hPa humidity, convective fraction. Compare with the current features (GFS CAPE only) by forward-chained seasons. Negative control: the same block shuffled between years within month and hour. Report Oct-Mar and Apr-Sep separately.",
+    "metric": "Brier and PR-AUC for thunder by day and 6-h window at 38 airports; Brier for 3-h rain at INMET gauges.",
+    "expected_effect": "Thunder Brier 2-4 % lower in Oct-Mar (Brazil day 1 is now 0.088, BSS about 0.36) and about 0 in Apr-Sep. 3-h rain 0.5-1.5 % lower, daily rain under 1 %.",
+    "kill_criterion": "Oct-Mar thunder gain below 1 %, or no better than the shuffled control.",
+    "data": "About 6 extra columns from GFS and ECMWF. First check that they exist in the fixed-lead archive, which I did not verify.",
+    "overfitting_risk": "Moderate: thunder occurs on about 16 % of Brazilian days in a short archive. Safer variant: learn one thunder-potential index on 2010-2025 reanalysis plus METAR and feed only that single feature.",
+    "priority": 4
+   },
+   {
+    "name": "H5 Spatial neighbourhood of model rain helps short windows",
+    "mechanism": "Displacement dominates hourly convective error, because hourly rain decorrelates within about 30 km. In the CSGD study a wider neighbourhood gave at least as much as better regression, more so in the warm season and at longer leads. Lightning models use context to about 300 km.",
+    "test": "Add 4 summaries (wet fraction, mean, maximum, upwind-side mean) of precipitation at 8 surrounding points for ECMWF, GFS and ICON. Arms: none, 50 km, 150 km. The hours before and after the window are already features, so only the spatial part is new.",
+    "metric": "Brier of 3-h rain at days 1, 2, 3, split Oct-Mar and Apr-Sep.",
+    "expected_effect": "3-h windows 1-2 % lower at day 1 and 1-3 % lower at day 3; daily windows under 1 %.",
+    "kill_criterion": "Less than 1 % at days 2-3 for 3-h windows, or the best radius differs between the two halves of the stations.",
+    "data": "Fixed-lead precipitation only, 8 extra points x (14 cities + 20 INMET stations) x 3 models.",
+    "overfitting_risk": "Low: 4 smooth features and 2 radii fixed in advance.",
+    "priority": 3
+   },
+   {
+    "name": "H6 The ensemble gain comes from extra draws, not from spread",
+    "mechanism": "Averaging N probability forecasts raises BSS by (N-1)/N x (variance - covariance)/reference score (https://arxiv.org/html/2502.13316v1), so less correlated sources help more; members of one 2-km ensemble had covariance/variance about 0.85 at 0 h. Spread was inconsequential for rain probability in the isotonic study and useless or harmful in warm-season CSGD.",
+    "test": "Ablate the 5-ensemble input: mean only; mean plus spread; mean plus share of members above 0.2, 1 and 10 mm. Separately: one shared single-model GBDT applied to each of the 7 models, probabilities averaged and recalibrated, vs one GBDT on the 7-model summary.",
+    "metric": "Brier and its resolution term, day and 3-h windows, Brazil and all cities.",
+    "expected_effect": "Mean plus member share keeps at least 80 % of the measured 2-4 % gain; spread adds under 0.5 %. Per-model averaging gives 0.5-2 %.",
+    "kill_criterion": "Spread adds 1 % or more beyond mean and member share; or per-model averaging gains less than 0.5 %.",
+    "data": "Ensemble mean and spread since 2026-03. Member shares are not stored, so start archiving them now. Decide on summer only after March 2027.",
+    "overfitting_risk": "Moderate: under 10 months of data and no complete Brazilian summer yet.",
+    "priority": 3
+   },
+   {
+    "name": "H7 Station-only nowcast has a hard 3-hour horizon",
+    "mechanism": "A station knows its current state and the cold-pool signature (pressure jump, temperature drop, gust, wind shift) plus CB/TCU/VCTS groups. It cannot see approaching cells, and LAMP shows observations stop beating NWP after 3 h even with radar and lightning.",
+    "test": "Hourly issue times at 38 airports. Arms: (a) climatology with persistence; (b) current update (model probability plus last report); (c) b plus tendencies, gust, CB/TCU/VCTS flags; (d) c plus last-hour rain at INMET stations within 150 km upwind. Use report receipt time plus latency. Compare a with c on 2015-26 and b with c, d on the forecast-archive years.",
+    "metric": "Brier for rain and thunder at h+1, h+2, h+3 and h+4 to h+6.",
+    "expected_effect": "c vs b: 2-4 % for thunder and 1-2 % for rain at h+1 to h+3, zero later. d: 0-2 %, mostly in frontal rain from April to September.",
+    "kill_criterion": "Mean gain over h+1 to h+3 below 1 %. A gain that does not decay with lead time signals timestamp leakage and voids the test.",
+    "data": "Full METAR/SPECI and INMET hourly, on disk. Confirm that INMET data arrive in real time before relying on (d).",
+    "overfitting_risk": "Low for thunder at the airports (many years); main risk is latency look-ahead. Users benefit only if a light hourly job is added to the 4 daily runs.",
+    "priority": 2
+   }
+  ],
+  "pitfalls": [
+   "Recalibration alone cannot help rain occurrence. From the stored day-1 reliability bins I estimate a reliability term of about 0.001 (bin-midpoint approximation) against a Brier of 0.085. Only new information (resolution) can lower the score, so Platt, isotonic or EMOS fixes on rain probability should give 1 % at most.",
+   "The 4 Brazilian cities cannot prove small gains. The hold-out has 251 days, and Sao Paulo, Campinas and Sao Jose dos Campos share weather. My rough estimate of the standard error of a paired Brier difference is 2-3 % of the score (assuming a daily SD of 0.03-0.05), so 1-3 % effects need hundreds of INMET stations and a bootstrap by day.",
+   "The April-December 2026 hold-out has already judged v3 and several add-ons, so it is no longer clean. Seal spatial blocks of INMET stations now, log every trial, and run a prospective test from January 2027.",
+   "The stitched 0-6 h series is not a day-1 forecast: it has spin-up effects and more skill. Training on it and applying it at 24-72 h gives overconfident probabilities. Use it for structure and bias studies, or with lead time as a feature plus fixed-lead recalibration. ECMWF also adds 0.1-degree open data from 20 October 2026, another possible break.",
+   "Truth is not one thing. METAR rain is any reported precipitation, including drizzle; an INMET wet hour is a gauge tip. METAR thunder depends on observers, sensors and opening hours, and blocked gauges report zeros. Carry an observation-type flag and do quality control without using the forecasts being tested or future data.",
+   "Interval coverage for rain is easy to fake: dry days make a range from 0 to the 90 % quantile look perfect. Report coverage of the upper bound within classes of forecast probability, use randomised PIT, and never score only the days when it rained.",
+   "Claims that do not transfer: gains from 2-km ensembles or radar nowcasting (no such free input identified for Brazil); ecPoint's 8-day gain (ROC area at 50 mm per 12 h, mostly from probabilities of a few percent); single-station lightning nowcasts, which claim skill only up to 30 minutes (abstract read only).",
+   "AI models are not a guaranteed gain for rain. After identical calibration they beat IFS by a median of about 5 % CRPS over Africa against gridded products (https://arxiv.org/pdf/2609.31775), and in Ecuador AIFS led overall while physical models stayed more reliable for extremes. Here AIGFS already added about 0 for Brazil."
+  ]
+ },
+ {
+  "key": "research:postproc-continuous",
+  "findings": [
+   {
+    "claim": "Wind gust: pooled networks that know the station beat boosted EMOS and quantile forests by only 3-5 % CRPS. Going from EMOS to any method with extra predictors gains more (7-12 %). The distribution family hardly matters.",
+    "evidence": "175 German stations, 0-21 h leads, trained Dec 2010-2015, tested 2016. Mean CRPS (m/s): raw 1.33, EMOS 0.95, boosted EMOS 0.88, quantile regression forest 0.87, DRN 0.84, Bernstein quantile network 0.84. Coverage 90-91.5 % for a nominal 90.5 % interval. They used a truncated logistic; truncated normal and GEV differed only slightly. A joint boosted EMOS for all stations lost by a wide margin to station-wise fits. Top inputs: model gust, station embedding / altitude / past station bias, day of year, shortwave radiation (evening boundary-layer transition).",
+    "source": "https://ar5iv.labs.arxiv.org/html/2106.09512",
+    "why_it_matters_here": "Sets the ceiling for replacing a GBDT by a network on wind: about 3-5 %, obtained with station identity and 6 years x 175 stations. The city-agnostic goal removes identity, so spend effort first on gust and boundary-layer predictors and on what replaces identity.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Temperature: only nonlinear models profit from more data, and station identity is worth about 9 % CRPS even after auxiliary predictors.",
+    "evidence": "537 German stations, 48 h lead, test 2016, raw CRPS 1.16 C. CRPS when trained on 1 year -> 9 years: network with embedding 0.82 -> 0.78; same network without embedding 0.90 -> 0.86; local boosted EMOS 0.85 -> 0.80; quantile forest 0.95 -> 0.81; local linear EMOS 0.90 -> 0.90. Network versus boosted EMOS: -3.5 % (1 y), -2.5 % (9 y). It was significantly better at 30 % of stations and worse at 2 % or less.",
+    "source": "https://arxiv.org/pdf/1805.09091",
+    "why_it_matters_here": "Their ONE-year set holds about 196,000 station-days per lead. The project has about 14,000 (14 cities x 2.8 years), 14 times fewer. A change of architecture should not be expected to pay before more stations are added.",
+    "confidence": "high"
+   },
+   {
+    "claim": "On a station-temperature table built from NWP and station features, tuned GBDT ties the best practical deep tabular nets at 0.6 M rows and loses only about 1 % at 13 M rows.",
+    "evidence": "TabReD 'Weather', time-ordered split, RMSE. 605k rows: LightGBM 1.4625, XGBoost 1.4671, CatBoost 1.4688, TabM-mini with feature embeddings 1.4651, retrieval model TabR with embeddings 1.4458 (-1.1 %), FT-Transformer 1.5104, plain MLP 1.5378. Seed ensembles: LightGBM 1.4581, TabM 1.4581. Full 13M rows: XGBoost 1.4234, TabM 1.4112 / 1.4090 (-0.9 / -1.0 %), FT-Transformer 1.4409. Training 10 min versus 1.3-3.3 h. Forecast lead time is not documented.",
+    "source": "https://arxiv.org/html/2410.24210",
+    "why_it_matters_here": "Closest public analogue of the current model. The project has about 1.0 M strongly autocorrelated rows, so swapping GBDT for a net should give between -1 % and +1 %. Tabular transformers are hype at this size.",
+    "confidence": "high"
+   },
+   {
+    "claim": "With METAR truth, one deterministic model and 2 years of training, a single network pooled over stations and leads beats separate linear EMOS by 4-5 % CRPS. The output form (normal, quantiles, Bernstein) changes less than 1 %.",
+    "evidence": "1,066 METAR stations in North America, trained 2019-2020 (a period with a 25 to 15 km model upgrade), tested Jan-Nov 2021, leads to 10 days. CRPS (C): Bernstein 1.622, DRN 1.633, quantile net 1.635, EMOS 1.700, naive error climatology 1.921. One model for all leads 1.622 versus separate models per lead 1.641 (1.2 % better). The advantage over EMOS shrinks at long leads. Uses a station embedding; METAR rounding is not discussed.",
+    "source": "https://arxiv.org/html/2406.02141v1",
+    "why_it_matters_here": "Shows ~2 years is enough when there are ~1,000 stations, and supports training days 1-3 (and later to day 7) jointly with lead as a feature. The baseline is linear, so the margin over a GBDT will be smaller.",
+    "confidence": "high"
+   },
+   {
+    "claim": "After DRN/BQN the architecture frontier is nearly flat: set transformers, station graphs, lead-time attention and flows add 0-3 % CRPS.",
+    "evidence": "EUPPBench (~120 stations, reforecasts 1997-2009 for training, forecasts 2017-18 for test). TC-ANet versus BQN: temperature 0.762 vs 0.768 (-0.8 %), gust 1.012 vs 1.016 (-0.4 %), significantly better at 25 % and 11 % of stations. Its multi-lead advantage fades as predictors are added. Set transformer on all members versus DRN on mean and spread (Hoehlein et al., arXiv 2309.04452): 0.62 vs 0.64 at 24 h, no gain at 72-120 h. Graph attention versus DRN (Feik et al., arXiv 2407.11050): 0.60/0.78/1.09 vs 0.61/0.79/1.11 at 24/72/120 h.",
+    "source": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-3490/egusphere-2026-3490.pdf",
+    "why_it_matters_here": "Attention over models, members or stations is low priority. The mean plus spread, and the per-model anomalies already used, hold most of the ensemble information for auxiliary variables.",
+    "confidence": "high"
+   },
+   {
+    "claim": "At stations never seen in training the ranking changes: linear regional EMOS beats pooled networks for wind speed, while networks win only slightly for temperature. Copying a similar station's local model fails.",
+    "evidence": "Germany, 48 h lead, test 2016, 70/30 station split, extended predictors. Wind CRPS (m/s) at 53 unseen stations: raw 0.966, regional EMOS 0.769, clustered EMOS 0.768, graph net 0.786, DRN 0.827, transformer 0.840, local EMOS transferred 1.204. Temperature at 30 unseen stations: raw 1.102, transformer 0.869, DRN 0.874, regional EMOS 0.889, local transferred 1.066. At seen stations local versus regional EMOS: wind 0.595 vs 0.806 (-26 %), temperature 0.782 vs 0.894 (-12.5 %).",
+    "source": "https://arxiv.org/html/2609.07512",
+    "why_it_matters_here": "Direct evidence for goal (a). Identity is worth about 12 % for temperature and 26 % for wind, and that is what the station's recent past must replace. Lat/lon/altitude as network inputs did not replace it. Always run a regularised linear competitor. Caveat: single-author preprint, one split, 0.5 degree input, no use of recent observations.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "A station's recent forecast-error distribution plus its observed climatology can fully replace identity for wind speed; geographic proximity cannot.",
+    "evidence": "1,738 European stations, 18 h wind speed, 80-day rolling window, verified 1 Mar-18 May 2014. CRPS (m/s): raw 1.058; regional EMOS 0.957; local EMOS 0.790. Semi-local EMOS with similar stations chosen by geographic distance 0.873, by observed climatology 0.816, by error distribution 0.774, by both 0.766 (-20 % vs regional, -3 % vs local). Adding location to the clustering features made results worse.",
+    "source": "https://ar5iv.labs.arxiv.org/html/1509.03521",
+    "why_it_matters_here": "The strongest published support for a city-agnostic design: feed rolling error quantiles and climatology quantiles as features instead of id/lat/lon/elevation. It used simple EMOS, one variable and one spring; doing it with a GBDT, several variables and tropical stations is a real research gap.",
+    "confidence": "high"
+   },
+   {
+    "claim": "The latest observations help gusts only in the first hours. Long training helps networks even across model upgrades. A strong operational linear MOS is close to the networks.",
+    "evidence": "170 German stations, COSMO/ICON ensembles, gust exceedance probabilities, tests 2020 and Jul 2022-Jun 2023. The 3 most recent hourly gusts improve the Brier score in the first hours and have no effect later. Training 2010-2019 beat 2017-2019 when version flags were included, but simple EMOS did better using only data after the upgrade. Pooling 38 times more samples across leads gave only a minor gain. Networks > ModelMIX (about 300 derived predictors) > EMOS; margins appear only in figures. A 2026 DWD abstract (EMS2026-326) says beating its linear MOSMIX in RMSE is still difficult for gusts on withheld stations.",
+    "source": "https://arxiv.org/html/2401.11896v2",
+    "why_it_matters_here": "Not in conflict with the previous finding: last-hour values matter for a few hours, weeks-long error statistics matter at all leads. Keep the AR nowcast short, keep all years, and add a model-version flag for each NWP upgrade.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Wind direction: a circular bias correction on about 4 weeks of data cuts error about 8 %, and calibration cuts circular CRPS about 21 % in total. Windows of 1 week do harm.",
+    "evidence": "54 airport stations, US/Canada Pacific Northwest, 48 h lead, 2003. Circular MAE of the ensemble median: raw 42.8 deg, corrected 39.3. Circular CRPS: climatology 35.9, raw 35.0, corrected 31.2, von Mises mixture 27.6. Per-member MAE by window for circular regression: raw 45.1, 7 days 49.4, 14 days 45.4, 28 days 42.9, 35 days 42.7. Only cases with observed wind of at least 5 kt were scored because direction is unreliable below that.",
+    "source": "https://sites.stat.washington.edu/raftery/Research/PDF/Bao2010MWR.pdf",
+    "why_it_matters_here": "Gives the baseline to beat, the scoring rule (circular CRPS), the threshold (5 kt) and a minimum history length. The models are old; expect lower absolute errors with today's 7-model blend and a similar relative gain.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For direction and speed together, modelling u and v works. A network beats boosted EMOS by about 3 % and linear EMOS by 9 %, and modelling the u-v correlation adds almost nothing.",
+    "evidence": "60 German stations, 24 h lead valid 12 UTC, trained 880 days, tested 944 days. Energy score: independent u/v EMOS 1.1862, bivariate EMOS 1.1858, vine copula 1.114, boosted bivariate EMOS 1.1137, bivariate DRN 1.0813 (best at 53 of 60 stations). No direction-only score is reported. Circular regression forests at two Austrian airports beat climatology by 13-25 % and 58-71 % in circular CRPS at 1-3 h (arXiv 2001.00412), using observations only, no NWP.",
+    "source": "https://arxiv.org/html/2601.21401v1",
+    "why_it_matters_here": "880 training days is this project's situation. Two GBDTs on u and v (or along/cross-wind) are enough; skip copulas for the marginals. Direction-specific gains must be measured here because the literature barely reports them.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "METAR wind, gust and temperature labels are censored and rounded by rule. Ignoring speed rounding costs nothing in CRPS, but ignoring gust censoring would bias a gust model.",
+    "evidence": "US ASOS: 2-minute mean of 2 kt or less is coded calm; a gust is reported only if it is at least 3 kt above the current mean and 10 kt above the 10-minute lull, minimum 14 kt; VRB allowed up to 6 kt; hourly temperature to 0.1 C is in the remarks. ICAO Annex 3 (20th ed., corrigendum): calm below 1 kt, METAR gust when at least 10 kt above the mean. Sloughter et al. 2010 (JASA): rounding-aware likelihood versus standard fit gave CRPS 2.397 vs 2.397 kt. My own calculation: whole-degree truth inflates a 0.79 C MAE by about 0.03-0.05 C.",
+    "source": "https://www.weather.gov/media/asos/aum-toc.pdf",
+    "why_it_matters_here": "Treat a missing METAR gust as 'less than mean + 10 kt', not as zero or missing at random. Give calm its own probability. New York and Los Angeles have 0.1 C truth in the remarks. About 4-6 % of the current temperature MAE at whole-degree stations cannot be removed by any model.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Spatial context of the model wind field around the station is worth about 6 % CRPS for wind speed over point or neighbourhood-summary predictors.",
+    "evidence": "46 Dutch stations, HARMONIE 2.5 km, 48 h lead, winter half-years 2015-2017 for training, test winters 2018-2019. CRPS (m/s): quantile forest 0.776, forest on linear residuals 0.774, CNN on wind fields 0.731 (-5.8 %). One pooled model; surface roughness was the only station descriptor. The quantile forest stayed better in Brier score and calibration below about 10 m/s.",
+    "source": "https://ar5iv.labs.arxiv.org/html/2007.04005",
+    "why_it_matters_here": "A few points around each city can be requested from the same source and turned into gradient features for the GBDT, without a CNN. The gain should be smaller here because global models are 9-25 km and seven of them are already averaged.",
+    "confidence": "medium"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "Rolling error fingerprint replaces city identity",
+    "mechanism": "Station identity in a MOS mostly encodes persistent representativeness error (height mismatch, exposure, urban heat, sea or valley breeze). It is therefore visible in the station's own recent observed-minus-blend errors, which a new city also has. Published support is for wind EMOS only (0.957 to 0.766). In about ten searches I found no study testing rolling error features with stations left out for temperature and wind, so this is also the best candidate for a paper.",
+    "test": "Pooled GBDT without id, lat, lon, elevation, raw surface pressure or absolute climatology. Add, from data available at issue time only: median and 10/90 % quantiles of the error over 7/30/90 days within +/-2 h of the hour; slope of observed on forecast daily range; observed/forecast mean wind ratio; calm share; each shrunk by n/(n+k). Arms: A with identity, city seen; B agnostic, target and all stations within 100 km left out; C = B without fingerprint; D = blend + rolling same-hour bias (ratio for wind); E = ridge on B's inputs. Repeat with 0, 7, 14, 30, 60, 90 days of history. Outer split = station blocks x later time.",
+    "metric": "Hourly temperature MAE and CRPS, wind-speed CRPS at 24/48/72 h: median ratio over held-out stations, share of stations harmed, 95 % interval from a bootstrap over stations and 5-day blocks.",
+    "expected_effect": "My estimates. Temperature: B within 1-2 % of A with 30+ days of history, 4-8 % worse on day zero. Wind: C 15-25 % worse than A, B within 3-6 % of A after 60 days. B better than D by 3-6 % (temperature) and 4-8 % (wind).",
+    "kill_criterion": "On at least 100 held-out stations, B does not beat D by 2 % in temperature MAE with the interval above zero, or harms more than 30 % of stations: use D or E for unseen cities. If B and C differ by less than 0.5 %, drop the fingerprint.",
+    "data": "INMET (0.1 C truth) plus 38 METAR airports; fixed 24/48/72 h forecasts since 2024-02. 150-300 stations x 2.8 years = 420-840 station-years, about 4-9 days of quota.",
+    "overfitting_risk": "Medium. Fix the 7/30/90-day windows beforehand and tune only k, inside the training stations. Neighbouring stations leak: keep the 100 km buffer.",
+    "priority": 5
+   },
+   {
+    "name": "Breadth of stations beats model class",
+    "mechanism": "Hours at the same 14 cities are strongly autocorrelated; each new station adds independent local regimes. Published nonlinear gains used 315,000-374,000 samples per lead, against about 14,000 station-days per lead here. Systematic error depends weakly on lead, so the cheap stitched 0-6 h series may teach most of it.",
+    "test": "Same GBDT and features, nested training sets of 14, 50, 150, 300 stations (600 only if still improving). Arm (a) true fixed-lead forecasts; arm (b) pre-train on stitched 0-6 h series of 600 stations, then continue boosting on fixed-lead data of 14-50 stations. Separate time curve with stations fixed: 1.0, 1.9, 2.8 years. Score the 4 Brazilian cities, the other 10, and never-seen stations separately.",
+    "metric": "Relative change in temperature MAE and wind CRPS at 24/48/72 h versus the 14-station model; slope against log2(number of stations).",
+    "expected_effect": "Temperature MAE -1 to -3 % in the Brazilian cities, 0 to -1 % in the others, -4 to -8 % at unseen stations; wind CRPS -2 to -5 %. Arm (b) keeps at least half of arm (a)'s gain.",
+    "kill_criterion": "From 14 to 150 stations, Brazilian temperature MAE improves by less than 0.5 % and unseen-station skill is flat: stop collecting. If (b) gives under 30 % of (a)'s gain, do not train on stitched short-lead data.",
+    "data": "INMET whole network, stitched model series since 2022-2024, fixed-lead archive since 2024-02 (300 stations need about 8.4 quota-days per 20 columns).",
+    "overfitting_risk": "Low: one learning curve, few decisions. Main danger is domain shift between INMET 0.1 C truth and whole-degree METAR; include a truth-type flag.",
+    "priority": 5
+   },
+   {
+    "name": "Wind speed: sector-wise exposure ratio and zero-truncated spread",
+    "mechanism": "For a given pressure gradient, 10 m wind scales with upwind roughness and shelter. Station error is therefore multiplicative and depends on direction and stability, which is why identity matters twice as much for wind as for temperature. Error spread also grows with speed and is bounded at zero.",
+    "test": "Baselines: (0) 7-model blend; (1) blend x rolling ratio; (2) truncated-logistic EMOS per station on an 80-day window; (3) pooled GBDT with one all-direction ratio. Treatment (4): (3) + observed/forecast ratio in 8 direction sectors x day/night, shrunk to the all-sector ratio, + 100 m and 925 hPa wind, boundary-layer height, radiation. Then, on the best mean, compare residual quantiles, residual quantiles by speed bin, truncated logistic with GBDT location and scale, and quantile GBDT.",
+    "metric": "CRPS (m/s) with the forecast distribution rounded to knots; Brier score at 10, 15, 20 kt; reliability of P(calm); 80 % coverage per forecast-speed bin.",
+    "expected_effect": "(3) versus (2): -3 to -6 % CRPS. Sector ratios: a further -1.5 to -3 %. Speed-dependent truncated spread versus one fixed residual range: -3 to -6 %, mostly below 3 and above 8 m/s. Choice of distribution family: under 1 %.",
+    "kill_criterion": "Sector ratios gain less than 1 % on held-out stations: keep one ratio. Pooled GBDT gains less than 2 % over the truncated EMOS: ship the EMOS.",
+    "data": "METAR since 2010/2015 and INMET for ratios; model wind at 10 and 100 m and pressure levels.",
+    "overfitting_risk": "Medium. 16 noisy cells per station need shrinkage and a minimum count; fix the number of sectors before looking at scores.",
+    "priority": 4
+   },
+   {
+    "name": "Gust: treat absent METAR gusts as censored",
+    "mechanism": "A METAR gust exists only when it exceeds the mean (ICAO) or the lull (US) by 10 kt. Training on reported gusts alone overestimates ordinary gusts; filling gaps with the mean wind underestimates them. Gust excess over the mean follows turbulence (friction, daytime mixing, downdrafts), so model the excess, not the gust itself.",
+    "test": "Step 1, where the truth is known: apply the METAR rule to INMET hourly maximum gusts and fit (a) reported gusts only, (b) gaps = mean wind, (c) hurdle = P(reported) x truncated excess, (d) interval-censored likelihood with excess in [0, 10 kt) when absent, (e) oracle on uncensored gusts. Step 2: use the winner on METAR. Predictors: blend gust, 10/100 m wind, 850/925 hPa wind, boundary-layer height, radiation, CAPE, rain. XGBoost's survival:aft objective accepts interval labels; Rust would need a custom gradient.",
+    "metric": "Step 1: CRPS and bias against the true INMET gust. Step 2: Brier score for 'gust reported' and for 25 kt or more, and CRPS above the reporting limit.",
+    "expected_effect": "(a) biased by about +2 to +4 m/s in ordinary hours; (d) within 3-5 % of the oracle's CRPS. GBDT versus truncated-logistic EMOS -4 to -8 % (published 7-8 % with 61 inputs).",
+    "kill_criterion": "(c) and (d) are not at least 5 % better than the best of (a) and (b) in step 1: use the simple version. If model gust fields add under 2 % beyond mean wind x climatological gust factor, drop them.",
+    "data": "INMET hourly gusts; METAR/SPECI for 38 airports; gust forecasts of the models that provide them.",
+    "overfitting_risk": "Low in step 1 (known truth, hundreds of stations). High above about 40 kt, where events are few: pool stations and make no per-city claims. Averaging periods differ (hourly maximum versus last 10 minutes), so do not mix the two labels without a flag.",
+    "priority": 4
+   },
+   {
+    "name": "Direction from along/cross-wind residuals with speed-driven spread",
+    "mechanism": "Direction error is roughly cross-wind error divided by speed, so uncertainty must widen as forecast speed falls. Local steering (valley, sea breeze) turns the wind by sector and hour. Residuals rotated into the blend's own along/cross-wind frame do not depend on compass orientation, which suits a city-agnostic model.",
+    "test": "(0) vector mean of the 7 models; (1) plus rolling 30-60 day mean-angle correction by sector; (2) GBDT on along- and cross-wind residuals; (3) GBDT on sine and cosine. Distribution: von Mises plus a small uniform part, concentration as a function of forecast speed, model circular spread and hour, fitted by circular CRPS.",
+    "metric": "Circular MAE and circular CRPS in degrees for observed wind of at least 5 kt and not VRB; the same conditioned on FORECAST speed of at least 5 kt; share within 30 deg; coverage of the 80 % arc.",
+    "expected_effect": "(1) versus (0): -4 to -8 % circular MAE. (2) versus (1): a further -3 to -6 %. Circular CRPS -15 to -25 % versus raw model spread. (2) and (3) within 1 %.",
+    "kill_criterion": "(2) is less than 2 % better than (1) at held-out stations: ship (1) with the von Mises spread.",
+    "data": "METAR direction (10-degree steps), INMET direction, u/v of the 7 models at 24/48/72 h.",
+    "overfitting_risk": "Low to medium. Fix the speed threshold beforehand; choosing it after seeing scores changes the ranking.",
+    "priority": 3
+   },
+   {
+    "name": "Small distributional network blended with the GBDT",
+    "mechanism": "Trees and smooth networks make partly different errors, and networks optimise CRPS directly. Published margins over boosted models are 2.5-4.6 % with station embeddings and hundreds of stations, 0-1 % on tabular temperature data.",
+    "test": "After the station expansion: 10-seed Bernstein quantile network and DRN (2 hidden layers, under 50k weights, no station embedding, same fingerprint features) versus location-scale and quantile GBDT, all with the same 40-trial tuning budget. Blend by averaging quantiles, weights from out-of-fold forecasts only. Run at 14, 150 and 300 stations.",
+    "metric": "CRPS for temperature, wind and gust; temperature MAE; 80 % coverage; run time on the CI runner.",
+    "expected_effect": "At 14 stations the network is 1-4 % worse than the GBDT. At 150+ stations it is within +/-1 %. The blend gives -0.7 to -2 % CRPS and -0.5 to -1.5 % MAE.",
+    "kill_criterion": "Blend gains less than 0.7 % temperature MAE and less than 1 % wind CRPS on the untouched period: stay with GBDT only and skip larger architectures altogether.",
+    "data": "Same tables as the breadth test; 8 GB GPU is ample.",
+    "overfitting_risk": "High: many knobs. Take the architecture from the papers, give both sides the same number of trials and report that number.",
+    "priority": 3
+   },
+   {
+    "name": "Ring of model points as gradient features",
+    "mechanism": "Part of the remaining error is displacement or timing of fronts, sea breezes and rain. One point cannot show what lies upwind; a CNN on 2.5 km wind fields gained 5.8 % CRPS at 48 h.",
+    "test": "For the best 2 models, fetch 8 points at about 75 km around the 4 Brazilian cities and 20 INMET stations. Derive only physical features: along-wind temperature gradient x wind speed, pressure gradient, local spread and maximum of wind and temperature, land-sea contrast. Compare current model + ring with the current model, same tuning.",
+    "metric": "Temperature MAE and wind CRPS at 24/48/72 h, overall and on days with a 24 h temperature change above 5 C.",
+    "expected_effect": "Temperature MAE -0.5 to -1.5 %, wind CRPS -1 to -3 %; -2 to -4 % on front days and at 72 h.",
+    "kill_criterion": "Less than 0.5 % for temperature and less than 1 % for wind in inner cross-validation: drop, do not expand to other cities.",
+    "data": "24 sites x 8 points x 2.8 years = about 540 point-years, roughly 5-8 days of quota depending on columns.",
+    "overfitting_risk": "Medium. Use the handful of derived features, never the raw 8 x k columns.",
+    "priority": 2
+   }
+  ],
+  "pitfalls": [
+   "A time-only hold-out hides memorised station identity. In a 5-station solar-radiation study (preprint, doi 10.21203/rs.3.rs-10706667/v1, small and another variable) gradient boosting was best in time (RMSE 2.55 vs 3.25 uncorrected) and worst with a station left out (3.68 vs 3.26; linear 3.45). Surface pressure acted as an elevation fingerprint. Any claim for a new city needs whole station blocks left out, and raw pressure, elevation, lat/lon and mean temperature removed or tested one by one.",
+   "Published network gains do not transfer directly. Most come with a station embedding, which cannot exist for a new city, and are quoted against raw forecasts or linear EMOS on one model. Against a boosted or forest baseline they are 2.5-4.6 %; on top of a corrected 7-model blend expect about 1-2 %.",
+   "Do not fit models on short sliding windows. Multi-year training beat a 40-day window by about 3-5 % CRPS in median for temperature (Lang et al. 2020, npg-27-23-2020), and a 7-day direction correction was worse than no correction. Use recent weeks as input features, not as the training set.",
+   "Rounding floor: whole-degree METAR truth adds about 0.03-0.05 C to MAE (own calculation), so INMET and METAR cities are not comparable and a 1 % gain is partly hidden. Score CRPS and coverage on the rounded scale, and check New York and Los Angeles against the 0.1 C remark group.",
+   "Scoring direction or strong wind only when the OBSERVED value is large selects on the outcome and rewards over-forecasting. Always add the same score conditioned on the forecast. Set direction to missing for calm and VRB, never to 0 or 360.",
+   "Intervals for temperature change cannot come from independent hourly intervals. With error correlation 0.8 between two hours the independent range is about 2.2 times too wide. Predict the change directly or sample errors with their temporal correlation, and check coverage of 3 h and 24 h changes.",
+   "The April-December 2026 hold-out has already been used, and the effects sought here (0.5-3 %) are as small as the bias from dozens of trials. Register comparisons and thresholds first, choose on inner folds, and confirm once on data after the freeze date with station and day-block bootstrap plus Benjamini-Hochberg across cities, leads and variables.",
+   "Evidence limits: gust margins in the DWD study and wind-speed gains from adjusting a forecast with its latest errors (npg-27-35-2020) are shown only in figures. The Chinese transfer-learning study for new stations (reported 36 % gain with one year of data) could not be opened, so do not rely on it. Effect sizes in the hypotheses are my estimates, not published values."
+  ]
+ },
+ {
+  "key": "research:intervals",
+  "findings": [
+   {
+    "claim": "For 2 m temperature, letting the width depend on season as well as place is worth 4-5 % of interval score at every lead from 12 h to 10 d. Online ACI is worth up to 7 % at 24 h but fades to about 0 by day 10. No method wins everywhere.",
+    "evidence": "ECMWF HRES against ERA5, 5.6-degree grid, 90 % ranges, calibration 2017-18, test 2019-21. Mean interval score (K), in the order static per-cell split conformal / per season / ACI gamma 0.02 / rolling 90 d. 24 h: 2.142 / 2.047 / 1.993 / 2.045. 72 h: 2.959 / 2.840 / 2.864 / 2.896. 10 d: 8.315 / 7.891 / 8.304 / 8.333. A learned day-scale added only 0.1-0.6 %. Misses cluster (CNN forecaster, 24 h): miss persistence 0.204 against 0.106 with shuffled days; about 432 effective cells out of 2,048.",
+    "source": "https://arxiv.org/html/2611.24329",
+    "why_it_matters_here": "Closest published match to our choice. Today's bands are fixed quantiles per city, lead and solar-hour block, so a few percent is a fair expectation for weather-aware widths. The ACI gain is an upper limit for us: their static calibration was 1-4 years old, while v3 already has a rolling-bias input. Caveats: single-author preprint, reanalysis truth, no covariates.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "For station temperature the form of the predictive distribution matters by less than 1 %. Parametric normal, Bernstein quantile and plain quantile networks tie, so the simplest form is enough.",
+    "evidence": "1,066 METAR stations in North America, one deterministic NWP model, leads 1-10 d, test Jan-Nov 2021. CRPS: debiased forecast + Gaussian of past errors by station/lead/month 1.921; EMOS 1.700; normal network 1.633; Bernstein quantile network 1.622; quantile network 1.635. The RMSE also fell (3.783 to 3.216), so most of the 15 % CRPS gain over the naive method comes from the mean, not the width.",
+    "source": "https://arxiv.org/html/2406.02141v1",
+    "why_it_matters_here": "Supports one mean model + one error-scale model + empirical quantiles for temperature, max and min, instead of a separate quantile forest per level. Effort belongs in the inputs of the scale, not in the distribution family.",
+    "confidence": "high"
+   },
+   {
+    "claim": "For wind gusts, extra predictors matter more than the distribution method. IDR on the gust ensemble alone is the weakest post-processor and undercovers.",
+    "evidence": "175 German stations, leads up to 21 h, training 2010-15, test 2016, nominal 90.48 % ranges. CRPS / length / coverage: EMOS 0.95 / 5.94 / 92.5 %; IDR 0.98 / 4.72 / 84.0 %; boosted EMOS (location-scale) 0.88 / 5.24 / 91.0 %; quantile forest 0.87 / 5.41 / 91.4 %; networks 0.84 / 4.94-5.05 / 90.4-91.5 %. For day-ahead offshore wind power, conformalised quantile GBDT scored CRPS 5.7 % of capacity against 6.0 % for Gaussian NGBoost (https://arxiv.org/html/2602.13010).",
+    "source": "https://ar5iv.labs.arxiv.org/html/2106.09512",
+    "why_it_matters_here": "For gust, a location-scale GBDT and a quantile method are within about 1 % of each other, but both beat single-index methods by about 10 %. Distribution-free quantiles pay off mainly when the variable is bounded or strongly skewed (power, rain amount).",
+    "confidence": "high"
+   },
+   {
+    "claim": "Newer conformal predictive systems (conformal IDR, conformal binning) give no gain for temperature when the only covariate is the forecast itself, because the error distribution hardly depends on the forecast value.",
+    "evidence": "EUPPBench, 35 central European stations, 24 h, 4,180 training pairs per station, test 2017-18: conformal IDR, conformal binning and the least-squares prediction machine were judged very similar in coverage and width (values only in figures). In the paper's simulation, where variance does depend on the covariate, the adaptive methods win. WeatherBench T850, CRPS at 3 d / 5 d: conformal 0.731 / 1.123, EasyUQ 0.736 / 1.122, single Gaussian 0.748 / 1.153, ECMWF ensemble 0.696 / 0.998 (https://ar5iv.labs.arxiv.org/html/2212.08376).",
+    "source": "https://arxiv.org/html/2503.03841v2",
+    "why_it_matters_here": "Do not expect sharper temperature ranges from a cleverer conformal recipe. Only covariates that explain error size (model spread, cloud, convection, season, hour, recent station errors) can give them. IDR remains a good no-tuning baseline, mainly for rain amount.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Autocorrelation alone does not invalidate split conformal; the coverage loss is small when the calibration period is long relative to weather memory. Drift is the real threat.",
+    "evidence": "Bound for stationary beta-mixing series: loss <= (t + a*t2 + L)/(n - t2 - L + 1) + 2b(t) + 2b(t2), with a the miss rate, L the predictor memory, b the mixing coefficient. My arithmetic for 2 years of hourly scores (n = 17,520) and 10-day gaps: at most 1.7 points plus mixing terms without memory, about 6 points if rolling 30-day inputs count as memory. This is a worst-case bound, not an expectation.",
+    "source": "https://arxiv.org/html/2510.02471v2",
+    "why_it_matters_here": "No EnbPI, block bootstrap or per-hour online scheme is needed for validity. Use at least 2 years of out-of-fold residuals and refit. The theorem assumes stationarity and says nothing about coverage on a given kind of day.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Online wrappers (ACI, AgACI, PID) repair long-run coverage, not sharpness. Plain ACI can reach its target by returning infinite ranges; tracking the width itself avoids that.",
+    "evidence": "Electricity demand, 90 %: ACI coverage 0.899 with infinite mean size, PID 0.900 with size 0.177. For exchangeable scores ACI's length grows linearly with its step (https://ar5iv.labs.arxiv.org/html/2202.07282). On three AI ensembles, 2022-24, online conformal repaired coverage and left CRPS almost unchanged (https://arxiv.org/html/2606.19642). My synthetic replay (hourly correlation 0.92, outcome known 1-3 days late), interval score against static split: no drift +0.0 to +0.7 %; unmodelled +-20 % season -0.05 to -0.8 %; +25 % jump mid-year about -0.7 to -1.3 %, year coverage 75.1 -> 78.9 % (ACI 0.02).",
+    "source": "https://ar5iv.labs.arxiv.org/html/2307.16895",
+    "why_it_matters_here": "v3 covers 82.1 / 82.9 / 84.4 % (hourly / max / min), so its ranges are about 5-10 % too wide. For Gaussian errors that costs only 0.2-0.8 % of interval score. An online layer is insurance against upstream model upgrades, not a source of skill.",
+    "confidence": "high"
+   },
+   {
+    "claim": "In temperature post-processing, long multi-year training beats fast adaptation, except right after a large change of the NWP model.",
+    "evidence": "15 stations in Austria, Germany and Switzerland, leads 12-72 h, 2010-2019: multi-year schemes improved CRPS by about 3-5 % (median) over a 40-day sliding window. At alpine sites the gain vanished when training lay entirely before a model resolution change. Related, on electricity data: reweighting only the conformal scores raised coverage 0.852 -> 0.890 but widened ranges 0.565 -> 0.606; reweighting the model fit too gave 0.893 with 0.527 (https://ar5iv.labs.arxiv.org/html/2202.13415).",
+    "source": "https://npg.copernicus.org/articles/27/23/2020/",
+    "why_it_matters_here": "Calibrate on all history, refit the model when it drifts, and patch the band only as a stopgap. Log the upgrade dates of the 7 models and check coverage before and after each.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Coverage at a station never seen before can be guaranteed by weighting stations, not hours, but the guarantee is only tight with many stations. A few observations from the new station shrink the ranges a lot.",
+    "evidence": "Hierarchical conformal: each of K calibration groups gets total weight 1/(K+1); coverage for a new group lies between 1-a and 1-a+2/(K+1). That slack is 13 points with 14 stations, 0.7 with 300. The generalised version with 20 observations of the new group cut mean width 33.5 -> 13.6 at coverage 0.93 -> 0.89 (nominal 0.90, 20 groups, simulation; https://arxiv.org/html/2608.15500). My synthetic check: with ln-sd 0.15 between station error scales, one common width costs 1.6 % of interval score but single stations range over 69-90 % coverage; a shrunk 30-day scale cuts the cost to 0.4 %.",
+    "source": "https://arxiv.org/html/2306.06342v4",
+    "why_it_matters_here": "Between the 14 cities the sd of ln(MAE) is only 0.127 (0.65-1.03 C), so city identity is worth little for widths. Unseen-station claims must be calibrated on hundreds of INMET stations, not on the 14 cities.",
+    "confidence": "high"
+   },
+   {
+    "claim": "GBDT weather models degrade strongly in unseen climates, so ranges calibrated on familiar climates will be too narrow there. An ensemble of seeds gives a usable warning signal.",
+    "evidence": "Shifts weather data (10 million rows, stations worldwide, CatBoost predicting mean and variance). Single model MAE 1.19 -> 1.91 C and RMSE 1.60 -> 2.60 C from familiar climates to snow/polar climates in a later period; ten-seed ensemble MAE 1.11 -> 1.75. Error-retention area (lower is better) 2.320 single against 1.335 ensemble. Climate and season shift are mixed in this split.",
+    "source": "https://ar5iv.labs.arxiv.org/html/2107.07455",
+    "why_it_matters_here": "A city-agnostic model must be tested by leaving out whole climates or regions, not single stations. The disagreement of a few GBDT seeds is a cheap extra input for the error-scale model.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Whole-degree truth distorts quantile estimates, ranges and interval scores. The effect is about 2 points of coverage at day 1 and about 10 points in the first hours.",
+    "evidence": "Rhines et al. (QJRMS 2015): rounding to 1 C biased the 95th-percentile trend from 0.198 to 0.180 C/decade; only noise matching the true resolution restored it. My simulation: with error sd 0.95 C (MAE 0.79 against rounded truth, as here) a range calibrated on 0.1-degree truth covers 78.0 % of whole-degree reports and needs +4.6 % width; with error sd 0.40 C it covers 69.5 % and needs +24 %. Snapping range ends to the best whole degrees lowers the interval score by 4.3 % while coverage rises to 91.6 %.",
+    "source": "https://phuybers.sites.fas.harvard.edu/Doc/Rhines_QJRMS2015.pdf",
+    "why_it_matters_here": "INMET (0.1 C) and METAR (1 C) cannot share one error scale without a resolution term, and a 4 % gain in interval score on METAR can be a pure rounding artefact. Three searches found no post-processing paper that handles this, so it is a possible contribution.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Joint statements need their own calibration. Simple rank templates (ECC, Schaake shuffle) are enough; advanced variants did not beat them.",
+    "evidence": "Global ECMWF ensembles 2002-2014 (temperature, wind, precipitation): multivariate steps clearly beat independent calibration; extended ECC/Schaake variants were not significantly better than the basic ones. UK temperature trajectories, 150 sites: correcting the mean with the last report but keeping the old variance gave 87.3 % coverage for a nominal 84.6 % (https://ar5iv.labs.arxiv.org/html/1910.05101). My simulation: pointwise 80 % ranges contain all 24 hours on only 11-34 % of days; the joint 80 % band needs 1.7-2.05 times the width (Bonferroni 2.05-2.4).",
+    "source": "https://arxiv.org/abs/2206.10237",
+    "why_it_matters_here": "Do not present the hourly ranges as a band for the day. Store past standardised residual days, reuse them as templates, and give the AR(1) nowcast hours their own scale.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "In energy forecasting, normalised conformal often beats raw empirical error quantiles, plain conformal is rarely the best single method, and averaging different post-processors is best.",
+    "evidence": "Day-ahead electricity prices, Germany and Spain, 2019-2023: the average of quantile regression, conformal and IDR had 2.1-5.2 % lower CRPS than the best single one in 7 of 8 market-years (+0.2 % in the eighth). Quantile regression beat conformal in 7 of 8. Kath & Ziel: normalised conformal cut the Winkler score by roughly 10-20 % against empirical error quantiles in two of three markets, mostly for 90 % ranges, with no gain in the third (https://ar5iv.labs.arxiv.org/html/1905.07886).",
+    "source": "https://arxiv.org/html/2404.02270v2",
+    "why_it_matters_here": "Today's bands are exactly empirical error quantiles, so normalising is the natural first step. Prices are far more heteroscedastic than post-processed temperature: expect a few percent, not 10-20 %.",
+    "confidence": "medium"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "RECOMMENDED CORE: GBDT error-scale model + pooled normalised split conformal (temperature, max, min)",
+    "mechanism": "Error size depends on the weather (cloud, convection, fronts, model disagreement), not only on city and hour. Fit a second GBDT to |r|, the absolute out-of-fold residual, with the squared loss that already exists; floor its output. Under Gaussian errors |r| keeps 88 % of the information of maximum likelihood, ln|r| only 41 %. Inputs: spread of the 7 models, lead, solar hour, season, cloud, radiation, CAPE, wind, dew-point depression, the station's mean |r| over the last 30 days known at issue time, truth resolution. Store about 99 quantiles of r/scale per lead, pooled over stations. Range = forecast + scale x quantile; the same table yields a full distribution and exceedance chances. Why this one in Rust: one extra forest and one sorted table, no new loss, no bootstrap, no per-city state, always finite.",
+    "test": "Same mean forecasts in every arm; time-blocked cross-fitting with a gap of at least 4 days; all choices on data before Apr 2026. A = today's city x lead x solar-block bands. B = pooled constant width per lead and block. C = this method, no city identity. D = C + 5-ensemble spread, as a separate ablation. Paired day-block bootstrap.",
+    "metric": "Primary: interval score of the 80 % range, mean of days 1-3, all stations. Secondary: coverage by quintile of predicted width, CRPS from quantiles.",
+    "expected_effect": "C against A: -2 to -4 %. B against A: +1 to +2 %. Synthetic guide: if ln(scale) varies by 0.3 and the model explains 25-50 % of that, the gain is 1.5-3.1 %; the ceiling is 6.4 %. MAE unchanged.",
+    "kill_criterion": "Gain below 1 %, or the 90 % bootstrap range of the paired difference includes 0, or coverage outside 75-85 % in any width quintile after one group-wise correction.",
+    "data": "Out-of-fold residuals of the 14 stations and fixed 24/48/72 h forecasts since 2024-02. Ensemble spread only exists since 2026-03.",
+    "overfitting_risk": "Low: one extra model, one primary metric. The real danger is in-sample residuals: the scale model and the quantile table each need out-of-fold inputs.",
+    "priority": 5
+   },
+   {
+    "name": "City-agnostic ranges: pooled quantiles + shrunk 30-day station factor",
+    "mechanism": "After MOS, stations differ in error size mostly by a constant factor. Factor = exp(w x ln(own recent mean |r| / predicted scale)), with w growing with days of history. Every station gets the same total weight in the quantile table (hierarchical conformal), so long records do not dominate. This removes city identity from the ranges and works from day one.",
+    "test": "150-200 INMET stations stratified by climate and altitude (about 450 station-years, some 5 days of quota). Leave out whole regions. At 0, 7, 14, 30 and 90 days of history compare: pooled only, pooled + shrunk factor, the station's own quantiles, generalised hierarchical conformal. Reference: calibration on the station's full history.",
+    "metric": "80 % interval score relative to the reference; share of unseen stations with yearly coverage inside 75-85 %.",
+    "expected_effect": "Day 0: 1-4 % worse than the reference. Day 30: within 1 %. The station's own quantiles alone lose to the shrunk factor until about day 30.",
+    "kill_criterion": "More than 2 % worse at 30 days, or more than 10 % of unseen stations outside 72-88 % coverage over a year. Then widths need static covariates (altitude, coast) or regional groups.",
+    "data": "INMET hourly truth; fixed-offset forecasts at the chosen stations (rate-limited download).",
+    "overfitting_risk": "Medium: neighbouring stations leak if only one is left out. Choose w and the window on training regions only. Two searches found no published leave-station-out coverage study, so this could carry a paper, but novelty is not proven.",
+    "priority": 5
+   },
+   {
+    "name": "Truth resolution as a known noise term",
+    "mechanism": "Rounding to step h adds h^2/12 to the error variance. For whole-degree METAR that is 0.083 C^2: about 8 % of the variance at day 1 and a third in the first hours. Model reported variance = true variance + h^2/12 with h known (0.1 INMET, 1.0 METAR), so one scale model serves both networks.",
+    "test": "INMET only: round the truth of a random half of the stations to whole degrees, fit with and without the term, judge everything on the original 0.1-degree values. Then check coverage at the real METAR cities.",
+    "metric": "Coverage gap between 0.1-degree and 1-degree stations at +1, +3, +6 and +24 h; interval score on unrounded truth.",
+    "expected_effect": "Without the term: gap of about 2 points at day 1 and 5-10 points at +1 to +3 h. With it: below 1 point. Interval score: under 0.5 % at day 1, up to 3 % in the first hours.",
+    "kill_criterion": "Gap without the term already below 1 point at +1 to +3 h.",
+    "data": "INMET hourly temperature and existing forecasts; METAR for the final check.",
+    "overfitting_risk": "Very low: no fitted parameter.",
+    "priority": 4
+   },
+   {
+    "name": "Conformalise the quantity itself: whole-day band and temperature change",
+    "mechanism": "Hourly errors are strongly autocorrelated, so joint ranges and differences cannot be read off the pointwise ranges. Use as score the daily maximum of |r|/scale, and for changes |r(t+k) - r(t)| divided by a scale for lag k. For trajectories multiply today's scales by stored standardised residual days of the same lead and season (a Schaake shuffle of residuals); max, min and changes then agree with each other.",
+    "test": "On held-out days compare (a) pointwise ranges, (b) Bonferroni, (c) conformal on the daily maximum, (d) residual-day trajectories. For changes at 1, 3, 6 and 24 h compare with the independent-errors rule.",
+    "metric": "Joint coverage and mean width; interval score of changes; variogram and energy score of trajectories; interval score of day max/min from trajectories against the direct stacked model.",
+    "expected_effect": "Pointwise ranges contain the whole day on 10-35 % of days; factor needed 1.7-2.1. Change ranges narrower than the independence rule by about 55 / 43 / 30 / 4 % at 1 / 3 / 6 / 24 h (synthetic, hourly correlation 0.92). Direct max/min stays 0-2 % better than max/min from trajectories.",
+    "kill_criterion": "Joint coverage outside 76-84 % on held-out days, or change ranges less than 10 % narrower than the independence rule at 3-6 h.",
+    "data": "Existing out-of-fold hourly forecasts and truth.",
+    "overfitting_risk": "Low, but the sample is days, not hours: pool stations and keep one factor per lead.",
+    "priority": 4
+   },
+   {
+    "name": "Wind, gust and rain amount: quantile GBDT + conformal shift",
+    "mechanism": "These variables are bounded at zero and skewed, and rain has a point mass, so a scaled symmetric error is wrong. Fit quantile GBDTs (5, 10, 25, 50, 75, 90, 95 %), sort to remove crossing, clip at 0, add one conformal shift per lead and side. Rain amount = existing rain probability combined with quantiles on wet cases. IDR on the calibrated blend is the no-tuning baseline.",
+    "test": "Arms: (a) the core method on square-root wind, gust and rain, (b) quantile GBDT + conformal shift, (c) IDR on one index, (d) constant band. Same inputs for a and b; leave-region-out on INMET.",
+    "metric": "CRPS from quantiles, 80 % interval score, misses above and below counted separately, threshold-weighted CRPS for gust > 10 m/s and rain > 10 mm.",
+    "expected_effect": "b against a: gust 0 to -2 % CRPS, mean wind within 1 %, rain amount -3 to -8 %. c about 10 % worse than b for gust, but close for rain amount.",
+    "kill_criterion": "b not at least 1 % better than a for gust: then use the core method for wind and gust and keep quantile GBDT for rain amount only.",
+    "data": "INMET wind, gust and rain; METAR wind for the foreign cities. METAR gusts are reported only above a threshold (convention not looked up here): treat a missing gust as censored, not as calm.",
+    "overfitting_risk": "Medium: 7 levels x 3 variables x 3 leads. Fix hyper-parameters once, without tuning per variable.",
+    "priority": 4
+   },
+   {
+    "name": "One slow pooled width factor instead of per-station ACI or PID",
+    "mechanism": "Upstream model upgrades change the error scale at all stations at once, so pooling sees them sooner and with less noise than per-station control, whose feedback arrives 1-3 days late. Factor per lead = 80 % quantile of |r| / half-width over the last 60-90 days, all stations, clipped to 0.8-1.25 and used only when it differs from 1 by more than 3 %.",
+    "test": "Replay 2024-02 to 2026-03 with outcomes released at their true time. Arms: none, pooled factor, per-station ACI (0.005 and 0.02), width tracker. Mark the known upgrade dates of the 7 models.",
+    "metric": "Interval score; worst 30-day coverage error.",
+    "expected_effect": "Quiet periods: pooled factor within 0.1 %, per-station ACI 0-0.2 % worse. After a 20-25 % scale jump: about 2.5 % better than no update, with coverage back near 79 %.",
+    "kill_criterion": "Pooled factor improves interval score by less than 0.3 % and cuts the worst 30-day coverage error by less than 2 points: drop the online layer and rely on refitting.",
+    "data": "Fixed-offset forecasts since 2024-02; single runs with publication times since 2026-09-22 for the final rehearsal.",
+    "overfitting_risk": "Medium: window, clip and step invite tuning. Fix them in advance.",
+    "priority": 3
+   },
+   {
+    "name": "Average the quantiles of three different post-processors",
+    "mechanism": "Location-scale, quantile GBDT and IDR make different mistakes; averaging their quantiles cancels part of the estimation noise.",
+    "test": "Equal weights only, no learned weights: average of the core method, quantile GBDT and IDR on the blend against the best single one.",
+    "metric": "CRPS and 80 % interval score, temperature and gust.",
+    "expected_effect": "-0.5 to -1.5 % (electricity prices saw 2-5 %, but with more diverse methods and more volatile data).",
+    "kill_criterion": "Less than 0.5 % on the development folds: not worth a second code path.",
+    "data": "Outputs of the tests above.",
+    "overfitting_risk": "Low with equal weights, high if weights or members are selected afterwards.",
+    "priority": 2
+   }
+  ],
+  "pitfalls": [
+   "Whole-degree truth rewards whole-degree range ends: at our error level snapping lowers the interval score by 4.3 % while coverage goes to 92 % (simulation). Never compare snapped with unsnapped ranges on METAR. Judge on INMET 0.1-degree truth or score all arms with the same end-point rule.",
+   "Hourly hits are not independent. In a simulation of 14 stations x 265 days the sampling sd of coverage is 0.66 points (naive formula: 0.13). Paired interval-score differences are detectable from about 0.5 % for 14 stations, 0.9 % for the 4 Brazilian ones and 1.7 % for a single city. Use day-block paired bootstraps and do not tune per city.",
+   "The Apr-Dec 2026 hold-out has already judged v3, and nearly all ensemble-spread data (since 2026-03) falls inside it. Use it once as confirmation. Take the main evidence from left-out INMET regions and from data after 2026-12-24.",
+   "The stitched 0-6 h series is cheap for hundreds of points, but its errors are far smaller than at 24-72 h. An error scale learned from it will be much too narrow; use only fixed-offset forecasts for widths.",
+   "Look-ahead in the scale: a day-3 error is known only 72 h after issue. Rolling error size, online factors and station factors must use outcomes already published at issue time, and the scale model must never see in-sample residuals.",
+   "Good average coverage proves little: ACI can reach 80 % by alternating too wide and too narrow. The interval score is also flat (ranges 10 % too wide cost only 0.8 % for Gaussian errors). Report both, by predicted-width quintile, season, hour, wet/dry and the hottest and coldest 5 % of days.",
+   "Little transfer to this setting: EnbPI and SPCI rely on fast one-step feedback; an online bias correction on top of ACI raised the Winkler score on a real weather series from 8.84 to 10.18 (one seed, not significant, arXiv 2604.13253); hierarchical guarantees with only 14 groups are loose; Bonferroni day bands are too wide.",
+   "My simulations are synthetic (assumed hourly correlation 0.92, lognormal day-to-day scale) and guide effect sizes only; no project residuals were analysed. Scripts: /tmp/claude-1000/s/748371020054/scratchpad/conformal_sim/simA.py, /tmp/claude-1000/s/748371020054/scratchpad/conformal_sim/simC.py, /tmp/claude-1000/s/748371020054/scratchpad/conformal_sim/simD.py, /tmp/claude-1000/s/748371020054/scratchpad/conformal_sim/simG.py"
+  ]
+ },
+ {
+  "key": "research:agnostic-novelty",
+  "findings": [
+   {
+    "claim": "Pooled neural post-processors lose about 8-13 % CRPS at withheld stations, while a pooled linear model loses almost nothing. Withholding whole areas costs far more than withholding random stations when the network is sparse. The damage sits in a few stations outside the training covariate range.",
+    "evidence": "Zou, preprint of 6 Oct 2026, 2 m temperature, 7-fold station CV. Random folds, new vs seen stations: networks with station embedding +8.5 to +11.7 % (535 German stations, 48 h) and +10.9 to +12.1 % (117 EUPPBench stations, 24-120 h); without embedding +12.4 to +13.1 % (EUPPBench); boosted EMOS +0.1 / +0.9 %. In absolute terms a network still won on EUPPBench random folds (0.912 vs 0.963 C). Area-blocked minus random, relative to boosted EMOS: +0.147 C (95 % CI 0.043-0.338) for a plain network and +0.081 C for a graph network on EUPPBench, but only +0.012 / +0.018 C in dense Germany. 21 of 117 out-of-range stations contributed +0.126 C to a total deficit of +0.102 C; in-range stations contributed -0.025 C. Anchoring the output on the ensemble mean cut area-blocked CRPS from 1.047 to 0.974 C (exploratory; it did not help German out-of-range stations).",
+    "source": "https://www.researchsquare.com/article/rs-11244380/v1 (PDF read)",
+    "why_it_matters_here": "This is the prior for dropping city identity: roughly 10 % loss with zero local data. v3 already predicts obs minus ensemble mean, which is the anchored form, so keep it. The author leaves replication on a new, more heterogeneous network as future work; about 630 INMET stations from the Equator to the subtropics are exactly that.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "For wind, most of the pooled ML advantage disappears at withheld stations, local models become worse than raw output, and prediction intervals under-cover.",
+    "evidence": "Lakatos, preprint of Sep 2026, Germany, 48 h lead, one 70/30 station split, test year 2016. T2m CRPS seen -> withheld (69 / 30 stations): raw 1.141 -> 1.102; distributional net 0.790 -> 0.874; transformer 0.760 -> 0.869; graph net 0.769 -> 0.945; boosted pooled EMOS 0.894 -> 0.889; local EMOS 0.782 -> 1.066. Wind (129 / 53 stations): raw 0.986 -> 0.966; net 0.604 -> 0.827; local 0.595 -> 1.204; boosted pooled 0.806 -> 0.769; clustered 0.768 -> 0.768 (best). Net's gain over raw: T2m 31 % -> 21 %, wind 39 % -> 14 % (my arithmetic). Coverage of nominal 96.08 % intervals: net T2m 95.5 -> 92.7 %, net wind 96.3 -> 90.1 %, transformer wind 95.4 -> 85.1 %. If this is a pure scale error, a nominal 80 % range would cover about 73 % (T2m) and 63-69 % (wind) (my conversion).",
+    "source": "https://arxiv.org/pdf/2609.07512",
+    "why_it_matters_here": "The wind, gust and interval goals need calibration on withheld stations and a pooled linear or clustered baseline. The current 80 % ranges come from residuals of training cities, so they will probably be too narrow in a new city.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Station identity is worth about 9-10 %, and most headline post-processing papers use it without testing new stations. A station's own recent errors are the natural substitute, but I found no study measuring how many days of them are needed.",
+    "evidence": "Rasp & Lerch 2018 (537 German stations, trained on 2007-2015): same network without / with station embedding 0.86 / 0.78 CRPS; pooled / local EMOS 1.00 / 0.90. Station embeddings and no withheld-station test: graph net on EUPPBench (122 stations), Pangu post-processing in Norway (183), GDPS over North America (1,066 METAR sites). Zou and Lakatos both define a new station as having zero local observations. Closest work on adaptation: MetNet-3 kept 185 of 942 stations out of training and says feeding their recent reports helps mainly at early leads (no numbers in the text); time-series EMOS using past errors beats EMOS and AR-EMOS in most lead/station cases; an abstract on 301 Chinese stations reports +13.4 % from transfer learning at new sites with one year of data.",
+    "source": "https://ar5iv.labs.arxiv.org/html/1805.09091 ; https://export.arxiv.org/pdf/2407.11050 ; https://npg.copernicus.org/articles/31/247/2024/ ; https://arxiv.org/html/2406.02141v1 ; https://ar5iv.labs.arxiv.org/html/2306.06079 ; https://arxiv.org/abs/2402.00555 ; https://meetingorganizer.copernicus.org/EGU2020/EGU2020-3885.html",
+    "why_it_matters_here": "v3 already has a rolling same-hour bias input, so identity may be largely redundant. The days-to-parity curve is both the engineering question for new cities and the clearest open scientific question.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Standardised anomalies (SAMOS) let one model serve all sites with little loss inside a small region. Combined with boosting they improve further, but they do not beat a good pooled boosted regression when whole areas are withheld.",
+    "evidence": "Dabernig et al. (40 stations, South Tyrol, leave-one-station-out): pooled SAMOS slightly better than station-wise EMOS; only a slight drop at new stations, with outliers at the domain border; station-wise SAMOS about 4 % better than EMOS. Liu et al. 2026 (abstract only): boosting on standardised anomalies vs SAMOS, CRPSS +9.5 % temperature, +15.3 % humidity, +4.6 % wind; no withheld-station test mentioned. Zou, area-blocked: linear SAMOS 0.958 / 1.016 C vs boosted EMOS 0.916 / 0.977 C (Germany / EUPPBench); a small network on anomalies 0.874 / 0.994 C, the lowest score in Germany.",
+    "source": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2016-08.pdf ; https://www.sciopen.com/article/10.11676/qxxb2026.20250145 ; https://www.researchsquare.com/article/rs-11244380/v1",
+    "why_it_matters_here": "Scaling targets and inputs by the station's recent mean and spread is cheap for a GBDT and is the physically sensible form for wind. A new city has no climatology, so take the scale from ERA5 at the point plus the last weeks, never from the full observed record.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "The static covariates with the best evidence are the height mismatch between station and model grid and multi-scale terrain position. Terrain similarity can replace local data, and a rule that falls back to raw output adds safety.",
+    "evidence": "Rasp & Lerch: station altitude and model orography were the most important inputs after the mean temperature forecast in the linear network; the embedding then absorbs altitude. Friedli et al. (daily rain, Switzerland, 327 stations not used in fitting), CRPS reduction vs raw at day 1: pooled 2.3 %, local 4.5 %, topography-weighted 4.5 % without local data, 4.8 % with a fallback rule (2.0 % at day 4); the pooled model is worse than raw from day 3. MeteoSwiss wind network (~500 stations, elevation and topographic position index at several scales): skill maps at unseen stations (figures only), with one exceptional site measured about 50 m above ground. Altitude-dependent pooling weights: 0.8708 -> 0.8613 C CRPS at withheld stations (Lakatos).",
+    "source": "https://arxiv.org/pdf/1912.11827 ; https://ar5iv.labs.arxiv.org/html/1805.09091 ; https://presentations.copernicus.org/EGU2020/EGU2020-11422_presentation.pdf ; https://arxiv.org/pdf/2609.07512",
+    "why_it_matters_here": "This gives a short candidate list: height mismatch, terrain position at 2-4 scales, coast distance, land cover, sensor height if known. Check whether the forecast provider already applies a lapse-rate correction to a fine elevation model; if so, the height gain will be smaller.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Random station folds are optimistic when stations are clustered, and k-means area blocks are pessimistic. Folds should reproduce the distance between training and deployment sites. Withholding stations but not time leaks the weather of the day.",
+    "evidence": "Linnenbrink et al. 2024 (100 training points, 5 sampling designs, 100 runs): random CV is reliable for random samples and too optimistic for clustered ones; k-means spatial CV tends to overestimate error and varies most; distance-matched folds (kNNDM) were reliable in all patterns. They advise scoring stacked predictions rather than fold averages; the method ignores covariate space. Meyer et al. 2019: autocorrelated predictors such as latitude and longitude let trees reproduce the training data and fail in space. Czech study (30 training / 6 withheld stations): LightGBM+KNN MAE 1.13 C at unseen stations inside the training period vs 1.32 C when the period is unseen too, although raw GFS got easier (1.75 -> 1.66 C).",
+    "source": "https://gmd.copernicus.org/articles/17/5897/2024/ ; https://arxiv.org/abs/1908.07805 ; https://doi.org/10.3390/s26041297 (full text via PubMed, PMC12944068)",
+    "why_it_matters_here": "Report three designs: random stations (a new city near known ones), distance-matched, and leave-region-out (a new climate). Use one global time cut-off for all of them. Remove raw latitude and longitude from the agnostic model.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Training on analysis-time data and applying it to forecasts can match a short forecast archive for several days, but loses reliability with lead time. A lead-dependent blend is the safe form.",
+    "evidence": "Preprint of Dec 2026: 44 stations in central Viet Nam, daily rain above the local 95th percentile, GraphCast_small, 7 test seasons. Reanalysis-trained vs 2-season forecast-trained: +0.8 % threshold-weighted CRPS (interval -2.0 to +3.5), competitive up to 5.5 days (90 % interval 4.1-7.2), falling to 2.4 days against 8 seasons. The lead-dependent blend improved on reanalysis-trained by 3.4 % (2.1 to 4.8). Fine-tuning was harmful at lead 1 on two of the systems. No withheld stations; forecasts were started from ERA5, which is not available in real time.",
+    "source": "https://arxiv.org/html/2612.07289",
+    "why_it_matters_here": "The cheap archive here has 0-6 h leads for hundreds of points, while the 24-72 h archive is rationed. My arithmetic: 200 stations x 2.8 years x 21 columns takes about 6 days of quota, and 126 columns about 35 days. Learning site bias on short leads and lead effects on a subset could save weeks.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Zero-shot time-series foundation models are hype for this setting. Without NWP inputs they lose to a raw regional model, and the one favourable tabular-foundation-model result rests on 6 stations.",
+    "evidence": "PeakWeather (Switzerland, 20 weather stations + 20 rain gauges withheld, no NWP covariates), temperature MAE seen / unseen: raw ICON 1.481 / 1.453 C; Chronos-2 1.626 / 1.692; best trained graph model 1.488 / 1.633. The authors report about 10 % degradation at unseen stations and sensitivity to which stations are withheld. On the energy score the graph model did beat ICON at unseen stations (1.175 vs 1.200). TabPFN in Southern Moravia (24 h, unseen stations and period): GFS 1.66, LightGBM 1.40, TabPFN 1.32, TabPFN+KNN 1.26 C, but with only 6 withheld stations in a 60 x 120 km area and the neighbour count tuned on the validation set.",
+    "source": "https://arxiv.org/html/2506.13652v2 ; https://doi.org/10.3390/s26041297 (full text via PubMed, PMC12944068)",
+    "why_it_matters_here": "Do not spend research time on zero-shot sequence models. TabPFN deserves at most a one-day offline check for the first two weeks of a new station; it is heavy for a small CI runner and scales poorly with rows.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Post-processing AI weather models at stations is no longer novel in itself. After calibration most differences between AI and physical models shrink, and the tropics are the interesting exception.",
+    "evidence": "2026 preprint, 9,246 SYNOP stations worldwide, 10 m wind, Sep-Nov 2025: raw AIFS ensemble about 4 % worse in CRPS than IFS; after EMOS 2.7 % worse at day 1 and equal at day 10 (+0.1 %); differences not significant at over 70 % of locations; in the tropics post-processed AIFS beats IFS at most or all leads. It uses local EMOS or clustered quantile regression and has no withheld stations. Australia (569 stations, about 16 weeks): adding AIFS to the blend significantly improves MSE and CRPS. Norway (183 stations): the gap between Pangu and the ECMWF models shrinks after post-processing.",
+    "source": "https://arxiv.org/html/2606.02508 ; https://arxiv.org/html/2504.12672v2 ; https://npg.copernicus.org/articles/31/247/2024/",
+    "why_it_matters_here": "This is consistent with the project's own result that extra models add about 0. A paper needs another core question: transfer to new stations, adaptation speed, and calibrated ranges across Brazilian climates, with the AI/NWP mix as a secondary analysis.",
+    "confidence": "high"
+   },
+   {
+    "claim": "Brazil and South America have scattered post-processing studies that are small, single-variable or single-region. I found none that is multi-model, probabilistic and tested at withheld INMET stations. That is the gap.",
+    "evidence": "Found and opened: Eta 10 m wind at 59 INMET stations in Minas Gerais (24 h MAE 1.66 -> 0.94 m/s, no withheld stations); ECMWF ensemble wind in the Northeast with neural nets (RMSE -10 to -30 %, 1-46 days); GEFS analog rain over Brazil verified on a gridded product (2019); GraphCast + XGBoost at 45 INMET stations in Rio Grande do Sul (one model per station, Apr-May 2024, ROC-AUC 0.88 for heavy rain); GraphCast over Brazil on upper-air fields only, without stations (2026); WRF ensemble temperature at 19 stations in Santiago (CRPS 1.728 -> 1.105 K). Not opened: Eta hourly temperature in 7 north-eastern cities (Chou et al. 2007, RMSE about 2 -> 1 C per search result). ECMWF says South America has long been under-represented in NWP verification.",
+    "source": "https://ar5iv.labs.arxiv.org/html/1909.12862 ; https://repository.library.noaa.gov/view/noaa/64259 ; https://pesc.coppe.ufrj.br/uploadfile/publicacao/3233.pdf ; https://arxiv.org/html/2606.06348 ; https://ar5iv.labs.arxiv.org/html/1809.04042 ; https://www.ecmwf.int/node/29514",
+    "why_it_matters_here": "Credible paper question: how many days of its own observations does a new station need before a station-agnostic, multi-model post-processor equals one trained on its full history, across Brazilian climates, for hourly temperature, wind, gust and rain with calibrated ranges? Say 'to our knowledge', not 'first'.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "No open benchmark I found tests post-processing at withheld stations outside Europe. INMET observations alone are already archived, so new value must come from aligned forecasts plus a fixed withheld-station protocol.",
+    "evidence": "EUPPBench: 234 stations in western and central Europe, 2017-2018 test forecasts, T2m benchmark, no withheld-station protocol seen. WeatherReal: 12,901 ISD stations reporting temperature in 2023, forecast verification only, and it notes very low station density in South America. RealBench (2026): 11,539 GHCNh stations, model verification for 2025, no station split seen; T2m RMSE against stations 2.14 C. METBRA25Y (May 2026, Zenodo, CC BY 4.0): 616 INMET stations, 2000-2025, 9 variables with quality flags, observations only. The open-data repository for the stitched forecast series lists CC-BY-4.0.",
+    "source": "https://essd.copernicus.org/articles/15/2635/2023/ ; https://arxiv.org/html/2409.09371v1 ; https://arxiv.org/html/2605.24945 ; https://arxiv.org/abs/2605.08701 ; https://zenodo.org/records/19964979 ; https://github.com/open-meteo/open-data",
+    "why_it_matters_here": "A releasable set (about 200 INMET stations + 38 airports, aligned multi-model forecasts at 24/48/72 h, fixed random, distance-matched and region folds, baseline scores) would be a contribution even if the model gains are modest. Compare local quality control with METBRA25Y. Confirm licence terms per model before redistributing.",
+    "confidence": "medium"
+   },
+   {
+    "claim": "Realistic venues exist at low or no cost, and open code and data are expected. The minimum evidence is a double hold-out in space and time, strong simple baselines, proper scores and region-level uncertainty.",
+    "evidence": "ASCMO: statistics for meteorology, CC BY, charges currently waived. GMD: statistical models and benchmark descriptions in scope; the exact code version must sit in a persistent public archive. ESSD: published EUPPBench, so it fits only if the dataset is released. Meteorological Applications: open access since 2020, charge up to 2,960 USD with waivers. Revista Brasileira de Meteorologia: no author fee, English preferred, CC BY. Alternatives: NPG (EUR 1,350; published the Norwegian Pangu study) and Environmental Data Science (rejects data 'on request', offers preregistration badges). AMS requires an availability statement but not open data; I could not open the AMS journal pages. Minimum evidence (my synthesis): unseen stations and unseen period together; random plus region-blocked folds; baselines raw mean, rolling bias, pooled EMOS and local model as ceiling; CRPS, coverage per station, Brier; at least one full year; uncertainty by station, region and time; real publication times; public code and data.",
+    "source": "https://www.advances-statistical-climatology-meteorology-oceanography.net/about/article_processing_charges.html ; https://www.geoscientific-model-development.net/about/manuscript_types.html ; https://essd.copernicus.org/articles/15/2635/2023/ ; https://doaj.org/api/search/journals/issn%3A1350-4827 ; https://www.scielo.br/journal/rbmet/about/ ; https://www.nonlinear-processes-in-geophysics.net/about/article_processing_charges.html ; https://www.cambridge.org/core/journals/environmental-data-science/information/journal-policies/research-transparency ; https://par.nsf.gov/biblio/10596315",
+    "why_it_matters_here": "Suggested order: ASCMO or GMD for the method and transfer study, ESSD only with a released dataset, Revista Brasileira de Meteorologia as the regional option. A well-powered null result (identity is needed, or region transfer fails) is still reportable if the protocol was fixed beforehand.",
+    "confidence": "medium"
+   }
+  ],
+  "hypotheses": [
+   {
+    "name": "H1. Recent errors replace city identity (days-to-parity curve)",
+    "mechanism": "Identity mostly encodes a slowly varying site/hour/season bias plus a few conditional slopes. The station's last k days of errors estimate the same quantities, and their sampling noise falls with k.",
+    "test": "5 station folds plus one global time cut-off. Teacher without id, lat, lon, absolute elevation or time zone. Inputs: model anomalies, shrunken error means by hour window (half-lives 3/10/30 days), their count and spread, error slopes on cloud and wind. Train with random truncation of history (k = 0, 3, 7, 14, 30, 60, 90 days) so one model serves every k. On identical withheld stations and hours compare: (a) this model with k days; (b) the same model trained with that station's past included; (c) ensemble mean + k-day rolling same-hour bias; (d) pooled linear EMOS-type model; (e) v3-style model with identity.",
+    "metric": "MAE and CRPS at 24/48/72 h. Primary number: (a)/(b) - 1 per station, station-equal mean, 95 % CI from a two-way block bootstrap (weeks x regions).",
+    "expected_effect": "Loss vs parity: k=0 +8 to +13 % (literature); 7 days +4 to +6 %; 30 days +1 to +3 %; 90 days at most +1.5 %. My best-linear-predictor calculation (site-bias SD 0.6-1.0 C, v3 noise level) gives +4-5 % at 7 days, +2 % at 14 and +1 % at 30 for the static part; conditional bias adds the rest. On the 14 current cities, dropping identity should cost at most 1 %.",
+    "kill_criterion": "Upper CI of the 30-day loss above 5 %, or (a) beats (c) by less than 3 % at withheld stations, or removing identity costs more than 1 % on the 14 cities. Then keep identity and give new cities only the simple bias correction.",
+    "data": "38 METAR airports + 150-200 stratified INMET stations; fixed 24/48/72 h offsets since 2024-02; observations masked to their real availability at issue time.",
+    "overfitting_risk": "Moderate: half-lives, shrinkage and k grid are tuning knobs. Tune on development stations only. Before the first run, lock about 20 % of INMET stations, one whole region and 8 foreign airports.",
+    "priority": 5
+   },
+   {
+    "name": "H2. Region-blocked transfer and anchored correction with fallback",
+    "mechanism": "Trees saturate and networks extrapolate outside the training covariate range. A correction anchored on ensemble mean + recent bias, with a fallback to a pooled linear model for out-of-range sites, limits the damage. This also replicates the open question in Zou (2026) on a more heterogeneous network.",
+    "test": "Score the same model under random station folds, distance-matched (kNNDM) folds and leave-one-region-out (Brazilian macro-regions or climate classes; leave-one-country-out for airports). Difference-in-differences against the pooled linear model. Variants: not anchored; anchored and clipped; anchored + fallback beyond a covariate-distance limit fixed in advance.",
+    "metric": "CRPS and MAE difference-in-differences (%), share of stations worse than ensemble mean + rolling bias, loss in the worst decile of stations.",
+    "expected_effect": "My estimate: with at least 14 days of local errors, blocked minus random +1 to +3 %; with zero days +5 to +15 %, concentrated at high-altitude, coastal and Amazon sites. Fallback removes at least half of the worst-decile loss at under 0.3 % mean cost.",
+    "kill_criterion": "Difference below 1 % with CI through zero: random folds are enough for routine work (report the null). Above 10 % at 30 days: restrict the city-agnostic claim to the covariate range seen in training. Fallback saves less than 20 % of worst-decile loss: drop it.",
+    "data": "As H1, plus a 90 m elevation model, coast distance and land cover.",
+    "overfitting_risk": "Low if region map, fold seeds and the out-of-range definition are fixed first. Only a handful of macro-regions, so region-level intervals will be wide and must be reported as such.",
+    "priority": 5
+   },
+   {
+    "name": "H3. Hundreds of INMET stations in training improve the 4 priority Brazilian cities",
+    "mechanism": "More examples of fronts, sea breeze, stratus and convective outflow under the same model grids reduce the variance of the conditional corrections. It is the same reason the pooled model already beats isolated city models.",
+    "test": "Identical v3 settings and time cut-off; training sets of 14 cities, then +50, +150 and +400 stations; score only the current cities. Compare Brazil-only additions with foreign additions of equal size.",
+    "metric": "Hourly temperature MAE at 24/48/72 h, day max and min, 80 % interval score for the 4 Brazilian cities; paired block bootstrap by week.",
+    "expected_effect": "Brazil day-1 MAE -1 to -3 % (0.87 -> about 0.845-0.86 C), interval score -2 to -4 %, flattening after 150-300 stations; under 0.5 % for foreign cities.",
+    "kill_criterion": "Gain below 0.5 % at +150 stations or CI including zero, with no slope between 50 and 400 stations.",
+    "data": "INMET hourly observations + stitched short-lead series for all stations; fixed 24/48/72 h offsets for 150-200 of them.",
+    "overfitting_risk": "Low (one pre-stated comparison). Main danger is same-day leakage from neighbouring stations if the time cut-off is not common to all rows.",
+    "priority": 4
+   },
+   {
+    "name": "H4. Ranges must be calibrated on withheld stations",
+    "mechanism": "Residuals of stations used in training omit the between-station error component, so ranges are too narrow at new sites. The missing part is a scale that a few weeks of local residuals can estimate.",
+    "test": "At withheld stations compare 80 % ranges from (i) time-out-of-fold residuals of training stations (current method), (ii) leave-station-out residuals, (iii) = (ii) times a station scale from the last k days shrunk to the global value. Do it for temperature, day max/min, wind, gust and rain amount.",
+    "metric": "Coverage per station (share of stations within 74-86 %), interval score, pinball loss; by season and lead.",
+    "expected_effect": "(i) covers about 75-78 % for temperature and 70-76 % for wind on average, with a wide spread between stations; (iii) restores 78-82 % and lowers interval score 2-5 % vs (i). The zero-data network in Germany would correspond to about 73 % and 63-69 %.",
+    "kill_criterion": "(i) already gives 78-82 % mean coverage with at least 75 % of withheld stations inside 74-86 %; or (iii) lowers interval score by less than 1 % vs (ii).",
+    "data": "Out-of-fold predictions produced by H1; no extra downloads.",
+    "overfitting_risk": "Low: one shrinkage constant per variable. Calibrate to the reported resolution, since whole-degree METAR truth widens residuals artificially.",
+    "priority": 4
+   },
+   {
+    "name": "H5. The cheap 0-6 h archive can teach site bias for 24-72 h",
+    "mechanism": "Representativeness error (site vs grid cell) is nearly lead-invariant. Growth of synoptic error with lead is generic and can be learned on a subset of stations.",
+    "test": "First check: correlation across station x hour x season of mean error at 0-6 h vs 24, 48 and 72 h. Then, at equal download quota and scored at withheld stations at 24/48/72 h: (a) fixed-lead data only on N stations; (b) short-lead only on hundreds of stations; (c) (b) + lead-specific residual model fitted on the N stations; (d) lead-weighted blend of (a) and (b). N = 40 and 200.",
+    "metric": "MAE and CRPS at withheld stations per lead; coverage of 80 % ranges.",
+    "expected_effect": "(c) beats (a) by 1-3 % MAE at N = 40 and by under 1 % at N = 200; (b) within 3 % of (a) at 24 h, worse at 72 h; ranges learned from (b) alone far too narrow.",
+    "kill_criterion": "Mean-error correlation 0-6 h vs 24 h below 0.8, or (c) gains less than 0.5 % at N = 40. Then spend the quota directly on fixed-lead data.",
+    "data": "Stitched shortest-lead series since 2022-2024; fixed offsets since 2024-02.",
+    "overfitting_risk": "Low to moderate. Possible bias (my caveat): short-lead fields may be pulled toward stations whose reports are assimilated, so check airports and INMET sites separately. The stitched series also crosses model upgrades.",
+    "priority": 4
+   },
+   {
+    "name": "H6. Wind and gust transfer as ratios, not as additive residuals",
+    "mechanism": "Site wind error is largely multiplicative (exposure, roughness, sensor height, averaging rule). A target scaled by the station's recent observed and forecast mean and spread transfers; an additive residual learned at other sites does not.",
+    "test": "At withheld stations with k = 0/7/30/90 days: (a) additive GBDT; (b) GBDT on scaled target; (c) pooled and (d) terrain-clustered truncated-normal regression with the same recent-scale inputs; (e) quantile mapping on the last k days. Gust as gust factor; direction as u/v, scored only above a wind threshold.",
+    "metric": "CRPS for speed and gust, angular MAE for direction, Brier for gust thresholds, coverage per station.",
+    "expected_effect": "k=0: CRPS gain over raw about 14-20 % (vs 35-40 % at seen stations in Germany). 30 days close at least 60 % of the seen-unseen gap. (b) better than (a) by 3-6 %; (b) vs (c) between 0 and 3 %.",
+    "kill_criterion": "(b) not at least 1 % better than (c): ship the linear model. 30 days close under 40 % of the gap: label wind in new cities as provisional for 90 days.",
+    "data": "INMET wind and gust, METAR wind and gust, multi-model 10 m wind and gust.",
+    "overfitting_risk": "Moderate: many target transforms are possible. Fix (a)-(e) in advance and count them in the multiplicity correction.",
+    "priority": 3
+   },
+   {
+    "name": "H7. Static covariates matter only while the station is new",
+    "mechanism": "Height mismatch, terrain position, coast distance and urban fraction predict the site bias a priori; after a few weeks the observed errors contain the same information. Raw coordinates act as a hidden identity.",
+    "test": "Factorial at withheld stations: with/without physical static covariates, with/without raw lat/lon, for k = 0, 7 and 30 days, under random and region-blocked folds.",
+    "metric": "MAE and CRPS for temperature and wind; difference between fold designs.",
+    "expected_effect": "k=0: MAE -3 to -6 % from physical covariates (less if the provider already height-corrects); k=30: at most -0.5 %. Raw lat/lon: neutral on random folds, +1 to +5 % worse on region-blocked folds.",
+    "kill_criterion": "Physical covariates gain under 1 % at k=0: drop them for simplicity. Lat/lon within +/-0.3 % on blocked folds: the hidden-identity concern does not apply to this model.",
+    "data": "90 m elevation model, coast distance, land cover, model grid height; no new forecast downloads.",
+    "overfitting_risk": "Moderate: terrain scales invite searching. Pre-select at most 6 covariates and 3 scales.",
+    "priority": 2
+   }
+  ],
+  "pitfalls": [
+   "Unpaired comparison: seen-vs-new gaps are usually computed on different stations (Zou admits this for his own). Score the same withheld stations and hours with a model trained with vs without that station's past.",
+   "Space-only withholding leaks the day's synoptic error through neighbours. Use one global time cut-off for every station, with an embargo at least as long as the longest lead.",
+   "Identity sneaks back through latitude, longitude, elevation, grid height, UTC offset, surface pressure or a full-period station climatology. Audit by trying to predict the station id from the inputs. Put METAR and INMET sensors of the same city in the same fold.",
+   "Selection on the test population: filtering stations by data availability in the test period, choosing neighbours by whether they reported, or tuning and early stopping on withheld stations (the Czech study tuned its neighbour count on the validation set).",
+   "Truth differs by network. Whole-degree METAR alone adds about 4 % to MAE (0.79 measured is about 0.755 against exact truth, my calculation), and wind reporting conventions may differ too. Never compare INMET-unseen with METAR-seen absolute scores; use paired relative loss within a network.",
+   "Pooled means hide failures: in Zou a few regions produced the largest losses. Report station-equal means, the per-station distribution, the worst decile and a bootstrap by region and week. A handful of macro-regions cannot prove regional generalisation.",
+   "The Apr-Dec 2026 hold-out has already informed several decisions, so treat it as development data. Lock stations and protocol now with a public timestamp, confirm once on 2027 data, and count every variant tried. Single-run archives start in Sep 2026, too short for a full-year claim.",
+   "Limits of this review: 'not found' claims rest on about 30 English and Portuguese web searches, and one journal search tool was out of quota. Not opened: ECMWF Technical Memoranda 896 and 928 (PDFs too large), AMS journal pages, Chou et al. 2007, and a Brazilian thesis on gust post-processing. Several papers (PeakWeather, Viet Nam, AIFS wind, Norway, North America, Chile, Eta wind) were read through automated page extraction; check numbers before citing."
+  ]
+ }
+]
