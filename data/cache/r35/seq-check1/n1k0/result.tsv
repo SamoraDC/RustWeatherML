@@ -1,0 +1,4 @@
+# robust normalized daily absolute gain, oldest issue, lag=4, one-sided, no future claim
+# plan=Study1 reference=P challenger=Q as_of=1036800 planned_days=180 alpha=1/20 radius_ticks=500000 floor_ticks=1000000 temperature_scale=1000000 bound_scale=10000000000
+valid_start	close	scheduled	absent_readings	sum_absolute_reference	sum_absolute_challenger	sum_disagreement	worst_gain	denominator	days_above	contribution	running_lower
+864000	1036800	72	1	92000000	89700000	98400000	2200000	98400000	1	221646273	-460378353727
