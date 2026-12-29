@@ -1,0 +1,177 @@
+{
+ "findings": [
+  {
+   "claim": "FINAL PROTOCOL, to append as an amendment. Seeds: 3 per arm in explore, 5 in confirm and vault. Block: 7 days, all cities together. Embargo: 7 days (walk-forward). Test: Student t on weekly values, one-sided 5 %. Multiplicity: one frozen bundle per variable, Holm over at most 6 variables. Minimum effect: screen at 0.3 % on the pool; claim in confirm only from about 0.8 % (14 cities) and 1.2 % (Brazil-4) for temperature.",
+   "evidence": "1) Estimate per variable: equal-city mean of 100*(1 - sum new loss/sum old loss), leads 1-3 pooled. Test 14 cities first, then Brazil-4 (fixed order, no extra alpha). 2) Both arms: same seed list, same training rows, same number of averaged members. 3) Seen-vs-unseen contrasts over the 14 cities: blocks of 2 weeks and p < 0.005 (real false-alarm rate about 5 %, up to 11 % if errors persist longer). On the pool, two-way clusters: 8-degree cells x weeks. 4) Cross-fitting: 7 days before and 31 days after the test block (28-day feature memory + 3-day lead). Never random hours or days. 5) Screening: pool stations held out with a 150 km buffer, gain >= 0.3 % with two-way p < 0.01, and a 14-city estimate above -0.25 %. If a feature cannot be computed on the pool: 14-city gain >= 0.25 % with p < 0.10. The candidate must also beat its own day-permuted copy. Keep 0.5 % for anything that adds a data source or a component. 6) Confirm: one run of one frozen bundle per variable; parts get simultaneous intervals and no claim. 7) 'As good as v3' is a non-inferiority test: margin 1 % for 14 cities (power 95 % in confirm, 67 % in vault), 1.5 % for Brazil-4 (93 %, 66 %). 8) Vault: one test, final recipe vs v3. 9) A candidate redesigned after a confirm result is tested at alpha/2 per bit seen, or waits for live data. 10) Live: four O'Brien-Fleming looks. Simulated with the measured errors (assumed prior 75 % null, 15 % +0.5 %, 10 % +1 %; 20 candidates; local deviation 0.2 points): a true +0.5 % part is adopted 97 % of the time with pool screening + bundle, 27 % under the written rule; Brazil-4 92 % vs 11 %. No rule adopted a worse-than-baseline model in more than 0.3 % of runs. Script: /tmp/claude-1000/s/748371020054/scratchpad/stat_angle/final/a17.py.",
+   "source": "https://www.ecmwf.int/sites/default/files/elibrary/2015/15287-significance-changes-medium-range-forecast-scores.pdf",
+   "why_it_matters_here": "The written rule is safe but nearly blind to real 0.5 % gains, above all in Brazil. The pool supplies the power that 14 cities lack, and the bundle spends the confirm period once. Caveat: the prior is assumed, and pool results are for the 0-6 h series, so transfer to days 1-3 must be checked (hypothesis 2).",
+   "confidence": "medium"
+  },
+  {
+   "claim": "The harness interval (percentile bootstrap over weeks) is too narrow in short windows. A Student t on weekly values repairs it for model and feature comparisons, but not for seen-vs-unseen contrasts.",
+   "evidence": "False alarms at nominal 5 %, true null built from real loss differences, 91/231/364 days. Percentile bootstrap: 10.1/7.6/7.3 % (14 cities), 11.4/9.2/7.9 % (Brazil-4). Weekly t: 5.3/5.7/6.0 % and 6.2/7.0/7.0 %. City-days taken as independent: about 20 %; city-hours: about 50 %. Interval width, t divided by percentile, on real comparisons: 1.00-1.01 at 52 weeks, 1.04-1.08 at 33, 1.12-1.21 at 13. Seen vs unseen, 14 cities: weekly t still 21-23 %, 14-day t 15-16 %; 14-day blocks with one-sided p < 0.005 bring the real rate to 4.6-4.8 %, or 8-11 % if dependence lasts longer (mean block 28 days). Inference over sites is better. Tested replacement: /tmp/claude-1000/s/748371020054/scratchpad/stat_angle/final/ganho_t.py. Same estimate as ganho; R = sum B/sum A per city; weekly value = -100*(B_w - R*A_w)/mean_w(A) averaged over cities; SE = sd/sqrt(k); t with k-1 df. Coroneo & Iacone (2020): standard asymptotics are seriously oversized, fixed-smoothing versions correctly sized even at T = 40. Lazarus et al. (2018): textbook Newey-West rejects 11.4 % at autocorrelation 0.5, T = 200.",
+   "source": "https://eprints.whiterose.ac.uk/id/eprint/155897/",
+   "why_it_matters_here": "Explore verdicts over 52 weeks keep their intervals. With the present function the vault (13 weeks) would give twice the nominal false-alarm rate and confirm (33 weeks) 1.5-1.8 times.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Smallest detectable temperature gain (one-sided 5 %, 80 % power): confirm 0.8 % for 14 cities and 1.2 % for Brazil-4; vault 1.2 % and 1.8 %. Anything smaller is 'not distinguishable', never 'equal'.",
+   "evidence": "Confirm 231 d / vault 91 d, test-sample plus training-sample error. T at seen cities: 0.8/1.2 % (14), 1.2/1.8 % (Brazil-4). T at unseen cities vs v3: 1.4/2.3 and 2.2/3.6 %. Wind speed MAE: 0.5/0.8 and 0.9/1.4 %. Hourly rain Brier: 1.1/1.7 and 2.1/3.4 %. Strictest of six Holm steps in confirm, same order: 1.0, 1.6, 1.9, 2.9, 0.7, 1.2, 1.4, 2.8 %. Explore, 52 weeks, T seen: 0.6 and 1.0 %. Checked on the real filter+trees vs v3 files: SE 0.22 points (Brazil-4 0.36) at 52 weeks, gain -0.19 % [-0.64; +0.26]. Wind and rain use the temperature value for training-sample error. Fixed-lead wind forecasts start on 2024-12-25, so wind has 13 months of explore data. Geer (2015, Table 7; Z500 northern hemisphere, day 5, one forecast per day): 84 cases for 1 %, 327 for 0.5 %, 1301 for 0.25 %.",
+   "source": "https://www.ecmwf.int/sites/default/files/elibrary/2015/15287-significance-changes-medium-range-forecast-scores.pdf",
+   "why_it_matters_here": "Fix these numbers before opening confirm. The vault alone cannot prove a 1 % gain in Brazil, so the paper should pre-declare confirm + vault + live as the evidence chain.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Both arms must share seeds, training rows and ensemble size. Otherwise luck looks like skill of the same size as the adoption threshold.",
+   "evidence": "Same recipe, walk-forward, 52 weeks. Averaging 4 seeds instead of 1 lowers MAE by 0.49 % (14 cities) and 0.43 % (Brazil-4) with no idea behind it. Two single-seed arms differ by 0.05 % rms (Brazil-4 0.09 %), but per city the SD is 0.33-0.37 % and the maximum 0.98 %. Six copies of one recipe trained on different resamples of the training weeks: 53 % of 15 pairs are 'significant' by the weekly t, rms difference 0.73 %. With the resample shared by both arms, the effect of removing identity columns varies by 0.13 points SD (Brazil-4 0.23) against 0.70 (0.65) unpaired. Ten columns of pure noise cost 1.0-1.3 %, so any new column starts with a handicap: compare it with its own day-permuted copy too. Bouthillier et al. (2021): data resampling is the largest variance source, weight initialisation usually below half of it; about 29 paired trainings to establish P(A>B) >= 0.75.",
+   "source": "https://arxiv.org/pdf/2103.03098",
+   "why_it_matters_here": "A bagged or multi-seed candidate must be compared with an equally averaged v3. Per-city gains below 1 % should not be printed as findings.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Testing many parts one by one wastes the confirm period. Test one frozen bundle per variable; use Holm or studentised Romano-Wolf only across the few variables, and the Model Confidence Set only for the final table.",
+   "evidence": "Simulation with measured errors, 40 candidates, assumed prior 75 % null, no pool: a bundle gated at p < 0.10 adopts 55 %/96 % of true +0.5 %/+1 % parts (14 cities) and 43 %/87 % (Brazil-4); Holm part by part 26 %/88 % and 10 %/51 %. Price: 10 % (22 %) useless parts in the bundle, near 0 % with pool screening. Explore overstates promoted candidates by 0.10 points (14) and 0.24 (Brazil-4). The ledger has its own example: H-A9 gave +1.48 % [0.82; 2.16] at Brazil-4 and -0.15 % at 541 stations. Romano & Wolf: the stepwise studentised bootstrap keeps strong family-wise control and rejects more than the single-step Reality Check. Hansen, Lunde & Nason (2011): uninformative data leave many models in the set. White (2000) and Hansen's SPA (2005) were not opened. To record as already tried on explore by this review: 16 temperature configurations (seeds, 31/127 leaves, lambda 50, feature fraction 0.4, L1 loss, dropped feature families) and L1 loss in walk-forward with 2 seeds: +0.49 % (SE 0.11) for 14 cities, +0.44 % (SE 0.25) for Brazil-4, better in only 2 of its 4 cities.",
+   "source": "https://econ-papers.upf.edu/papers/712.pdf",
+   "why_it_matters_here": "The study is at more than 200 ledger lines. Holm over all candidates sent to confirm would hide most real gains; a bundle keeps one test and one error rate.",
+   "confidence": "medium"
+  },
+  {
+   "claim": "Hype for this setting: the probability of backtest overfitting (CSCV) and combinatorial purged cross-validation. PBO can be 0.00 when there is nothing to find.",
+   "evidence": "PBO was 0.01 (14 cities) and 0.14 (Brazil-4) for 16 real configurations, but also 0.00 (0.52) for six copies of ONE recipe trained on different weeks, and 0.66 (0.90) for four copies that differ only in seed. It measures whether the ranking of fitted models is stable, not whether an idea is better. The authors say it does not judge the correctness of the backtest, sees only breaks present in the sample, needs every trial, and that guiding the search with it is a gross misuse. Combinatorial purged CV trains on data after the test block; here that needs a 31-day gap and ignores upgrades of the weather models. One search found no published weather study using it (absence not proven).",
+   "source": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+   "why_it_matters_here": "Report PBO at most once, as a description of the ledger. It must not be a gate or a selling point of the paper.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Random splits overstate skill by 5-9 % here. Seven days of embargo are enough in walk-forward; a longer gap only makes the model stale. Cross-fitting needs 31 days after the test block.",
+   "evidence": "Same model, MAE over leads 1-3: random hours 0.854, random days 0.895, blocked 0.942 C, i.e. 9.3 % and 4.9 % too good (9.2 % and 4.9 % against walk-forward on the same year). Walk-forward embargo 0 vs 7 days: +0.16 % (SE 0.12) for 14 cities, -0.46 % (SE 0.39) for Brazil-4: no measurable leak. 28 vs 7 days: -0.76 % (SE 0.20) and -0.55 % (SE 0.13). Cross-fitting with 4 instead of 31 days after the block and equal training size: 0.24 % too good (SE 0.08), Brazil-4 0.50 % (SE 0.23); no gap 0.52 % (SE 0.10). Sweet et al. (2023, simulated maize yield): R2 0.82 in random CV against 0.43 on held-out years, 0.57 on held-out regions, 0.40 on both. Kapoor & Narayanan (2023) count 294 affected papers in 17 fields and separate temporal leakage from non-independence. Contrary advice: a TU Delft thesis (Simion 2024) calls random station splits safe, but only with linear regression on one variable.",
+   "source": "https://publications.pik-potsdam.de/pubman/item/item_28570_4/component/file_28782/28570oa.pdf",
+   "why_it_matters_here": "The present 7-day rule is right for walk-forward and needs no change. Any out-of-fold step (stacking, calibration, teacher targets) must use the 31-day rule on the later side, because its leak is as large as the 0.3-0.5 % effects being sought.",
+   "confidence": "high"
+  },
+  {
+   "claim": "The headline loss at unseen cities (14.7 %) mixes a design effect and two outliers. A typical unseen city loses about 5-6 %, and 14 cities cannot pin down the mean.",
+   "evidence": "The current design removes 3-6 cities at once. Removing one city and everything within 150 km (same recipe, 52 weeks, against v3): mean 12.9 %, median 5.6 %, Brazil-4 6.2 %; grouped design 14.6, 7.5 and 9.4 %. Bootstrap over cities: 5.5 to 22.8 %; the week bootstrap with cities fixed gave 13.3 to 16.1 %. Against the model without identity, Los Angeles (+57 %) and Dubai (+40 %) make 62 % of the mean; the other twelve average 4.9 %. Rio's loss moves between 9 and 17 % depending on which two other cities also leave. 37 stations, 0-6 h series, trained on year 1, tested on year 2: 4.2 % with only the station out; 4.3, 4.8 and 5.5 % with buffers of 150, 500 and 1500 km; SD between stations 3.5-3.8 points; all 37 still beat the raw model mean. kNNDM (Linnenbrink et al. 2024): folds should copy the distances of the real use; random CV is too optimistic for clustered points, k-means blocks usually too pessimistic.",
+   "source": "https://gmd.copernicus.org/articles/17/5897/2024/",
+   "why_it_matters_here": "Report median, mean and an interval over sites, with one cluster out at a time, and take the headline from the pool. About 230 independent sites are needed for a standard error of 1 point if outliers like these two occur (SD 15 points).",
+   "confidence": "high"
+  },
+  {
+   "claim": "The station pool is 4-7 times more sensitive than the 14 cities, but intervals that resample only weeks are too narrow for statements about new places.",
+   "evidence": "Measured on the held-out pool files of the three-level filter (538 stations, Feb 2025-Jan 2026). Correlation of daily loss differences between stations: 0.12 below 60 km, 0.045 at 130-250 km, 0.01 near 1000 km. Effective number of independent stations: 173-204 for variants of one method, 58 for filter vs raw; INMET alone 64-73 and 15. Smallest detectable gain over 52 weeks 0.08-0.15 % against 0.55 % for 14 cities. SE by weeks only / two-way (8-degree cells x weeks): 0.025/0.049, 0.042/0.070, 0.47/0.76 points; seen vs unseen on 37 stations 0.10/0.42. H-A11 (+0.49 % against a limit of 0.5 %) therefore has an interval of about +/-0.10, not +/-0.055, and cannot be told from its limit. Qu, Timmermann & Zhu (2023 draft): averaging over units and testing time blocks allows any cross-sectional dependence and keeps its size; tests that assume independent units reject 45-80 % of true nulls under common factors, group t-tests 50-80 % unless decorrelated.",
+   "source": "https://rady.ucsd.edu/_files/faculty-research/timmermann/Panel_DM.pdf",
+   "why_it_matters_here": "Choose variants on the pool, not on Brazil-4. For 'works anywhere' claims the unit of evidence is the site cluster, so replace the weeks-only bootstrap in the pool scripts by the two-way error.",
+   "confidence": "high"
+  },
+  {
+   "claim": "The reusable hold-out (Dwork et al. 2015) gives no protection at this sample size. Only its information-counting idea is usable.",
+   "evidence": "With the constants of the paper (Theorem 25), 0.5 % accuracy on a +/-10 % weekly scale needs 1.5e7 independent samples for 5 queries and 2.0e7 for 40; 2 % accuracy still needs about 1e6. Confirm has 33 weeks. Usable part: an answer that reveals k bits can raise a p-value by at most a factor 2^k, so a candidate redesigned after one pass/fail answer is tested at alpha/2. Roelofs et al. (2019) found little adaptive overfitting in 120 Kaggle competitions, but the exceptions had non-iid splits or small test sets, and they name about 10,000 examples as a reasonable minimum.",
+   "source": "https://arxiv.org/pdf/1506.02629",
+   "why_it_matters_here": "Do not add noise to scores or query confirm repeatedly. Open it once per frozen bundle and write every look in the ledger.",
+   "confidence": "high"
+  },
+  {
+   "claim": "Live scoreboard: four planned looks, never a daily test. E-values are valid under daily monitoring but did not beat the four looks here.",
+   "evidence": "One simulated year of real loss differences, nominal 5 % one-sided. Daily t-tests raise a false alarm in 43 % of years (Brazil-4 42 %). O'Brien-Fleming looks at 91/182/273/364 days (z 3.47/2.45/2.00/1.73): 6-7 % false alarms; power 80 %/99 % for true gains of 0.5 %/1 % (Brazil-4 54 %/91 %); median decision for 1 % at 182 days (Brazil-4 273). Daily e-process: 6 % and 4 % false alarms, power 76 %/99 % and 39 %/85 %, but faster for large effects (51 days at 2 %, 14 cities). Choe & Ramdas: e-processes test the average difference and stay valid at any stopping time; Diebold-Mariano and Giacomini-White exceed 5 % under continuous monitoring. Henzi & Ziegel test a stronger null (never better at any time), with less power at lags 2-3, so a small p and a large e can disagree.",
+   "source": "https://arxiv.org/pdf/2110.00115",
+   "why_it_matters_here": "The scoreboard is public and updated daily, so it will be read daily. Print the next planned look beside the running mean.",
+   "confidence": "high"
+  },
+  {
+   "claim": "The 93-day vault supports one statement about one season. Conditional-ability tests do not rescue this, and small coverage deviations mean nothing there.",
+   "evidence": "True gains differ between quarters (SD, sampling error removed): AIFS columns 1.1 points (range -1.5 to +1.3 %), bias features 0.7, identity 0.6, physics 0.4. Coverage of an 80 % interval has SE 1.45 points over 91 days for 14 cities, 2.8 for Brazil-4 and 2.7 for one city, about 11 times the value for independent hours at 14 cities: tolerance +/-2.9 and +/-5.6 points. Zhu & Timmermann: the Giacomini-White conditional null holds only if the expected outcome is the simple average of the two forecasts. In their Table 1 (true null, sigma 1.5, m = 3, n = 100, nominal 5 %) GW rejects 53 %, Newey-West DM 46 %, a subsample t-test 12 %.",
+   "source": "https://arxiv.org/pdf/2006.03238",
+   "why_it_matters_here": "Write 'October to December 2026' in the vault claim. Coverage of 77-83 % (14 cities) or 74.5-85.5 % (Brazil-4) in the vault is compatible with a perfect 80 % interval.",
+   "confidence": "high"
+  }
+ ],
+ "hypotheses": [
+  {
+   "name": "Placebo arms go through confirm",
+   "mechanism": "If the whole chain (seeds, code, weekly t, Holm) is sound, arms that contain no idea must fail it. A placebo that passes shows leakage or an undersized error before a real claim is made.",
+   "test": "In the same confirm run as the real bundle: (a) v3 with 5 other seeds, (b) the final model with its new inputs day-permuted inside city and month. Before that, at least 20 identical-recipe pairs in explore with shared training rows.",
+   "metric": "Gain in T MAE (%) and one-sided p from the weekly t",
+   "expected_effect": "(a) |gain| < 0.1 % for 14 cities; (b) 0 to -1.3 %; at most 7 % of the explore pairs with p < 0.05 (0 of 6 so far)",
+   "kill_criterion": "More than 10 % of at least 20 pairs significant, or any placebo with p < 0.05 and gain > 0.3 % in confirm: the confirm verdicts are void until the cause is found",
+   "data": "Explore for the pairs; confirm once, together with the bundle",
+   "overfitting_risk": "None: no choice is made from it",
+   "priority": 5
+  },
+  {
+   "name": "Pool screening transfers to Brazil and to days 1-3",
+   "mechanism": "Most apparent Brazil-only gains are sampling error of 2.6-3.4 effective cities (H-A9: +1.48 % at Brazil-4, -0.15 % at 541 stations). If so, the pool, 4-7 times more sensitive, is the right place to choose variants.",
+   "test": "For all variants already run in both arenas (at least 12), compare the pool gain (0-6 h series) with the gain at the 14 cities and Brazil-4 (days 1-3). Estimate the between-variant SD of the difference after subtracting the known standard errors (DerSimonian-Laird).",
+   "metric": "tau_local, in points of relative MAE gain",
+   "expected_effect": "tau_local <= 0.3 points",
+   "kill_criterion": "tau_local > 0.5 points for Brazil-4 or the 14 cities: screening on the pool would lose local or lead-time skill, so return to the 14-city gate (gain >= 0.25 %, p < 0.10) and a bundle",
+   "data": "Ledger variants, explore tier only",
+   "overfitting_risk": "Low: uses runs that exist; the 12 variants must be all those run in both arenas, not a selection",
+   "priority": 5
+  },
+  {
+   "name": "City-agnostic model: non-inferior at seen cities, small loss at unseen ones",
+   "mechanism": "A station memory with a learned prior replaces the identity columns, so one set of weights can serve every place.",
+   "test": "Confirm, frozen, 5 seeds per arm. Seen: agnostic model vs v3. Unseen: the same model without the city and everything within 150 km, one cluster out at a time, vs v3 trained with the city.",
+   "metric": "Relative T MAE gain, leads 1-3. Seen: one-sided 95 % bound from the weekly t. Unseen: 14-day blocks, plus the median over sites",
+   "expected_effect": "Seen: 0 +/- 0.5 % (explore -0.19 % [-0.64; +0.26]). Unseen: -2 to -5 % (explore -5.5 % with the 23-point prior and grouped exclusion)",
+   "kill_criterion": "Seen: lower bound below -1 % (14 cities) or -1.5 % (Brazil-4). Unseen: mean loss above 5 %",
+   "data": "Confirm once; pool for the claim about places in general",
+   "overfitting_risk": "Low if frozen; margins must be written down before opening confirm",
+   "priority": 4
+  },
+  {
+   "name": "Unseen-site loss is concentrated at coastal sites",
+   "mechanism": "Where the error depends on sea breeze and marine cloud, inland training sites carry no information. Los Angeles and Dubai alone make 62 % of the 14-city mean.",
+   "test": "Pool, leave-region-out with a 150 km buffer, forward in time. Classes fixed beforehand: coast < 25 km, 25-100 km, inland. Repeat with 5 random 80 % subsets of the training stations.",
+   "metric": "Median and mean relative MAE loss of unseen vs seen per class, interval over 8-degree cells; SD of a site's loss across subsets",
+   "expected_effect": "Median 2-4 %, mean 4-6 %, coastal/inland ratio >= 2, SD across subsets < 1 point (Rio moved 9-17 % with 11-13 training cities)",
+   "kill_criterion": "Ratio < 1.3, or mean loss > 8 %, or SD across subsets > 2 points",
+   "data": "Explore pool (541 stations with enough data), distance to coast",
+   "overfitting_risk": "Low: three classes, one cut-off set in advance",
+   "priority": 4
+  },
+  {
+   "name": "Prospective paired live trial",
+   "mechanism": "Live data are the only sample untouched by any design choice, and time cannot be bought later. Each week of delay is lost power.",
+   "test": "From the freeze on, issue v3 and the new model side by side at the same time. Four O'Brien-Fleming looks at 91/182/273/364 days, one-sided z 3.47/2.45/2.00/1.73 on the weekly t, 14 cities first, then Brazil-4.",
+   "metric": "Relative T MAE gain, leads 1-3; CRPS as the second endpoint",
+   "expected_effect": "A true 1 % gain is confirmed after a median of 182 days (14 cities) or 273 days (Brazil-4); power for 0.5 % over one year 80 % and 54 %",
+   "kill_criterion": "No boundary crossed after 364 days: withdraw the superiority claim and keep only the non-inferiority result",
+   "data": "Live scoreboard, as-issued forecasts",
+   "overfitting_risk": "None if both models stay frozen; any retraining rule must be the same for both",
+   "priority": 4
+  },
+  {
+   "name": "Dropping columns that do not beat their shuffled shadow",
+   "mechanism": "Ten noise columns cost 1.0-1.3 %, about 0.1 % each, so uninformative columns in the present table should cost something too.",
+   "test": "Inside each training window add a day-permuted copy of every column, rank by out-of-fold permutation loss, drop columns below the 90th percentile of the shadows, refit without shadows, 3 seeds, one threshold only.",
+   "metric": "Relative T MAE gain vs the full table, walk-forward, pool and 14 cities",
+   "expected_effect": "0.2-0.6 %",
+   "kill_criterion": "Pool gain < 0.3 % or 14-city estimate below 0",
+   "data": "Explore",
+   "overfitting_risk": "Medium: selection must stay inside the training window; the 90th percentile may not be tuned",
+   "priority": 3
+  },
+  {
+   "name": "Two-way errors describe replication honestly, weeks-only errors do not",
+   "mechanism": "Gains differ between places and seasons. An error that holds the stations fixed ignores the first part.",
+   "test": "Split the pool into two random halves of 8-degree cells and explore year 2 into two half-years. For at least 20 variant pairs, build the 95 % prediction interval (SE*sqrt 2) in half A/first half-year and check the estimate in half B/second half-year.",
+   "metric": "Share of replications inside the interval",
+   "expected_effect": "Two-way 88-96 %, weeks-only at most 80 %",
+   "kill_criterion": "Two-way < 85 %: add the seasonal SD (0.4-1.1 points) to every interval. Weeks-only >= 90 %: keep the simpler one",
+   "data": "Explore pool files",
+   "overfitting_risk": "Low: it tests the error bars, not a model",
+   "priority": 3
+  }
+ ],
+ "pitfalls": [
+  "Gust at airports is reported only when it is strong: 0.7-1.4 % of hours in the four Brazilian cities, 97 % in Oslo. Forecast gusts average 10.7 m/s in the reported hours of Sao Paulo against 5.2 in all hours. Scoring or training on reported gusts selects on the outcome (forecaster's dilemma, Lerch et al., arXiv 1512.09244). Use INMET stations (45 of 64 neighbours report gust in over 80 % of hours) or a censored likelihood; say openly that gust is unverified at the airports themselves.",
+  "Do not quote an interval with stations held fixed for a sentence that says 'anywhere'. It was 1.6 to 4 times too narrow here.",
+  "Do not print per-city gains below 1 %: changing only the seed moves a single city by up to 0.98 %.",
+  "Out-of-fold steps (stacking weights, interval calibration, teacher targets) leak through the 28-day error memory unless 31 days after the block are left out.",
+  "Station maps: false-discovery control at 0.1 can push the local threshold above 5 % when many stations improve (GMD 19, 10917, 2026). Use Benjamini-Hochberg at 0.05 with the threshold capped at 5 %; the pooled test is the claim, the map is an illustration.",
+  "Standard errors come from one test year (Feb 2025-Jan 2026) and two winters at most; 33- and 13-week values are scaled from it, not measured on confirm or vault, which were not opened for this review.",
+  "Weather-model upgrades inside confirm (May-June 2026) break exchangeability. No resampling scheme repairs that; report the three pre-declared parts and expect a candidate built on one source (AIFS columns: -1.5 to +1.3 % by quarter) to change sign.",
+  "Not opened, so not used as evidence: Wilks 2016 (BAMS), Hamill 1999, White 2000, Hansen 2005 (SPA), Lopez de Prado 2018 (CPCV). Earlier numbers of the interrupted colleague used data up to 2026-03-25 and were replaced by clean explore-only refits; do not cite his files."
+ ]
+}
