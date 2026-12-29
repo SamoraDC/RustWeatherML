@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>RustWeatherML · Temperature study</title>
+<style>
+:root{--ink:#102f48;--sub:#456074;--green:#00645f;--pale:#e4f3ef;--line:#c6d7dc;--red:#8f330f;--paper:#fff;--warm:#fdf1e9}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f9;color:var(--ink);font:17px/1.58 system-ui, sans-serif}
+main{width:min(67rem,94%);margin:1.55rem auto 3rem;padding:clamp(1.1rem,4.5vw,3.75rem);background:var(--paper);border-top:5px solid var(--ink)}
+header,footer,nav{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+header,b.small,footer{color:var(--green);font-size:.78rem;letter-spacing:.09em;font-weight:750;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+h1,h2{font-family:Georgia,serif;line-height:1.14;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.18rem,5.1vw,3.55rem);margin:1.8rem 0 .9rem;max-width:26ch;letter-spacing:-.025em}
+h2{font-size:clamp(1.55rem,3.3vw,2rem);margin:.42rem 0 .95rem}
+h3{font-size:1.04rem;line-height:1.38;margin:0 0 .5rem}
+p{margin:0 0 .95rem;max-width:78ch}
+.intro{color:var(--sub);font-size:1.14rem;max-width:70ch}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.18em;font-weight:670;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #bd540d;outline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+nav{justify-content:flex-start;margin:1.5rem 0 1.95rem}
+nav a{display:block;text-decoration:none;border:1px solid var(--green);padding:.62rem .98rem;font-size:.94rem}
+nav a:first-child,nav a:hover{background:var(--green);color:white}
+section{border-top:1px solid var(--line);padding:1.6rem 0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+article{padding:1.32rem 1.4rem;background:var(--pale);border-left:4px solid var(--green);min-width:0}
+article:first-child{background:var(--warm);border-color:var(--red)}
+article:first-child .small{color:var(--red)}
+article p{font-size:.97rem}
+article strong{font-size:1.85rem;line-height:1.25;display:block;margin:.55rem 0 .74rem;font-variant-numeric:tabular-nums}
+article a{font-size:.93rem}
+table{font-size:.93rem;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:1rem auto}
+th,td{border-bottom:1px solid var(--line);padding:.65rem .48rem;text-align:right}
+th:first-child{text-align:left}
+thead th{color:white;background:var(--ink);font-weight:600;vertical-align:bottom}
+td:last-child{color:var(--red);font-weight:650}
+.leitura{list-style:none;padding:0;margin:.9rem 0 0}
+.leitura li{display:grid;grid-template-columns:7rem 1fr;gap:.7rem;padding:.56rem 0;border-top:1px solid var(--line)}
+.leitura span,.detalhe,small{font-size:.91rem;color:var(--sub)}
+details{padding:.8rem 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--green);font-weight:680}
+details p{font-size:.92rem;margin:.6rem 0}
+footer{border-top:2px solid var(--ink);padding-top:1rem;margin-top:1rem;font-size:.71rem}
+code{font: .9em ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:680px){
+ main{width:100%;margin:0;font-size:1rem;padding:1.15rem}
+ .dupla,.leitura li{grid-template-columns:1fr}
+ .leitura li{gap:.15rem}
+ nav a{width:100%;text-align:center}
+ table{font-size:.8rem}
+ th,td{padding:.5rem .2rem}
+ td{white-space:nowrap}
+ article{padding:1rem}
+}
+@media print{main{margin:0;padding:0;width:100%}article,table,li{break-inside:avoid}body{font-size:11pt}nav{margin:.4rem 0}h1{font-size:24pt}section{padding:.6rem 0}}
+</style>
+</head>
+<body><main>
+<header><span>RustWeatherML · Local research</span><span>December 29, 2026 · UTC</span></header>
+<h1>Can a weak signal improve a forecast?</h1>
+<p class="intro">A signal may tell us when to place less confidence in a temperature forecast. We demonstrated that possibility with synthetic data. We still need to show that the warning identifies the right hours at weather stations.</p>
+<nav aria-label="Study"><a href="Sinais.html">Test the warning</a><a href="Comparacoes.html">Compare cities</a><a href="RustWeatherML.pdf">Open the PDF · 44 pages</a></nav>
+<div class="dupla">
+<article><b class="small">Stations · 14 cities</b><strong>@@acertos@@ of 40 criteria met</strong><p>The H51 candidate lost to the H48 reference under the same reporting delay. Only @@cidades@@ cities and @@semanas@@ weeks saw improvements in both error measures. H51 failed the test.</p><a href="RustWeatherML.html#p3">How we reached the verdict</a></article>
+<article><b class="small">Simulation · 400 cases</b><strong>@@ganho@@% gain in CRPS</strong><p>The warning alone could not distinguish warm from cool weather. Reducing confidence only when the warning appeared improved the distributional forecast. All 400 central forecasts stayed the same.</p><a href="RustWeatherML.html#p37">See the setup and controls</a></article>
+</div>
+<section>
+<b class="small">Study data · September 28, 2025 to January 31, 2026</b>
+<h2>How did the forecasts compare at the same hours?</h2>
+<p>The 18 weeks contain 127,008 forecasts per method. A total of 679 readings were missing, each shared across three lead times. We applied the same rules to both methods in the remaining 124,971 comparisons.</p>
+<table aria-label="Differences between forecasts with the same reporting delay">
+<thead><tr><th scope="col">Error in °C</th><th scope="col">H48</th><th scope="col">H51</th><th scope="col">H51 gain</th></tr></thead>
+<tbody>@@linhas@@</tbody></table>
+<p class="detalhe">Lower errors are better. MAE measures error in the central temperature forecast. CRPS evaluates the entire distribution. The last column averages relative gains across cities. Negative values indicate losses. Coverage of the 95% interval improved but required a wider interval. The 80% interval score worsened.</p>
+</section>
+<section>
+<b class="small">Post hoc diagnostic · Same correction</b>
+<h2>The direction helped. The correction went too far.</h2>
+<p>For each unit of intervention cost, the favorable component of CRPS was worth <b>@@treino@@ in training</b> and <b>@@estudo@@ in the next 18 weeks</b>. The benefit would have to exceed 1 to justify the full intervention. This calculation explains what happened once the temperatures were known.</p>
+<p class="detalhe">The decomposition uses H51’s logistic baseline. The table compares H51 with H48. Uniformly shrinking the correction in the same direction would still fall short of beating H48.</p>
+<a href="RustWeatherML.html#p9">See how we calculated benefits and costs</a>
+</section>
+<section>
+<b class="small">Next hypothesis · Untested on reserved data</b>
+<h2>Does disagreement warn us when H48 is overconfident?</h2>
+<p>Keep H48’s central temperature forecast. If disagreement between H48 and H51 signals a high-risk hour, widen the uncertainty interval within a fixed limit. Compare this approach with the best simple calibration, information already available to H48, and random interventions of equal intensity.</p>
+<p>For a Gaussian distribution with a fixed center, increasing the standard deviation by 0.10 °C can worsen CRPS by up to 0.02337 °C per forecast. The proof bounds the cost. Measuring the benefit requires new data with a recorded arrival time for each input.</p>
+<a href="RustWeatherML.html#p39">Check the bound and counterexample</a>
+</section>
+<section>
+<b class="small">Browse by topic</b><h2>Report sections</h2>
+<ul class="leitura">
+<li><span>01–15</span><a href="RustWeatherML.html#p1">Why the correction lost despite learning during training</a></li>
+<li><span>16–21</span><a href="RustWeatherML.html#p16">How the references compare and what transferred to other stations</a></li>
+<li><span>22–35</span><a href="RustWeatherML.html#p22">The custom model, data preparation, timeline, stability, and audits</a></li>
+<li><span>36–39</span><a href="RustWeatherML.html#p36">Information, intervention intensity, and the risk of reducing confidence</a></li>
+<li><span>40–42</span><a href="RustWeatherML.html#p40">Rust libraries, limits of the proofs, and where to resume</a></li>
+</ul>
+</section>
+<details open><summary>Tables and criteria</summary>
+<p><a href="station-lead.csv">42 city and lead time combinations</a> · <a href="week-contributions.csv">18 weekly contributions</a> · <a href="criterios.csv">40 criteria and results</a></p>
+<p>In the CSV files, <code>lagged</code> identifies delayed H48 and <code>full</code> identifies H51. Each weekly contribution uses denominators from the entire window. The mean of the 18 contributions reproduces the aggregate gain. The CSV files use commas between fields and a decimal point.</p></details>
+<details><summary>Rust code, proofs, and file integrity</summary>
+<p><a href="Experimentos-sinais.zip">Signal examples with Rust code, Lean proofs, and instructions</a></p>
+<p><a href="probability-flux-0.6.0.tar.gz">probability-flux 0.6.0</a> · <a href="forecast-audit-0.2.0.tar.gz">forecast-audit 0.2.0</a> · <a href="SHA256SUMS">SHA-256 file checksums</a></p>
+<p>The libraries include code and proofs. The weather trial used the original frozen version. A simulation examined the equivalence of version 0.6.0. The proofs and tests establish no superiority on new data.</p>
+<p>The source records for the <a href="fontes.json">report</a>, <a href="painel-fontes.json">dashboard</a>, and <a href="sinais-fontes.json">simulator</a> identify local inputs. The distribution excludes observations, trained weights, and the private validation guide.</p></details>
+<footer><span>Exploratory study</span><span>No promotion or publication</span></footer>
+</main></body></html>
