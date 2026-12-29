@@ -1,0 +1,18 @@
+{
+  "artificial": true,
+  "html": "2fa8962f9e7b18f269f941cda745b65ea1423c1311368d56c3642dafee47342f",
+  "inputs": {
+    "data/cache/r35/information-value/audit.json": "d1765c94c8cc56942920b8bc2f3d455cb5f06f8e271eda8383057c01977949cd",
+    "data/cache/r35/information-value/confidence.csv": "f1532b8784d4e06313f2591f8cdb9e349264e05508f73d8ecd58820a444bb786",
+    "data/cache/r35/information-value/confidence.json": "c505bff3606533b7135fa1b358e0acf9a0d2cdf08e9180566543c588e8138dc6",
+    "data/cache/r35/information-value/example.csv": "95e9ccfe7ebaf8c5753eba32148876408ace712668b6ce0a3ae2b0c7526f6b67",
+    "research/2026-12-29/audit_confidence.py": "14f9d7f872c46228bafc64f0634cb351bfa539b7dba37e9f45764e3d6bd3fe6c",
+    "research/2026-12-29/audit_signal.py": "32675154e99190034f31c6fdfea258579d2d8090e75c28fe00f8175bf8a84276",
+    "research/2026-12-29/sinais.html": "7c2422e3b104bf4b962d9d7b554b382ecade3d1dbef5e92ff745c049201337af",
+    "research/2026-12-29/sinais.py": "26ffc19d4b44098f920e55f0b8a6c67661bbfb8e95e275a09409f825f65d6303"
+  },
+  "settings": [
+    26,
+    201
+  ]
+}
