@@ -1,0 +1,7 @@
+ec0824c3aa1a96d1923d238889d34af14987ec48f0ad5cc140e120312110ab1a  data/cache/r35/formal-52a.log
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  data/cache/r35/formal-52a.log.status
+279f079ecc5e969b8049cc275d4bc3c982f6f6a1473a4c160e7ed6fc4e128453  data/cache/r35/cost-artificial1.log
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  data/cache/r35/cost-artificial1.log.status
+22d1ff7f0eb556113426079b3716a013943cadc64cfb600f25c1053f9511394c  formal/Formal/TransferCost.lean
+1564a790cafb752b2909ca96ed2cee51569ceafe8b413b5619c4f2e464fa7ba3  research/2026-12-29/transfer_cost.rs
+9ed629e8c4d7c8c08ef01da6167bde0b190352526aa6cd83dee8cc82bf192136  data/cache/r35/stop51/cost-tests
