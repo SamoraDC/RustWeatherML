@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The value of a weak signal · RustWeatherML</title>
+<style>
+:root{color-scheme:light;--navy:#142f40;--muted:#445f6a;--line:#ccdcd9;--green:#00695d;--orange:#ae4122;--soft:#edf6f2;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4ef;color:var(--navy);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93vw);margin:34px auto 60px}
+header{border-top:3px solid var(--navy);padding:20px 0 12px}
+.meta,.flex,nav,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.meta,.flex{justify-content:space-between}
+.meta,.lab,h4{font-size:.78rem;letter-spacing:.105em;font-weight:730;text-transform:uppercase;color:var(--green)}
+.tag{letter-spacing:.05em;background:#e9e0cd;color:#654018;padding:.32rem .7rem;border-radius:4px}
+h1,h2{font-family:Georgia,"DejaVu Serif",serif;font-weight:400;line-height:1.14;letter-spacing:-.033em}
+h1{font-size:clamp(2.15rem,4vw,3.7rem);margin:17px 0 8px}
+h2{font-size:clamp(1.6rem,2.3vw,2.12rem);margin:9px 0 12px}
+h3{font-size:1.17rem;margin:0 0 6px;letter-spacing:-.02em}
+p{margin:.45rem 0 .88rem}
+header p,p.sub{color:var(--muted);font-size:1.02rem;max-width:930px}
+button,input{font:inherit;color:inherit;accent-color:var(--green);cursor:pointer}
+button{border:1px solid #a9bfbc;background:white;padding:9px 15px;border-radius:5px;font-weight:650;font-size:.92rem}
+button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc5b18;outline-offset:4px}
+button:hover{box-shadow:inset 0 0 0 1px var(--navy)}
+nav{margin:0 0 17px}
+article{padding:clamp(18px,3vw,31px);background:var(--paper);border:1px solid var(--line);border-radius:11px;margin-bottom:17px}
+.top{display:grid;gap:clamp(16px,2.3vw,30px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.setup{padding-right:clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.sub{font-size:.96rem!important}
+.control{margin:18px 0 0;padding:14px 16px;background:#eef3f1;border-radius:7px}
+label{font-weight:650;font-size:.92rem}output{font-weight:740;font-size:1.25rem;white-space:nowrap}
+input[type=range]{width:100%;margin:9px 0 5px;height:24px}
+.choices{gap:7px;margin-top:13px}
+.choices button{font-size:.83rem;padding:7px 10px}
+.ranges,small,.legend,footer{color:var(--muted);font-size:.84rem;line-height:1.5}
+.gain{font-size:clamp(2.4rem,3.8vw,3.7rem);font-weight:660;line-height:1.22;letter-spacing:-.04em;margin:6px 0}
+.good{color:var(--green)}.bad{color:var(--orange)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;gap:12px;font-size:.9rem}
+.metrics b{display:block;font-size:1.18rem}
+.explainer{font-size:.96rem;margin:15px 0 0}
+.plotgrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:26px;align-items:center}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:.3rem 1rem;flex-wrap:wrap;align-items:center}
+.legend span:before{content:"";display:inline-block;width:1.1rem;margin:0 .4rem .22rem 0;border-top:3px solid var(--green)}
+.legend .fixed:before{border-top:2px dashed #89501f}
+.legend .rand:before{border-top:2px dotted #37649b}
+#limits{border-left:3px solid var(--green);background:var(--soft);padding:16px 19px;font-size:.94rem}
+#limits p:last-child{margin-bottom:0}
+.table{overflow:auto;margin:.9rem 0 .7rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:right;padding:9px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:white;background:#203c4c;font-weight:610;font-size:.86rem}
+td:first-child{font-weight:600}
+tr.mark td{background:#ddf0e8;font-weight:740}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+summary{cursor:pointer;font-weight:650}
+details p{max-width:85ch;font-size:.93rem}
+footer{padding:6px 2px}
+@media(max-width:790px){main{margin-top:13px}.top,.plotgrid{grid-template-columns:minmax(0,1fr)}.setup{border-right:0;border-bottom:1px solid var(--line);padding:0 0 19px}.tag,.meta{font-size:.68rem}nav{gap:8px}button{font-size:.84rem;padding:9px 10px}.metrics b{font-size:1rem}.choices button{font-size:.78rem}body{font-size:15px}#plot text{font-size:17px}.table{margin-left:-5px;margin-right:-5px}th,td{padding:8px 9px}#limits{font-size:.92rem}}
+@media print{body{background:white}main{margin:0;width:100%}nav,.choices,.legend+label{display:none}article{break-inside:avoid}.top,.plotgrid{display:block}.table{overflow:visible}table{font-size:8pt}.setup{border:0}th{color:var(--navy)}}
+</style>
+</head>
+<body><main>
+<header><div class="meta"><span>RustWeatherML &nbsp; / &nbsp; Thought experiment</span><span class="tag">100% synthetic</span></div>
+<h1>What is a weak signal worth?</h1>
+<p>Imagine two possible outcomes, 20 or 22 °C. A signal can help you decide how confident to be or which temperature to predict. Move the slider to see when acting on the signal pays off.</p></header>
+<nav aria-label="Example"><button id="mode0" aria-pressed="true">1 · Confidence only</button><button id="mode1" aria-pressed="false">2 · Temperature too</button></nav>
+<noscript>Enable JavaScript locally to explore the calculations. All data are synthetic.</noscript>
+<article class="top">
+<div class="setup">
+<div id="scope" class="lab"></div>
+<h2 id="title"></h2>
+<p class="sub" id="setup"></p>
+<div class="control">
+<div class="flex"><label for="knob" id="what"></label><output id="level" for="knob"></output></div>
+<input id="knob" type="range" step="1">
+<div class="flex ranges"><span id="lower"></span><span id="upper"></span></div>
+<div class="choices"><button id="reset">Reset example</button><button id="flat">No advantage</button><button id="reverse">Reversed relationship</button></div>
+</div>
+<p id="counts" class="explainer"></p>
+</div>
+<div aria-live="polite">
+<div class="lab">CRPS gain over baseline</div>
+<div id="score" class="gain"></div>
+<p id="delta" class="sub"></p>
+<div class="metrics">
+<div>MAE, baseline → selective<b id="point"></b></div>
+<div>Within 1 °C of the reading<b id="hits"></b></div>
+<div>Largest median error<b id="worst"></b></div>
+<div>Mean intervention weight<b id="weight"></b></div>
+</div>
+<p id="message" class="explainer"></p>
+</div>
+</article>
+<article class="plotgrid">
+<div>
+<h3>When does the gain begin?</h3>
+<div class="legend"><span>Selective use</span><span class="fixed">Fixed mean weight</span><span class="rand">Same weight at random</span></div>
+<svg id="plot" role="img" viewBox="0 0 620 270" aria-labelledby="plotTitle"></svg>
+<small id="axis"></small>
+</div>
+<div id="limits"></div>
+</article>
+<article>
+<h3>Comparing all seven controls</h3>
+<p class="sub" id="legend"></p>
+<div class="table" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Rule</th><th>MAE · °C</th><th>CRPS · °C</th><th>Within 1 °C</th><th>Mean weight</th><th>CRPS gain</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>MAE measures the mean absolute difference between the median and the reading. CRPS evaluates the entire distribution. Lower is better for both. The random control gives the exact expected result of selecting the same number of hours without replacement.</small>
+<details><summary>Where the numbers come from and what they can tell us</summary>
+<p>We designed these examples to show what is possible. They contain no observed weather data and use no fits to H48 or H51 data. Using just two temperatures makes jumps in the median particularly visible. The experiment shows what can work and when it stops helping.</p>
+<p>Let p be the probability of 22 °C and y an indicator equal to 1 on a warm day. Here the CRPS is 2 × (p − y)². The point forecast uses the lower median. A tie at 50% gives 20 °C. We verified the controls using integer arithmetic in Rust and fractions in Python. The chart focuses on the region near the break-even point.</p>
+<p>In the confidence example, we tested all 61 integer differences from −30 to 30 percentage points. In the directional example, we checked all 941 tables with the specified totals. The accuracy needed in each case depends on costs, how you respond to the warning, and how often events occur.</p>
+</details>
+</article>
+<footer>Local series, December 29, 2026 · Notes I and II · H51 still fails the weather evaluation. Set thresholds for any future campaign before seeing the results.</footer>
+</main>
+<script>
+"use strict";
+const data=__RUST_TABLES__;
+const el=id=>document.getElementById(id);
+const num=(x,n=2)=>Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=(x,n=1,s=false)=>(x< -1e-11?"−":s&&x>1e-11?"+":"")+num(x,n)+"%";
+const sig=(x,n=0)=>(x<0?"−":x>0?"+":"")+num(x,n);
+const cls=g=>g>1e-11?"good":g< -1e-11?"bad":"";
+const gain=(first,x)=>100*(1-x[1]/first[1]);
+let scene=0;
+const config=[
+  {lo:-10,hi:15,at:5,flip:-5,flat:0,label:x=>sig(x)+" pp",
+   names:["Keep the baseline","Always predict 50%","Always reduce by 5 pp","Fixed mean weight","Half the hours at random","Reduce only with a warning","Reduce only without a warning"]},
+  {lo:400,hi:600,at:517,flip:417,flat:467,label:x=>pct((66+2*x)/20),
+   names:["Keep the baseline","Second forecaster only","Always use 10%","Fixed mean weight","994 random hours","Use only with a signal","Fixed reversed relationship"]}
+];
+function line(id,x){el(id).textContent=x}
+function plot(x,rows){
+ const c=config[scene], lo=c.lo, hi=c.hi, list=Array.from({length:hi-lo+1},(_,i)=>lo+i);
+ const vals=list.map(v=>gain(rows[0],data[scene][v][5]));
+ const base=rows[0], fixed=gain(base,rows[3]), chance=gain(base,rows[4]);
+ const low=Math.floor(Math.min(fixed,chance,...vals)),high=Math.ceil(Math.max(0,...vals));
+ const X=v=>72+(v-lo)*519/(hi-lo),Y=g=>216-(g-low)*188/(high-low);
+ let out='<title id="plotTitle">CRPS gain by signal strength. Values above the zero line indicate improvement.</title>';
+ const ticks=[low,0,high];
+ for(const t of ticks){
+    out+='<path d="M72 '+Y(t)+'H591" stroke="'+(t===0?"#173b4f":"#cadbd8")+'" stroke-width="'+(t===0?1.6:1)+'"/>';
+    out+='<text fill="#425961" x="60" y="'+(Y(t)+5)+'" text-anchor="end">'+pct(t,0,true)+'</text>';
+ }
+ for(const [t,col,dash] of [[fixed,"#89501f","9 6"],[chance,"#37649b","2 4"]])
+    out+='<path d="M72 '+Y(t)+'H591" stroke="'+col+'" stroke-width="2" stroke-dasharray="'+dash+'"/>';
+ out+='<path d="'+list.map((v,i)=>(i?"L":"M")+X(v)+" "+Y(vals[i])).join(" ")+'" stroke="#00695d" stroke-width="3.8" fill="none"/>';
+ for(let i=0;i<=5;i++){
+   const value=lo+(hi-lo)*i/5;
+   out+='<text y="246" x="'+X(value)+'" fill="#445f6a" text-anchor="middle">'+c.label(value)+'</text>';
+ }
+ const g=gain(base,rows[5]);
+ out+='<path d="M'+X(x)+' 20V220" stroke="#435664" stroke-dasharray="3 3"/><circle cx="'+X(x)+'" cy="'+Y(g)+'" r="7" fill="#fff" stroke="#00695d" stroke-width="4"/>';
+ el("plot").innerHTML=out;
+}
+function draw(){
+ const c=config[scene],x=+el("knob").value,rows=data[scene][x],ref=rows[0],sel=rows[5],g=gain(ref,sel);
+ line("level",c.label(x));el("knob").setAttribute("aria-valuetext",c.label(x));
+ line("score",pct(g,3,true)); el("score").className="gain "+cls(g);
+ line("delta","CRPS changes from "+num(ref[1],5)+" to "+num(sel[1],5)+" °C. A positive gain means less error.");
+ line("point",num(ref[0])+" → "+num(sel[0])+" °C");
+ line("hits",pct(ref[2]*100)+" → "+pct(sel[2]*100));
+ line("worst",num(sel[3],0)+" °C");line("weight",pct(sel[4]*100,2));
+ if(!scene){
+   line("counts","With a warning, the baseline is correct "+(70-x)+"% of the time. Without a warning, it is correct "+(70+x)+"% of the time. Half the cases in each group are warm.");
+   line("message","The median stays the same for all 400 forecasts. "+(g>0?"The warning identifies overconfidence. Reducing confidence by five percentage points helps.":x<0?"The warning now identifies the hours when the baseline is more accurate. Reducing its confidence makes the forecast worse.":"The baseline is too close to the right confidence level to justify a five-point reduction."));
+ }else{
+   line("counts","The signal triggers 994 times. It corrects the temperature in "+x+" cases and turns a correct forecast into an error in "+(994-x)+" cases.");
+   line("message","The probability of a warm outcome rises from 47% to 51% in the selected hours. The median jumps from 20 to 22 °C. "+(sel[0]<ref[0]?"Corrections outnumber new errors.":sel[0]===ref[0]?"Corrections and new errors balance out.":"New point forecast errors outweigh the benefit of the corrections."));
+ }
+ el("rows").innerHTML=rows.map((a,i)=>{
+   const score=gain(ref,a);
+   return '<tr'+(i===5?' class="mark"':'')+'><td>'+c.names[i]+'</td><td>'+num(a[0],4)+'</td><td>'+num(a[1],6)+'</td><td>'+pct(100*a[2],2)+'</td><td>'+pct(100*a[4],2)+'</td><td class="'+cls(score)+'">'+(i?pct(score,3,true):"—")+'</td></tr>'
+ }).join("");
+ plot(x,rows);
+}
+function pick(i){
+ scene=i;const c=config[i];
+ el("mode0").setAttribute("aria-pressed",String(i===0));el("mode1").setAttribute("aria-pressed",String(i===1));
+ line("scope",i?"2,000 cases · 994 interventions":"400 cases · 200 warnings");
+ line("title",i?"Is direction alone enough?":"When should you be less confident?");
+ line("setup",i?"The baseline gives a 47% chance of a warm outcome. The second forecaster gives 87% every hour. When the signal triggers, we give the second forecaster just 10% weight.":"The baseline assigns a 70% probability to its chosen outcome. On receiving a warning, we lower that confidence to 65%. The warning alone cannot distinguish warm from cool.");
+ line("what",i?"Signal accuracy":"Overconfidence with a warning");
+ line("lower",c.label(c.lo));line("upper",c.label(c.hi));line("flat",i?"No association¹":"No association");
+ line("axis",i?"The horizontal axis shows signal accuracy. ¹ We used the integer count closest to independence.":"The horizontal axis shows overconfidence in the warning group in percentage points.");
+ line("legend",i?"The weight is the share assigned to the second forecaster. The last row keeps the 45% accuracy case as a fixed comparison.":"The weight is the share assigned to the neutral 50% forecast. A weight of 25% reduces confidence from 70% to 65%.");
+ el("limits").innerHTML=i?"<h3>Two break-even points</h3><p>In this population, 488 correctly identified warm outcomes improve CRPS. MAE requires 498. Meeting the joint target of 0.50% takes 519.</p><p>The second forecaster is constant. The indicator itself and a four-point rule produce the same effect.</p>":"<h3>A useful warning can hurt</h3><p>When reducing confidence by five percentage points, overconfidence must exceed <b>2.5 percentage points</b> to beat the baseline.</p><p>Try +2. The warning is valid, but the intervention is too large. A favorable average can also hide hours when the intervention did harm.</p>";
+ const k=el("knob");k.min=c.lo;k.max=c.hi;k.value=c.at;draw()
+}
+el("knob").addEventListener("input",draw);
+el("mode0").onclick=()=>pick(0);el("mode1").onclick=()=>pick(1);
+for(const [id,key] of [["flat","flat"],["reset","at"],["reverse","flip"]])el(id).onclick=()=>{el("knob").value=config[scene][key];draw()};
+pick(0);
+</script>
+</body></html>
