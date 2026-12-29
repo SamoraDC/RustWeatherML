@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run a local computation under the existing user ceiling. Never adjusts system-wide quotas.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+launcher="$here/../data/cache/pesquisa/codigo/roda"
+export MEM=${MEM:-3300M} FIOS=${FIOS:-2} RAYON_NUM_THREADS=${FIOS:-2}
+export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-1}
+export RUST_TEST_THREADS=${RUST_TEST_THREADS:-2}
+export CUDA_VISIBLE_DEVICES=''
+if [[ ! -x "$launcher" ]]; then
+    echo "Missing local research launcher. See research/README.md for portable commands." >&2
+    exit 1
+fi
+exec "$launcher" cpu /usr/bin/python3 -I "$here/thermal.py" "$@"
