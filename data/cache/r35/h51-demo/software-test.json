@@ -1,0 +1,15 @@
+{
+  "simulated": true,
+  "detected_feature_faults": 26,
+  "omission_veto": true,
+  "number_of_checks": 9180,
+  "calendar_verified": [
+    "lagged",
+    "v3",
+    "J1",
+    "pilot"
+  ],
+  "max_pairing_error": 2.1316282072803006e-13,
+  "max_schedule_error": 7.105427357601002e-13,
+  "thermometer_error": 2.42861286636753e-17
+}
