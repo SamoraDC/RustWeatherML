@@ -1,0 +1,11 @@
+"""E2 (Amendment 32), scored by the registered rule: the network trained through both memories against the one trained through the first memory only.
+Adopt if the weighted pair (J1) improves by at least 0.15 % with an interval above zero and Brazil does not lose. One run, three seeds."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 's18')); from common import *
+old = np.load('s18/joint.npz'); C = np.load('s5/cid_cru_temp_live.npz'); y = C['y']; t = y[..., None]; v3 = np.load('base/v3_visto.npy'); runs = [np.load(f's19/joint_n1_s{s}.npz') for s in (1, 2, 3)]; new = np.mean([q['m'] for q in runs], 0)
+src = open('s18/joint.py').read(); exec(src[src.index('def weighted(new, v):'):src.index('half_ = (saved + v3) / 2')])
+pair, w = weighted(new, v3); arms = dict(v3=old['v3'], J3=old['J3'], J1=old['J1'], E2_alone=new[:, S0:], E2_pair=pair[:, S0:]); print('weights of v3 per block, days 1/2/3', w)
+err = {k: abs(t[:, S0:] - v) for k, v in arms.items()}; ok = np.all([np.isfinite(e) for e in err.values()], 0); err = {k: np.where(ok, e, np.nan) for k, e in err.items()}
+for k, e in err.items(): print(f'{k:10} MAE {np.nanmean(e, (0, 1)).round(4)} Brazil {np.nanmean(e[:4], (0, 1)).round(4)}')
+for a, b in (('J3', 'E2_alone'), ('J1', 'E2_pair'), ('v3', 'E2_pair'), ('v3', 'E2_alone')):
+    q = A.ganho_t(err[a], err[b]); z = A.ganho_t(err[a], err[b], cid=BR); d = [A.ganho_t(err[a][..., l:l + 1], err[b][..., l:l + 1])['ganho'] for l in range(3)]; show(f'E2, {b} against {a}', q, f"days {d} Brazil {z['ganho']:+.2f} {z['ic']}"); A.registra(f's19_E2_{b}_vs_{a}', **{k: v for k, v in q.items() if k != 'por'}, days=d, brazil=[z['ganho'], *z['ic']])
+sd = np.sqrt(np.mean([q['dp'][:, S0:]**2 for q in runs], 0)); sd0 = cities()['sd']; e = t[:, S0:] - arms['E2_alone']; e0 = t[:, S0:] - arms['J3']; k = np.isfinite(e) & np.isfinite(e0) & np.isfinite(sd) & np.isfinite(sd0); c1, c0 = (np.where(k, A.crps_normal(a, 0 * a, b), np.nan) for a, b in ((e, sd), (e0, sd0))); q = A.ganho_t(c0, c1); show('E2, CRPS alone against J3', q); print('80 % band of the network alone covers', [round(100 * float(np.nanmean(np.where(k[..., l], abs(e[..., l]) <= 1.2816 * sd[..., l], np.nan))), 1) for l in range(3)])
