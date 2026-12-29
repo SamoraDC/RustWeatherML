@@ -1,0 +1,8 @@
+# sintetico: EM separa a parte permanente da sazonal? filtro ganha do de uma escala quando as duas existem? variancia calibrada? causal?
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import kalman as K,kalman2 as K2,numpy as np
+rng=np.random.default_rng(4); S,Hd,p=90,540,5; H=24*Hd; X=rng.normal(size=(S,H,p)).astype(np.float32); X[...,0]=1; Va,Vd=np.array([.6,.2,.1,.3,.05]),np.array([.1,.15,.1,.02,.05]); a=rng.normal(size=(S,p))*np.sqrt(Va); rd=.5**(1/45); d=np.zeros((S,Hd,p)); d[:,0]=rng.normal(size=(S,p))*np.sqrt(Vd)
+for t in range(1,Hd): d[:,t]=rd*d[:,t-1]+rng.normal(size=(S,p))*np.sqrt(Vd*(1-rd*rd))
+b=np.repeat(d,24,1)+a[:,None]; phi=.74; n=np.zeros((S,H)); eta=rng.normal(size=(S,H))*np.sqrt(1-phi**2)
+for h in range(1,H): n[:,h]=phi*n[:,h-1]+eta[:,h]
+sinal=(X*b).sum(-1); e=(sinal+n).astype(np.float32); tr=slice(0,60); M,c,q,m,_=K.somas(X[tr],e[tr]); f=lambda x:x.reshape(-1,*x.shape[2:]); est=np.repeat(np.arange(60),M.shape[1]); pr=K2.eb2(f(M),f(c),f(q),f(m),est); p1=K.eb(f(M),f(c),f(q),f(m)); print('Sa estimado',np.diag(pr['Sa']).round(2),'verdade',Va,'\nSd estimado',np.diag(pr['Sd']).round(2),'(media de trimestre, menor que)',Vd,'R0',round(pr['R0'],2))
+te=slice(60,90); o1,s1,_=K.filtra(X[te],e[te],p1,24,90.); o2,s2,_=K2.filtra(X[te],e[te],pr,24); w=slice(24*200,None); rm=lambda o:np.sqrt(((sinal[te]-o)[:,w]**2).mean()); print('erro do sinal: uma escala',rm(o1).round(3),'| duas escalas',rm(o2).round(3),'dp previsto',np.sqrt((s2[:,w]**2).mean()).round(3)); e2=e[te].copy(); e2[:,6000:]=50; o3,_,_=K2.filtra(X[te],e2,pr,24); assert np.array_equal(o2[:,:6024],o3[:,:6024]); print('causal ok')
