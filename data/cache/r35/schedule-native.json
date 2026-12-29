@@ -1,0 +1,142 @@
+{
+  "verified": 3060,
+  "max_error": 1.709743457922741e-14,
+  "hours": 3024,
+  "tail": 0,
+  "scheduled": {
+    "J1__J1": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 0.0
+    },
+    "J1__J3": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -0.5014889036579452
+    },
+    "J1__own": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -0.5437809596741291
+    },
+    "J1__published": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -0.16133048584104598
+    },
+    "J1__trees": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -4.826639507778391
+    },
+    "J1__v3": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -4.272056574883653
+    },
+    "v3__J1": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 4.040833614598075
+    },
+    "v3__J3": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 3.5489524663832284
+    },
+    "v3__own": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 3.509663594015527
+    },
+    "v3__published": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 3.8838259140951874
+    },
+    "v3__trees": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": -0.5508382753109949
+    },
+    "v3__v3": {
+      "complete": true,
+      "eligible": 124971,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 2037,
+      "missing_reference": 0,
+      "scheduled": 127008,
+      "gain": 0.0
+    }
+  },
+  "source": "2276e67e9afd0f5d11edeb3cf9734edd7eedb4bf84c2c56d989300d6f35d8cd6",
+  "omission": {
+    "before": 17.59672619047619,
+    "after": 24.987599206349202,
+    "accepted": false,
+    "truth_keys": {
+      "scheduled": 2016,
+      "missing_observation": 3,
+      "missing_reference": 1,
+      "missing_challenger": 2,
+      "eligible": 2012,
+      "fallback": 1
+    }
+  }
+}
