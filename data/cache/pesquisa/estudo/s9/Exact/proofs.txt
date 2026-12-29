@@ -1,0 +1,85 @@
+=== before /-- The program follows the definition of the memory step by step. -/ ===
+/-- Auxiliary: a new station is the same thing in both arithmetics. -/
+lemma toReal_empty : (MemoryQ.empty : MemoryQ p).toReal = empty := by
+  simp only [MemoryQ.toReal, MemoryQ.empty, empty]
+  congr 1
+  · ext i j; simp
+  · ext i; simp
+
+/-- Auxiliary: one day of forgetting is the same thing in both arithmetics. -/
+lemma toReal_fade (γ : ℚ) (m : MemoryQ p) : (m.fade γ).toReal = m.toReal.fade γ := by
+  simp only [MemoryQ.toReal, MemoryQ.fade, fade]
+  congr 1
+  · ext i j; simp
+  · ext i; simp
+
+/-- Auxiliary: learning one hour is the same thing in both arithmetics. -/
+lemma toReal_learn (m : MemoryQ p) (o : ObsQ p) : (m.learn o).toReal = m.toReal.learn o.toReal := by
+  simp only [MemoryQ.toReal, MemoryQ.learn, learn, ObsQ.toReal]
+  congr 1
+  · ext i j; simp [Matrix.vecMulVec_apply]
+  · ext i; simp
+
+=== proof runQ_correct ===
+  rw [runQ, run, List.foldl_map, ← toReal_empty]
+  refine (List.foldl_hom MemoryQ.toReal fun m hours => ?_).symm
+  rw [day, ← toReal_fade, List.foldl_map]
+  exact List.foldl_hom MemoryQ.toReal fun m o => (toReal_learn m o).symm
+
+=== before /-- **What the program returns is exactly the correction of the theory.** -/ ===
+/-- Auxiliary: the Boolean check is the linear system `(1 + S) d = b` over the reals. -/
+lemma mulVec_of_solves {m : MemoryQ p} {d : Vector ℚ p} (h : solves m d = true) :
+    (1 + m.toReal.S).mulVec (fun i => (d[i] : ℝ)) = m.toReal.b := by
+  ext i
+  have hi := eq_of_beq (List.all_eq_true.1 h i (List.mem_finRange i))
+  rw [← Fin.sum_univ_def] at hi
+  rw [Matrix.add_mulVec, Matrix.one_mulVec]
+  change (d[i] : ℝ) + ∑ j : Fin p, (m.S[i][j] : ℝ) * (d[j] : ℝ) = (m.b[i] : ℝ)
+  exact_mod_cast hi
+
+=== proof solve_correct ===
+  have hd : solves (runQ γ days) d = true := by
+    unfold solve at h
+    split_ifs at h with hs
+    rwa [← Option.some.inj h]
+  have hw' : NonnegWeights (days.map fun hours => hours.map ObsQ.toReal) := by
+    simpa [NonnegWeights, ObsQ.toReal] using hw
+  have := (system_posDef (Rat.cast_nonneg.2 hγ) hw').isUnit.invertible
+  have hsys := mulVec_of_solves hd
+  rw [runQ_correct] at hsys
+  exact (congrFun (Matrix.inv_mulVec_eq_vec hsys.symm) i).symm
+
+=== proof gainQ_correct ===
+  simp [gainQ, Evidence.gain, Evidence.disagreement, CaseZ.toReal, Function.comp_def]
+
+=== before /-- The rational program never promises more than the theorem allows. -/ ===
+/-- Auxiliary: the first constant of `certifiedGain` is an upper bound of `log 20`. -/
+lemma log_twenty_le : Real.log 20 ≤ 3 := by
+  rw [Real.log_le_iff_le_exp (by norm_num)]
+  calc (20 : ℝ) ≤ 2.7182818283 ^ 3 := by norm_num
+    _ ≤ Real.exp 1 ^ 3 := by gcongr; exact Real.exp_one_gt_d9.le
+    _ = Real.exp 3 := by rw [← Real.exp_natCast_mul]; norm_num
+
+/-- Auxiliary: the second constant of `certifiedGain` is an upper bound of `price (1/2)`. -/
+lemma price_half_le : Evidence.price (1 / 2) ≤ 1931471808 / 10000000000 := by
+  have h : Evidence.price (1 / 2) = Real.log 2 - 1 / 2 := by
+    rw [Evidence.price, show (1 : ℝ) - 1 / 2 = 2⁻¹ by norm_num, Real.log_inv, neg_neg]
+  linarith [Real.log_two_lt_d9]
+
+=== proof certifiedGain_le ===
+  have hsq : 0 ≤ ∑ i ∈ range t, (gainQ c (day i) : ℝ) ^ 2 := sum_nonneg fun i _ => sq_nonneg _
+  have hprice := mul_le_mul_of_nonneg_right price_half_le hsq
+  have hsum (f : ℕ → ℝ) : ((List.range t).map f).sum = ∑ i ∈ range t, f i := rfl
+  have hlog : Real.log (1 / (1 / 20)) ≤ 3 := by simpa using log_twenty_le
+  simp only [certifiedGain, Evidence.lowerBound]
+  push_cast
+  simp only [List.map_map, Function.comp_def, Rat.cast_pow, hsum]
+  linarith
+
+=== proof certifiedGain_valid ===
+  refine (measure_mono ?_).trans
+    (Evidence.lowerBound_valid ℱ hm (fun i ω => ?_) one_half_pos one_half_lt_one (by norm_num))
+  · rintro ω ⟨t, ht⟩
+    exact ⟨t, ht.trans (certifiedGain_le c (fun i => day i ω) t)⟩
+  · rw [gainQ_correct]
+    exact Evidence.gain_bounded (by exact_mod_cast hc) _
