@@ -1,0 +1,9 @@
+0b681884fb28df6f7e23234375621e77bf6569259713f36a4488036cc3d8da4e  research/2026-12-29/rare_grid.rs
+f919207d3ff7c1bd3fcb3b44f68fafba572d00472b486bf8753c1dcb7b5fdf43  research/2026-12-29/rare_check.py
+ba3ad068acfdd265e2382063139a0a0f166b5e05ae77f830d8391fd00188e401  research/2026-12-29/rare-probability.md
+63a29eb11dd8ba88626bd5bc5a8d077da986e65a9d2ba5061aac778d1f7d33bc  data/cache/r35/numeric-030.log
+3c2d7dd2c1f994d3f5d130631f9fdd40a98cb247166dd6879b46893203460143  data/cache/r35/numeric-030-check.log
+5b539404513c6bd87b05a2207c4d2e2152df92a9c08cace3a4549dbb51f6d358  data/cache/r35/numeric-030/cases.csv
+f4e2b6241c1cbd79fdaca0bf3d859d06a101121806918d13a474f188eeea4e0e  data/cache/r35/numeric-030/grid
+0eea212f86698447d706c1e918b265ecd10bf37e6058c5c3e883e4fc5d55cdb9  data/cache/r35/numeric-030/review.json
+a30b780ff42729e0e03b02b847b4a4e9b49265d85b6e1b6b7086a09e265acdcb  crates/probability-flux/src/distribution.rs
