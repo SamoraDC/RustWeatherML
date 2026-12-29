@@ -1,0 +1,466 @@
+{
+  "origin": "14988d0b736ba969b48881589f602f3a6d7e97b95bd1de934456851fdac2cb89",
+  "inventory": "4ea6dc5bcda0e91bf11fae15e900b15c07ae7ebe8949f7644310c11a5d4464b7",
+  "sources": {
+    "A502": [
+      {
+        "file": "A502-0.csv",
+        "sha256": "63ef414c723756f9b9a749911f10a0c369d1344732493f7f5acea8335cda69f5",
+        "lat": -21.22833332,
+        "lon": -43.76777777,
+        "entry": "2025/INMET_SE_MG_A502_BARBACENA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A509": [
+      {
+        "file": "A509-0.csv",
+        "sha256": "6ac75e3b9894d13ae13f302678ce92fb61b6511f275071c3c1604c97704f2441",
+        "lat": -22.86166666,
+        "lon": -46.04333333,
+        "entry": "2025/INMET_SE_MG_A509_MONTE VERDE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A515": [
+      {
+        "file": "A515-0.csv",
+        "sha256": "dc6bd882c2e2212e4a5959c7525ddcbb13794d0433b5800481f8c051240c5602",
+        "lat": -21.56638888,
+        "lon": -45.40416666,
+        "entry": "2025/INMET_SE_MG_A515_VARGINHA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A518": [
+      {
+        "file": "A518-0.csv",
+        "sha256": "ff07852f554ffde83a3b994de4859a2656338211639f3aedc41a4782b3366e6a",
+        "lat": -21.76999999,
+        "lon": -43.36444444,
+        "entry": "2025/INMET_SE_MG_A518_JUIZ DE FORA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A529": [
+      {
+        "file": "A529-0.csv",
+        "sha256": "6cec27baa8322a33ef75d02535b43394f9e22a1df242cb96062cd961536e6bc7",
+        "lat": -22.39583333,
+        "lon": -44.96194444,
+        "entry": "2025/INMET_SE_MG_A529_PASSA QUATRO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A530": [
+      {
+        "file": "A530-0.csv",
+        "sha256": "650bdaae0b0329c4a8ffa0c2fe98c76a048fdf6f9581099271565a3d23e5f8bc",
+        "lat": -21.91805554,
+        "lon": -46.38305554,
+        "entry": "2025/INMET_SE_MG_A530_CALDAS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A531": [
+      {
+        "file": "A531-0.csv",
+        "sha256": "670c8f7a1d6a94702c4cd552a3eed71131e15c1349842d75240147339fa911a1",
+        "lat": -22.31444444,
+        "lon": -45.37305554,
+        "entry": "2025/INMET_SE_MG_A531_MARIA DA FE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A557": [
+      {
+        "file": "A557-0.csv",
+        "sha256": "fc29e86b37d4127d2f88faea9c8486cefff02a8f2717e183d4877e1b06a49e7f",
+        "lat": -21.54666666,
+        "lon": -43.26111111,
+        "entry": "2025/INMET_SE_MG_A557_CORONEL PACHECO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A567": [
+      {
+        "file": "A567-0.csv",
+        "sha256": "7f1475dc501e5c33e4521d20142165dba2859807011677f40cd5f00dca80f79f",
+        "lat": -21.68083332,
+        "lon": -45.94444444,
+        "entry": "2025/INMET_SE_MG_A567_MACHADO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A601": [
+      {
+        "file": "A601-0.csv",
+        "sha256": "8ae29f2c9f998f5af4a6df12391b4b881efbdbd5411d061580a87846523bc7ef",
+        "lat": -22.75777777,
+        "lon": -43.68472221,
+        "entry": "2025/INMET_SE_RJ_A601_SEROPEDICA-ECOLOGIA AGRICOLA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A602": [
+      {
+        "file": "A602-0.csv",
+        "sha256": "216d4bfeeeaeed583cdab8398d82b80435790d97c8564acb88408b90c12bbd61",
+        "lat": -23.05027777,
+        "lon": -43.59555555,
+        "entry": "2025/INMET_SE_RJ_A602_RIO DE JANEIRO-MARAMBAIA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A603": [
+      {
+        "file": "A603-0.csv",
+        "sha256": "8d6af64e6185f7d6e88f4903b0543bfb87c4f73143853322d3c563b8d618d303",
+        "lat": -22.58972221,
+        "lon": -43.28222221,
+        "entry": "2025/INMET_SE_RJ_A603_DUQUE DE CAXIAS - XEREM_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A604": [
+      {
+        "file": "A604-0.csv",
+        "sha256": "f35c50bc357bf7d966e1762b2f672e0069a7563b5945c6dcc0c8e48cf79ed768",
+        "lat": -21.58749999,
+        "lon": -41.95833333,
+        "entry": "2025/INMET_SE_RJ_A604_CAMBUCI_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A606": [
+      {
+        "file": "A606-0.csv",
+        "sha256": "74e48b12c072dc809347e1db57e2382feb5894a43465376849a7b4765e07d8eb",
+        "lat": -22.97527777,
+        "lon": -42.02138888,
+        "entry": "2025/INMET_SE_RJ_A606_ARRAIAL DO CABO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A608": [
+      {
+        "file": "A608-0.csv",
+        "sha256": "95db7fd28fe7bd2961d31259fd45c6428804d43f28bf7ac3a937e0078be602d7",
+        "lat": -22.3761111,
+        "lon": -41.81194444,
+        "entry": "2025/INMET_SE_RJ_A608_MACAE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A609": [
+      {
+        "file": "A609-0.csv",
+        "sha256": "92a31f3a456c6e70ac29d5f0a9fca35d0685fc5c46fb03aa7b9a12a50f3ecc77",
+        "lat": -22.45138888,
+        "lon": -44.44499999,
+        "entry": "2025/INMET_SE_RJ_A609_RESENDE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A610": [
+      {
+        "file": "A610-0.csv",
+        "sha256": "404eb4a3182edeb9fd6060b9bbf27fc05cbb0c96a2b3598051b2fa05eba213f4",
+        "lat": -22.46472222,
+        "lon": -43.29138888,
+        "entry": "2025/INMET_SE_RJ_A610_PICO DO COUTO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A611": [
+      {
+        "file": "A611-0.csv",
+        "sha256": "bb7074eafaad33ce270f0f1ed7eb7ab0788ecbad7c1fb804a85a23301dffecf6",
+        "lat": -22.35805555,
+        "lon": -43.69555555,
+        "entry": "2025/INMET_SE_RJ_A611_VALENCA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A618": [
+      {
+        "file": "A618-0.csv",
+        "sha256": "15ab70475d79a4f807c78f78bdc6ef1819b59438bfb4452c4bb4c3e95fd3f520",
+        "lat": -22.4486111,
+        "lon": -42.98694444,
+        "entry": "2025/INMET_SE_RJ_A618_TERESOPOLIS-PARQUE NACIONAL_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A619": [
+      {
+        "file": "A619-0.csv",
+        "sha256": "053368c61a36b582a2b4d8cf2baae3cb5e59644e460f645c997da1e343219bfa",
+        "lat": -23.2236111,
+        "lon": -44.72694443,
+        "entry": "2025/INMET_SE_RJ_A619_PARATY_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A621": [
+      {
+        "file": "A621-0.csv",
+        "sha256": "698b9bfe7d8d1e7efc715e8647ce46b12ca45cc2adace7cedefc83c6c78ebcbe",
+        "lat": -22.86138888,
+        "lon": -43.41138888,
+        "entry": "2025/INMET_SE_RJ_A621_RIO DE JANEIRO - VILA MILITAR_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A624": [
+      {
+        "file": "A624-0.csv",
+        "sha256": "e911b945cdbdb3311c92cf3c3837f13843f2334aa9c31008882536b5431b6107",
+        "lat": -22.33472221,
+        "lon": -42.67694443,
+        "entry": "2025/INMET_SE_RJ_A624_NOVA FRIBURGO - SALINAS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A625": [
+      {
+        "file": "A625-0.csv",
+        "sha256": "a203f5459c62ffdd22d9e11f6c77d1ed895d4d2ac600511c2869f69ec1559d14",
+        "lat": -22.09833333,
+        "lon": -43.20833333,
+        "entry": "2025/INMET_SE_RJ_A625_TRES RIOS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A626": [
+      {
+        "file": "A626-0.csv",
+        "sha256": "bff04592166dce18ab5c54cca15e512d746e41af71ed8a697a69b19b2fc9dca5",
+        "lat": -22.653579,
+        "lon": -44.040916,
+        "entry": "2025/INMET_SE_RJ_A626_RIO CLARO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A628": [
+      {
+        "file": "A628-0.csv",
+        "sha256": "735a009d24a864076df9c583551ae46b8610ca36dbd9c979568b5821172b0377",
+        "lat": -22.97555554,
+        "lon": -44.30333333,
+        "entry": "2025/INMET_SE_RJ_A628_ANGRA DOS REIS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A629": [
+      {
+        "file": "A629-0.csv",
+        "sha256": "31380f804dc431b090c290cb5a430d921950768d9fa552376fe2ea3496df1188",
+        "lat": -21.9386111,
+        "lon": -42.60083333,
+        "entry": "2025/INMET_SE_RJ_A629_CARMO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A630": [
+      {
+        "file": "A630-0.csv",
+        "sha256": "6189c30f14dcd675dedf27c65a815b50afc50f6ca2a51e73d89349522c37c8c5",
+        "lat": -21.95055555,
+        "lon": -42.01027777,
+        "entry": "2025/INMET_SE_RJ_A630_SANTA MARIA MADALENA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A636": [
+      {
+        "file": "A636-0.csv",
+        "sha256": "b32990bc227edd82d6e8c74a2f01fcb6f13afeb2807afaa106809e15b218703b",
+        "lat": -22.93999999,
+        "lon": -43.40277777,
+        "entry": "2025/INMET_SE_RJ_A636_RIO DE JANEIRO - JACAREPAGUA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A637": [
+      {
+        "file": "A637-0.csv",
+        "sha256": "cbb56a7abd08dff2e1b0b596e5be8f7b6770c67e4d8d5e080cafe0ff3bfb652e",
+        "lat": -22.34722221,
+        "lon": -43.41777777,
+        "entry": "2025/INMET_SE_RJ_A637_Paty do Alferes - Avelar_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A659": [
+      {
+        "file": "A659-0.csv",
+        "sha256": "c1e4c3af4568bbdcf949c7304afbec7901cdb17a18d613aac7234d1ab3be2586",
+        "lat": -22.64583333,
+        "lon": -42.41555555,
+        "entry": "2025/INMET_SE_RJ_A659_SILVA JARDIM_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A667": [
+      {
+        "file": "A667-0.csv",
+        "sha256": "addd594a1ab162e7c3d25bc2aebbd318440e1f04f3aebadafede50a707df8ce2",
+        "lat": -22.8711111,
+        "lon": -42.60888888,
+        "entry": "2025/INMET_SE_RJ_A667_SAQUAREMA - SAMPAIO CORREIA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A701": [
+      {
+        "file": "A701-0.csv",
+        "sha256": "d0badf8afd2103c1a1db5c412a1b230be805bdf116cd4cbc39e9e0c79d1e4b8f",
+        "lat": -23.4962888,
+        "lon": -46.6200666,
+        "entry": "2025/INMET_SE_SP_A701_SAO PAULO - MIRANTE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A706": [
+      {
+        "file": "A706-0.csv",
+        "sha256": "762ac92fe8684ddb9f5a85af09115c70547380737ece0fe5fe783c7ef6602031",
+        "lat": -22.75027777,
+        "lon": -45.60388888,
+        "entry": "2025/INMET_SE_SP_A706_CAMPOS DO JORDAO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A711": [
+      {
+        "file": "A711-0.csv",
+        "sha256": "89bc81b42850e7ce3210a330c36b735a04016952fca67d935717229fb622aec7",
+        "lat": -21.98027777,
+        "lon": -47.88388888,
+        "entry": "2025/INMET_SE_SP_A711_SAO CARLOS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A712": [
+      {
+        "file": "A712-0.csv",
+        "sha256": "e5e03177aa9151e0fe402d41ee54b2a5938a60ce4d0eac7f4fa23d78d8ad2593",
+        "lat": -24.67166666,
+        "lon": -47.54583333,
+        "entry": "2025/INMET_SE_SP_A712_IGUAPE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A713": [
+      {
+        "file": "A713-0.csv",
+        "sha256": "317031f62b89d55d1bc81e7603c3050881b7b07a20f3011557b1be63e5e52a0b",
+        "lat": -23.4261111,
+        "lon": -47.58555555,
+        "entry": "2025/INMET_SE_SP_A713_IPERO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A715": [
+      {
+        "file": "A715-0.csv",
+        "sha256": "992a9e0081aba16138db58dae7d43ef2e4477438feb4b0a125de424461c3a3bc",
+        "lat": -23.89083333,
+        "lon": -47.99916666,
+        "entry": "2025/INMET_SE_SP_A715_SAO MIGUEL ARCANJO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A725": [
+      {
+        "file": "A725-0.csv",
+        "sha256": "ee2cea77fc4762312da26c3a883ffb970470eb8ff83f3c6db0e54146e03732fd",
+        "lat": -23.10166666,
+        "lon": -48.9411111,
+        "entry": "2025/INMET_SE_SP_A725_AVARE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A726": [
+      {
+        "file": "A726-0.csv",
+        "sha256": "dc363c4286503dbaa6fcd57ff43bc68bf1130ab57d36c577187d9fb4ace2ce5f",
+        "lat": -22.70305555,
+        "lon": -47.62333332,
+        "entry": "2025/INMET_SE_SP_A726_PIRACICABA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A728": [
+      {
+        "file": "A728-0.csv",
+        "sha256": "fac5de8c0190f42add86c7aa90c4b32677a65166419276856b9b9ab04faa0158",
+        "lat": -23.04166666,
+        "lon": -45.52083332,
+        "entry": "2025/INMET_SE_SP_A728_TAUBATE_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A738": [
+      {
+        "file": "A738-0.csv",
+        "sha256": "0f8c33954270c0e75d9fe37f4d6add0e7826b42fba2c724f1511b0f204394ea3",
+        "lat": -21.78055554,
+        "lon": -47.07527777,
+        "entry": "2025/INMET_SE_SP_A738_CASA BRANCA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A739": [
+      {
+        "file": "A739-0.csv",
+        "sha256": "0422ea3046910e9c760c79a6a4df35276a9bc90f3f936d78f587c34eefd07a58",
+        "lat": -22.415,
+        "lon": -46.80527777,
+        "entry": "2025/INMET_SE_SP_A739_ITAPIRA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A740": [
+      {
+        "file": "A740-0.csv",
+        "sha256": "7db732bfda406d315fdbd2a9cc7816a3103b49f5c08d76eb48f72bec1d068983",
+        "lat": -23.22833332,
+        "lon": -45.41694443,
+        "entry": "2025/INMET_SE_SP_A740_SAO LUIZ DO PARAITINGA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A741": [
+      {
+        "file": "A741-0.csv",
+        "sha256": "d92824c5c376fed6f11c2cdcbcc16fc2d7621c60aa5ec4a775c280250c7cb0c3",
+        "lat": -22.4711111,
+        "lon": -48.5575,
+        "entry": "2025/INMET_SE_SP_A741_BARRA BONITA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A744": [
+      {
+        "file": "A744-0.csv",
+        "sha256": "ace8c8d1d81e4a72d72814770aafdef35b220e4806eebab0464452ee2b93fef4",
+        "lat": -22.94916666,
+        "lon": -46.5261111,
+        "entry": "2025/INMET_SE_SP_A744_BRAGANCA PAULISTA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A755": [
+      {
+        "file": "A755-0.csv",
+        "sha256": "003e0230e3320c0956ed429453690cca561cb0c5b44f9126f2591b67af3acbc1",
+        "lat": -23.52388888,
+        "lon": -46.86944443,
+        "entry": "2025/INMET_SE_SP_A755_BARUERI_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A765": [
+      {
+        "file": "A765-0.csv",
+        "sha256": "d21dc73062f5640825660b4cdf57f43629db1ebf2f6c3daa4deb6f4cf7928821",
+        "lat": -23.84472221,
+        "lon": -46.14333333,
+        "entry": "2025/INMET_SE_SP_A765_BERTIOGA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A766": [
+      {
+        "file": "A766-0.csv",
+        "sha256": "fe13c85dd75286d8542efbee77b95611225f65cafc0fde0eb9d9a5a2fbabaf7e",
+        "lat": -24.53305554,
+        "lon": -47.86416666,
+        "entry": "2025/INMET_SE_SP_A766_REGISTRO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A769": [
+      {
+        "file": "A769-0.csv",
+        "sha256": "7207969e55f38439c0778adb72382741c137882f7090ec5738daf0bf42eba20e",
+        "lat": -22.68888888,
+        "lon": -45.00555555,
+        "entry": "2025/INMET_SE_SP_A769_CACHOEIRA PAULISTA_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A770": [
+      {
+        "file": "A770-0.csv",
+        "sha256": "307826268137d8828f6420ed5962ebd9c8de86806f3a793e0fed406597f3eef7",
+        "lat": -21.46111111,
+        "lon": -47.57944443,
+        "entry": "2025/INMET_SE_SP_A770_SAO SIMAO_01-01-2025_A_31-12-2025.CSV"
+      }
+    ],
+    "A771": [
+      {
+        "file": "A771-0.csv",
+        "sha256": "42377ca4100f6dac68838bace44cf066c89dd252ef7fd6f9e4abbffd8f1189d1",
+        "lat": -23.72444443,
+        "lon": -46.67749999,
+        "entry": "2025/INMET_SE_SP_A771_SAO PAULO - INTERLAGOS_01-01-2025_A_31-12-2025.CSV"
+      }
+    ]
+  },
+  "moved": []
+}
