@@ -1,0 +1,177 @@
+{
+  "findings": [
+    {
+      "claim": "Cold fronts bring the largest day-to-day temperature swings in São Paulo state, and a published daily rule reproduces on METAR data. FRONT(d): daily-mean meridional wind northerly (v<0) on d-1, southerly (v>0) on d and d+1, and daily-mean T falls on d or within 48 h; strong if the fall is >=3 C. PREFRONT(d): wind from 270-020 deg at >=6 kt in >=60 % of the hours 09-17 LT. (LT = UTC-3; SBSP Congonhas, SBKP Campinas, SBSJ São José dos Campos, SBRJ Santos Dumont.)",
+      "evidence": "Published, IAG-USP station 1960-2017: 2237 fronts, 39.2/yr (30 in 1989, 46 in 1962 and 2009); studies cited there with other rules give 35/yr and, for SE Brazil, 25-30/yr. Own count at SBSP 2010-2023: 39.6/yr, 24.2/yr strong. Tmax anomaly on days -1/0/+1/+2: SBSP +2.5/-1.2/-2.8/-1.2 C, SBSJ +2.1/-0.4/-2.2/-1.2, SBRJ +2.5/+0.6/-1.7/-1.3, SBKP +0.8/-0.4/-1.4/-0.6. PREFRONT days per year 82/73/7/5 (SBSP/SBKP/SBSJ/SBRJ); next-day Tmax then falls >=5 C with probability 0.20/0.14/0.28/0.45, against 0.07/0.06/0.08/0.06 on other days. Observations only, no lead time.",
+      "source": "https://www.aia.iag.usp.br/sites/default/files/2023-08/2021_meteo_tcc_segura_carolines.pdf (full text read from a copy on disk; reopening the URL failed on a certificate mismatch); https://scielo.org.mx/j/atm/a/f44Cpph37TBqWS99gfqspQb/?lang=en; own calculation, METAR archive on disk 2010-2023",
+      "why_it_matters_here": "Gives an objective stratum and an honest count of independent events (about 40 per year). Tmax drops of >=5 C happen on 37/26/32/24 days per year (SBSP/SBKP/SBSJ/SBRJ), which is the main event for the temperature-change product. The same rule can be run on each model's forecast wind and temperature.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Getting the hour of sharp temperature falls wrong (fronts, storms and sea-breeze turns together) is a large and measurable cost in São Paulo state: each hour of timing error costs about 0.05 C of annual hourly MAE. FALL(t): T(t+1)-T(t-1), minus its month-hour mean, <= -4 C.",
+      "evidence": "Own calculation 2010-2023, SBSP/SBKP/SBSJ/SBRJ: 78/77/79/26 days per year with a FALL, mean size 5.8/5.8/5.9/5.1 C, median hour 15/16/15/14 LT. Thunder on the same day in 37/49/46/22 %; wind from 100-220 deg after the fall in 75/57/60/83 %. Cost per hour of timing error = days/365.25 x size/24 = 0.052/0.051/0.053/0.015 C. Observations only: this is a ceiling, not an attainable gain.",
+      "source": "Own calculation, METAR archive on disk 2010-2023; script /tmp/claude-1000/s/748371020054/scratchpad/regional_br/budget.py (no URL)",
+      "why_it_matters_here": "0.05 C is about 6 % of the day-1 MAE of 0.89 C and 5 to 10 times the smoke or fog budget. A 7-model mean smears a fall that each model places at a different hour, so the models' fall hours carry information that their mean temperature loses.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The abrupt marine turn at Congonhas happens on 15.5 % of days, not the ~50 % usually quoted for 'sea breeze'. It moves inland in a repeatable order, and same-morning station data barely predict it, so its timing has to come from model winds. TURN(t), t in 11-20 LT: wind from 270 through north to 095 deg at t-1, the same or <=2 kt at t-2; wind 100-200 deg at >=5 kt at t and t+1; dew-point change from t-1 to t+1 at least 0.5 C above its month-hour normal.",
+      "evidence": "Own, 2010-2023: 780 of 5037 days (11 % in Jun, 19 % in Feb); hour q10/25/50/75/90 = 13/14/16/17/18 LT; 2-h change -3.2 C relative to normal (p10 -6.3), still -2.6 C at +6 h. Arrival after SBSP: Guarulhos and Campo de Marte +1 h, SBSJ +2 to +3 h, Taubaté +4 h, SBKP +4 to +6 h and weak. Logistic model on 07-09 LT observations, trained to 2017, tested 2018-2023: AUC 0.66 (season only 0.51), Brier skill 3 %, hour MAE 1.63 h against 1.75 h for season only (n=295). Published: ~50 % of days by a looser wind-rotation rule, front usually 13-14 LT but 16-18 LT against NW flow (11 stations, 1 year); wind turned NW to SE in 74 % of events with dew point 17.9 to 20.7 C; reach about 50 km inland.",
+      "source": "https://studio.m-anage.com/ams/37RADAR/webprogram/Manuscript/Paper275212/Article%20to%20AMS37-OK_Felipe-pdf.pdf; https://agencia.fapesp.br/index.php/a-influencia-da-brisa-maritima-no-clima-da-grande-sao-paulo/28701; Oliveira, Bornstein and Soares 2003 (full text read from a copy on disk; publisher page returned 503); own calculation, METAR archive on disk",
+      "why_it_matters_here": "Ceiling at SBSP: 0.019 C of all-hour MAE per hour of timing error, 0.13 C if always missed. For the 0-6 h system, a turn already observed at Congonhas is a physical early signal for São José dos Campos (-1.0 C at +3 h, -1.4 C at +5 h).",
+      "confidence": "high"
+    },
+    {
+      "claim": "At Santos Dumont the daily wind reversal is a direction problem, not a temperature problem, and each airport has its own wind regime by hour. REVERSAL(t), t in 09-20 LT: wind 290-070 deg at t-2, the same or <=2 kt at t-1, then 110-230 deg at >=4 kt at t and t+1.",
+      "evidence": "Own, 2010-2023: 61 % of days (43 % in Nov, 74 % in Feb); hour q10/25/50/75/90 = 10/11/12/13/15 LT; only -0.75 C but +5.6 kt. Observations at 06-08 LT predict whether it happens (AUC 0.76 against 0.59 for season only, Brier skill 21 %) but not the hour (MAE 1.39 h against 1.31 h; test 2018-2023, n=1324). Mean direction and steadiness (0 = random, 1 = constant) for wind >=4 kt: SBRJ 010 deg/0.33 at 00-06 LT, 150/0.40 at 11-13, 170/0.81 at 14-18; SBKP 120/0.80 at 00-06, 220/0.16 at 14-18, 120/0.73 at 19-23; SBSP 180/0.36 at 14-18, 140/0.59 at 19-23; SBSJ 150/0.67 at 19-23. Speed <4 kt in 19/10/44/19 % of hours (SBSP/SBKP/SBSJ/SBRJ). Published, METAR 2003-2013: southerly wind >32 % at Santos Dumont, with a clearer sea breeze than at Galeão.",
+      "source": "https://revistas.ufpr.br/revistaabclima/article/view/51492; https://revistas.ufrj.br/index.php/aigeo/article/download/57577/40813; own calculation, METAR archive on disk",
+      "why_it_matters_here": "One hour of timing error costs about 4 deg of mean circular error over all hours at SBRJ. Direction should be corrected and scored by hour block, and only when speed is >=4 kt. Campinas afternoons have no preferred direction, so climatology cannot help there.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The onshore low-cloud day that often follows a front is the strongest daytime cold regime I measured. LOWCLOUD(d): broken or overcast ceiling <=3000 ft in >=70 % of the hours 08-17 LT and wind 090-210 deg in >=50 % of them.",
+      "evidence": "Own, 2010-2023, SBSP/SBSJ/SBRJ/SBKP: 16/8/7/1 % of days (25 % at SBSP in Oct-Nov); Tmax anomaly -5.0/-5.0/-3.3/-7.0 C, against +1.7/+1.2/+0.5/+0.5 C on days with low ceiling in <30 % of hours; daily range 4.7/5.8/3.7/5.0 C against 9.6/12.1/6.5/11.3 C; it repeats the next day with probability 0.43/0.28/0.27/0.17. On the day after a front, daytime cloud cover averages 0.56 at SBSP (all days 0.37) but only 0.33 at SBKP. Observations only.",
+      "source": "Own calculation, METAR archive on disk 2010-2023; script /tmp/claude-1000/s/748371020054/scratchpad/regional_br/events.py (no URL)",
+      "why_it_matters_here": "A 5 C daytime deficit depends on whether each model keeps the low cloud, so model disagreement on low cloud and shortwave should mark the doubtful days. Campinas mostly escapes, so the effect must be learned per site.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Thunderstorm cooling is a lower-tail problem: the drops are large, but their hour and place are close to random at 24-72 h, so convective predictors should be judged by the 10 % quantile and not by MAE. STORM(d): first METAR thunder report within 12-21 LT; drop = lowest T anomaly at 0 to +2 h minus the anomaly at -2 h.",
+      "evidence": "Own, 2010-2023, SBSP/SBKP/SBSJ/SBRJ: 49/69/74/30 storm days per year (28/37/43/18 of them in Dec-Feb), median hour 16/18/16/19 LT. Mean drop -3.8/-3.4/-4.1/-1.9 C against -0.5/-0.6/-0.4/-0.5 C for the same statistic on storm-free days; drops >=4 C in 45/40/49/14 % against 6/5/6/1 %. Published: storms on sea-breeze days in São Paulo were favoured by T >30 C and dew point >20 C. That the timing is unpredictable at these leads is my judgement, not a measurement.",
+      "source": "Own calculation, METAR archive on disk; https://studio.m-anage.com/ams/37RADAR/webprogram/Manuscript/Paper275212/Article%20to%20AMS37-OK_Felipe-pdf.pdf",
+      "why_it_matters_here": "The ceiling is about 0.07 C of annual MAE at SBSP and 0.12 C at SBSJ, mostly unreachable. The gain should appear in the lower bound of the 80 % range at 14-21 LT, Oct-Mar. Raw afternoon temperature is not strongly cold-skewed there (skew +0.33 at SBSP, -0.30 at SBKP), so the tail must be tested on forecast residuals.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Published convection thresholds for this region rest on between 8 days and 36 cases and contradict each other, so CAPE, CIN, lifted index, column water vapour and K should enter as continuous values. K = (T850-T500) + Td850 - (T700-Td700); TT = T850 + Td850 - 2 x T500.",
+      "evidence": "Summer afternoon storms, São Paulo soundings, 28 Jan-4 Feb 2004, 5 storm days: K stayed below 31 on all 5, TT missed 3 of 5 (42, 41, 43), lifted index was -4.9 to -4.3 on all 5, CAPE exceeded 2000 J/kg on 3 and was under 1400 on 1; the rule K>24 with TT>45 caught 2 of 5. Frontal rain, S and SE Brazil, 1996-2014, 12 cases per class: K>30 with TT>40 held in 12/12 intense (>60 mm/day), 8/12 moderate and 3/12 weak or dry cases, while CAPE and lifted index were poor.",
+      "source": "https://www.scielo.br/j/rbmet/a/dqMD7my6wpnk849HQKYV6Qc/?lang=pt; https://revistas.ufrj.br/index.php/aigeo/article/download/30845/17445/79688",
+      "why_it_matters_here": "The useful index changes with the regime: lifted index and CAPE for heat storms, K and TT for frontal rain. K and TT need 850 hPa data that the stored 24-72 h forecasts lack, so they can only be tested on the 0-6 h series.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Gusts at the four airports mix two populations, wet-season thunderstorm gusts and dry-season gusts without thunder, each airport with its own sector. METAR gusts are also censored: they appear only when they exceed the mean wind by about 10 kt.",
+      "evidence": "Own, 2010-2023, days per year with gust >=25/>=30/>=35 kt: SBSP 33.9/13.5/4.6, SBRJ 22.6/7.9/2.6, SBSJ 15.8/8.1/4.0, SBKP 50.9/21.9/7.0. Thunder on the same day for gusts >=25 kt: Oct-Mar 64/54/77/61 %, Apr-Sep 22/11/34/23 % (SBSP/SBRJ/SBSJ/SBKP). Main sector of gusts >=30 kt: SBSP NW-N 43 %, SBRJ S-SW 40 %, SBSJ SW-W 29 %, SBKP E-SE 27 %. Only 0.4-1.3 % of reports carry a gust group, and the excess over the mean is <10 kt in just 0.2-0.4 % of those.",
+      "source": "Own calculation, METAR archive on disk 2010-2023; scripts clim.py and regimes2.py in /tmp/claude-1000/s/748371020054/scratchpad/regional_br/ (no URL)",
+      "why_it_matters_here": "A missing gust means 'below about mean + 10 kt', not zero, so gust needs a censored likelihood. The non-thunder part follows the large-scale wind and should be predictable at 24-72 h; the thunder part should mostly be expressed as probability.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The offset between nearby sites is not a fixed city trait: it depends on mixing and cloud. A local error memory that weights past days by similar wind and cloud captures this with no training, and in my test it held up in a region it had never seen. CALMCLEAR: wind <4 kt and cloud at most FEW; MIXED: wind >=8 kt or overcast.",
+      "evidence": "Own: SBSP minus Guarulhos at 00-06 LT is +2.3 C (sd 1.7, n=9847) in CALMCLEAR and -0.1 C (sd 0.9, n=10253) in MIXED. Test on 7 airport pairs, 2015-2023, with the hourly T difference standing in for 'station minus model grid' and constants fixed beforehand. With forecast-like noise on the weather inputs, the memory beat a plain decaying same-hour mean by 3-11 % in MAE (mean 7.0 %; wind only 3.5 %, cloud only 4.1 %). Mean gain stayed at 5.3-7.4 % when each constant was halved or doubled, and was the same at 1, 2 or 3 days of latency; weather days permuted within the month gave -0.3 to -0.6 %. With weather taken from a third airport: wind+cloud 5.4 %, wind+humidity 5.0 %. In an unseen region (São Paulo to Rio and back) the memory gained 8 % both ways, while a GBDT given wind and cloud was 4-5 % worse than the plain mean. At known stations that GBDT gained 9-12 % and the memory added only 0.5 %. Published: analog correction of 10 m wind (WRF, 400 US stations, 6 months) cut centred RMSE by 20 % against a Kalman filter and 25 % against a 7-day mean; regime-dependent model weights beat N-day weights for 48-h temperature at 4 US sites.",
+      "source": "https://api.openalex.org/works/doi:10.1175/2011mwr3653.1; https://api.openalex.org/works/doi:10.1175/2008waf2007078.1; https://api.openalex.org/works/doi:10.1175/2007waf2006117.1 (abstracts only); own calculation, scripts twin.py to twin5.py in /tmp/claude-1000/s/748371020054/scratchpad/regional_br/",
+      "why_it_matters_here": "This is the clearest design lead for a city-agnostic model: let a new city learn from its own recent errors in similar weather, not from trees trained elsewhere. Airport pairs contain no model timing or random error, so expect only a fraction of these gains on real forecasts.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "I found no published hourly 2 m temperature verification of today's global models for São Paulo or Rio. What exists is old, regional or without figures, and its bias signs conflict, so it cannot serve as a prior.",
+      "evidence": "GFS and WRF, Apr 2010-Mar 2011, 6 São Paulo-state stations, 36/60/72 h: Tmax too low almost everywhere (GFS up to ~5 C at Registro); Tmin at São Paulo and Campinas too low in GFS, WRF Tmin too high; worst in winter and autumn. Eta 5 km, 2008, 7 stations including São José dos Campos, 24/48/72 h: T too high by ~3 C at two sites and ~2 C at one, correlation 73-91 %, too few calms (<1 m/s), direction the hardest variable, and 124 rain days forecast against 68 observed at São José dos Campos. WRF boundary-layer schemes, São Paulo 2013: winter urban bias +0.06 to +2.41 C, summer suburban wind too strong by 0.85-1.82 m/s. ECMWF Technical Memorandum 928 (abstract and newsletter only): South America was missing from the WMO score exchange. CPTEC's public hourly temperature product is an equal-weight mean of up to 3 regional models, with no bias correction or scores stated.",
+      "source": "https://teses.usp.br/teses/disponiveis/14/14133/tde-19122012-120128/publico/dissertacao_fabiani_bender_vcorrigida.pdf; https://revistas.ufrj.br/index.php/aigeo/article/viewFile/6808/5405; https://www.mdpi.com/2073-4433/15/7/785; https://www.ecmwf.int/en/elibrary/81664-verification-global-and-regional-nwp-models-over-south-america; https://www.cptec.inpe.br/pdfs/doc_grafico_temp_climatologia_pag.pdf",
+      "why_it_matters_here": "An open hourly verification of 7 models at these airports, split by the regimes above, would itself be a new contribution. An unweighted mean without bias correction, as CPTEC publishes, is a fair external baseline.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Extreme heat here needs three things at once: dry soil, clear sky and no onshore flow. Dry soil alone is not enough. HEATWAVE: >=3 days with Tmax above the 90th percentile of a 15-day calendar window; dryness: days since >=5 mm of rain, or soil-moisture percentile.",
+      "evidence": "São Paulo, summer 2013/14: records beaten by almost 5 C and a 26-day heatwave; SE wind kept the city cool even over dry soil, while N-NW descent warmed it. Rio, November 2023: 41.3 C at Galeão on 18 Nov with northerly wind, coastal sea up to 2 C warmer than normal, weak sea breeze and 17 days with <5 mm; rain ended it on 19 Nov. Neither paper gives a critical soil-moisture value.",
+      "source": "https://doi.org/10.1038/s41598-022-09515-z (full text read via PubMed, PMC8991262); https://wcd.copernicus.org/articles/6/1857/2025/",
+      "why_it_matters_here": "Soil moisture should be tested only in interaction with forecast wind sector and cloud. Such events are too few to train on; they suit a stress test in the paper.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "SACZ, ENSO, smoke and fog have computable rules but little day-to-day value for temperature in Brazil: smoke and fog are measurably tiny, SACZ and ENSO act over weeks to seasons. Use them to stratify scores, not as first predictors. SACZ: one area of outgoing longwave radiation below a fixed value (200-250 W/m2 tested) crossing the coast for >=4 consecutive days. SMOKE: aerosol optical depth (AOD) >1.",
+      "evidence": "SACZ: 128 episodes, 792 days in 21 summers, 77 % agreement with CPTEC. ENSO changes how often weather types occur, not the temperature anomaly within a type (ERA5 summers 1979-2022). Smoke, US Midwest 2015: -1.5 C per unit of optical depth observed, -0.25 to -1.0 C in ECMWF, NCEP and UKMO forecasts to 54 h. Own, CAMS Aug 2022-Jan 2026: AOD >1 on 5.4/4.9/4.0/4.9 days per year (São Paulo/Rio/São José dos Campos/Campinas), a ceiling of 0.007-0.01 C of annual MAE; Shanghai and Chongqing have 29. Fog at SBSJ, 25.8 days per year in 2010-2019, adds 0.5-0.9 C for ~3 h, a ceiling of ~0.005 C.",
+      "source": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2020.00018/full; https://api.openalex.org/works/doi:10.1007/s00382-023-06955-9 (abstract); https://acp.copernicus.org/articles/16/6475/2016/; own calculation, METAR and CAMS on disk",
+      "why_it_matters_here": "Saves effort: smoke and fog can each give at most ~1 % of MAE in Brazil. Aerosol is worth a test only in the Chinese cities, where AOD >0.5 occurs on 147-201 days per year. The SACZ rule needs outgoing longwave data that are not on disk.",
+      "confidence": "medium"
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Similar-weather local error memory",
+      "mechanism": "The station-minus-model offset follows mixing and air-mass origin (SBSP minus Guarulhos: +2.3 C on calm clear nights, -0.1 C on windy or overcast ones). One rolling same-hour bias averages the two states and is wrong in both.",
+      "test": "For each station, hour and lead, take the errors of the 7-model mean at the same hour over the last 90 days, only those already observed at issue time. Weight = exp(-age/45 d) x exp(-0.5[(du/6 kt)^2 + (dv/6 kt)^2 + (dRH/12 %)^2]), with u, v and RH from the multi-model forecast at that lead; in the 4 Brazilian cities add cloud with width 0.35. Shrink to the plain decaying mean by n_eff/(n_eff+5). Same rows for: (a) v3; (b) v3 with this instead of its rolling bias; (c) v3 with this as an extra teacher input; (d) as b with weather days permuted within the month. Repeat with each city held out and 0, 30 or 90 days of local history.",
+      "metric": "Hourly T MAE, paired, weekly block bootstrap; also for 00-08 and 12-18 LT separately.",
+      "expected_effect": "My estimate: 0.5-2 % in the 14 known cities if the teacher does not already see wind and humidity per station, <=0.5 % if it does; 2-5 % in a held-out city.",
+      "kill_criterion": "Gain <0.5 % in known cities and <1 % in held-out cities, or control (d) reaches a third of the gain, or the sign fails in more than a third of blocks or cities.",
+      "data": "Stored 24/48/72 h forecasts: wind (6 of the 7 models plus UKMO), RH (7 models), cloud (4 Brazilian cities); METAR. Explore tier only.",
+      "overfitting_risk": "Low. All constants were fixed on airport pairs from 2015-2023, before the explore tier, and halving or doubling them kept the mean gain at 5.3-7.4 %. Do not retune them on explore.",
+      "priority": 5
+    },
+    {
+      "name": "Fall-hour consensus across models",
+      "mechanism": "The model mean smears a temperature fall that each model puts at a different hour. In São Paulo state one hour of timing error costs ~0.05 C of annual MAE.",
+      "test": "For each model and day compute the hour and size of its largest 2-h T fall relative to the month-hour mean, and the first hour in 09-21 LT when its wind enters 100-200 deg (SBSP, SBSJ) or 110-230 deg (SBRJ) at >=5 kt. Give the teacher: share of models that have already turned by hour t, hours from the median fall, median size, morning opposing wind. Cities without a sector rule use the temperature part only. Compare with the same teacher without these inputs and with inputs from another day of the same month. In the 0-6 h system also add 'turn seen at Congonhas in the last 3 h' for SBSJ and SBKP.",
+      "metric": "MAE within 3 h of the median forecast fall, and overall; error of the fall hour on days with an observed fall.",
+      "expected_effect": "My estimate: 2-4 % inside the window, 0.3-0.8 % overall.",
+      "kill_criterion": "The models' turn hour is not at least 0.3 h better than climatology (1.75 h at SBSP, 1.31 h at SBRJ), or the window gain is <1 %, or days without a forecast fall gain as much.",
+      "data": "Stored T and wind at 24/48/72 h; METAR; 0-6 h series for the short-range variant.",
+      "overfitting_risk": "Medium: ~78 fall days per year per airport, largely shared by the three São Paulo-state airports. Use a few fixed features and no search over sectors.",
+      "priority": 4
+    },
+    {
+      "name": "Fall-hour spread sets interval width",
+      "mechanism": "On days with a forecast front or sea-breeze turn, uncertainty is mostly about timing. It is large between the earliest and latest model turn and small outside. Plain ensemble spread mixes this with ordinary bias differences.",
+      "test": "Add to the scale model of the 80 % range: standard deviation of the fall hour across models x median fall size, active between the earliest and latest model hour. Compare with a scale model using plain spread, hour and month, both conformally calibrated to the same overall coverage.",
+      "metric": "Interval (Winkler) score and coverage on forecast-fall days, on other days and overall.",
+      "expected_effect": "My estimate: 2-4 % better interval score on forecast-fall days, ~0.5 % overall, no MAE gain.",
+      "kill_criterion": "Gain <1 % on forecast-fall days, or coverage on those days is no closer to 80 % than with plain spread.",
+      "data": "Stored T and wind at 24/48/72 h; METAR.",
+      "overfitting_risk": "Low to medium: one added term, but only ~80 fronts in the two explore years. Bootstrap by week.",
+      "priority": 4
+    },
+    {
+      "name": "Convective cold tail in the lower quantile",
+      "mechanism": "Storm outflow cools 3-4 C on 49-74 days per year in São Paulo state. Instability and moisture tell which afternoons can produce it, even when hour and place cannot be forecast.",
+      "test": "Fit the 10 % quantile for 12-21 LT, Oct-Mar, with and without column water vapour, CAPE, CIN, lifted index and showers, each as value and as anomaly from its month-hour mean, on top of RH and cloud. Control: the same inputs with days permuted within the month. K index and lightning density only in the 0-6 h variant.",
+      "metric": "Pinball loss at 10 %; share of observations below the lower bound on storm days and on other days.",
+      "expected_effect": "My estimate: 2-4 % lower pinball loss in that window; MAE change near zero.",
+      "kill_criterion": "Gain <1 %, or the permuted control reaches half of it, or it vanishes once RH and cloud are included.",
+      "data": "Needs the queued 24-72 h physics files (TCWV and CAPE from ECMWF; TCWV, CIN and lifted index from GFS), not on disk when I listed them. The 0-6 h series already hold these variables.",
+      "overfitting_risk": "Medium: five correlated inputs and two wet seasons. Fix the input list now and do not select thresholds.",
+      "priority": 4
+    },
+    {
+      "name": "Hour-by-sector direction and censored gust",
+      "mechanism": "Local circulations tie wind error to hour and forecast sector (Santos Dumont turns from north to south around 12 LT on 61 % of days). Gusts come from two populations and are reported only above about mean + 10 kt.",
+      "test": "Direction: correct forecast u and v with mean residuals by hour block (00-06, 07-10, 11-13, 14-18, 19-23 LT) x 8 forecast sectors, shrunk to zero with weight n/(n+20); score only when observed speed is >=4 kt. Gust: a likelihood that treats a missing gust group as 'below mean + 10 kt', with a convective share driven by month, CAPE and water vapour; compare with the same model fitted only to reported gusts.",
+      "metric": "Mean absolute circular error by hour block; Brier score and reliability for gust >=25 kt.",
+      "expected_effect": "My estimate: 5-10 % lower circular error at SBRJ 09-14 LT, 2-4 % over all hours; 3-5 % better Brier score for gust >=25 kt.",
+      "kill_criterion": "Direction gain <2 % at SBRJ 09-14 LT, or a loss at SBKP 14-18 LT where no direction is preferred. Gust: Brier score no better than the uncensored fit.",
+      "data": "Stored wind (6 models plus UKMO) and gust (ECMWF, GFS, GEM, Météo-France, UKMO) at 24/48/72 h; METAR.",
+      "overfitting_risk": "Medium: 40 cells per station, controlled by shrinkage. Gusts >=25 kt give only 16-51 days per year.",
+      "priority": 4
+    },
+    {
+      "name": "Low-cloud disagreement on onshore days",
+      "mechanism": "On onshore days, persistent low cloud lowers Tmax by ~5 C at SBSP and SBSJ. Models disagree on whether it breaks, and their mean temperature hides which state they chose.",
+      "test": "For 10-18 LT add: spread and minimum of shortwave and cloud across ECMWF, GEM, Météo-France and AIFS; share of models with wind 090-210 deg; whether the previous observed day was a low-cloud day. Compare with the teacher that has mean cloud only.",
+      "metric": "MAE and interval score at 10-18 LT on days when at least half of the models are onshore; Campinas serves as a negative control.",
+      "expected_effect": "My estimate: 2-4 % on those days at SBSP and SBSJ, <=0.4 % overall.",
+      "kill_criterion": "Gain <1 % on those days. An equal gain at Campinas (low-cloud days: 1 %) would refute this mechanism, though not the inputs.",
+      "data": "Stored cloud and shortwave at 24/48/72 h for the 4 Brazilian cities from Feb 2024; METAR ceilings.",
+      "overfitting_risk": "Medium: about 58 such days per year at SBSP and 25-30 at SBSJ and SBRJ.",
+      "priority": 3
+    },
+    {
+      "name": "Slow drivers must beat the rolling bias",
+      "mechanism": "Dry soil and aerosol shift daytime temperature for days to weeks, which a rolling bias already follows. Only their interaction with wind and cloud, or fast changes, could add skill.",
+      "test": "After the local memory is in place, add one at a time: 0-7 cm soil-moisture percentile x forecast cloud x wind sector; days since >=5 mm of rain; CAMS aerosol forecast minus its 7-day mean. Control: the same series shifted by one year.",
+      "metric": "MAE at 10-18 LT overall, in the driest third of days, and on days with AOD >0.5.",
+      "expected_effect": "My estimate: <=0.3 % overall in Brazil; up to ~1 % for aerosol in Shanghai, Chongqing and Nanjing.",
+      "kill_criterion": "Gain <0.5 % overall and <1 % on the affected days, or the shifted control matches it.",
+      "data": "ERA5 soil moisture and CAMS aerosol series on disk (CAMS from Aug 2022). Use only values available at issue time.",
+      "overfitting_risk": "High: slow series have few independent values in two years and can act as date labels.",
+      "priority": 2
+    }
+  ],
+  "pitfalls": [
+    "Missing nights: SBSJ has 00-06 LT reports for ~100 % of hours to 2019 but 46 % in 2020, 28 % in 2021 and 19-23 % in 2022-2025. A minimum taken from 06-23 LT alone is 0.53 C too warm on average and >=1 C off on 25 % of days. SBRJ has night gaps in 2010-2015 and 2020-2022. Score daily minima only on days with full nights.",
+    "Leakage: observed regime flags at the valid time are not predictors. Compute every rule from each model's forecast for prediction, and use the observed flags only to stratify scores.",
+    "Definitions: 'sea breeze' is ~50 % of days by loose wind rotation and 15.5 % by the abrupt moist turn. State the rule next to every number.",
+    "The airport-pair test is not a forecast test. It has no model timing or random error, so its 3-11 % is an upper range. It also shows a GBDT getting worse in an unseen region: always report leave-one-city-out results.",
+    "Do not hard-code K, TT or CAPE thresholds: they come from US practice or from 8 days to 36 cases in Brazil. Results with 0-6 h data must not be claimed for days 1-3.",
+    "Old bias signs (Eta 2008, GFS and WRF 2010-2011, WRF 2013) belong to earlier model versions and terrain. Do not use them as priors or present them as current skill.",
+    "Observation artefacts: a missing gust group is not a zero gust, and event statistics that take a minimum or maximum need a placebo (-0.4 to -0.6 C in the storm statistic).",
+    "Few independent events: ~40 fronts, ~56 marine turns and 49-74 storm days per year, largely shared by the São Paulo-state airports. Resample by week or event, never by station-hour, and do not count SBSP, SBSJ and SBKP as three independent cities."
+  ]
+}
