@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# From the repository root. No API calls, no deployment path, no reserved observations.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$here/.."
+if (( $# > 2 )); then echo "too many arguments" >&2; exit 2; fi
+case "${2:-replication}" in
+    replication) dest=data/cache/r35; origin=();;
+    separated)
+        dest=data/cache/r48
+        pool=data/cache/r35/separated-pool.bin
+        origin=(--cache "$dest" --pool "$pool")
+        ;;
+    *) echo "Specify replication or separated" >&2; exit 2;;
+esac
+threads=${FIOS:-3}
+# A rebuilt trainer has a different input clock and a forward-only rehearsal.
+# It must not be silently used for a historical comparison.
+if [[ ${RESEARCH_FROZEN:-1} != 1 ]]; then
+    echo "H35 and H48 require their original frozen executables" >&2
+    exit 2
+fi
+sha256sum -c --quiet data/cache/r35/binaries.sha256
+trainer=data/cache/r35/frozen-build/train
+common=("$trainer" --offline --open-data data/cache/pesquisa/dados/explora_ms --end 2026-01-31 --holdout-days 126 --threads "$threads" --judge-only "${origin[@]}")
+case "${1:-}" in
+    check) extra=(--preflight --coverage "$dest/coverage.csv");;
+    networks) extra=(--networks-only);;
+    cached) extra=(--networks-only --cached-only);;
+    trial) extra=(--cached-only --save-forecasts "$dest/rust.csv" --trial-dir "$dest/trial");;
+    *) echo 'usage: research/open-trial check|networks|cached|trial [replication|separated]' >&2; exit 2;;
+esac
+mkdir -p "$dest"
+export FIOS="$threads"
+if [[ ${2:-replication} == separated ]]; then
+    exec research/cpu bash -ec '
+        echo "aba9175a91c4ee5ac4ddfdd29fa2d268b629bf15f11c23ff59376714fe4515db  data/cache/r35/separated-pool.bin" | sha256sum --check -
+        exec /usr/bin/time -v "$@"
+    ' _ "${common[@]}" "${extra[@]}"
+fi
+exec research/cpu /usr/bin/time -v "${common[@]}" "${extra[@]}"
