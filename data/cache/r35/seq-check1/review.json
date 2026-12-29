@@ -1,0 +1,57 @@
+{
+  "examples": [
+    {
+      "days": 1,
+      "k": 0,
+      "largest_rounding_gap": 1.6317668054729327e-10,
+      "prefixes": 1,
+      "forecasts_each": 72,
+      "missing": 1
+    },
+    {
+      "days": 96,
+      "k": 0,
+      "largest_rounding_gap": 2.0223577518806387e-10,
+      "prefixes": 96,
+      "forecasts_each": 27648,
+      "missing": 833
+    },
+    {
+      "days": 30,
+      "k": 1,
+      "largest_rounding_gap": 1.6895483182479523e-10,
+      "prefixes": 30,
+      "forecasts_each": 8640,
+      "missing": 327
+    },
+    {
+      "days": 11,
+      "k": 2,
+      "largest_rounding_gap": 1.2754366900339224e-10,
+      "prefixes": 11,
+      "forecasts_each": 3168,
+      "missing": 176
+    },
+    {
+      "days": 13,
+      "k": 32,
+      "largest_rounding_gap": 1.554912064136267e-10,
+      "prefixes": 13,
+      "forecasts_each": 3744,
+      "missing": 191
+    }
+  ],
+  "all_prefixes": 151,
+  "negative": 25,
+  "future_prefix": 19,
+  "best_case_days": {
+    "0": 76,
+    "1": 87,
+    "2": 98,
+    "3": 109,
+    "4": 121,
+    "8": 166,
+    "32": 437
+  },
+  "three_day_wrong_at_four": 58
+}
