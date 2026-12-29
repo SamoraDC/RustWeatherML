@@ -1,0 +1,1119 @@
+{
+  "summary": "Prior art, accuracy ideas, physical mechanisms and blind alternative designs for the from-scratch model, then one critical synthesis",
+  "agentCount": 5,
+  "logs": [
+    "4 of 4 angles returned"
+  ],
+  "result": {
+    "angulos": [
+      {
+        "angle": "prior-art",
+        "result": {
+          "summary": "Verdict: this is not a new method but a defensible new application, publishable if the claim is narrow and the missing ablations come out right. Correct this first: the quoted 0.86 -> 0.36 does come from the from-scratch model (s8/ma.py), but it is the 0.856 -> 0.356 printed by its self-check s8/t_ma.py in an artificial world built to match the model's own assumption, not a weather forecast error. On real data the gain is about 3 %: at held-out regions MAE falls from 0.786 C (trees) to 0.763 C (+2.8 %, 541 stations, 0-6 h). At the 14 never-seen cities, days 1-3, it beats the trees by 1.7 % and ties with the per-city system trained on those cities; all of this is one seed on the exploration period. Every building block is already published: the equation (LMMNN), training through the closed-form update with a random history length (ALPaCA, OCCAM, Meta-GLAR), forgetting that returns to the prior (Moens 2018), and predicted noise that makes unpredictable samples teach less (Ivanovic et al. 2023, which has almost the whole combination, for trajectory prediction). The nearest neighbours in our fields are Schreiber and Sick 2022 (Bayesian last layer for new wind and solar parks, features trained beforehand), EDF's Kalman filter on a frozen network's last layer, JMA's network followed by a station Kalman filter, and Nott et al. 2000/2001 (hierarchical MOS that stabilises recently installed stations). About 100 searches found no weather, energy or hydrology paper that trains the shared network through the closed-form per-site update; absence in searches is not proof, so confidence is medium. The claim that can survive: to our knowledge, the first station post-processing of numerical forecasts in which features, station prior, noise level and memory length are all learned through the recursive station update, giving a never-seen station its own calibrated correction without gradient steps. It dies if a two-stage version (network trained without the apprentice, then the closed form on its last layer) does as well; I found no such test in the ledger, and the saved networks make it cheap. The word non-linear is weakly supported: in the saved premise test a linear station correction already gives 1.43 of the 1.79 %, so the non-linear part is worth 0.37 % [0.28; 0.48]. Best venue: Artificial Intelligence for the Earth Systems, then Weather and Forecasting or ASCMO, with TMLR as the machine-learning option because it does not require novelty; it is not a NeurIPS/ICML main-track method paper.",
+          "items": [
+            {
+              "title": "The quoted 0.86 -> 0.36 is a synthetic self-check, not a weather result",
+              "what_it_does": "s8/t_ma.py builds an artificial world of 160 stations whose station-specific responses have the form the model assumes, trains on 120 and prints the RMS error of the predicted mean against the noise-free truth at the other 40: global network 0.856, master-apprentice 0.356, signal 0.883, in arbitrary units. It imports s8/ma.py, so yes, it is the model written from scratch. I found the printed line by searching the local session logs for that script's output.",
+              "relevance": "It shows the code can recover a known answer; it says nothing about forecast skill and must not be quoted as a result. Real figures from /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/ledger.jsonl (temperature, exploration period, one seed). Held-out regions, 541 stations, 0-6 h: trees 0.7860 -> new model 0.7628 C, +2.80 % [2.47; 3.13], better at 96 % of stations; the same network without the apprentice gives 0.7882, so the apprentice is worth +3.10 % [2.78; 3.42]. 14 never-seen cities, days 1-3: +1.69 % [1.32; 2.07] against the trees; -0.12 % [-0.82; 0.57], a tie, against the per-city system trained on those cities; +2.16 % [1.80; 2.53] for the half-and-half average of the two against that system alone.",
+              "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/t_ma.py",
+              "confidence": "high",
+              "expected_gain": "About 3 % over the trees at 0-6 h and 1.7 % at days 1-3, not 58 %.",
+              "cheap_test": "In the companion world where all stations are equal, the apprentice still lowers the error from 0.131 to 0.105, so part of its effect may be repair of an under-trained global network. Give held-out stations the memory of another station (argument mem in s8/ma2.py), and separately train a larger global network (p=0, H=256, three times the steps). Kill the explanation that stations differ if either one recovers more than a quarter of the 3.1 %."
+            },
+            {
+              "title": "Claim that can survive a hostile reviewer, and what it still needs",
+              "what_it_does": "Proposed wording: to our knowledge, the first station post-processing of numerical forecasts in which the shared features, the station prior, the noise level and the memory length are all learned by training through the recursive closed-form station update, so that a station never seen in training gets its own calibrated correction without gradient steps. About 100 searches (five of them extended) in weather, energy and hydrology found each part, but not this combination.",
+              "relevance": "Already in hand (my CPU-only reading of the saved forecasts s8/p_temp_base_s1.npz, one seed, held-out regions, 0-6 h): nominal 50/80/95 % intervals cover 51.7/80.6/94.1 %; 95 % of stations have an 80 % coverage between 75 and 85 %; only 1.5 % of stations are worse than with the same network without the apprentice. The network has 11,707 numbers. Not found in the ledger: the two-stage comparison, the learning curve from day 0, more seeds, the confirmation period. The strongest content is the evidence rather than the method: persistent station-specific error over 541 stations, whole regions left out, and a very small model.",
+              "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/ma.py",
+              "confidence": "medium (absence in searches is not proof)",
+              "formula": "As coded: S_D = sum over days e <= D-2 of g^(D-2-e) * sum_h (k/sigma^2) phi phi'; b_D = the same sum of (k/sigma^2) phi (y - f); d = (I + S_D)^-1 b_D; mean = f + phi'd; scale = sigma * sqrt(1 + phi'(I + S_D)^-1 phi); loss = Gaussian CRPS over all days after installation (about half of the sampled stations start on a random day, the rest on day 0). The learned k is about 0.24, not 1, so this is a tempered update and not the exact posterior of y = f + phi'd + sigma e. The paper must say so.",
+              "expected_gain": "Unknown for end-to-end against two-stage; this decides whether the paper has a method claim or only an application claim.",
+              "cheap_test": "Two-stage ablation with networks already saved (s8/m_temp_sem_aprendiz_s1_k0.pt to k4.pt): use their last hidden layer as phi, estimate the station prior, k and the half-life on training stations only, run the closed form at the held-out stations and compare with 0.7628. Kill the method claim if end-to-end training is less than 0.5 % better or the interval includes 0. No new network training is needed."
+            },
+            {
+              "title": "Claims that would be rejected, and the work that kills each one",
+              "what_it_does": "New equation: LMMNN. Training on the error after a closed-form update from the past with random history length: ALPaCA and OCCAM; in time-series forecasting, Meta-GLAR (closed form, loss after adaptation). Learned forgetting that returns to the prior: Moens 2018, Titsias et al. 2024. Unpredictable days teach less: Ivanovic et al. 2023, SB-MCL 2024. Mean and variance from one equation: ALPaCA. Stations as learning tasks: ST-MAML. Population prior for a new station: Nott et al. 2000/2001. Network followed by a station Kalman filter: JMA 2024. Bayesian last layer at a new site fed by weather forecasts: Schreiber and Sick 2022.",
+              "relevance": "Saying that the model contains the hierarchical filter (phi fixed) and the global network (phi = 0) is a useful description, not novelty. The hand-derived gradient in s8/ma2.py is an implementation detail. URLs for each work are in the items below.",
+              "url": "https://arxiv.org/pdf/2209.11820",
+              "confidence": "high for the ones read in primary text (ALPaCA, OCCAM, Ivanovic, Schreiber and Sick); medium for the others"
+            },
+            {
+              "title": "The word non-linear rests on about 0.4 %, not on 1.8 %",
+              "what_it_does": "The saved premise test also holds a purely linear station correction, which the quoted 1.8 % does not mention. I summarised the file for 537 stations in 233 cells, resampling cells for the intervals.",
+              "relevance": "Gain in year 2 over the best global non-linear correction: linear station correction +1.43 % [1.21; 1.67]; non-linear +1.79 % [1.51; 2.12]; non-linear over linear +0.37 % [0.28; 0.48]. The best penalty was picked on the same year in both arms, so all three are slightly optimistic. About four fifths of the persistent station effect is therefore linear in the inputs, and a reviewer can argue that a hierarchical linear filter with more regressors would do.",
+              "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/premissa.npy",
+              "confidence": "high for the numbers, medium for what they imply about the trained model",
+              "expected_gain": "About 0.4 % from the non-linear directions",
+              "cheap_test": "Train the same model with phi restricted to its linear part (lin in s8/ma2.py), leaving f and sigma unchanged. Remove non-linear from the title and the claim if the full phi gains less than 0.3 %."
+            },
+            {
+              "title": "Ivanovic, Harrison, Pavone (ICRA 2023): the closest full match, in trajectory prediction",
+              "what_it_does": "y_t = Phi(x_t) w_t + noise, with w_t following a random walk and updated by a Kalman filter for each agent. Features, dynamics and noise are trained by back-propagating through the whole filter. The noise covariance is a network output, and the paper argues that samples with high irreducible uncertainty should carry less information.",
+              "relevance": "Same structure as ours, including the argument that unpredictable days teach less. Differences: pedestrians and vehicles instead of stations, a random walk instead of fading back to the prior, no random installation day, likelihood instead of CRPS. There is no separate f, but the prior mean of w plays that role. Its adaptation gain was modest: mean displacement error 0.59 against 0.63 without adaptation. It must be cited as the parent method.",
+              "url": "https://arxiv.org/pdf/2209.11820",
+              "confidence": "high (primary text read)"
+            },
+            {
+              "title": "ALPaCA (Harrison, Sharma, Pavone 2018): meta-learned Bayesian linear regression",
+              "what_it_does": "Learns the features and the Gaussian prior jointly, minimising the negative log predictive density after conditioning on a random number of past points, with closed-form recursive updates and predictive variance from the same equations. It notes that drifting parameters can be tracked by adding ordinary exponential forgetting online.",
+              "relevance": "Covers the training principle, the random history length and the one-equation variance. Not covered: input-dependent noise and forgetting learned during training. Harrison's 2021 Stanford thesis extends the idea to gradual and sudden change (https://purl.stanford.edu/hh754jn1534, abstract only) and is the source most likely to hold a still closer match.",
+              "url": "https://arxiv.org/pdf/1807.08912",
+              "confidence": "high (primary text read); thesis medium (abstract only)",
+              "formula": "L_t^-1 = L_(t-1)^-1 - (L_(t-1)^-1 phi)(L_(t-1)^-1 phi)' / (1 + phi' L_(t-1)^-1 phi); Q_t = phi y' + Q_(t-1); K = L^-1 Q; predictive variance (1 + phi' L^-1 phi) * noise."
+            },
+            {
+              "title": "OCCAM (2024) and off-road driving (2025): Kalman filter on the last layer, trained through the filter",
+              "what_it_does": "OCCAM samples a history of random size, runs a Kalman filter on the last-layer weights, takes the loss after the update and learns features, prior mean, prior covariance and both noise terms. The off-road work (https://arxiv.org/html/2504.16923v1) back-propagates through the whole online adaptation with a random walk on the last layer.",
+              "relevance": "Together with ALPaCA this removes any novelty from pretending to be installed on a random day and then learning from the past only. Noise is constant in OCCAM, and the domains are robot tuning and vehicle dynamics.",
+              "url": "https://arxiv.org/pdf/2406.17620",
+              "confidence": "high for OCCAM (primary text read); medium for the off-road work (read through a summariser)"
+            },
+            {
+              "title": "Meta-GLAR (2021) and DeepTime (2023): closest in time-series forecasting",
+              "what_it_does": "Meta-GLAR gives each series its own ridge head, solved in closed form on a shared recurrent network, and trains the network on the error over the forecast horizon after that adaptation; the ridge penalty is learned. DeepTime (https://ar5iv.labs.arxiv.org/html/2207.06046) does the same kind of closed-form step on time features.",
+              "relevance": "A forecasting reviewer will name these first. Missing there: fading memory, uncertainty and weather-forecast inputs. Useful positive evidence for us: fine-tuning only the last layer, instead of meta-learning through it, was far worse in Meta-GLAR, which suggests that end-to-end training can beat the two-stage version.",
+              "url": "https://ar5iv.labs.arxiv.org/html/2111.03418",
+              "confidence": "medium-high (read through a summariser)"
+            },
+            {
+              "title": "LMMNN (Simchoni and Rosset, 2021/2023): the same equation",
+              "what_it_does": "y = f(X) + g(Z)b + noise with f and g neural networks and b Gaussian across clusters, trained on the marginal likelihood, with the closed-form best linear unbiased prediction of b.",
+              "relevance": "This is our equation without fading memory and with constant noise. Clusters never seen in training get only the fixed part, whereas ours updates a new station online. I found no weather application of it.",
+              "url": "https://ar5iv.labs.arxiv.org/html/2206.03314",
+              "confidence": "medium-high (read through a summariser)"
+            },
+            {
+              "title": "Forgetting that returns to the population prior is known, and so is learning its rate",
+              "what_it_does": "Moens (ICML 2018) builds each new prior as a geometric mixture of the last posterior and the initial prior and infers the mixing weight; tests are on simulated data. Lai and Bernstein (2023) give the same matrix recursion as exponential resetting least squares, without pulling the estimate back, and trace it to a 2012 kernel tracker: https://dsbaero.engin.umich.edu/wp-content/uploads/sites/441/2023/08/BrianRLSACC2023.pdf. Titsias et al. (ICLR 2024) learn a similar coefficient online for a last layer: https://ar5iv.labs.arxiv.org/html/2306.08448.",
+              "relevance": "Our recursion is Moens's mixture with a constant weight, so it is a citation, not a contribution. The learned values are stable: half-life 152-162 days (start 270) and k 0.23-0.25 (start 0.30) in 11 saved networks. They were learned from only 12 months of data, so a longer memory could not show its value; for the current filter, 90 days won on data before February 2025 but 270 days won on the following year.",
+              "url": "https://ar5iv.arxiv.org/html/1805.05703",
+              "confidence": "high for Lai and Bernstein (primary text read); medium-high for Moens and Titsias (summariser)",
+              "formula": "Prior natural parameters at t: w * theta_(t-1) + (1 - w) * theta_0. With theta_0 = (0, I): A_t = g A_(t-1) + (1 - g) I + (k/sigma^2) phi phi'; b_t = g b_(t-1) + (k/sigma^2) phi (y - f); d = A_t^-1 b_t. This equals our I + S and b.",
+              "expected_gain": "Probably below 0.5 %; for the filter, 270 against 90 days was worth 0.47 %.",
+              "cheap_test": "At inference only, replace the learned half-life by 90, 270 and 540 days in the saved networks and score the held-out stations. Drop learned memory from the claim if it is not at least 0.2 % better than the best fixed value; if 270 or 540 wins, fix it there. A grid of forgetting factors averaged online is a published alternative (MELO, https://arxiv.org/html/2605.06541)."
+            },
+            {
+              "title": "Learned weight per observation: SB-MCL (ICML 2024), Volpp et al. (ICLR 2021)",
+              "what_it_does": "In SB-MCL a network outputs a precision for every example and these precisions add up in a closed-form sequential Bayesian update; ALPaCA is a special case. Volpp et al. weight context points by a learned variance (https://iclr.cc/virtual/2021/poster/3148). A NeurIPS 2026 abstract treats input-dependent noise in variational last layers (https://neurips.cc/virtual/2026/poster/156040).",
+              "relevance": "With Ivanovic et al., this removes novelty from the 1/sigma(z)^2 weighting. In our code the learned factor k separates the update weight from the predicted noise, so the paper cannot say that the predictive variance follows exactly from the same model.",
+              "url": "https://arxiv.org/html/2405.18758v1",
+              "confidence": "medium-high for SB-MCL (summariser); medium for the other two (snippet and abstract)",
+              "cheap_test": "Retrain with pesos=False (constant weights; the flag already exists). Drop the sentence that unpredictable days teach less if the loss is under 0.2 %."
+            },
+            {
+              "title": "Schreiber and Sick (Energy and AI, 2022): the closest in energy",
+              "what_it_does": "A network fed by weather forecasts is trained on many wind and solar parks (667 in the study); for a new park the last layer is replaced by Bayesian linear regression in closed form, with mean and variance. It beats a boosted-tree baseline with only 7 days of data, keeps an advantage up to about 30 days and has none at 90 days.",
+              "relevance": "The strongest reason to be modest: same inputs, same goal (new sites), same closed form. Differences: features are trained beforehand and not through the update, the prior is zero-mean and isotropic instead of learned, noise is constant and nothing is forgotten. It also shows the figure reviewers will ask for: skill against days since installation.",
+              "url": "https://arxiv.org/pdf/2204.13293",
+              "confidence": "high (primary text read)",
+              "formula": "S_N^-1 = a I + b X'X; m_N = b S_N X'y; predictive variance 1/b + x'S_N x.",
+              "cheap_test": "Learning curve with the saved networks: use the argument ini to hide everything older than 0, 7, 30, 90 and 365 days at held-out stations. Kill any claim about the first days if, at 30 days, the gain over the no-apprentice network has an interval that includes 0."
+            },
+            {
+              "title": "Electricity load (EDF): Kalman filter on GAM effects and on a network's last layer",
+              "what_it_does": "De Vilmarest and Goude adapt GAM effects and the last layer of a frozen network with a Kalman filter (network MAE 16.7 -> 12.3 MW with their variance-tracking version). Keisler and Bregere (2024, https://arxiv.org/pdf/2409.16326) do it daily on a deep network trained beforehand (error 3.50 -> 1.85). Lambert et al. (https://ar5iv.labs.arxiv.org/html/2302.08192) transfer effects and Kalman variances between 1,344 substations (5.11 % against 5.73 % error).",
+              "relevance": "This is the two-stage recipe a reviewer will ask us to beat: train the network first, then filter its last layer. State noise is tuned by search and there is no training through the filter. A 2026 preprint applies recursive ridge correction to frozen forecasters under label delay (https://arxiv.org/abs/2610.29604, abstract), so the area is crowded.",
+              "url": "https://ar5iv.labs.arxiv.org/html/2110.00334",
+              "confidence": "medium-high; Keisler and Bregere high (primary text partly read)"
+            },
+            {
+              "title": "Meng, Guo and Sun (2023): meta-learning plus forgetting for new wind farms",
+              "what_it_does": "Meta-trains a probabilistic wind-power model, then updates it online with a forgetting factor, including a test on newly built farms.",
+              "relevance": "The one energy paper that joins meta-learning, forgetting and new sites. It adapts by gradient steps, not in closed form, and does not use weather-forecast inputs. Cite it to avoid claiming that the idea of combining the three is new.",
+              "url": "https://ar5iv.labs.arxiv.org/html/2308.07980",
+              "confidence": "medium-high (read through a summariser)"
+            },
+            {
+              "title": "Hierarchical Bayesian MOS (Nott, Dunsmuir, Kohn, Woodcock, 2000/2001)",
+              "what_it_does": "Places a hierarchical prior over the MOS regression coefficients of Sydney stations, so that recently installed stations with short records borrow strength from the others, with correlation across stations and time.",
+              "relevance": "Kills any claim that a learned population prior for a new weather station is new, including for our current filter. It is linear, regional and has no learned features. Related: a US Navy patent (US 8,775,082 B2, https://findanexpert.unimelb.edu.au/scholarlywork/1353805-filtered-model-output-statistics-(fmos)) combines short-sample MOS coefficients with a smooth prior estimate.",
+              "url": "https://studio.m-anage.com/ams/May2000/webprogram/Paper13263.html",
+              "confidence": "high for the 2000 conference abstract; medium for the JASA 2001 paper and the patent (abstracts only)"
+            },
+            {
+              "title": "JMA (Inoue, Sekiyama, Kudo, 2024): neural network followed by a station Kalman filter",
+              "what_it_does": "A deep network corrects gridded temperature, then an online Kalman filter corrects each station; compared with operational guidance at more than 900 stations.",
+              "relevance": "The closest weather precedent for network plus station filter. The two stages are trained separately and the network never sees the filter's effect. End-to-end training is exactly our difference, so the ablation against this design is mandatory.",
+              "url": "https://www.jstage.jst.go.jp/article/jmsj/102/4/102_2024-020/_html/-char/ja",
+              "confidence": "medium-high (read through a summariser)"
+            },
+            {
+              "title": "Peduto et al. (December 2025): correction from recent observation-forecast pairs with attention",
+              "what_it_does": "A transformer reads recent pairs of observation and GFS forecast and corrects marine wind at positions unseen in training: RMSE 1.51 against 2.75 m/s at 1 h (45 %) and 2.99 against 3.44 at 48 h (13 %).",
+              "relevance": "The closest competitor in spirit: local history corrects new places without gradient steps. It has no closed form, no station posterior, no memory length and no uncertainty, and it needs GPU training. HIAC (December 2026, https://arxiv.org/abs/2612.16952) uses past forecast errors for stations but was withdrawn by its authors; it may come back.",
+              "url": "https://arxiv.org/html/2512.03606v1",
+              "confidence": "medium-high (summariser); HIAC low-medium (withdrawn, abstract only)"
+            },
+            {
+              "title": "Post-processing at unobserved stations is an active topic, mostly without local history",
+              "what_it_does": "Lakatos (September 2026) compares EMOS, neural, transformer and graph models at unobserved German stations and finds no single best method. Baran and Lakatos (2024, https://arxiv.org/abs/2401.14393) treat 168 of 674 stations as unobserved and gain roughly 2-6 % over regional EMOS. A 2026 study (https://www.mdpi.com/1424-8220/26/4/1297/htm) reports 24 h temperature MAE at 6 unseen stations: GFS 1.66, TabPFN 1.26, LightGBM 1.32-1.40 C.",
+              "relevance": "A test at never-seen stations is therefore not new by itself. What these works do not show is a correction that grows from the new station's own first observations. Vernier (November 2026, https://arxiv.org/abs/2611.39922, abstract only) reports 26 % lower temperature MAE than HRRR at unseen US stations; whether it uses station history is not stated there.",
+              "url": "https://arxiv.org/pdf/2609.07512",
+              "confidence": "high for Lakatos 2026 (partly read); medium for the others"
+            },
+            {
+              "title": "Per-station fine-tuning of a global network (Baggio et al. 2025; Chen and Huang 2020)",
+              "what_it_does": "Baggio et al. fine-tune a global network by gradient at each of 21 Corsican stations and beat both global and local models at every station and horizon, by 4-11 % by area (wind, 1-6 h). Chen and Huang transfer from station clusters to new Chinese stations (301 stations); two versions of the work give very different gains, 13.4 % (https://meetingorganizer.copernicus.org/EGU2020/EGU2020-3885.html) and 36.4 % (https://essopenarchive.org/doi/full/10.1002/essoar.10503602.1).",
+              "relevance": "The obvious baseline a reviewer will demand. It needs training at each site and gives no automatic shrinkage to the population, which is our practical advantage if the numbers hold.",
+              "url": "https://arxiv.org/pdf/2503.18797",
+              "confidence": "high for Baggio (primary text read); medium for Chen and Huang (snippets)",
+              "cheap_test": "Fine-tune the saved global network at each held-out station on its past only, at 30, 90 and 365 days. Kill the claim of superiority over fine-tuning if the apprentice is not ahead at 30 days and within 0.3 % at 365 days."
+            },
+            {
+              "title": "Stations as tasks and neural processes: ST-MAML (2021), ConvCNP downscaling (2022)",
+              "what_it_does": "ST-MAML treats each station-year as a learning task and predicts daily temperature from 10 examples. Vaughan et al. (https://gmd.copernicus.org/articles/15/251/2022/) use convolutional conditional neural processes to predict station temperature and precipitation at unseen places.",
+              "relevance": "Meta-learning across weather stations is not new. Neither corrects a numerical forecast with a closed-form update from the station's own error history. I found no weather use of ALPaCA, LMMNN or a meta-learned deep kernel across stations.",
+              "url": "https://ar5iv.labs.arxiv.org/html/2109.13305",
+              "confidence": "medium-high for ST-MAML (summariser); medium for ConvCNP (abstract)"
+            },
+            {
+              "title": "Hydrology, ungauged basins: TAM-RL (2023) and Fine Flood Forecasts (2025)",
+              "what_it_does": "TAM-RL encodes a basin's history and modulates a shared LSTM; at 51 held-out basins RMSE falls from 1.245 with one year of data to 1.162 with five, against 1.292 for the best non-oracle baseline. Fine Flood Forecasts (https://arxiv.org/html/2504.12559v1) fine-tunes a global LSTM per basin: median NSE 0.583 -> 0.625, but 22 % of cases get worse.",
+              "relevance": "Same problem under another name, solved with encoders or gradient steps; I found no closed-form update trained end to end. The 22 % harmed by fine-tuning is a good contrast: in our saved forecasts 1.5 % of stations get worse, though the two numbers are not strictly comparable.",
+              "url": "https://arxiv.org/html/2310.04727v2",
+              "confidence": "medium-high (read through a summariser)",
+              "cheap_test": "Report the share of stations made worse at 7, 30 and 90 days since installation. Kill the claim of safe adaptation if it exceeds 20 % at any of them."
+            },
+            {
+              "title": "Where to publish",
+              "what_it_does": "Artificial Intelligence for the Earth Systems (AMS): development and application of AI, machine learning and statistics in atmospheric and related sciences, fully open access. Weather and Forecasting (AMS): operational forecasting research, with statistical post-processing named in its scope (https://ametsoc.org/ams/publications/journals/weather-and-forecasting). ASCMO: interface of statistics and atmospheric science (https://www.advances-statistical-climatology-meteorology-oceanography.net/about/aims_and_scope.html). TMLR: novelty is not required, but claims must match the evidence (https://jmlr.org/tmlr/acceptance-criteria.html).",
+              "relevance": "First choice AIES: a learning method adapted to a weather problem, with whole regions left out. Weather and Forecasting if the story is new stations and operational use; ASCMO if it is the hierarchical, tempered update; TMLR if end-to-end training clearly beats two stages. A NeurIPS/ICML main-track method paper would probably be rejected as a known combination; a climate and machine-learning workshop is a sensible early step. Reviewers may ask for a public benchmark such as EUPPBench (https://essd.copernicus.org/articles/15/2635/2023/essd-15-2635-2023.html).",
+              "url": "https://ametsoc.org/ams/publications/journals/artificial-intelligence-for-the-earth-systems",
+              "confidence": "medium: the ASCMO and TMLR pages were read; the two AMS scopes come from a search summary because the AIES page refused access; the ranking is my judgement"
+            }
+          ],
+          "open_questions": [
+            "Does end-to-end training beat the two-stage version (network trained without the apprentice, then the closed form on its last layer)? This decides whether there is any method claim at all.",
+            "How much of the 3.1 % remains when a held-out station receives another station's memory, or when the global network is larger and trained longer?",
+            "What is the skill at 0, 7, 30 and 90 days after installation? I found no such result in the ledger, so nothing can yet be said about a station's first days.",
+            "Do the gains hold with at least 3 seeds, at days 1-3 beyond the 14 cities, for wind and dew point, and on the untouched confirmation period (February to September 2026)? Nothing should be submitted before that.",
+            "Does the version fed with raw inputs, without the old filter underneath, keep the gain? The current model sits on top of the filter's output, which makes the paper harder to explain.",
+            "Harrison's 2021 thesis was seen only as an abstract. It may already contain learned forgetting together with input-dependent noise, which would narrow the method claim further.",
+            "Not read in full: Nott et al. (JASA 2001), the FMI gradient-boosting paper, the streamflow test-time calibration paper (FS-TTC), Vernier, the 2026 heteroscedastic last-layer paper, and the older Czech work on stabilised forgetting (Kulhavy and co-authors), of which I saw only records.",
+            "The withdrawn HIAC preprint may reappear with results at unseen stations, and 2026 has many papers on closed-form online correction. Repeat the search just before submission.",
+            "The method itself is public prior art, so proprietary can only refer to the code, the trained numbers and the data set-up. The possible relevance of US patent 8,775,082 was not legally assessed.",
+            "Publication charges and length limits of the journals were not checked."
+          ]
+        }
+      },
+      {
+        "angle": "accuracy",
+        "result": {
+          "summary": "The drop from 0.86 to 0.36 is not a weather result: it matches the printed self-check of the from-scratch model on simulated data (s8/t_ma.py, 0.856 to 0.356), in a world built to fit the model's own assumption. On real data the same model lowers temperature MAE at held-out regions from 0.7851 (boosted trees) to 0.7605, a 3.0 % gain with 3 seeds; at the 14 unseen cities on days 1-3 (one seed) it beats the lead-shrunk trees by 1.7 % and ties with v3. Part of that margin is the loss function: the trees were trained on squared error, and the saved median-trained run is 0.56 % better (one seed, my own read-only calculation, not in the ledger), so the fair margin is nearer 2.4 %. The algorithm is very close to ALPaCA (2018), and a 2023 study already put a Bayesian last layer on weather-fed networks for 667 wind and solar parks, so a paper would have to rest on the weather application and the strict test design. In the literature since 2023, gains over strong baselines that know the station are small: 1-4 % for transformers, graph networks and distributional networks, about 1 % for new tabular networks over boosted trees, and 2-3 % for expert weights that depend on the situation. Six network designs on the same 122 European stations all score 0.60-0.62 K CRPS at 24 h, which is a plateau. At stations that never report, the one clean test (30 of 99 German stations) gave +0.6 % for a transformer, not significant, and -8 % for a graph network. What does lower error is the station's own history (5-9 %), adding a skilful AI model to the mix (4-5 % in RMSE up to day 5), very large station sets, and fresh observations in the first 6-12 hours. Headlines of 15-40 % come from raw or weak baselines, analyses used as input, reanalysis used as truth, or very short leads. The study log already closes four options: more than 3 seeds (about 0.1 % left), an equal blend of the new model with the trees (0.7 % worse), online aggregation (about zero) and neighbours' latest errors beyond 6 h (0.3 %). The six ideas, in order: absolute error as the loss everywhere, frozen trees with per-station coefficients, neighbour-based starting coefficients for places without history, a learning curve over the number of stations, a second model that predicts the new model's error as a stop rule, and forecast hours around the target as inputs with a leak guard. Expected gains are my estimates, and many published numbers were extracted by a reading tool from the full text, as marked in each item.",
+          "items": [
+            {
+              "title": "Check first: 0.86 to 0.36 comes from simulated data",
+              "what_it_does": "The script s8/t_ma.py trains the from-scratch model in an artificial world and prints the error at simulated new stations. When stations differ by design: plain global network 0.856, master-apprentice 0.356. When all stations are equal: 0.131 against 0.105.",
+              "relevance": "It proves the code recovers a known structure; it says nothing about weather error. Real temperature results in the study log (25 Dec 2026, exploration tier only): 541 stations, 234 cells, whole regions held out, 0-6 h series: filter 0.8133, trees 0.7851, network without memory 0.7882 (1 seed), new model 0.7605 (3 seeds), +2.99 % [2.65; 3.33] over the trees. At the 14 unseen cities, days 1-3, 1 seed: +1.69 % [1.32; 2.07] over the lead-shrunk trees, -0.12 % [-0.82; 0.57] against v3, and +2.16 % for the average with v3 over v3 alone. The owner should be told before any plan to publish.",
+              "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/t_ma.py",
+              "confidence": "high: the printed line in the session logs matches the quoted figures after rounding; the real results were read from ledger.jsonl"
+            },
+            {
+              "title": "Is it publishable? Closest prior art for the from-scratch model",
+              "what_it_does": "ALPaCA (2018) learns shared features and a prior for the last layer across many tasks, then updates that layer in closed form as observations arrive. It trains on random lengths of history, and its appendix says standard forgetting can be added for drifting parameters.",
+              "relevance": "Same posterior, same predictive-variance term and same random-history training as s8/ma.py. Differences: separate global mean, input-dependent noise weights, learned forgetting rate, CRPS loss. Other precedents: a last layer replaced by Bayesian regression at each new wind or solar park, 667 parks, weather forecasts as input, 7-90 days of local data (https://arxiv.org/abs/2204.13293); shared basis functions with coefficients adapted online for drones in wind (https://arxiv.org/abs/2205.06908); frozen non-linear effects with Kalman-adapted coefficients in load forecasting (https://arxiv.org/abs/2009.06527). I found no weather post-processing paper that trains the features through a per-station memory and tests it with whole regions held out; that is the claim a paper could defend. Reviewers will ask for: a network with station embedding, local and regional EMOS, median-trained trees, and trees with random effects, which beat networks with random effects in one comparison (https://arxiv.org/abs/2307.02071). Definition trap: in the literature an unobserved station never reports, while here the new station's own past errors are used, so the two results are not comparable.",
+              "formula": "ALPaCA: L_t = Phi'Phi + L_0 ; K_t = L_t^-1 (Phi'Y + L_0 K_0) ; predictive covariance = (1 + phi' L_t^-1 phi) Sigma",
+              "url": "https://arxiv.org/abs/1807.08912",
+              "confidence": "high for ALPaCA (I read the text); medium for the other papers (tool extraction or abstract); medium for the absence of a direct precedent, because one scholarly index was unavailable"
+            },
+            {
+              "title": "Transformers and graph networks between stations",
+              "what_it_does": "They share information between stations with attention or graph layers on top of a standard distributional network (DRN).",
+              "relevance": "CRPS against DRN where the station is known: transformer +3.8 %, graph +2.7 %, boosted local EMOS +1.0 %. Where the station never reports: transformer +0.6 % (not significant), graph -8.1 %, local EMOS -21.9 %, regional EMOS -1.7 %. Sample: Germany, 99 temperature stations (69 used, 30 held out), 48 h, 10 runs averaged. For wind at unobserved stations, clustered EMOS wins (+7.1 %) and the transformer loses (-1.7 %). Graph attention on 122 European stations: 0.61 to 0.60 at 24 h, 0.79 to 0.78 at 72 h, 1.11 to 1.09 at 120 h; about 1 h on one P40 GPU against minutes; no unseen stations (https://arxiv.org/abs/2407.11050). A 2026 design scores 0.62 / 0.77 / 1.09 on the same leads (https://egusphere.copernicus.org/preprints/2026/egusphere-2026-3490/). Flow matching: -3.8 % for temperature and -1 % for gust against DRN, no unseen stations (https://arxiv.org/html/2504.03463v1). Real effect of 1-4 % at known stations, nothing proven elsewhere. Do not build one.",
+              "url": "https://arxiv.org/abs/2609.07512",
+              "confidence": "high for the first three papers (I read them and re-checked the tables); medium for flow matching (tool extraction)"
+            },
+            {
+              "title": "Distributional networks trained on CRPS, and the value of knowing the station",
+              "what_it_does": "One network for all stations predicts a full distribution; a small learned vector per station lets it adapt to each site.",
+              "relevance": "Adding the station vector to the same network lowers CRPS from 0.90 to 0.82 with 1 year of training and from 0.86 to 0.78 with 9 years, about 9 % (499 German stations, 48 h; the 2018 reference study). Gusts, 175 stations: EMOS 0.95, local forests 0.87, network with station vector 0.84, so 3.4 % better than trees (https://arxiv.org/abs/2106.09512). 1,066 METAR stations, days 1-10: EMOS 1.700, DRN 1.633, BQN 1.622, so 4-4.6 % (https://arxiv.org/html/2406.02141v1). Against a serious per-station regression the German weather service reports only comparable skill (https://meetingorganizer.copernicus.org/EMS2026/EMS2026-326.html). Boosted trees per station in Japan: MAE -3.8 % for temperature against operational guidance, 18 sites (https://arxiv.org/html/2604.19340). None tested unseen stations; training takes minutes. A station vector cannot serve a new city, but a memory can: in the study log the memory alone gives +3.1 % (0.7882 to 0.7628, 1 seed) at held-out regions.",
+              "url": "https://arxiv.org/abs/1805.09091",
+              "confidence": "medium-high (tool extraction from full texts); low for the German weather service item (abstract only, no numbers)"
+            },
+            {
+              "title": "Foundation models trained on station data",
+              "what_it_does": "Very large networks trained on 5,000 to 60,000 stations predict surface weather at any point.",
+              "relevance": "Vernier: 59,535 US stations, HRRR as input, 129 million parameters, about 77 H100-hours. Held-out stations, temperature MAE: HRRR 1.71, a U-Net with the same inputs 1.30, Vernier 1.28, so the architecture adds 1.5 % and the station set does the rest. At known stations in 2026: per-station MOS 1.43, WeatherNext 3 1.26, Vernier 1.18 (-17 %); that MOS uses one model, far weaker than a 7-model filter. For wind the same MOS scores 0.68 against 0.67, so calibration removes almost all the gain. WeatherNext 3 holds out 5 % of its stations and claims up to 40 % lower CRPS than the ECMWF ensemble at short leads, but its baselines are only height-adjusted (https://arxiv.org/html/2609.03582). A 1.5-billion-parameter station model reports about 15 % against raw IFS, with no MOS or tree baseline (https://arxiv.org/html/2509.25268v1). Lesson: number of stations before architecture. Not trainable here.",
+              "url": "https://arxiv.org/abs/2611.39922",
+              "confidence": "medium (tool extraction from full texts; preprints)"
+            },
+            {
+              "title": "Time-series foundation models",
+              "what_it_does": "Pretrained sequence models forecast a station from its own past, with or without fine-tuning.",
+              "relevance": "Without weather-model input they lose. On 302 Swiss stations, temperature MAE at unseen stations: physical ensemble 1.453, Chronos-2 1.692 (16 % worse), best trained network 1.633; trained models lose about 10 % when moved to unseen stations. A larger observation-only model reaches about 1.55 K at 24 h and shows no weather-model baseline (https://arxiv.org/abs/2610.10057). I found no test of these models on the residuals of weather forecasts at stations, so that use is unproven, not refuted. One transferable finding: a closed-form ridge adapter using the 8 nearest neighbours lowered MSE in all 45 cases, by 0.3 to 19 %, on 2,809 stations, observations only (https://arxiv.org/abs/2610.00370). The project already has a stronger form of that adapter.",
+              "url": "https://arxiv.org/html/2506.13652v2",
+              "confidence": "medium (tool extraction for the Swiss data; I read the other two, one of them partly); low for the claim that no residual test exists"
+            },
+            {
+              "title": "TabPFN and tabular networks against boosted trees",
+              "what_it_does": "TabPFN predicts from a table without training; TabM and similar networks compete with boosted trees.",
+              "relevance": "Across 142 data sets, tuned and ensembled trees and small networks still beat tabular foundation models on unseen groups, time splits and tables above 100,000 rows. Station temperature with a time split, 605,000 rows, RMSE: LightGBM 1.4625, XGBoost 1.4671, plain networks 1.51-1.55 (https://arxiv.org/html/2406.19380v4). On about 13 million rows TabM reaches 1.409-1.411 against 1.423 for XGBoost, 1 % better for 1.3-3.3 h against 10 minutes (https://arxiv.org/html/2410.24210v3). The positive TabPFN result is weak: MAE 1.32 against 1.40 for a near-default LightGBM, with only 6 held-out Czech stations (retrieved via PubMed, https://doi.org/10.3390/s26041297). The TabPFN-3 licence forbids production use of weights and outputs without a paid licence (https://arxiv.org/html/2605.13986). Trees remain a strong baseline; TabPFN is out for a free daily job.",
+              "url": "https://arxiv.org/html/2606.30410",
+              "confidence": "medium-high (tool extraction from full texts; I read the Czech study in full)"
+            },
+            {
+              "title": "Combining AI with physical models, and weights that depend on the situation",
+              "what_it_does": "Adds AI forecasts to a post-processed blend, or changes the weights day by day from recent errors and model spread.",
+              "relevance": "Adding AIFS to a post-processed Australian blend, 569 stations, 16 weeks: temperature MSE 2.39 to 2.17 at day 0, 3.85 to 3.53 at day 5, 6.74 to 6.57 at day 9, which is 4.7 %, 4.2 % and 1.3 % in RMSE; wind only 1-2 %. This project already uses AIFS. French study, 33 stations, RMSE: plain mean 1.41, best model 1.37, inverse-error weights 1.31, online aggregation 1.24, best fixed mix chosen afterwards 1.23 (https://arxiv.org/html/2506.15217). Letting boosted trees predict the mix's error and wake biased experts gives 1.24 to 1.21 (-2.4 %), significant in 36 % of station-lead pairs (https://arxiv.org/abs/2506.15216). Hiding the current weather from a weighting network costs only 2.2 % RMSE for temperature, on ERA5 (https://arxiv.org/abs/2609.31972). India on ERA5: online weights 0.515, plus a U-Net expert 0.503 (-2.3 %) (https://arxiv.org/html/2606.02663v1). None tested unseen stations; aggregation runs on a CPU. In the study log, online aggregation of the project's own variants gave -0.8 to +0.5 %, no better than its noise controls.",
+              "url": "https://arxiv.org/html/2504.12672v2",
+              "confidence": "high for the biased-expert and weighting-network papers (I read them); medium for the others (tool extraction)"
+            },
+            {
+              "title": "Fresh observations, latest errors and neighbours in the first 24 h",
+              "what_it_does": "Corrects the coming hours with the last observed errors, at the station or around it.",
+              "relevance": "Published: autoregression on standardised errors over seasonal EMOS, 283 German stations, gives about 4 / 3 / 2 / 1 / 1 % CRPS at 24 / 48 / 72 / 96 / 120 h. Error-correlation updates for wind at 152 UK sites help for about 10 h and never beyond 22 h (https://npg.copernicus.org/articles/27/35/2020/). Private stations in Norway cut nowcast MAE by 30 %, mostly within 12 h (abstract, https://meetingorganizer.copernicus.org/EGU2019/EGU2019-14985.pdf). Gusts in New York: observations alone lose to corrected model output after about 130 minutes (https://arxiv.org/html/2612.02711). Study log: a regression on the last errors beats today's simple rule by 1.06 % at hours 1-6 and 0.44 % at hours 13-24 (14 cities); neighbours add at most 1.6 % at hours 1-6 and 0.3 % at hours 7-12 (4 Brazilian cities). Running the update hourly instead of every 6 h lowers the error a reader sees by 8.2 % over the next 6 h and 4.3 % over the next 12 h. So a light hourly job is worth more than any neighbour model. The published day 1-3 gain is probably slow drift that the filter and the 3/12/40-day error inputs already capture (my inference).",
+              "url": "https://arxiv.org/html/2402.00555",
+              "confidence": "medium for the papers (tool extraction, one abstract); high for the study-log numbers"
+            },
+            {
+              "title": "Seed averaging and ensembling",
+              "what_it_does": "Averages several models that differ only in the random seed, or models of different types.",
+              "relevance": "Published rule: about half of the possible gain comes with 2 members and about 90 % with 8. The large headline, ten CatBoost seeds giving -6.7 % MAE in known climates and -8.4 % in unseen ones on 3.1 million rows, needs unstable single models (https://arxiv.org/abs/2107.07455). Here, going from 1 to 3 seeds gave +0.30 % [0.25; 0.34] at 541 stations. With the usual 1 - 1/k law the total available is 0.44 %, so 8 seeds would add about 0.1 %. Equal blending with the trees makes the new model 0.71 % worse; a parabola through the three measured points puts the best tree weight at 4 %, worth 0.006 %. Use 3 seeds and stop.",
+              "formula": "gain(k) = G (1 - 1/k); G = 0.296 / (2/3) = 0.44 %",
+              "url": "https://arxiv.org/html/2204.02291v2",
+              "confidence": "high for the local arithmetic; medium for the papers (tool extraction)"
+            },
+            {
+              "title": "Benchmark noise: how the large headlines arise",
+              "what_it_does": "Lists the patterns behind gains that do not survive a strong baseline.",
+              "relevance": "(1) Analysis used as input: a multi-modal transformer scores 1.26 K with HRRR analyses but 2.05 K with real HRRR forecasts; plain interpolation scores 1.97 K, over 1-18 h only, so not strictly comparable. (2) Weak baseline: -40 % in the French Alps against a per-variable model with inputs interpolated from 6-hourly data (https://arxiv.org/html/2601.02882v1). (3) Raw forecast as baseline: about 15 % (https://arxiv.org/html/2509.25268v1). (4) Reanalysis as truth: 16.5 % against raw but about 5 % against a simple member correction (https://arxiv.org/html/2412.13957v2). (5) Six held-out stations (https://doi.org/10.3390/s26041297). Apply the same filters to our own claim: baseline trained on the scored metric, station truth, forecasts only as input, at least 30 held-out stations with a distance buffer. The project's protocol puts seed noise near 0.2 % MAE, so gains below 0.3 % are noise.",
+              "url": "https://arxiv.org/html/2410.12938v4",
+              "confidence": "medium-high (tool extraction from full texts; the pattern is consistent across papers)"
+            },
+            {
+              "title": "Idea 1. Absolute error everywhere: trees, network and memory",
+              "what_it_does": "Trains every arm on the median, because the score is MAE, and makes the station memory resistant to outliers.",
+              "relevance": "I found no station study that isolates median from mean training. The project's saved files give a first answer (my read-only calculation, held-out regions, 541 stations, 1 seed): trees on squared error 0.7862, trees on absolute error 0.7818, better at 84 % of stations and in all 5 regions (0.47 to 0.73 %); RMSE is 0.14 % worse. The default objective in arnes.py is squared error, so the published margin of the new model is inflated by about half a point. For the memory, the robust filter paper shows the same cost as a Kalman filter and better tracking with outliers, but no result on clean data.",
+              "formula": "Trees: objective = regression_l1. Network: |m - y| + 0.2 CRPS (already coded in ma2.py as perda='mae'). Memory: w_t = kappa / sigma_t^2 * 1 / (1 + r_t^2 / (c sigma_t)^2), r_t = past-only forecast error, c between 2 and 3 chosen on training years",
+              "expected_gain": "Trees 0.5-0.6 % (measured once); network 0-0.3 %; robust memory 0-0.5 % (my estimates)",
+              "cheap_test": "Repeat arvores_fold.py with regression_l1 for seeds 2 and 3, then the network with perda='mae', then the memory weights, each against its own version with the same seeds. Kill any part below 0.3 % or with a loss in one of the 5 regions. Kill the claim that the new model beats the trees if its margin over median-trained trees is below 1 %. My look at the saved files must be added to the ledger.",
+              "url": "https://arxiv.org/html/2405.05646v2",
+              "confidence": "medium-high for the tree loss (one seed); low for the memory part"
+            },
+            {
+              "title": "Idea 2. Frozen trees with the same per-station coefficients",
+              "what_it_does": "Keeps the global trees fixed, cuts them into blocks, and lets each station scale the blocks through the same closed-form memory.",
+              "relevance": "It separates two explanations of the new model's gain: the memory, or the learned directions. If trees plus memory come within 0.5 % of the new model, the contribution is the memory; if not, it is the learned directions, which is the stronger paper. Precedent in load forecasting: Kalman-adapted coefficients on frozen additive effects cut RMSE from 1085 to 979 MW (-9.8 %) in a stable period; on a frozen network's last layer MAE fell from 16.7 to 12.3-13.0 in a drifting month (https://arxiv.org/abs/2110.00334). Those are single load series, not weather. The project's premise test found 1.79 % for a station-specific non-linear correction.",
+              "formula": "T(x) = sum_k T_k(x), K = 16 blocks; phi = L'[1, T_1..T_K]; S = sum g^age w phi phi'; b = sum g^age w phi (y - T); forecast = T + phi'(I + S)^-1 b; g = 2^(-1/270) per day; L from the existing empirical-Bayes step on training stations",
+              "expected_gain": "1-2 % over median-trained trees; unlikely to pass the new model (my estimate)",
+              "cheap_test": "Same 5 held-out regions, 1 seed, CPU only. Kill if below 1 % over median-trained trees. Control: feed the memory with another station's history, which must give no gain.",
+              "url": "https://arxiv.org/abs/2009.06527",
+              "confidence": "medium"
+            },
+            {
+              "title": "Idea 3. Starting coefficients from neighbours, for places without history",
+              "what_it_does": "Starts a new place from a distance- and height-weighted mean of its neighbours' station coefficients instead of the world average.",
+              "relevance": "This is the only idea that helps a city with no station, or in its first weeks. The study log shows the size of the hole at day 1: the filter loses 15 % on the first day, 9.4 % on days 1-3, 5.8 % on days 3-7, 4.2 % in week 2, 1.5 % up to day 30 and 0.6 % up to day 60. Published size: at 100 held-out stations of 504 in Germany, altitude-aware kriging lowered MAE from 1.333 to 1.313 (-1.5 %) against global EMOS, while at known stations the same method gained 4.7 %. So about a third of the local information survives interpolation in a dense network; Brazil is sparser. Regional and clustered EMOS did not beat a network for temperature at unobserved stations with full inputs (https://arxiv.org/abs/2609.07512).",
+              "formula": "C_ij = exp(-d_ij / D) exp(-|dz_ij| / H); a = (C + E)^-1 c with E = relative posterior variance of each neighbour; m = sum a_j d_j; V = (1 - c'(C + E)^-1 c) I; then d = (V^-1 + S)^-1 (b + V^-1 m). Fit D and H on training stations only",
+              "expected_gain": "3-6 % in days 0-7, 1-2 % where no station ever reports, about zero after 30 days (my estimates)",
+              "cheap_test": "On the pool, hide one station at a time but keep its neighbours, and score days 0-7 and the never-observed case by distance to the nearest station (0-50, 50-150, 150-300 km). CPU only, no retraining. Kill if below 3 % in days 0-7 and below 1.5 % in the never-observed case for places with a neighbour within 150 km.",
+              "url": "https://arxiv.org/abs/1302.0883",
+              "confidence": "medium (numbers from tool extraction, checked twice; transfer to a sparse network unknown)"
+            },
+            {
+              "title": "Idea 4. Learning curve over the number of stations",
+              "what_it_does": "Trains the new model on 25, 50 and 100 % of the training stations and extrapolates the error to twice as many.",
+              "relevance": "It decides whether the next month goes to more stations or to the model. Indirect evidence that stations matter: with the same inputs a plain U-Net (1.30) nearly equals a 129-million-parameter model (1.28) when both learn from tens of thousands of stations (https://arxiv.org/abs/2611.39922). Evidence of saturation from another variable: calibrating satellite water vapour, held-out RMSE fell from 3.24 to 2.28 mm as stations rose from 30 to 244, flat beyond about 120-160. I found no published curve for forecast post-processing.",
+              "formula": "e(n) = e_inf + a n^(-b), fitted to the three sizes; report e(n) - e(2n)",
+              "expected_gain": "0.2-0.6 % for doubling the pool (my estimate); the value is the decision",
+              "cheap_test": "Fixed test regions, two ways of thinning (random stations, whole cells), 1 seed first. Uses the GPU for minutes, so the owner must be told first. Kill further station collection if going from 50 to 100 % gains less than 0.3 %; favour data over architecture if it gains 0.5 % or more.",
+              "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1149/",
+              "confidence": "medium for the test's usefulness; low for the size"
+            },
+            {
+              "title": "Idea 5. Predict the new model's own error, as a stop rule",
+              "what_it_does": "Fits median-trained trees to the new model's residuals, using its inputs plus the last observed errors, and corrects only when the predicted error is large.",
+              "relevance": "This is the one published step that improved an already aggregated forecast: RMSE 1.24 to 1.21 (-2.4 %) at 33 French stations, applied when the predicted error reached 0.5 degrees; with perfect error prediction it would be 1.08. Here it doubles as a test of whether any structure is left in the current inputs. The near-zero best weight for the tree blend suggests little is left.",
+              "formula": "h = trees(x, last errors) fitted to r = y - f; final = f + lambda h when |h| >= 0.5 C, else f; lambda from earlier data only",
+              "expected_gain": "0-0.5 % (my estimate)",
+              "cheap_test": "Use the saved year-2 forecasts: fit h on the other regions in Feb-Jul 2025, score the held-out region in Aug 2025-Jan 2026. CPU minutes, no new network. Kill if below 0.3 %; then stop changing the architecture on these inputs and spend effort on data.",
+              "url": "https://arxiv.org/abs/2506.15216",
+              "confidence": "medium-high for the published result (I read the paper); medium-low for transfer"
+            },
+            {
+              "title": "Idea 6. Forecast hours around the target as inputs, with a leak guard",
+              "what_it_does": "Adds what the models forecast 1-3 hours before and after the target hour, so timing errors of fronts, clouds and the daily peak can be corrected.",
+              "relevance": "Training across lead times together helps a little: one network for all leads 1.634 against 1.655 for one per lead (-1.3 %, 1,066 stations); joint against separate hours 0.78 to 0.76 in the French Alps (https://arxiv.org/html/2601.02882v1); a multi-lead network -0.8 % against BQN, shrinking as more predictors are added (https://egusphere.copernicus.org/preprints/2026/egusphere-2026-3490/). The current 56 inputs look back 3, 6 and 24 h but not forward. Danger: in the stitched 0-6 h series and in the fixed-lead archive, the value for a later hour can come from a newer run that has already seen the weather at the target hour.",
+              "formula": "For j in {-3..3}, j not 0: base(t+j) - base(t), rad(t+j) - rad(t), cloud(t+j) - cloud(t); plus hours to that day's forecast maximum and minimum. For j > 0 use only values from the same run as t, or one lead day older",
+              "expected_gain": "0.2-0.8 % (my estimate)",
+              "cheap_test": "First run the corruption test: changing any value from a later run must not change the output. Then 1 seed on the pool against the same model without the new inputs. Kill if below 0.3 %, or if inputs permuted across days give a gain.",
+              "url": "https://arxiv.org/html/2406.02141v1",
+              "confidence": "medium-low"
+            }
+          ],
+          "open_questions": [
+            "Has the project owner been told that 0.86 to 0.36 is a simulated check? The real gain is about 3 % over the current trees and about 2.4 % over median-trained trees (single seeds).",
+            "Does the margin survive median-trained trees with 3 seeds, days 1-3 with 3 seeds, and the confirmation tier? Everything quoted here comes from the exploration tier.",
+            "How does the new model do with zero days of history, and at a place with no station at all? The held-out-region score uses the new station's own past errors.",
+            "Is the application new? I found no weather post-processing paper with features trained through a per-station closed-form memory, but one scholarly index was unavailable (quota) and the searches were short. Repeat the search before claiming novelty.",
+            "Would the owner allow a run on the public 122-station European benchmark used in arXiv 2407.11050? It would place the model on the 0.60-0.62 K scale, but it needs a data download.",
+            "Median against mean training at stations: no published isolated test found; the only evidence is the project's own single seed. That look at saved forecasts is not in the ledger and should be logged.",
+            "Time-series foundation models on the residuals of weather forecasts at stations: no test found.",
+            "The 4-11 % gain from per-station fine-tuning of a global wind network (https://arxiv.org/html/2503.18797) is not tied to a clear reference in the text; fine-tuning beat the global model at all 21 stations examined, but the values appear only in a figure.",
+            "Is the WeatherNext 3 station output free to use at issue time? I could not confirm it.",
+            "Not read: ECMWF Technical Memorandum 896 and the RealBench paper (files too large), a study of 179 Indian stations (access refused), and the full text behind the abstracts from the German and Norwegian weather services."
+          ]
+        }
+      },
+      {
+        "angle": "mechanisms",
+        "result": {
+          "summary": "I propose 14 input transformations, all computable from forecast fields and past observations (the aerosol one needs one extra free field), ordered by what they add to the inputs the model already has. That order comes from inputs only (100 random pool stations plus the 14 cities, February 2024 to January 2026); none was tested against forecast errors, so every gain given is a ceiling or a judgement, not a result. The literature says stations answer the same weather differently mainly through calm clear nights (sheltered and low sites decouple and cool, exposed and built-up ones do not), hours of accumulated cooling, sea air, buildings, height difference from the grid cell, and wet or snowy ground. Test first what the model lacks: forecast rain times (temperature minus wet bulb), of which boosted trees given all present inputs cannot rebuild 64 %, snow cover (100 %), night wind relative to a physical threshold (33 %), cooling since sunset (22 %) and wind direction times daytime heating (15-16 %). Sun phase, shield error and the CAPE term are at least 90 % rebuilt by trees, and the cold-pool product and the dry-air gate add almost nothing once the first two night columns are in, so they come last. One column needs about 0.15 C of station-to-station spread to cut the mean absolute error by 1 %; most single ceilings are 0.1-0.8 %, and I expect 0.3-0.8 % for the whole set (my judgement, low confidence), close to the study's 0.3 % kill limit. Two saved results support that caution: of the 1.79 % station gain, 1.43 points come from a linear correction on the present inputs and only 0.37 from 384 random non-linear features, and removing all 12 physical inputs from the v3 trees costs just 2.6 % (1.6 % in Brazil). Physical wind thresholds need a wind scaled to the station, because ICON's median is 1.0 m/s at Rio's airport against 3.1 m/s observed, and a raw 3 m/s limit is met in 99 % of night hours. For south-east Brazil the best candidates are calm-night decoupling (Congonhas minus Guarulhos is +2.3 C on calm clear nights and -0.1 C on windy or overcast ones), sea air by day, urban heat and rain cooling. Aerosol is low priority everywhere (ceiling at most 0.4 %, and in the Brazilian cities 71-84 % of its variation falls on about 18 days a year), while snow matters only in Oslo, New York and Berlin. The data provider corrects height with a fixed 6.5 K/km; a weather-dependent rate has a known sign and size, so it can help a new city from day 0, mainly where the station is more than 100 m off the grid cell (16 % of pool stations, and Oslo). Negative results: a sea-breeze index opens on 54-57 % of days even in Chongqing and Nanjing, station height alone predicts night temperature poorly, the urban formula is weak in the humid tropics, and I found no published regression of temperature error on recent rain.",
+          "items": [
+            {
+              "title": "1. Night wind relative to the decoupling threshold",
+              "what_it_does": "On clear nights the ground loses heat faster than a weak wind can replace it. Below a minimum wind the air near the ground decouples, and sheltered sites cool sharply while exposed ones do not. The threshold grows with the cube root of the heat demand (Van de Wiel 2012, full text, https://downloads.psl.noaa.gov/BLO/Air-Sea/BL_radar/wiel_stable_windSpeed_jas-d-12-0107%252E1.pdf) [high]. On about 4,500 nights at Cabauw the switch came at U/U_min = 1.04, about 5.5 m/s at 40 m (full text, https://www.chem.pmf.hr/_download/repository/Hooijdonk2015.pdf) [high]. In four slope and valley networks, one of them in southern Brazil, night temperature varied in space by about 1 K (3 K in the deep valley), and the signal vanished above about 2 m/s in shallow valleys and 4.5 m/s in the deep one (full text, https://par.nsf.gov/servlets/purl/10313883) [high]. Forty stations in southern Brazil also show an abrupt change of the minimum above a wind threshold (abstract only, https://studio.m-anage.com/ams/20BLT18AirSea/webprogram/Paper209160.html) [medium].",
+              "relevance": "Sign (observation minus forecast): negative in hollows, flat rural sites and open airports; near zero or positive on hilltops and in built-up areas. Share of night hours below the threshold (own count): New York 39 %, Dubai 38, Los Angeles 34, Nanjing 28, Sao Jose dos Campos 27, Oslo 26, Sao Paulo 22, Rio 21, Campinas 21, London 21, Berlin 21, Shanghai 21, Tokyo 13, Chongqing 12. Local evidence: Congonhas minus Guarulhos from 00 to 06 local time is +2.3 C when calm and clear (n = 9,847) and -0.1 C when windy or overcast (n = 10,253), METAR 2010-2023, from estudo/revisao_brazil.json [high]. New to the model: 46 % of the column's variance is left after the filter's 29 regressors and its own 14-day memory; trees on all present inputs leave 33 %. Limit: ECMWF found that letting 2 m temperature cool freely in calm air raised the error, because cloud forecasts are often wrong (full text, https://www.ecmwf.int/sites/default/files/elibrary/2018/18878-addressing-biases-near-surface-forecasts.pdf) [high].",
+              "formula": "night = 1 when the sun is below the horizon. N = mean cloud fraction of the models, clipped to 0-1, AIFS left out. U = multi-model mean 10 m wind x (observed / forecast wind over the last 60 days, clipped to 0.4-2.5). e = 6.112*exp(17.625*Td/(243.04+Td)) hPa; TK = T + 273.15. Net longwave loss Rnl = 5.67e-8*TK^4*(1-N)*(1 - 1.24*(e/TK)^(1/7)) W/m2 (Brutsaert form, https://egusphere.copernicus.org/preprints/2023/egusphere-2023-451/egusphere-2023-451-manuscript-version2.pdf). U_min = 1.27*cbrt(max(Rnl - 40, 0)) m/s. Column = night*clip(1 - U/U_min, 0, 1). The 1.27 follows from Van de Wiel's equation with alpha 5, roughness 0.03 m, height 10 m and air heat capacity 1206 J/m3/K. The 40 W/m2 is soil heat supply: 5 W/m2/K (paper's range 3-8) x 8 K, the 8 K being my assumption. It gives median clear-night thresholds of 3.2-4.6 m/s. This constant matters: the 15 W/m2 version correlates only 0.72-0.90 with it, so fix it before scoring.",
+              "url": "https://downloads.psl.noaa.gov/BLO/Air-Sea/BL_radar/wiel_stable_windSpeed_jas-d-12-0107%252E1.pdf",
+              "confidence": "Physics: high. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.56 % of mean absolute error, 0.25 % beyond what trees rebuild, if stations differ by 1 C (0.79 % and 0.40 % with 15 W/m2). My guess: 0.1-0.3 %.",
+              "cheap_test": "In the group test (see shared rules), remove this column. Kill it if the loss is under 0.05 % over all hours and under 0.5 % on calm clear nights (U < 3 m/s, N < 0.3), or if station coefficients from year 1 and year 2 correlate below 0.3."
+            },
+            {
+              "title": "2. Cooling accumulated since sunset",
+              "what_it_does": "Night temperature depends on how long and how strongly the surface has been losing heat, not only on the present hour. Cooling follows 1 - exp(-(t-t0)/tau), with tau about 3.1 h in basins, 3.9-5.5 h in valleys, longest on plains, and 7.5 h in the snow case (De Wekker and Whiteman 2006, full text) [high]. The longwave formula explains 87-98 % of the variance against flux towers, satellite and reanalysis, but reads low in cold and in arid air (full text, https://egusphere.copernicus.org/preprints/2023/egusphere-2023-451/egusphere-2023-451-manuscript-version2.pdf) [high]. As a size check, FAO gives -73 to -95 W/m2 on frost nights (https://www.fao.org/4/y7223e/y7223e09.htm) [high].",
+              "relevance": "Sign: negative where the station cools more than its grid cell (basins, dry open ground), positive in cities and on slopes. The present inputs hold the hour and the current cloud, but no memory of the night so far. New part per city, if the coefficient differs by 1 C per 60 W/m2 (8 h version): New York, Berlin and Oslo 0.17 C; Nanjing 0.16; Los Angeles, London, Tokyo and Shanghai 0.15; Dubai 0.13; Sao Jose dos Campos and Campinas 0.12; Sao Paulo and Chongqing 0.11; Rio 0.10. One memory length is enough: once the 8 h column is in, the 3 h one keeps 3 % of its variance.",
+              "formula": "C(t) = q*C(t-1) + (1-q)*Rnl(t)*night(t), q = exp(-1/tau), tau = 8 h, Rnl and night as in item 1. Column = C/60 (60 W/m2 only sets the scale). It fades over the morning, which also covers the break-up of the night inversion.",
+              "url": "https://home.chpc.utah.edu/~whiteman/homepage/articles/De%20Wekker2006J%20Appl%20Met%20Clim.pdf",
+              "confidence": "Physics: high. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.59 % (8 h) or 0.78 % (3 h); 0.58 % and 0.56 % beyond trees. My guess: 0.1-0.3 %, shared with item 1.",
+              "cheap_test": "Remove it in the group test. Kill it if the loss is under 0.05 % over all hours and under 0.2 % from sunset to three hours after sunrise."
+            },
+            {
+              "title": "3. Rain cooling: forecast rain x (temperature - wet bulb)",
+              "what_it_does": "Rain evaporating into drier air pulls the temperature towards the wet-bulb value. In 189 cold pools at the Cabauw tower the median drop was 2.9 K, 1 K more for each extra 4 mm/h of rain or 2.5 K of dew-point depression, with recovery in about two hours (abstract only) [medium]. Another study attributes 64 % of cold-pool strength to the wet-bulb process, 92 % without dry-air inflow (search excerpt only, https://core.ac.uk/download/405298236.pdf) [low].",
+              "relevance": "No temperature input uses forecast rain today (checked in the filter, the trees, the new model and the v3 list). Sign: learned per station; negative where local storms are stronger than the grid average, positive where the models rain too often. South-east Brazil has 49 / 69 / 74 / 30 storm days a year at Congonhas / Campinas / Sao Jose dos Campos / Santos Dumont, with drops of 3.8 / 3.4 / 4.1 / 1.9 C (own METAR counts, estudo/revisao_brazil.json) [high]. New part at a spread of 0.3: Sao Paulo, Sao Jose and Campinas 0.14 C; New York, Shanghai and Chongqing 0.12; Rio, Tokyo and Nanjing 0.11; London and Berlin 0.10; Oslo 0.08; Los Angeles 0.06; Dubai 0.05. Trees leave 64 % of it unexplained. Rain timing errors at 1-3 days will cut the real gain well below the ceiling (my judgement).",
+              "formula": "Column = min(1, P)*(T - Tw), P = multi-model mean rain in mm/h, clipped to 0-60; the 1 mm/h cap is my choice. Wet bulb (Stull; T in C, RH in % within 5-99): Tw = T*atan(0.151977*sqrt(RH+8.313659)) + atan(T+RH) - atan(RH-1.676331) + 0.00391838*RH^1.5*atan(0.023101*RH) - 4.686035 (https://ethos-reskit.readthedocs.io/en/latest/reference/util/wet_bulb_temperature.html). A 2 h memory lowers the ceiling (0.37 %), so start without it. The variant with CAPE/1000 in place of rain is 95 % rebuilt by trees: use it only in the linear filter.",
+              "url": "https://ui.adsabs.harvard.edu/abs/2022QJRMS.148..711K",
+              "confidence": "Physics: high. Constants: medium (abstract only). Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.58 % (0.41 % beyond trees). My guess: 0.1-0.2 %.",
+              "cheap_test": "Remove it in the group test. Kill it if the loss is under 0.05 % over all hours and under 0.5 % in hours with forecast rain of at least 0.2 mm/h. Placebo: the same rain shifted by 7 days must lose most of the gain."
+            },
+            {
+              "title": "4. Wind direction x daytime heating (sea air without a coast map)",
+              "what_it_does": "Air from the sea caps the afternoon temperature at coastal stations, and the effect grows with the land-sea contrast. In a UAE model study the temperature bias changed with air mass: -0.93 C by day in marine air, +0.71 C by day and -3.1 C by night in desert air (https://gmd.copernicus.org/articles/14/1615/2021/) [high]. In Sao Paulo the sea breeze reaches the south of the metropolis around 12-14 local time and the interior around 16-21 (https://www.scielo.br/j/rbmet/a/9dWVMFR7bV6LBHyHwszPMQD/?ilang=en) [high].",
+              "relevance": "Sign: negative along the wind that comes from the sea by day, positive at night. Afternoon wind direction and steadiness (own count, 1 = always the same): Los Angeles 231 deg / 0.91, Dubai 315 / 0.78, Rio 137 / 0.65, Sao Jose dos Campos 163 / 0.51, Sao Paulo 169 / 0.45, Campinas 198 / 0.23. Low marine cloud lowers the maximum by 5.0 C at Congonhas on 16 % of days, 5.0 C at Sao Jose on 8 % and 3.3 C at Santos Dumont on 7 % (own counts, estudo/revisao_brazil.json) [high]. Caution: the column is widest in Berlin (0.43 C) and New York (0.33 C), where it only describes air masses, so an inland gain is not evidence of sea air. The breeze index flags 44-80 % of non-breeze days (full text, https://studio.m-anage.com/ams/pdfpapers/41118.pdf) and in our data opens on 54-57 % of days in Chongqing and Nanjing: do not use it as a detector.",
+              "formula": "h = clip(Tmax24 - Tsea, 0, 15)/5. Columns: day*h*u/5 and day*h*v/5 (u, v = 10 m wind components in m/s; the fives only set the scale); a night pair is optional. Tmax24 = highest forecast temperature of the last 24 h. Tsea = trailing 30-day mean of forecast temperature (a stand-in I assumed) or a monthly sea-temperature climatology. The station's two coefficients form a vector pointing to its own cooling direction, so no coast position is needed. Index threshold, for reference only: U < sqrt(3.01*(Tmax24 - Tsea)).",
+              "url": "https://gmd.copernicus.org/articles/14/1615/2021/",
+              "confidence": "Physics: high. The sea-temperature stand-in: low. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling about 2 % (1.2-1.4 % beyond trees) only if every station were coastal with a spread of 1 C per 5 m/s and 5 C of heating. My guess: a quarter of that or less.",
+              "cheap_test": "Score 10-18 solar time, separately for stations within 50 km of the sea and beyond. Kill it if coastal stations gain under 0.3 %, or if inland stations gain as much (then it is an air-mass term, not sea air)."
+            },
+            {
+              "title": "5. Urban heat island scaling",
+              "what_it_does": "Buildings store heat by day and trap it at night. Theeuwes' formula predicts the maximum urban-rural difference from sun, daily range and wind; reported correlations are 0.81 in Europe, 0.67 in Nanjing and only 0.37 in Singapore (read in a secondary source) [medium]. In New York the difference was 4.9 C below 5 kt and 2.1 C above 20 kt, and 4.5 C clear against 2.3 C overcast (full text, https://climate.rutgers.edu/stateclim_v1/robinson_pubs/refereed/Gedzelman_et_al_2003.pdf) [high]. In Sao Paulo favourable days have a daily mean wind of at most 2.2 m/s and at most 3 mm of rain, with a peak of 2-9 C near 18 local time (https://www.scielo.br/j/rbmet/a/9dWVMFR7bV6LBHyHwszPMQD/?ilang=en) [high].",
+              "relevance": "Sign: positive at night in city centres and built-up airports (Congonhas), zero or negative at open airports. Night mean of the column: Sao Jose dos Campos 3.0 K, Campinas 2.7, Los Angeles and Nanjing 2.4, Sao Paulo 2.3, New York 2.3, Dubai 2.3, Oslo 1.4. New part at a spread of 0.3: Sao Jose 0.18 C, Nanjing 0.17, Sao Paulo and New York 0.16, Shanghai 0.15, Rio 0.13, Dubai 0.10. After items 1, 2 and 6 only 3 % of its variance is left, so test it second. Negative result: a similar weather factor could not predict single nights (abstract only, https://circle.ubc.ca/handle/2429/3927) [medium].",
+              "formula": "Column = night*( (S24/1206)*DTR24^3/max(U24, 0.5) )^(1/4), in K. S24 = mean solar radiation of the last 24 h (W/m2), DTR24 = maximum minus minimum temperature of the last 24 h, U24 = 24 h mean of the scaled wind U of item 1; the 0.5 m/s floor is mine. The station coefficient plays the role of (2 - sky view factor - vegetation fraction). For Sao Paulo also try the hours 17-22 instead of the whole night.",
+              "url": "https://www.mdpi.com/2071-1050/15/17/12834",
+              "confidence": "Physics: high in mid-latitudes, medium in the humid tropics. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.78 % alone (0.47 % beyond trees), 0.30 % once items 1, 2 and 6 are in. My guess: 0-0.15 % on top of them.",
+              "cheap_test": "Second step only, on top of items 1, 2 and 6. Kill it if the extra gain is under 0.1 %, or if coefficients at city-centre stations are not higher than at open airports."
+            },
+            {
+              "title": "6. Yesterday's sun released at night",
+              "what_it_does": "Heat stored during a sunny day comes back at night, so the same night weather is warmer after a clear day at sites with much stone and concrete. In Hamburg the previous day's cloud alone explained 24.4 % of the variance of the urban heat island, more than wind (17.1 %) or humidity (17.1 %); the joint fit is -0.354 K per m/s, -0.185 K per octa of previous-day cloud and -0.039 K per % humidity, R2 42 % (Hoffmann thesis, full text) [high].",
+              "relevance": "Sign: positive on the clearness column at built-up or high-inertia sites, near zero at light rural soils. The model has cloud and radiation now and over 6 h, but nothing from the day before. New part 0.10-0.13 C in all 14 cities at a spread of 0.75. I expect most in Sao Paulo, New York, Nanjing and Shanghai (my reading, medium). The cloud and clearness versions are not duplicates: 17 % of the cloud one is left after the other.",
+              "formula": "clear24 = mean solar radiation of the last 24 h / mean clear-sky radiation of the same hours, with clear sky = (0.75 + 0.00002*elevation in m)*1361*max(0, sin(solar elevation)) (FAO-56, https://www.fao.org/4/x0490e/x0490e07.htm). Columns: night*clear24 first, then night*N24 (24 h mean cloud fraction).",
+              "url": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/4513/1/Dissertation.pdf",
+              "confidence": "Physics: high for one mid-latitude city; transfer to other climates: medium. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.34-0.42 % each (0.38-0.44 % beyond trees). My guess: 0.05-0.15 %.",
+              "cheap_test": "Remove it in the group test. Kill it if the loss is under 0.05 %, or if using the day before yesterday instead gives the same gain (then it is slow weather, not stored heat)."
+            },
+            {
+              "title": "7. Snow on the ground, rebuilt from forecast rain and temperature",
+              "what_it_does": "Snow reflects sunlight and insulates the ground, so the station follows different rules within hours. On the Canadian Prairies temperature falls by about 10 C when snow arrives, as albedo goes from 0.2 to 0.7 (full text, https://asr.copernicus.org/articles/13/37/2016/asr-13-37-2016.pdf) [high], and the effect of cloud changes sign (full text, https://alanbetts.com/workspace/uploads/bettsetal2014f-snow-10.1002_2013j-1395189778.pdf) [high]. A better snow scheme gave the ECMWF model 2-3 K stronger night drops in northern Scandinavia (full text) [high].",
+              "relevance": "Sign: negative with sun and negative with clear-night cooling, where the grid cell has less snow than the station; the reverse at a cleared city site. Days a year with more than 5 mm of rebuilt snow water (own count): Oslo 53, New York 17, Berlin 15, Nanjing 4, all others 0, so it does nothing in Brazil. New part: Oslo 0.06 and 0.12 C, New York 0.10 and 0.09, Berlin 0.04 and 0.06 (sun and cooling columns). No present input stands for snow: trees rebuild none of it.",
+              "formula": "W(t) = max(0, W(t-1) + P*[T < 1 C] - (4/24)*max(T, 0)), in mm of water, T in C, P in mm/h. s = min(1, W/10). Columns: s*S/800 and s*C/60 (C from item 2, S = solar radiation in W/m2). The 4 mm per day and degree is a middle melt value; measured ones run from about 4 to 10 and are not constant (https://tc.copernicus.org/articles/17/211/2023/). The 1 C limit and the 10 mm are my choices.",
+              "url": "https://www.ecmwf.int/sites/default/files/elibrary/2018/18878-addressing-biases-near-surface-forecasts.pdf",
+              "confidence": "Physics: high. The rebuilt snow water was not checked against observed snow: medium. Size on our errors: low (not tested).",
+              "expected_gain": "Ceiling 0.16 % and 0.12 % on the pool mean, 0.75 % and 0.58 % at the top tenth of stations; nearly all of it is beyond trees.",
+              "cheap_test": "Score only days with W > 5 mm. Kill it if the error on those days falls by less than 1 %."
+            },
+            {
+              "title": "8. Weather-dependent height correction",
+              "what_it_does": "The data provider moves every forecast to the station height with a fixed 6.5 K/km (its source code, https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/Reader/GenericReader.swift) [high]. The real rate depends on the weather. In a valley of south-east Brazil temperature falls 0.7 C per 100 m at noon but rises with height at night, by 1.1 C per 100 m in the dry season and 0.2 in the wet one, up to a warm belt near 200 m (abstract only, https://api.openalex.org/works/doi:10.1002/joc.5797) [medium]. In the Mantiqueira range, a valley floor at 1,711 m had minima at least 10 C below a slope at 1,850 m on 23 days of July 2021, while maxima differed by 1.9 C on average (full text, https://ojs.ufgd.edu.br/rbclima/article/view/15674) [high; an extreme, sheltered site]. An adaptive rate cut the error by 10-20 % at valley and mountain stations in difficult cases, over about 14,500 stations (full text, https://arxiv.org/html/2406.11894v1) [high].",
+              "relevance": "The coefficient is known, so it can act on day 0 of a new city, before any station memory exists. Sign for a station above its grid cell: positive on clear calm nights, negative on sunny afternoons; reversed below it. Station minus mean cell height: Oslo -139 m, Chongqing +59, Sao Jose dos Campos -46, Sao Paulo +42, Rio -37, London -27, Los Angeles -26, others within 20 m. In the pool 37 % of stations differ by more than 50 m, 16 % by more than 100 m and 4 % by more than 200 m. The column varies by 0.22-0.47 C per 100 m (strong version) or 0.12-0.19 C (mild). In the saved premise file stations beyond 100 m gain 2.58 % from their own correction against 1.64 % for the rest (no significance test).",
+              "formula": "Add dT = dz*(6.5 - G)/1000 to each model, dz = station height minus that model's own cell height, in m. G = 6.5 + 3.3*day*min(1, S/S_clear)*min(1, 2*sin(solar elevation)) - c*night*(1-N)*max(0, 1 - U/4.5), in K/km. The 3.3 takes sunny hours to the dry rate of 9.8. c = 3.5 (published range 2.5-7.5 K/km, abstract only, https://ui.adsabs.harvard.edu/abs/2010JGRD..11514122M) or 17.5 (the south-east Brazil valley inversion). Choose c once, for all stations.",
+              "url": "https://arxiv.org/html/2406.11894v1",
+              "confidence": "Direction: high. The value of c: low (the literature spans a factor of five). Size on our errors: low (not tested).",
+              "expected_gain": "Oslo: ceiling about 2.6 % if the strong version is right. Chongqing, Sao Jose, Sao Paulo and Rio: about 0.2-0.3 %. Pool mean as a learned column: only 0.05 %. Main use: the first weeks of a new station off its grid height.",
+              "cheap_test": "Apply it before the filter at the 84 pool stations beyond 100 m; pick c = 3.5 or 17.5 on year 1 and score year 2. Kill it if the error over the first 30 days of station history falls by less than 1 % there, or if the other stations get worse."
+            },
+            {
+              "title": "9. Aerosol anomaly on clear days",
+              "what_it_does": "Smoke, haze and dust dim the sun, and most weather models use climatological aerosol. Observed cooling is about 1.5 C per unit of optical depth and the forecast error 0.25-1.0 C per unit, but the day-to-day change must exceed about 1.5-2 before it shows at 48 h (Zhang 2016, full text) [high]. In northern China real aerosol lowered temperature by 0.40 C on average and cut the 27-day error by 4 % (full text, https://acp.copernicus.org/articles/20/12527/2020/) [high]. Over Amazonia the effect was only -0.1 C (abstract, https://acp.copernicus.org/articles/15/12251/2015/) [medium]. ECMWF saw no substantial change in overall scores with prognostic aerosol (slides, https://presentations.copernicus.org/EGU2020/EGU2020-18254_presentation.pdf) [high].",
+              "relevance": "Sign: negative by day; dust may warm nights (search excerpt only, https://www.ku.ac.ae/?p=42179) [low]. New part at 1 C per unit: Shanghai 0.09 C; Sao Paulo, Sao Jose, Campinas and Nanjing 0.08; Rio and Dubai 0.07; Chongqing 0.05; others 0.04 or less. In the Brazilian cities 71-84 % of the variation sits on the 5 % most extreme days, against 29-36 % in Dubai, Nanjing and Shanghai. A station coefficient there would be learned from a few smoke days, so use one global coefficient or nothing. I found no error-per-optical-depth figure for Dubai.",
+              "formula": "Column = day*(1-N)*(AOD - AOD30), AOD = forecast aerosol optical depth at 550 nm, AOD30 = its trailing 30-day mean. Start from one global coefficient of -0.5 C per unit (published range about -0.3 to -1.0). This field is not among the listed ones; it is free at https://open-meteo.com/en/docs/air-quality-api.",
+              "url": "https://acp.copernicus.org/articles/16/6475/2016/acp-16-6475-2016.pdf",
+              "confidence": "Physics: high. Value for 1-3 day forecasts: low.",
+              "expected_gain": "Ceiling 0.1-0.4 % in China, Dubai and Brazil, near zero elsewhere.",
+              "cheap_test": "Fails on paper: the ceiling is under the 0.5 % the protocol asks of a new data source. If tested anyway, use the stored values and score days with an anomaly above 0.5; kill it if the error on those days falls by less than 3 %."
+            },
+            {
+              "title": "10. Cold-air pool product (cooling x sheltering)",
+              "what_it_does": "Cold air collects in valleys when the wind is too weak to flush it. The strength grows with valley depth x stability / wind and levels off at a ratio of about 0.5-1.0; the form was used at the UK Met Office (Sheridan 2014, full text) [high]. Negative result: an earlier height-based version changed the overall error little (abstract only, https://www.bohrium.com/paper-details/a-simple-height-based-correction-for-temperature-downscaling-in-complex-terrain/811806685180985345-320) [medium].",
+              "relevance": "Sign: negative on valley floors, positive on slopes. It should matter in the Paraiba valley (Sao Jose dos Campos), Campinas, Chongqing and Oslo. But it repeats items 1 and 2: with those two in, only 7 % of its variance is left and the ceiling drops from 0.41 % to 0.11 %. Station height alone is not a substitute: the four-network study found it sometimes unreliable (https://par.nsf.gov/servlets/purl/10313883) [high].",
+              "formula": "Column = (C/60)*min(1, (0.02*H/U)/0.7), C from item 2, U the scaled wind of item 1. H = valley depth: 50 m (full effect below 1.4 m/s) or 150 m (below 4.3 m/s). 0.02 per second is a typical night stability, my choice; 0.7 is the middle of the plateau.",
+              "url": "https://home.chpc.utah.edu/~u0818471/Documents/2014/Continuity/Relevant%20Papers/CAPs%20in%20Narrow%20Valleys%20&%20External%20Conditions%20-%20Sheridan%20et%20al.%20(2014).pdf",
+              "confidence": "Physics: high. Redundancy with items 1 and 2: high (measured on 100 stations).",
+              "expected_gain": "0.11 % at most after items 1 and 2.",
+              "cheap_test": "Skip it in the first round. Later, replace items 1 and 2 by this one column: keep it only if it does as well as the pair (within 0.05 %), because it is one column fewer."
+            },
+            {
+              "title": "11. Dry-soil memory from past rain",
+              "what_it_does": "Dry ground heats more by day and cools more by night. The US weather service uses an antecedent rain index that loses 10 % a day (full text) [high]. According to PubMed (https://doi.org/10.1038/s41598-022-09515-z), in the 2013/14 drought in Sao Paulo south-east wind kept the city cool over dry soil while descending north to north-west air warmed it, and the paper gives no critical soil-moisture value [high]. The ECMWF guide says the sign of the dry-soil bias depends on the region (search excerpt only, https://confluence.ecmwf.int/x/RJUlK) [low].",
+              "relevance": "Sign: positive with sun and negative at night where the model soil is too wet, reversed where it is too dry. Share of days with an index below 10 mm: Dubai 91 %, Los Angeles 72, Berlin 34, Campinas 33, Rio 28, Sao Jose 28, London 26, Nanjing 26, Sao Paulo 24, Shanghai 24, Tokyo 16, Oslo 13, Chongqing 8, New York 7. It should matter in Campinas in winter and in Berlin and London in dry summers. The slow part is already caught by the running bias (92 % of the sun column is explained). In a German post-processing study soil moisture ranked last among the useful inputs (full text, https://arxiv.org/pdf/1805.09091) [high]. I found no published regression of temperature error on recent rain.",
+              "formula": "A(t) = 0.9^(1/24)*A(t-1) + P, in mm. dry = exp(-A/20); the 20 mm is my choice. Columns: dry*S/800 and dry*C/60. In Sao Paulo count it only when the wind is not from the sea.",
+              "url": "https://www.weather.gov/media/owp/oh/hrl/docs/23apicont.pdf",
+              "confidence": "Physics: high. Use at 1-3 days: low.",
+              "expected_gain": "Ceiling 0.12 % and 0.09 % (0.08 % each beyond trees).",
+              "cheap_test": "Not in the first round. Kill it if the gain on days with A < 10 mm is under 0.3 %."
+            },
+            {
+              "title": "12. Sun phase pair: radiation and its 3 h change",
+              "what_it_does": "A station with less heat storage, or with sea air, peaks earlier than its grid cell; one with more storage peaks later. Fitting temperature on radiation and its time derivative turns that shift into two linear coefficients. Measured 2 m temperature lags the sun by about 2.5 h (Renner 2019, relevant parts read) [high]. Negative result: in that study the lag of the vapour-pressure deficit did not separate wet from dry conditions [high].",
+              "relevance": "Sign: a positive coefficient on the change means an earlier peak than forecast (coast); negative means a later one (stone, concrete, water). It should show at Rio, Los Angeles and Dubai (earlier) and in dense centres (later). New part of the change column: 0.05 C in Dubai to 0.10 C in the Brazilian cities. Trees and the network already hold the hour and the radiation and rebuild 99-100 % of both, so only the linear filter can gain.",
+              "formula": "Columns: S(t)/800 and (S(t) - S(t-3 h))/800, S = forecast solar radiation in W/m2. With T = a + b*S + c*dS/dt the lag is atan(omega*c/b)/omega, omega = 2*pi/24 per hour.",
+              "url": "https://hess.copernicus.org/articles/23/515/2019/hess-23-515-2019.html",
+              "confidence": "Physics: high. No value for trees or the network: high (measured).",
+              "expected_gain": "Filter only: ceiling 0.24-0.30 %. Trees or network: about 0.",
+              "cheap_test": "Add both to the filter's 29 regressors. Kill it if the pool gain is under 0.3 %, the study's usual limit."
+            },
+            {
+              "title": "13. Dry-air gate for clear calm nights",
+              "what_it_does": "Dry air lets more longwave radiation escape, so differences between sites grow. In New York the urban-rural gap was 2.1 C when temperature minus dew point was under 3 C and 5.6 C when it was over 14 C (Gedzelman 2003, full text) [high].",
+              "relevance": "Sign: negative at sheltered or rural stations, near zero in dense centres. Mean night value: Dubai 0.28, New York 0.22, Tokyo 0.19, Nanjing 0.18, Campinas 0.14, Shanghai 0.12, Los Angeles 0.11, others 0.10 or less. Much of it is already inside the longwave formula of items 1 and 2, which uses vapour pressure.",
+              "formula": "Column = night*(1-N)*clip((T - Td - 3)/11, 0, 1)*max(0, 1 - U/4.5). The 3 and 14 C limits come from the New York study; 4.5 m/s is the deep-valley limit of the four-network study cited in item 1.",
+              "url": "https://climate.rutgers.edu/stateclim_v1/robinson_pubs/refereed/Gedzelman_et_al_2003.pdf",
+              "confidence": "Physics: high. Small extra value: high (measured on inputs).",
+              "expected_gain": "Ceiling 0.11 % alone, 0.07 % after items 1 and 2.",
+              "cheap_test": "Only if item 1 survives. Kill it if the extra gain is under 0.05 %."
+            },
+            {
+              "title": "14. Radiation error of the thermometer shield",
+              "what_it_does": "A naturally ventilated shield warms in sun and weak wind and reads high. Field tests gave mean errors of +0.23 to +0.32 C by day and -0.07 to -0.09 C at night for ventilated-by-wind shields, and about zero for fan-aspirated ones (Nakamura and Mahrt, full text) [high].",
+              "relevance": "Sign: positive by day in weak wind at stations without a fan, zero with one. Computed error with our inputs: day mean 0.09-0.22 C, 95th percentile 0.26-0.63 C, largest at Sao Jose dos Campos (0.22 / 0.63) and New York (0.20 / 0.58), then Rio (0.15 / 0.39) and Sao Paulo (0.14 / 0.41). The new part is only 0.02-0.04 C in any city.",
+              "formula": "Column = 373.3*S/(1206*TK*max(U, 0.5)), in C; S in W/m2, TK in K, U the scaled wind of item 1; the 0.5 m/s floor is mine.",
+              "url": "https://studio.m-anage.com/ams/pdfpapers/78111.pdf",
+              "confidence": "Physics: high. No practical value here: high (measured on inputs).",
+              "expected_gain": "Ceiling 0.05 % (0.01 % beyond trees).",
+              "cheap_test": "Do not test it alone. It is worth a look only if a list of aspirated and non-aspirated stations turns up."
+            },
+            {
+              "title": "Shared rules, first test set and common kill rule (not a transformation)",
+              "what_it_does": "How to use the 14 columns as directions in which stations differ. Each can enter the shared network as an extra input, or enter directly with one coefficient per station shrunk to the common value. Precedent: in a German study station information improved the probabilistic score by about 10 %, and station altitude and model orography were among the most useful inputs after the forecast itself (Rasp and Lerch 2018, full text) [high].",
+              "relevance": "Bar to beat: the new model's learned station memory already gains 3.10 % over the same network without it; frozen after year 1 it keeps 1.95 % (ledger). Physics columns must add to that, not to zero. They also bear on hypothesis H-M10 (non-linear directions must add 0.3 %): random features gave 0.37 % in the premise file, just above that limit. Own numbers come from my scripts novo2.py, novo3.py, cidades.py and fecho.py in /tmp/claude-1000/s/748371020054/scratchpad/phys/. Cost: one recursion or one 24 h window per column, negligible in Rust.",
+              "formula": "Sign = observation minus forecast. All windows look back in valid time at the same lead only. Ceiling in % = 50*(assumed station spread x standard deviation of the column's new part / 1.05 C)^2: the gain if every station coefficient were known exactly. First set, 9 columns: item 1; item 2 with 8 h; item 3; the day pair of item 4; night*clear24 of item 6; both of item 7; item 8 with dz known.",
+              "url": "https://arxiv.org/pdf/1805.09091",
+              "confidence": "Test design: high. Expected size: low.",
+              "expected_gain": "0.3-0.8 % for the set (my judgement, low confidence).",
+              "cheap_test": "One run, one ledger entry, not 14: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/premissa.py with the same 5 regional folds (fit year 1, score year 2), the 9 columns in place of the 384 random features, global part refitted in both arms. Kill the set if it beats the linear station ridge by less than 0.37 % (what random features already give) or with p above 0.01, or if columns with days shuffled within the month keep more than a third of the gain. Only then remove columns one by one."
+            },
+            {
+              "title": "Negative results and data faults (not a transformation)",
+              "what_it_does": "Published negatives: the wind threshold for decoupling is not the same at every site (partly read, https://acp.copernicus.org/articles/19/9495/2019/acp-19-9495-2019.html) [high]; coupling strength differs from site to site (abstract only, https://repository.tudelft.nl/record/uuid:18bf4e03-a850-43cd-9fc2-e7c6dffbd1b0) [medium]. Both support station coefficients rather than one universal formula. Negatives tied to one mechanism are inside items 1, 4, 5, 9, 10, 11 and 12.",
+              "relevance": "Faults found in the stored inputs. (a) AIFS cloud cover in the pool file explora_pool/Z_C.npy runs from -964 to 11,140, with 16 % of hours outside 0-100. (b) Interpolated IFS, GEM and JMA cloud overshoots to between -12 and 112 in about 7 % of hours. (c) AIFS rain holds values of 244 mm/h. (d) The sea-temperature column is empty for February 2024 to January 2026 at all 37 points. (e) ICON's 10 m wind is far too low at several airports: median 1.0 against 3.1 m/s observed in Rio, 1.8 against 3.1 in Sao Paulo, 1.2 against 3.1 in Los Angeles. The study's loader uses only ICON and GFS cloud, so faults (a) and (b) did not touch its results; ICON is the wind it uses.",
+              "url": "https://acp.copernicus.org/articles/19/9495/2019/acp-19-9495-2019.html",
+              "confidence": "Data faults: high (counted directly in the files).",
+              "expected_gain": "None directly. Clip cloud to 0-100 and leave AIFS out before any multi-model cloud mean.",
+              "cheap_test": "Swap ICON wind for the station-scaled multi-model mean in the present inputs, changing nothing else. Drop the idea if the pool gain is under 0.3 %."
+            }
+          ],
+          "open_questions": [
+            "For the ledger: my input-only counts and my re-split of the saved premise file (s8/premissa.npy) are not in estudo/ledger.jsonl, because I was not allowed to write there; please log them as descriptive entries. Most ran directly (the largest took 66 s on four threads, no GPU) before I found the rule that calculations go through codigo/roda; the last two ran through it.",
+            "Do station coefficients on these columns repeat from year 1 to year 2? I did not test this, and it decides whether they are real station traits.",
+            "Can the coefficients of a never-seen station be predicted from terrain, distance to the sea and built-up fraction without breaking the no-identity rule? If not, items 1 to 7 start at the common value and help a new city only after some weeks of its own data.",
+            "Which soil-heat constant should item 1 use? I recommend fixing 40 W/m2 beforehand from the literature; trying 15, 40 and 55 counts as three attempts.",
+            "Are the shields of the Brazilian automatic stations naturally ventilated? I found no source. It decides whether item 14 applies to those 292 stations at all.",
+            "Is the stored aerosol optical depth the value that was available at issue time, or a later analysis? Item 9 cannot be judged before that is known.",
+            "Is a monthly sea-temperature climatology good enough for item 4, given that the stored column is empty for the two study years?",
+            "When does the urban effect peak in Sao Paulo? A 2026 paper says about 18 local time, older studies there say 14-16, so a night-only gate may miss part of it.",
+            "Why is ICON's 10 m wind so low at city airports? Urban roughness is my guess, not checked.",
+            "Does dust in Dubai cool days and warm nights? I have only an abstract and a search excerpt, and no error figure for the city."
+          ]
+        }
+      },
+      {
+        "angle": "blind-design",
+        "result": {
+          "summary": "I propose three small models, each aimed at a different source of the remaining error: the ground under the station (permanent), the recent state of the soil (temporary), and the two unequal skills mixed inside each weather model. Model 1, the twin column, treats a station's error as the difference between two solutions of the same surface energy balance, so three numbers per station do the work of a generic non-linear correction. Model 2, the rain clock, carries the soil-driven part of recent errors forward and wipes it when it rains, with four global constants and nothing to learn per city. Model 3, the two-voice consensus, gives each weather model one vote for the air mass and another for the daily cycle, and starts with a parameter-free step: for 6-hourly models, interpolate their difference from the hourly models instead of their temperature. Test that step first, because it needs no observations; in my synthetic data, interpolating 2 of 7 models from 6-hourly values cost about 1.5 % of MAE and the trick won back more than 1 point. Then test model 2 (one pass of autocorrelations), model 1 (three extra columns) and the two-vote regression, in that order. My guesses for the MAE gain, all at low to medium confidence, are 0.6-1.5 % for model 1 where a station has at least a month of data, 0.5-2.5 % on day 1 for model 2, and 0.3-1.2 % plus 0.3-1.5 % for the two steps of model 3. The synthetic worlds were built from my own equations (scripts in /tmp/claude-1000/s/748371020054/scratchpad/chk/), so they show that the gradients are right and that each model falls back to about the current chain when its hypothesis is false, but not that real data will gain. My searches found no post-processing paper that does model 1 or the rain reset of model 2, which suggests novelty without proving it; the closest relatives are a 1998 site-specific column model, a road-temperature model and error autoregression. Rejected on paper: realigning front timing (under 0.5 %), learning a station's character from neighbours' errors (almost no gain when all stations share the same regressors), a mean-to-median skewness correction (about 0.5 %), and silencing interpolated models by rule (AIFS was still the best single model after interpolation in a 569-station study). One trap: METAR bodies give whole degrees, so rounding the forecast too would look like a 1.8 % gain at an error spread of 1.5 °C with no added skill, and airports should be scored separately. I deliberately did not open the project files or notes, so I cannot say which of these were already tried.",
+          "items": [
+            {
+              "title": "Model 1. Twin column: same sky, two grounds (3 numbers per station)",
+              "what_it_does": "HYPOTHESIS. The thermometer and the model grid box share the sky but stand on different ground, so the station error is the difference between two solutions of the same surface energy balance: strongly non-linear in the weather, yet described by three numbers per station.\n\nEQUATION. For each forecast hour, X is the temperature drop from a reference height z_r down to the ground. It solves\n  F(X) = λX + K w U X f(Rb) - q = 0\n  Rb = R X/(wU)^2,  R = g z_r/T,  K = rho cp [0.4/ln(z_r/z0)]^2\n  q = L - m(1-α)S\nU is forecast wind, S forecast shortwave, L net longwave loss (from forecast cloud, temperature and humidity), α albedo. f = exp(-10Rb - 25Rb^2) in stable air; f = (1-16Rb)^0.5 in unstable air (this second form is my choice).\nStation parameters: w = wind exposure, λ = coupling of the ground to soil and sky, m = dryness (share of absorbed sunlight that heats the air).\nForecast = current chain - γ [X(weather; station) - X(weather; grid box)].\n\nWHY IT IS NOT A GENERIC CORRECTION. With constants published for one Dutch site, a 10 % change in wind exposure moves X by 3.2 °C at 8 m/s, by 0.13 °C at 15 m/s and by nothing below 5 m/s (my linearised calculation). The same small difference between sites is magnified about 25 times near a critical wind.\n\nOLD RULE AS A SPECIAL CASE. Station parameters equal to the grid-box ones give back the current chain; with the chain reduced to a constant, that is the bias-corrected mean of the models.\n\nPRIOR. Station parameters ~ N(pool mean, Σ), learned on the 541 stations. Σ says how much real grounds differ. A new city starts at the pool mean.\n\nCOST. Forecast: one bracketed root per hour and model, about 500 operations, under 1 ms per city for 72 h. Training: 9.5 million station-hours, about 5 Gflop, seconds in Rust. The filter grows from 29 to 32 columns (+22 %).\n\nWORLD WHERE IT IS FALSE. Stations differ through shading, sensors or local cloud instead. Then Σ goes to 0 and the current chain returns. In my synthetic version of that world the three columns gained 0.1 % while a generic ridge gained 0.9-2.4 %.",
+              "formula": "SENSITIVITIES (implicit differentiation of F(X)=0):\n  D = dF/dX = λ + K w U (f + Rb f')\n  dX/dln w = -K w U X (f - 2 Rb f')/D\n  dX/dln λ = -λ X/D\n  dX/dm = -(1-α) S/D\n  f' = -(10 + 50Rb) f if stable; f' = -8/(1-16Rb)^0.5 if unstable\n\nTHREE REGRESSION COLUMNS J = -γ dX/dθ:\n  J_w = γ K w U X (f - 2 Rb f')/D\n  J_λ = γ λ X/D\n  J_m = γ (1-α) S/D\nγ is absorbed into the scale of the coefficients, so set γ = 1. The turbulent part of D changes sign at Rb = 0.073, which causes the magnification; floor D at about 1.5 W/m2/K. Average the columns over the seven models' weather.\n\nLOSS per station (r = residual of the chain, δ = station minus grid-box parameters):\n  0.5 Σ_t (r_t - J_t δ)^2/σ^2 + 0.5 (δ-μ)' Σ^-1 (δ-μ)\nGRADIENT:\n  -Σ_t J_t'(r_t - J_t δ)/σ^2 + Σ^-1(δ-μ) = 0\nCLOSED FORM:\n  δ = (J'J/σ^2 + Σ^-1)^-1 (J'r/σ^2 + Σ^-1 μ)\nμ, Σ and σ^2 come from EM on the pool. In practice, append the three columns to the filter's regressors. Discount the information for autocorrelated hours (I multiplied it by 0.3).\n\nSTART WITHOUT TUNING: λ = 7 W/m2/K, z0 = 0.03 m, so K = 3.7 for 40 m wind or 5.7 for 10 m wind (W/m2/K per m/s). For L, any clear-sky emissivity formula will do; I would use c + (1-c)*1.24*(e/T)^(1/7), which I quote from memory and did not check in a primary source.\n\nCHECKED: the derivatives for w, λ and q match finite differences to about two decimals.\nCAUTION: δ is an effective number, not a physical one. In the synthetic pool the estimated spread of ln w and ln λ was 0.11 and 0.17 against a true 0.30, because forecast wind and cloud are not the real ones.",
+              "relevance": "DIFFERENCE FROM THE CHAIN. The filter is linear in cloud and wind, and the trees are the same for every station. Here the station-specific part is non-linear but has only three unknowns. It is a physical compression of your measured 1.8 %.\n\nCLOSEST PRIOR WORK\n- Met Office Site-Specific Forecast Model (main URL; read; high): a 1-D column with the site's own surface, driven by the parent model. It recovered about half of the observed urban-rural contrast between two sites 25 km apart, while the parent model showed none. It takes the surface from land-use data; here the surface is learned from the errors.\n- RoadSurf (https://gmd.copernicus.org/articles/17/4837/2024/; read through a page summary; medium): refits one radiation coefficient per station at every run, which then decays with a 4 h constant. The article does not isolate what this correction gains.\n- Adaptive parameter tuning at DWD (https://events.ecmwf.int/event/241/contributions/3386/attachments/1995/3611/WGNE-WS_Z%C3%A4ngl.pdf; slides read; high): the same inverse problem solved inside the weather model, with RMSE about 5 % lower for 2 m temperature, 2 m humidity and 10 m wind.\n\nSUPPORT\n- The balance equation, the stable f and the constants come from van de Wiel et al. 2017 (https://repository.tudelft.nl/record/uuid:18bf4e03-a850-43cd-9fc2-e7c6dffbd1b0; read; high). They state that λ is site-specific and must be fitted to observations.\n- ECMWF writes that a substantial part of seemingly random 2 m temperature error may be state-dependent systematic error (https://www.ecmwf.int/sites/default/files/elibrary/2018/18878-addressing-biases-near-surface-forecasts.pdf; read; high).\n\nSYNTHETIC POOL (mine: 120 stations, fit on year 1, scored on year 2). When sites differ by about 30 % in w and λ and 0.08 in m, the three columns gain 1.20 %, three generic columns 0.23 %, a 60-feature ridge 1.35 %, and columns plus ridge 2.24 %. With half those differences, columns and ridge gain 0.47 % and 0.45 %.\n\nNOVELTY. Three searches, two of them extended, found no work that infers surface parameters from station forecast errors for post-processing (low to medium confidence that none exists).",
+              "url": "https://www.met.reading.ac.uk/~xm904103/research/pubs/Extended_abstracts/Clark_AMS_1998.pdf",
+              "confidence": "Equation and derivatives: high (checked numerically). Hypothesis that this explains much of the 1.8 %: medium. Size of the gain on real data: low to medium. Novelty: low to medium.",
+              "expected_gain": "0.6-1.5 % of MAE where the station has at least a month of data (low to medium confidence), and about 0 for a city with no station history. Its main use is a young station. In the synthetic pool, with 15 / 30 / 60 days of history the three numbers gained 1.4 / 1.7 / 2.0 %, against 0.8 / 1.0 / 1.5 % for the 60-feature ridge. From about 120 days on, the ridge was equal or better.",
+              "cheap_test": "Use the same residuals on which the 1.8 % was measured. Fit on year 1 and score on year 2 with: (a) the three physical columns with the published constants and no tuning; (b) the generic ridge; (c) three generic columns: cloud x night, cloud x sun, wind x night.\nKILL if (a) gains less than 0.6 % (one third of the ridge), or if (a) is not at least 0.2 points better than (c).\nThe ratio (a)/(b) is the diagnosis. In synthetic worlds it was 0.57-1.04 when grounds really differ and 0.05-0.10 when they do not. This is only linear regression, minutes on a CPU."
+            },
+            {
+              "title": "Model 2. Rain clock: the ground remembers until it rains (4 global constants)",
+              "what_it_does": "HYPOTHESIS. Part of what the slow correction leaves behind is a wrong ground state shared by a region (soil too dry or too wet, haze): it lasts for days, shows only when the sun couples ground and air, and is reset by rain rather than by the calendar.\n\nEQUATION. One hidden number g_d per station and day, in °C:\n  residual of the chain at day d, hour h:  r_dh = G_dh g_d + noise\n  G_dh = forecast shortwave / (600 W/m2)   (exposure of the air to the ground)\n  g_{d+1} = ρ_d g_d + noise of variance q\n  ρ_d = exp(-1/τ - P_d/P0)   (P_d = rain of the day in mm)\nForecast at lead L = chain + G * g_d * product of the ρ along the way, using forecast rain.\nOptional second state for the air mass, with the same form: its exposure is 1 when the air is mixed, and its clock is the change in equivalent potential temperature instead of rain. Dew point tells the two apart: a dry-soil error is too warm and too dry (opposite signs), an air-mass error tends to have equal signs. I tested only the ground state; add the second one only if it passes the same test.\n\nOLD RULE AS A SPECIAL CASE. q = 0 gives g = 0 and the current chain; with the chain reduced to a constant, that is the bias-corrected mean of the models.\n\nPRIOR. The stationary variance q/(1-exp(-2/τ)) and the clock constants τ and P0, learned on the pool. Nothing is learned per station, so it works from the first days in an unseen city that has a station nearby.\n\nCOST. Forecast: a scalar filter with two stored numbers per station, microseconds. Training: about 0.7 Gflop for 30 likelihood passes, about 1 s.\n\nWORLDS WHERE IT IS FALSE. (a) The weather models' own soil analysis already removes this error: q goes to 0 and nothing changes (synthetic: within 0.03 % of zero). (b) Memory exists but rain does not reset it: P0 goes to infinity and a plain sun-gated autoregression remains (synthetic: the fit pushed P0 to its upper bound, as it should).",
+              "formula": "DAILY SUMMARY: z_d = Σ_h G r / Σ_h G^2, with noise variance R/Σ_h G^2.\n\nFILTER:\n  m- = ρ m,  V- = ρ^2 V + q\n  S = V- + R/ΣG^2,  ν = z - m-,  k = V-/S\n  m = m- + k ν,  V = (1-k) V-\n\nLOSS (innovation likelihood, pooled over stations): 0.5 Σ_d [ln S_d + ν_d^2/S_d]\n\nGRADIENT for each log-parameter, carried along the filter (∂ = derivative):\n  ∂m- = ∂ρ m + ρ ∂m\n  ∂V- = 2ρ ∂ρ V + ρ^2 ∂V + ∂q\n  ∂S = ∂V- + ∂R/ΣG^2\n  ∂k = (∂V- S - V- ∂S)/S^2\n  ∂m = ∂m- + ∂k ν - k ∂m-\n  ∂V = (1-k) ∂V- - ∂k V-\n  ∂Loss = 0.5 [ (∂S/S)(1 - ν^2/S) - 2 ν ∂m-/S ]\n  ∂ρ/∂ln τ = ρ/τ,   ∂ρ/∂ln P0 = ρ P/P0\nCHECKED: matches finite differences to 1e-10.\n\nSTARTING VALUES in closed form: regress ln Cov(z_d, z_{d+k}) on the lag k and the rain accumulated in between; the slopes are -1/τ and -1/P0. Use this only as a start: in synthetic data it gave P0 of 27-34 mm for a true 8 mm.\n\nLIKELIHOOD FIT in synthetic data (true τ = 15 days, P0 = 8 mm): with strong memory (0.9 °C) it found P0 = 8.6 mm but τ = 8 days; with weaker memory (0.6 °C) P0 came out at 27 mm. The rain constant is therefore only identifiable if the memory is strong.",
+              "relevance": "DIFFERENCE FROM THE CHAIN. A 270-day half-life cannot follow a state that lives for days. A plain autoregression over all hours is not a substitute: in synthetic data it gained 0.4-0.8 % on day 1 and between -0.2 and +0.1 % on days 2-3.\nDATA NEED. Precipitation is not in your list of variables. The same provider's archive offers it (https://open-meteo.com/en/docs/previous-runs-api; read through a page summary; medium), and station rain is enough for the test.\n\nCLOSEST PRIOR WORK\n- Jobst et al. 2024 (main URL; read; high): autoregression of standardised errors on top of a seasonal station model, 283 German stations. CRPS fell by 4 / 3 / 2 % at 24 / 48 / 72 h. It has no physical gate and no reset.\n- ECMWF soil analysis (https://www.ecmwf.int/sites/default/files/elibrary/072000/14636-newsletter-no88-summerautumn-2000_1.pdf; read; high): the same physics used in the opposite direction, to correct soil moisture from 2 m errors, mainly when temperature and humidity errors have opposite signs. The coefficients are reduced at night, in winter, in cloud or rain, and under strong advection. This is where my gate G comes from.\n\nSUPPORT\n- In Europe the land surface warms 0.5-0.8 K over the first 10 dry days, beyond the change in air temperature (https://nora.nerc.ac.uk/id/eprint/511784/; abstract only; medium).\n- Weekly 2 m temperature errors relate most to solar radiation and precipitation (https://esd.copernicus.org/articles/13/1451/2022/; partly read; medium).\n- 2 m temperature errors stay correlated over 189-316 km (https://www.dmi.dk/fileadmin/Rapporter/SR/sr00-17.pdf; read; high), so a neighbour can stand in for a missing station.\n\nLIMITS AND NEGATIVE RESULTS\n- Three searches, two of them extended, found no test of whether rain resets 2 m temperature forecast errors. The reset is an untested hypothesis (low to medium confidence).\n- Adding eight neighbours on top of the city's own station gained nothing in synthetic data. In a graph-network study, neighbours within 100 km cut CRPS by only 1.3-1.8 % (https://arxiv.org/html/2407.11050v1; read; high).",
+              "url": "https://arxiv.org/pdf/2402.00555",
+              "confidence": "Equations and gradient: high (checked numerically). That useful day-to-day memory exists: medium (seen in Germany with a different base model). That rain resets it: low to medium. Size of the gain: low to medium.",
+              "expected_gain": "0.5-2.5 % of MAE on day 1 and 0.2-1.8 % on days 2-3 if the chain uses no recent errors today; near 0 if it already does.\nSynthetic, days 1 / 2 / 3: soil memory of 0.6 °C with rain reset 0.5 / 0.2 / 0.2 %; 0.9 °C with reset 1.3 / 0.9 / 0.6 %; 0.6 °C without reset 2.3 / 1.9 / 1.7 %. In daytime hours alone, day 1 gained 1.2-5.7 %. A city with no station, using eight neighbours, kept 56-71 % of the day-1 gain.",
+              "cheap_test": "One pass over the archived residuals, with no fitting. Compute z_d per station and day and average its autocorrelation over lags of 2 to 5 days. Do not use lag 1: in synthetic data the plain daily-mean residual had a lag-1 correlation of 0.22 with no soil memory at all.\nKILL if the average is below 0.04. Synthetic calibration: 0.00 with no memory; 0.02 / 0.06 / 0.10 for 0.4 / 0.6 / 0.9 °C with reset; 0.24 for 0.6 °C without reset.\nTHEN THE CLOCK: compare day pairs with at least 15 mm of rain in between against pairs with at most 1 mm. Drop the rain term if the wet/dry ratio is above 0.6 (synthetic: -0.05 to 0.15 with a true reset, about 0.9 without; unreliable when memory is weak).\nKEEP the model only if held-out regions gain at least 0.5 % on day 1 and a bootstrap over blocks of days excludes zero.\nExtra prediction (my inference): the memory should be longest in central Brazil's dry season."
+            },
+            {
+              "title": "Model 3. Two-voice consensus: one vote for the air mass, another for the daily cycle",
+              "what_it_does": "HYPOTHESIS. A weather model's temperature mixes two nearly unrelated skills, the air mass (analysis and dynamics) and the daily cycle at the ground (surface scheme, output time step), so a single weight per model averages a good voice with a bad one.\n\nSTEP 0, NO PARAMETERS. A model with 6-hourly output has no ground voice between its native hours. Do not interpolate its temperature. Interpolate its difference from the mean of the hourly models:\n  f_m(t) = mean_hourly(t) + interp[ f_m - mean_hourly ](t),  nodes = native hours only.\nAt UTC-3 the native hours are 21, 03, 09 and 15 local time: the afternoon maximum is nearly caught and the dawn minimum is missed.\n\nSTEP 1. For model m, A_m = centred 24 h mean of its forecast and B_m = f_m - A_m. With overbars for the mean over models:\n  forecast = station terms + Ā + B̄ + Σ_m uA_m (A_m - Ā) + Σ_m uB_m (B_m - B̄)\nuA depends only on lead time. uB may have a station-specific part, because the ground is local.\n\nOLD RULE AS A SPECIAL CASE. All u = 0 is the bias-corrected mean. uA = uB is one vote per model, as I understand your filter does today. Step 0 changes nothing if every model is hourly.\n\nPRIOR. Both votes of a model are shrunk towards its common weight u0, the one the chain already has. The variance of the split δ = uA - uB is learned across training regions.\n\nCOST. Step 0: a few additions per hour. Step 1: six more columns (29 to 35, about +46 % of a small filter update) or one 12 x 12 solve; training takes about 1.4 Gflop per lead day to accumulate the normal equations.\n\nWORLD WHERE IT IS FALSE. Models rank the same in both parts. Then δ goes to 0 and the single weight returns (synthetic: -0.04 %, harmless).",
+              "formula": "LOSS (e = error of the plain mean after the station terms; D_A, D_B = matrices of deviations of the two parts):\n  |e - D_A uA - D_B uB|^2 + λ|uA - u0|^2 + λ|uB - u0|^2\nGRADIENT for voice k:\n  -2 D_k'(e - D_A uA - D_B uB) + 2λ(uk - u0) = 0\nCLOSED FORM, with D = [D_A D_B]:\n  [uA; uB] = (D'D + λI)^-1 (D'e + λ[u0; u0])\n\nWHAT SPLITTING IS WORTH: if the two parts are uncorrelated,\n  drop in mean squared error = δ' (C_A^-1 + C_B^-1)^-1 δ,   δ = uA - uB,\nwhere C_A and C_B are the covariance matrices of the deviations. I checked this identity numerically. The gain grows with the square of the disagreement between the two votes, so small disagreements are worth almost nothing.\n\nUse six deviations per part, because the seven sum to zero. The 24 h mean near lead 24 h and 72 h needs forecast hours 12 to 84 of the same run, all known at issue time.",
+              "relevance": "DIFFERENCE FROM THE CHAIN. The filter already uses each model's deviation from the mean, but with one coefficient for both parts. Step 0 fixes an artefact that hourly bias terms cannot remove: in synthetic data a perfect bias correction per hour of day still left 0.70 of the 0.94 °C interpolation error, because the daily range changes from day to day.\n\nCLOSEST PRIOR WORK\n- Galmarini et al. 2013 (main URL; read; high), for ozone: split forecasts into four time bands, take the best model in each band, recombine. The result ranked first or second in two thirds of cases. The best model's identity persisted strongly in the intra-day and daily bands and weakly in the synoptic band. Caution: with only two bands the error was higher than with four.\n- pySTEPS (https://meetingorganizer.copernicus.org/EGU22/EGU22-7026.html; abstract only; medium): blends rain forecasts with separate weights per spatial scale, taken from recent skill.\n\nSUPPORT\n- AIFS is natively 6-hourly and the provider interpolates it to hourly without stating how (https://open-meteo.com/en/docs/ecmwf-api; high). JMA's global model is also 6-hourly (https://open-meteo.com/en/docs/jma-api; high) and GEM is 3-hourly (https://open-meteo.com/en/docs/gem-api; high).\n- Trotta et al. 2025, 569 Australian stations (https://arxiv.org/pdf/2504.12672; read; high): 6-hourly AIFS interpolated linearly to hourly. Optimal blend weights changed strongly from hour to hour, partly from daily patterns in model bias and partly from noise, and the authors smoothed this away with one knot per 24 h. That is the signal this model wants to use.\n- ECMWF 2026 slides (https://events.ecmwf.int/event/524/contributions/6076/attachments/3718/6290/UEF2026_Gascon.pdf; read; high, but single stations): AIFS is better at 500 hPa, yet at a valley station on winter nights its bias was +5.3 °C against +0.6 °C for IFS. On a mountain top it was -1.4 against -4.6 °C.\n- ECMWF's hourly downscaler paper says a cubic spline between 6-hourly fields does not capture 2 m temperature well (https://arxiv.org/html/2607.11457; read through a page summary; medium).\n\nLIMITS AND NEGATIVE RESULTS\n- Do not silence interpolated models by rule. In the Australian study AIFS was still the best single model on days 1-3: MSE 2.40 / 2.58 / 2.82 against 2.61 / 2.87 / 3.23 for ECMWF HRES.\n- For seasonal temperature hindcasts, equal weights could not be rejected over about 75 % of the globe (https://eld.bl.uk/catalog/100040468831_0x000001; abstract only; medium). Gains from weights are hard to win.\n- ECMWF announced hourly AIFS surface output for late 2026 (https://ecmwf.int/en/about/media-centre/aifs-blog/2026/hourglass-filling-gaps-between-forecasts; read through a page summary; medium). Step 0 would then stop mattering for AIFS, and its error statistics would change.",
+              "url": "https://acp.copernicus.org/articles/13/7153/2013/",
+              "confidence": "Step 0, that the artefact exists: high; that it still costs MAE after your filter and trees: medium. Step 1 hypothesis: medium. Size of both gains: low to medium. Novelty: low to medium (one extended search found no per-time-scale weighting for 2 m temperature; one standard search found no use of the difference trick).",
+              "expected_gain": "Step 0: 0.3-1.2 % of MAE. Synthetic: with a base MAE near 1.0 °C, interpolating 2 of 7 models cost 1.4-1.6 %, and still 1.4-1.5 % after a richer regression that knows the hour and the daily range. The difference trick left only 0.3 %.\nStep 1: 0.3-1.5 % over a single vote. Synthetic: 0.8-1.6 % when a model's skills in the two parts are half correlated, 1.7-3.2 % when unrelated, at most 0.2 % when identical.",
+              "cheap_test": "STEP 0, no observations needed. Take a model that is truly hourly (ICON or IFS HRES), keep only 00/06/12/18 UTC, and rebuild the other hours by (i) ordinary linear or cubic interpolation and (ii) the difference method, using the other hourly models. Compare both with the model's own hourly values.\nKILL if (ii) does not cut the reconstruction error by at least 30 % (synthetic: 0.94 to 0.22 °C), or if the final MAE in held-out regions falls by less than 0.3 %.\n\nSTEP 1. Accumulate the 12 x 12 normal equations per lead day, fit leaving one region out, and compare one vote, two votes and a placebo that splits each deviation by random days.\nKILL if two votes gain less than 0.4 % over one vote, or gain in fewer than 70 % of held-out regions. The synthetic placebo gained -0.03 %."
+            }
+          ],
+          "open_questions": [
+            "Does the current chain already use residuals from the last 1-5 days at issue time? If so, most of model 2 is already taken.",
+            "Is precipitation in the archive, and with what delay do station observations arrive? Model 2 needs both.",
+            "Which IFS product was archived, hourly HRES or the 3-hourly 0.25 degree one? And how does the provider interpolate 6-hourly models? Its documentation does not say. Both decide how much step 0 of model 3 can gain.",
+            "Are the filter's model-deviation regressors already multiplied by hour of day or by lead time? If so, the second step of model 3 shrinks.",
+            "Is wind at 80-120 m available for the training period? Model 1 prefers it, because 10 m wind already contains the weather model's own surface stability.",
+            "For a city with no station nearby, models 1 and 2 give nothing. Can the three numbers of model 1 be predicted from elevation, land cover and distance to water? If they also line up with known site types (urban, valley, coast), that would be physical evidence beyond MAE and the strongest argument for a paper.",
+            "My kill thresholds come from synthetic worlds. Before trusting them, inject a known artificial signal of each kind into the real residuals and check that the test finds it.",
+            "How many of the 249 airports report whole degrees? The US weather service says 5-minute METARs are rounded to whole degrees Celsius, while its hourly and special reports also carry tenths (https://www.weather.gov/lot/weather_observations_faq; read through a page summary; medium).",
+            "Has the AIFS series in the archive changed version or time step during the two years? A switch to hourly output would break weights learned on the interpolated series."
+          ]
+        }
+      }
+    ],
+    "sintese": {
+      "checked_claims": [
+        {
+          "claim": "The error of the new model fell from 0.86 to 0.36.",
+          "status": "DOES NOT HOLD as a weather result (high confidence). The two numbers belong to the from-scratch master-apprentice model, but they are its self-check in an artificial world of 160 stations built to obey the model's own assumption (error of the mean at 40 new artificial stations: 0.856 without the apprentice, 0.356 with it). I read the code; I did not re-run it, and the figures themselves come from the session log. Real weather (temperature, 0-6 h, 541 stations, whole regions never seen, exploration period): 0.788 to 0.763 deg C against the same network without the apprentice (+3.10 % [2.78; 3.42]) and 0.782 to 0.763 against trees trained on absolute error (+2.29 % [1.92; 2.65], one seed each). Only the real figures may appear in a paper.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/t_ma.py"
+        },
+        {
+          "claim": "Learning the directions through the memory beats a two-stage fit by 1.16 % [1.02; 1.30].",
+          "status": "NUMBER HOLDS, INTERPRETATION NOT YET (high). The two-stage arm gets only the last hidden layer plus a constant, while the end-to-end model also feeds the raw regressors into its directions through a linear shortcut. The two-stage station prior is also estimated on residuals of stations the network was fitted to, which makes it too small. The comparison is unfair to the rival until re-run with [hidden layer, raw regressors, 1] and a cross-fitted prior.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/ablacoes.py"
+        },
+        {
+          "claim": "The learned memory length (about 155 days) is part of what makes the model work.",
+          "status": "DOES NOT HOLD for accuracy (medium-high; one seed, half-life changed only at prediction time). Ledger entries of 2026-12-25 13:06 UTC: fixing the half-life at 90, 270 or 540 days loses only 0.03 %, 0.06 % and 0.15 %. The optimum is flat, so learned memory should not carry the novelty, and one memory length per direction is unlikely to reach 0.3 %.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/ledger.jsonl"
+        },
+        {
+          "claim": "Telling the network the lead time gives +1.38 % over the current system (v3) at days 1-3.",
+          "status": "PARTLY (high for the numbers, one seed, 14 cities). +1.38 % [0.73; 2.02] appears only when the 14 cities' own past is in the training rows. With the city never seen (scored 13:04 UTC today) it is +0.02 % [-0.67; 0.71]. The gain comes from having the city in training, not from knowing the lead. Half-half average with v3: +2.75 % [2.41; 3.09] with the city in training, +2.18 % [1.84; 2.53] without it.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/ledger.jsonl"
+        },
+        {
+          "claim": "Hourly updates lower the error a reader sees by 8.2 % over the next 6 h and 4.3 % over 12 h.",
+          "status": "HOLDS ONLY against a 6-hourly schedule with zero observation delay (high). Against the 3-hourly schedule in the working copy of the workflow the gain is 5.2 % (hours 1-6) and 2.7 % (hours 1-12) with no delay, and 2.8 % and 1.5 % with a one-hour observation delay. Nothing useful after hour 12.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/o1/res_fresco_d1.json"
+        },
+        {
+          "claim": "WeatherNext 3 cannot be tested in this study because its archive starts in December 2026 (study protocol, Amendment 2).",
+          "status": "DOES NOT HOLD for the producer's own archive (high, official documentation). Forecasts are archived from 2024 on, 8 runs a day in 2024-2025 and hourly from 2026, with a 0.05 degree product for 2 m temperature and dew point trained on station observations. The FAQ says each year's archive uses checkpoints trained only on earlier years. No licence fee; data older than one hour is CC BY 4.0; access needs a request form with a Google account and acceptance of terms, which is the owner's decision. Publication delay is about 7 h 45 min to 8 h 10 min for the 6-hourly runs.",
+          "url": "https://developers.google.com/weathernext/guides/faq"
+        },
+        {
+          "claim": "WeatherNext 3 is available live without a key.",
+          "status": "HOLDS (medium-high, documentation page read by summariser). Open-Meteo serves the ensemble mean hourly, model id google_weathernext3_ensemble_mean, 0.05 degree for 2 m temperature and dew point, 6-hourly runs. The page gives neither its delay nor an archive start date. The producer's real-time terms allow publishing derived products from which the raw data cannot be recovered, with a citation notice.",
+          "url": "https://open-meteo.com/en/docs/google-weathernext3-api"
+        },
+        {
+          "claim": "At known stations WeatherNext 3 beats a per-station MOS; the Vernier architecture adds only 1.5 % over a U-Net.",
+          "status": "HOLDS (medium-high, first part of the HTML read by summariser). North America, Jan-Sep 2026, leads 3-48 h, temperature MAE: raw HRRR 1.67, MOS per station and time of day 1.43, WeatherNext 3 1.26, Vernier 1.18. At unseen stations (50 km blocks) U-Net 1.30 against Vernier 1.28. That MOS corrects a single model, so it is much weaker than a seven-model filter. I found no independent test over South America.",
+          "url": "https://arxiv.org/html/2611.39922v1"
+        },
+        {
+          "claim": "Ivanovic et al. 2023: Kalman filter on the last layer, trained by back-propagating through the filter, input-dependent noise.",
+          "status": "HOLDS (high, full text). Correction to the report: its weight dynamics are general, and fading back to a prior is a special case, so 'random walk instead of fading' is a weaker difference than stated. Domain: motion of pedestrians and vehicles. This is the closest algorithm in structure.",
+          "url": "https://arxiv.org/pdf/2209.11820"
+        },
+        {
+          "claim": "ALPaCA and OCCAM already train features through a closed-form last-layer update with a random amount of past data.",
+          "status": "HOLDS (high, full texts). ALPaCA: random horizon, constant noise, and an appendix that suggests adding standard forgetting. OCCAM: identity-dynamics Kalman filter, random history size, learned prior and noise covariances, and an ablation without the adaptive phase. Second source: https://arxiv.org/pdf/2406.17620",
+          "url": "https://arxiv.org/pdf/1807.08912"
+        },
+        {
+          "claim": "MISSED BY ALL REPORTS: AURA (NeurIPS 2026) differentiates through the whole online filtering trajectory with learned dynamics.",
+          "status": "HOLDS (medium, first half of the paper read by summariser). Learned diagonal transition, which includes mean reversion, optional learned noise covariances, extended Kalman filter in a latent space, meta-trained on the loss after each online update. Tested on image classification and wireless receivers, not on forecasting. Must be cited as the newest neighbour.",
+          "url": "https://arxiv.org/html/2609.31559"
+        },
+        {
+          "claim": "MISSED: a shared network with one Bayesian linear regression per task, trained jointly, was shown to beat the two-step fit in 2018.",
+          "status": "HOLDS (high, model section read). Perrone et al. learn the shared features by maximising the per-task marginal likelihood and report joint learning better than training the network first and refitting the last layer. So 'end-to-end beats two-stage' is not new in itself. Deep Kernel Transfer has the same idea: https://ar5iv.labs.arxiv.org/html/1910.05199",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/14c879f3f5d8ed93a09f6090d77c2cc3-Paper.pdf"
+        },
+        {
+          "claim": "MISSED: input transformations and the forgetting factor tuned through the score of recursive forecasts driven by weather forecasts.",
+          "status": "HOLDS (medium-high, summariser). The onlineforecast package optimises filter coefficients of the inputs and the forgetting factor by minimising the error of recursive least-squares predictions fed by NWP. It handles one site at a time, has few parameters, no neural features and nothing shared between sites.",
+          "url": "https://ar5iv.labs.arxiv.org/html/2109.12915"
+        },
+        {
+          "claim": "MISSED: a state-space model per series whose parameters come from one shared network, trained through the Kalman filter.",
+          "status": "HOLDS (high, text read). Deep State Space Models (2018) learn one network over many series by maximising the Kalman-filter likelihood. The shared network outputs the state-space parameters; it does not learn basis functions for a station correction.",
+          "url": "https://papers.nips.cc/paper_files/paper/2018/hash/5cf68969fb67aa6082363a6d4e6468e2-Abstract.html"
+        },
+        {
+          "claim": "The recursion of the apprentice is new.",
+          "status": "DOES NOT HOLD (high, derived from the published formula). With A = I + S the update is A <- g A + (1 - g) I + new information, which is exponential-resetting recursive least squares with resetting matrix I (Lai and Bernstein 2023). They state it matches the back-to-prior forgetting of the 2012 kernel recursive least-squares tracker (https://gtas.unican.es/pub/282); estimating that forgetting factor was also published in 2012 (https://gtas.unican.es/pub/314, abstract only).",
+          "url": "https://dsbaero.engin.umich.edu/wp-content/uploads/sites/441/2023/08/BrianRLSACC2023.pdf"
+        },
+        {
+          "claim": "Learned forgetting back to a prior on a last layer exists (Titsias et al. 2024; Moens 2018).",
+          "status": "HOLDS (medium-high, summariser over the full pages). Titsias: w_n ~ N(gamma_n w_(n-1), (1 - gamma_n^2) s^2 I) with gamma learned online, and the backbone also updated by the predictive likelihood; one stream, classification. Moens: geometric mix of previous posterior and prior with an inferred weight, simulated data only (https://ar5iv.labs.arxiv.org/html/1805.05703).",
+          "url": "https://ar5iv.labs.arxiv.org/html/2306.08448"
+        },
+        {
+          "claim": "SB-MCL: closed-form sequential Bayesian updates inside meta-training, with ALPaCA as a special case.",
+          "status": "HOLDS (medium-high, summariser). Learned weight per example, no forgetting, image and toy tasks.",
+          "url": "https://arxiv.org/html/2405.18758v1"
+        },
+        {
+          "claim": "Meta-GLAR and LMMNN cover closed-form heads for series and random effects in networks.",
+          "status": "HOLDS (medium, summariser). Meta-GLAR back-propagates through a ridge head without forgetting or uncertainty. The report's 'far worse' for its fine-tuning baseline mixes differently aggregated scores and is only approximate. LMMNN gives unseen clusters the fixed part only: https://ar5iv.labs.arxiv.org/html/2206.03314",
+          "url": "https://ar5iv.labs.arxiv.org/html/2111.03418"
+        },
+        {
+          "claim": "Schreiber and Sick 2022 is the closest energy paper: frozen features plus Bayesian linear regression at new parks.",
+          "status": "HOLDS with a correction (high, full text). 667 parks, NWP inputs, better than boosted trees with 7 days of data, no forgetting. The zero-mean prior applies only to their network variant; in the extreme-learning variant a source park's posterior is the prior of the new park, so an informative start already exists there.",
+          "url": "https://arxiv.org/pdf/2204.13293"
+        },
+        {
+          "claim": "Online last-layer filters give large gains in load forecasting (16.7 to 12.3 MW; 3.50 to 1.85 % MAPE).",
+          "status": "HOLDS (high). In de Vilmarest and Goude the network is frozen. In Keisler and Bregere the weights are trained without the filter, but architecture and filter variances are chosen on the score after filtering, with observations two days old (https://arxiv.org/pdf/2409.16326). Gains reflect the pandemic and energy-crisis breaks and do not transfer to weather.",
+          "url": "https://ar5iv.labs.arxiv.org/html/2110.00334"
+        },
+        {
+          "claim": "The Japan Meteorological Agency combined a network with its station Kalman filter for temperature (2024).",
+          "status": "HOLDS (medium-high, summariser). Network and filter are trained separately. The authors argue the filter lets new or relocated stations adapt quickly but do not test unseen stations. The filter's state and noise settings are not given in the article.",
+          "url": "https://www.jstage.jst.go.jp/article/jmsj/102/4/102_2024-020/_html/-char/ja"
+        },
+        {
+          "claim": "A hierarchical prior over station MOS coefficients for recently installed stations was published in 2000-2001.",
+          "status": "HOLDS at abstract level (medium). Sydney region; the hierarchy stabilises regression parameters at stations with short records. The full JASA paper (https://doi.org/10.1198/016214501753208825) could not be opened.",
+          "url": "https://studio.m-anage.com/ams/May2000/webprogram/Paper13263.html"
+        },
+        {
+          "claim": "MISSED: Zou 2026 tested temperature post-processing networks on spatially blocked, unobserved stations.",
+          "status": "HOLDS (high, text read; preprint). Blocking makes the networks worse than random hold-out suggests. On the European benchmark with spatial folds the networks lose to boosted EMOS (CRPS 1.082 and 1.064 against 0.977); on German stations they win (0.876 and 0.893 against 0.916). Consequences: blocked regions are not a novelty, and boosted EMOS must be a baseline.",
+          "url": "https://doi.org/10.21203/rs.3.rs-11244380/v1"
+        },
+        {
+          "claim": "Lakatos 2026: attention and graph networks help only at stations seen in training.",
+          "status": "HOLDS, with an omission (high, tables read). Temperature, unobserved stations, rich inputs: transformer +0.6 % (not significant), graph network -8.1 %, local EMOS -21.9 %. Omitted by the report: with basic inputs a regional EMOS beats the network by 2.5 % (significant), and for wind clustered and regional EMOS win by about 7 %.",
+          "url": "https://arxiv.org/pdf/2609.07512"
+        },
+        {
+          "claim": "Interpolating station parameters gains 1.5 % where there is no station, against 4.7 % with own data.",
+          "status": "HOLDS (medium-high, summariser). Germany, 100 held-out stations, MAE 1.333 to 1.313 without data and 1.328 to 1.265 with data. The two station sets are not matched.",
+          "url": "https://ar5iv.labs.arxiv.org/html/1302.0883"
+        },
+        {
+          "claim": "Adding AIFS to a blend lowers temperature RMSE by 4.7 % on day 0.",
+          "status": "HOLDS (high, recomputed from the table): 4.7 % day 0, 4.3 % day 1, 1.3 % day 9, 569 Australian stations. The reference blend has only two physical models from one centre, so it does not predict the gain of an eighth member; the project measured almost nothing from several extra members.",
+          "url": "https://arxiv.org/abs/2504.12672"
+        },
+        {
+          "claim": "Station embeddings are worth about 9 % of CRPS; a residual autoregression gains 4, 3, 2, 1, 1 % over days 1-5.",
+          "status": "BOTH HOLD (high). Rasp and Lerch: 0.90 to 0.82 and 0.86 to 0.78, at stations used in training only. Jobst et al.: gains relative to a seasonal EMOS at 283 German stations (https://arxiv.org/pdf/2402.00555).",
+          "url": "https://ar5iv.labs.arxiv.org/html/1805.09091"
+        },
+        {
+          "claim": "TabM is about 1 % better than XGBoost on weather data.",
+          "status": "PARTLY (high, tables read). 1.0 % on the full 13-million-row set (1.4090 against 1.4234). On the smaller version the best single TabM (1.4651) is slightly worse than LightGBM (1.4625), and the ensembles tie at 1.4581.",
+          "url": "https://arxiv.org/pdf/2410.24210"
+        },
+        {
+          "claim": "Time-series foundation models lose to a physical ensemble (1.692 against 1.453).",
+          "status": "HOLDS for temperature MAE at unseen Swiss stations; PARTLY for wind (medium-high, summariser). Dedicated space-time networks beat the ensemble for wind at short range, and temperature networks win on the energy score.",
+          "url": "https://arxiv.org/html/2506.13652"
+        },
+        {
+          "claim": "Trees still beat tabular foundation models.",
+          "status": "HOLDS for this case (medium, abstract only). The benchmark puts foundation models at or near the top up to 100 thousand rows, while trees and deep models lead on grouped and large data. The claim that the TabPFN licence forbids production could NOT be confirmed from the cited page (https://arxiv.org/abs/2605.13986).",
+          "url": "https://arxiv.org/abs/2606.30410"
+        },
+        {
+          "claim": "Physical constants: minimum wind for a coupled night, 1.27 times the cube root of (net long-wave loss - 40).",
+          "status": "HOLDS as arithmetic (high; I get 1.267 for 10 m and roughness 0.03 m). Two cautions: the authors say the analysis strictly applies near the 40 m crossing level, so use at 10 m is a heuristic; and the observed transition at U/Umin = 1.04 was obtained with a fixed demand of 10 W/m2, which gives 2.7 m/s at 10 m (https://www.chem.pmf.hr/_download/repository/Hooijdonk2015.pdf).",
+          "url": "https://downloads.psl.noaa.gov/BLO/Air-Sea/BL_radar/wiel_stable_windSpeed_jas-d-12-0107%252E1.pdf"
+        },
+        {
+          "claim": "Other constants: clear-sky emissivity, stability function, breeze index, shield slopes, cooling time.",
+          "status": "HOLD (high), with one change. Emissivity 1.24 (e/T)^(1/7); short-tail function exp(-10R - 25R^2); shield slopes 373.3 day and 355.8 night, for one shield type only; the breeze index wrongly flags about 60 % of non-breeze days. Cooling time is published as 3-8 h: basins 3.1, valleys 3.9-5.5, plains 5-6. The 8 h used is the top of the range and refers to the boundary layer; I would use 5 h.",
+          "url": "https://home.chpc.utah.edu/~whiteman/homepage/articles/De%20Wekker2006J%20Appl%20Met%20Clim.pdf"
+        },
+        {
+          "claim": "The provider corrects temperature with a fixed 6.5 K/km.",
+          "status": "HOLDS (high, source code): 0.0065 per metre of difference between model and target height, applied after time interpolation.",
+          "url": "https://raw.githubusercontent.com/open-meteo/open-meteo/main/Sources/App/Helper/Reader/GenericReader.swift"
+        },
+        {
+          "claim": "The weather-dependent lapse rates (6.5 + 3.3 by day, minus 3.5 or 17.5 on clear calm nights) come from the cited paper.",
+          "status": "PARTLY (medium). The paper supports about 10 K/km in sunshine and strongly inverted rates on calm clear nights, and reports 10-20 % improvement only in difficult terrain. The constants 3.3, 3.5 and 17.5 and the wind and cloud factors are the report's own choice.",
+          "url": "https://arxiv.org/html/2406.11894v1"
+        },
+        {
+          "claim": "City heat-island formula with a fourth root.",
+          "status": "PARTLY (medium). A secondary source confirms the variables and a public implementation uses the exponent 1/3.6 instead of 1/4. It was fitted for 14 cities in north-western Europe on fair days. The original paper could not be opened (host not found).",
+          "url": "https://raw.githubusercontent.com/MariekeDirk/uhi_max/master/R/UHImax.R"
+        },
+        {
+          "claim": "Interpolating the difference to the hourly models repairs the 3- and 6-hourly members (step 0 of the blind design).",
+          "status": "DOES NOT HOLD (high, tested locally). Reconstruction error falls 10-19 %, against the 30 % required, and the mean of seven models gets 1.0-1.5 % worse.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/ledger.jsonl"
+        },
+        {
+          "claim": "The nine physical columns in the new code follow the formulas of the report.",
+          "status": "HOLDS on reading, not executed (high). Constants, signs and backward windows agree, and the height term uses the mean cell height of the seven models. Reservation: each member has its own cell height, so the correction is more exact when applied member by member.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s11/physics.py"
+        },
+        {
+          "claim": "Correction from recent forecast-observation pairs without retraining (marine winds); online expert aggregation; meta-learning for new wind farms.",
+          "status": "HOLD at the level read. Marine winds: abstract only, 45 % at 1 h and 13 % at 48 h. Aggregation: RMSE 1.24 to 1.21, significant in 36 % of station-lead pairs (https://arxiv.org/abs/2506.15216). Wind farms: gradient steps, no NWP, new-farm test of one farm for one day (https://ar5iv.labs.arxiv.org/html/2308.07980).",
+          "url": "https://arxiv.org/abs/2512.03606"
+        },
+        {
+          "claim": "HIAC as closest station-correction prior art.",
+          "status": "DO NOT CITE AS EVIDENCE (high). The authors withdrew the manuscript in December 2026.",
+          "url": "https://arxiv.org/abs/2612.16952"
+        },
+        {
+          "claim": "Per-station fine-tuning gains 4-11 % (Baggio et al.); TAM-RL; flood fine-tuning worse in 22 % of cases; robust Kalman weights; sea-breeze criterion; aerosol and cold-pool papers; six-station study in Sensors 2026.",
+          "status": "COULD NOT CHECK. The Baggio abstract gives no fine-tuning figure. The sea-breeze page (https://gmd.copernicus.org/articles/14/1615/2021/) failed because the session reached its usage limit. The others were not opened. Do not use these numbers in a paper before reading the sources.",
+          "url": "https://arxiv.org/abs/2503.18797"
+        }
+      ],
+      "novelty_claim": "CLAIM THAT CAN SURVIVE (one sentence): We are not aware of an earlier system for station post-processing of numerical weather forecasts in which the shared basis functions, the input-dependent noise and the weight of each observation are learned together by back-propagating the probabilistic forecast score through every station's own recursive closed-form update, so that a station in a region absent from training obtains a calibrated correction from its own past errors without any gradient step; at 541 stations this lowers 2 m temperature MAE at 0-6 h by about 3 % against the same network without the adaptive part and about 2.3 % against absolute-error trees.\n\nSTATUS: application and evidence are the contribution, not a new algorithm. It rests on about twenty generic searches (two in the thorough mode) that found no paper combining all the parts; that is absence of evidence, not proof. All figures come from one exploration period that has already been looked at more than 430 times, and only the comparison with the network without adaptation is free of the fairness doubt.\n\nDIRECT ANSWER TO THE QUESTION OF PUBLISHABILITY: yes, possibly, as an applied paper, but not with 0.86 to 0.36. Those numbers are the check in an artificial world made to fit the model. The honest headline is 0.788 to 0.763 deg C.\n\nCONDITIONS BEFORE THE SENTENCE MAY BE PRINTED:\n1. The fair two-stage rival (hidden layer + raw regressors + constant, cross-fitted prior) loses by at least 0.5 % with 3 seeds. If it does not, delete 'learned together by back-propagating' and present a compact adaptive post-processor evaluated at scale.\n2. The gain repeats once on the closed confirmation period.\n3. Baselines include the per-station filter, regional and boosted EMOS, absolute-error trees, and a network followed by a separately tuned Kalman filter as in the Japanese system.\n4. Airports are scored apart from automatic stations (whole-degree reports), and skill is shown by days since installation.\n5. A public benchmark or released data lets others repeat it.\n\nWHAT MUST NOT BE CLAIMED: a new equation or recursion (it is exponential-resetting least squares); a new learning algorithm (Ivanovic 2023, OCCAM 2024 and AURA 2026 already differentiate through a last-layer filter); being first to show joint learning beats two stages (Perrone 2018); being first with a hierarchical prior over stations (Nott 2000); being first with whole regions held out (Zou 2026, Vernier 2026); a benefit from learned memory length (fixed 90-540 days are within 0.15 %); 'non-linear' station corrections until the linear-direction ablation loses by 0.3 %; skill at places without any station, because the target stations do report; superiority over the current system at days 1-3 for unseen cities (tie, +0.02 % [-0.67; 0.71]).",
+      "must_cite": [
+        "Ivanovic, Harrison, Pavone 2023, adaptive meta-learning for behaviour prediction (last-layer Kalman filter trained through the filter, input-dependent noise): https://arxiv.org/pdf/2209.11820",
+        "Harrison, Sharma, Pavone 2018, ALPaCA: https://arxiv.org/pdf/1807.08912",
+        "Harrison 2021, PhD thesis, time-varying extensions (abstract read): https://purl.stanford.edu/hh754jn1534",
+        "OCCAM 2024 (learned prior and noise, random history size, no-meta ablation): https://arxiv.org/pdf/2406.17620",
+        "Gerson et al. 2026, AURA, NeurIPS 2026 (differentiates through the online filtering trajectory): https://arxiv.org/abs/2609.31559",
+        "Meta-adapted Kalman last layer for off-road driving 2025: https://arxiv.org/html/2504.16923v1",
+        "Titsias et al. 2024, Kalman filter on the last layer with learned forgetting: https://ar5iv.labs.arxiv.org/html/2306.08448",
+        "Perrone et al. 2018, shared network with per-task Bayesian linear regression, joint against two-step: https://proceedings.neurips.cc/paper_files/paper/2018/file/14c879f3f5d8ed93a09f6090d77c2cc3-Paper.pdf",
+        "Patacchiola et al. 2020, Deep Kernel Transfer: https://ar5iv.labs.arxiv.org/html/1910.05199",
+        "Meta-GLAR 2021 (global representation, closed-form local ridge head): https://ar5iv.labs.arxiv.org/html/2111.03418",
+        "SB-MCL 2024 (sequential Bayesian updates inside meta-training): https://arxiv.org/html/2405.18758v1",
+        "Rangapuram et al. 2018, Deep State Space Models: https://papers.nips.cc/paper_files/paper/2018/hash/5cf68969fb67aa6082363a6d4e6468e2-Abstract.html",
+        "LMMNN 2022, random effects in neural networks: https://ar5iv.labs.arxiv.org/html/2206.03314",
+        "Lai and Bernstein 2023, exponential-resetting recursive least squares (the same recursion): https://dsbaero.engin.umich.edu/wp-content/uploads/sites/441/2023/08/BrianRLSACC2023.pdf",
+        "Van Vaerenbergh et al. 2012, kernel recursive least-squares tracker, and estimation of its forgetting factor: https://gtas.unican.es/pub/282 and https://gtas.unican.es/pub/314",
+        "Moens 2018, adaptive forgetting towards a prior: https://ar5iv.labs.arxiv.org/html/1805.05703",
+        "Bacher et al., onlineforecast (input transformations and forgetting tuned through recursive forecasts driven by NWP): https://ar5iv.labs.arxiv.org/html/2109.12915",
+        "Schreiber and Sick 2022, Bayesian last layer for new wind and solar parks with NWP inputs: https://arxiv.org/pdf/2204.13293",
+        "de Vilmarest and Goude 2022, state-space adaptation of load models: https://ar5iv.labs.arxiv.org/html/2110.00334",
+        "Keisler and Bregere 2024, network with Kalman last layer, variances chosen on the filtered score: https://arxiv.org/pdf/2409.16326",
+        "Wang, Goude, Yao 2026, MELO, hedging several memory lengths: https://arxiv.org/abs/2605.06541",
+        "Meng, Guo, Sun 2023, meta-learning for new wind farms: https://ar5iv.labs.arxiv.org/html/2308.07980",
+        "Inoue, Sekiyama, Kudo 2024, network plus operational station Kalman filter for temperature: https://www.jstage.jst.go.jp/article/jmsj/102/4/102_2024-020/_html/-char/ja",
+        "Nott, Dunsmuir, Kohn, Woodcock 2000 and 2001, hierarchical MOS over stations: https://studio.m-anage.com/ams/May2000/webprogram/Paper13263.html and https://doi.org/10.1198/016214501753208825",
+        "Rasp and Lerch 2018, networks with station embeddings: https://ar5iv.labs.arxiv.org/html/1805.09091",
+        "Zou 2026, random against spatially blocked evaluation at unobserved stations: https://doi.org/10.21203/rs.3.rs-11244380/v1",
+        "Lakatos 2026, statistical against machine-learning methods at unobserved stations: https://arxiv.org/pdf/2609.07512",
+        "Scheuerer and Konig 2014, interpolated EMOS parameters: https://ar5iv.labs.arxiv.org/html/1302.0883",
+        "Dabernig et al. 2017, spatial post-processing with standardised anomalies, leave-one-station-out (working paper read): http://eeecon.uibk.ac.at/wopec/",
+        "Friedli et al. 2021, post-processing without local history: https://arxiv.org/abs/1912.11827",
+        "Peduto et al. 2025, correction from recent forecast-observation pairs without retraining: https://arxiv.org/abs/2512.03606",
+        "Vernier 2026 and WeatherNext 3 2026, station-trained forecasts tested at unseen stations: https://arxiv.org/html/2611.39922v1 and https://arxiv.org/html/2609.03582"
+      ],
+      "experiments": [
+        {
+          "name": "1. Freeze and confirm once: the network with the cities in training, averaged half and half with the current system",
+          "mechanism": "Two forecasters of similar skill built in different ways make different errors, and the city's own past adds what the memory alone cannot. With the city in training the network gains 1.38 % over the current system; with the city unseen it gains 0.02 %; averaged, 2.75 %.",
+          "inputs": "Existing rows only: pool stations at 0-6 h plus the 14 cities at fixed leads of 1-3 days, the present regressors and lead, and the saved forecasts of the current system. The raw-input version (registered as H-M18) competes, because it would remove the hierarchical filter from production.",
+          "test": "Finish the queued raw run. Choose raw or filtered inputs by the rule already written in Amendment 15, train the winner with 3 seeds, freeze the recipe, then open February-September 2026 once, with Holm correction and the three sub-periods already fixed.",
+          "kill": "Average gains less than 1.0 % over the current system on the confirmation period, or p >= 0.01. If the average beats the network alone by less than 0.3 %, drop the old system instead.",
+          "expected": "+2.0 to +2.8 % MAE at days 1-3 in the 14 cities, about +2 % in the Brazilian ones (medium-high confidence; measured with one seed).",
+          "risk": "Only 14 cities, so intervals are wide per region. More than 430 looks at the exploration period inflate every estimate. Several weather models changed in May 2026. For cities outside the training set the honest promise is a tie before averaging."
+        },
+        {
+          "name": "2. WeatherNext 3 station forecast as an eighth member",
+          "mechanism": "The seven members share the same surface errors. This product was trained on station observations, so its errors should be built differently. In North America it beat a per-station MOS of one model by 12 % (1.26 against 1.43 deg C).",
+          "inputs": "Three columns: its 2 m temperature minus the seven-model mean, its dew point minus the mean, and its p90 - p10 spread. Runs of 00 and 12 UTC used only from 8 h 10 min after run time. Brazilian automatic stations are the main test, airports a separate line.",
+          "test": "The owner decides whether to request access and accept the terms; no agent should do it. Then sample about 200 pool stations for hours 25-48 of one run a day, February 2025 to January 2026 (365 x 24 = 8,760 images), and refit only the closed-form filter with and without the three columns, on the processor. In parallel start a live, key-free collection from Open-Meteo.",
+          "kill": "Less than 0.5 % MAE over the same filter without it, clustered p >= 0.01, or a gain that disappears at the Brazilian automatic stations.",
+          "expected": "1 to 4 % at days 1-3 (low confidence: other extra members gave almost nothing, but none was trained on stations).",
+          "risk": "Airports are in its training data, so a gain there says nothing about new places. The operational 2026 version saw data up to July 2026, so check which checkpoint made the 2026 archive. It is experimental without service guarantee, has known jumps every 6 h, and needs an automatic fallback. The real-time terms require a citation notice."
+        },
+        {
+          "name": "3. Hourly light update between full runs",
+          "mechanism": "The latest observation carries information that fades within about 6 hours; refreshing it needs no new model.",
+          "inputs": "Last observation of each city and the forecasts saved by the last full run. No new regressors.",
+          "test": "No training. Keep the full run every 3 h and add a short hourly job that only reads the last observation and re-applies the existing last-error rule. Publish both for two weeks and compare them at the same reading times.",
+          "kill": "Less than 1.5 % MAE at hours 1-6 in the live pairs.",
+          "expected": "Against the 3-hourly schedule: 2.8 % (one-hour observation delay) to 5.2 % (no delay) at hours 1-6, 1.5 to 2.7 % at hours 1-12, nothing later (high confidence on archived data, medium live).",
+          "risk": "Quoting 8.2 % would compare with a 6-hourly schedule that is no longer planned. Free scheduled jobs are often late or dropped, so measure the real delay. The gain is invisible at days 1-3."
+        },
+        {
+          "name": "4. The same network for dew point, wind speed, u, v and gust",
+          "mechanism": "Exposure, roughness and sensor height make station effects larger for wind than for temperature. In North America a per-station correction alone cut wind MAE from 1.91 to about 0.7 m/s, so fast adaptation should pay most there.",
+          "inputs": "The same table and network per variable, with every member's 10 m wind. ICON wind is known to be far too low at some city airports and must stay a separate deviation column.",
+          "test": "Already queued: one seed, five held-out regions per variable, against absolute-error trees and against the filter alone. Three seeds only for the survivors.",
+          "kill": "Less than 1 % over the better of trees and filter for that variable.",
+          "expected": "1 to 4 % depending on the variable (medium-low confidence).",
+          "risk": "Airports report gusts only when strong, so missing gusts are not random. Wind in whole knots and many calm hours can fake or hide gains, so score airports apart and also score hours above 5 m/s. In published tests regional EMOS beat networks for wind at unseen stations, so include it as a baseline."
+        },
+        {
+          "name": "5. Fair two-stage rival and linear directions (decides the paper, not the forecast)",
+          "mechanism": "Shows whether learning the directions through the memory matters, or whether the rival only lacked the raw inputs.",
+          "inputs": "Saved global networks. Directions = [last hidden layer, raw standardised regressors, 1]. Station prior from cross-fitted residuals: ten global networks, one per pair of left-out regions, so no residual comes from a station the network has seen. Weight grid 0.05, 0.1, 0.2, 0.4; half-life fixed at 270 days.",
+          "test": "Five regions and one seed; three seeds if the gap lies between 0.2 and 0.8 %. The linear-direction ablation is already queued.",
+          "kill": "If end-to-end wins by less than 0.5 %, remove the method claim and prefer the simpler two-stage version. If linear directions are within 0.3 %, write 'linear' and simplify.",
+          "expected": "No forecast gain. The published advantage probably shrinks from 1.16 % to 0.3-0.9 % (low confidence).",
+          "risk": "Tuning our own model more than the rival. Using the five saved networks for the residuals would leak the test region into the prior."
+        },
+        {
+          "name": "6. Does station density matter: random folds against blocked folds, then half of the stations",
+          "mechanism": "Putting the city's own past into training moved the result from 0.0 to 1.4 %. What unseen places lack is therefore similar places in training, and in the literature the station set, not the architecture, does most of the work.",
+          "inputs": "Same table and network; only the assignment of stations to folds and the share of training cells change.",
+          "test": "Two runs of five folds: (a) random folds, neighbours allowed, compared with the blocked run at the same stations; (b) blocked folds with half of the 8-degree training cells removed, same number of steps and batch size.",
+          "kill": "Random folds less than 0.5 % better and 50 to 100 % of the cells worth less than 0.3 %: stop collecting stations.",
+          "expected": "If positive, 0.5 to 1.5 % at new places from a pool several times larger (low confidence).",
+          "risk": "Neighbours share the day's weather error, so a gain from random folds can be shared weather rather than site knowledge. Keep training on year 1 and scoring on year 2 only."
+        },
+        {
+          "name": "7. Start a new place from its neighbours' coefficients",
+          "mechanism": "A new station now starts as the average station and loses 15 % of the skill on the first day and 5.8 % on days 3-7; a place without a station stays at day zero forever. Coefficients of nearby stations at a similar height should be a better start.",
+          "inputs": "Saved networks and each station's state d_j. Start d0 = sum_j a_j d_j / (sum_j a_j + c), with a_j = exp(-distance/L1 - |height difference|/L2); L1, L2 and c chosen on training stations only; neighbour states built from data at least 2 days old.",
+          "test": "Prediction only, no training. Use the 39 % of pool stations with a neighbour within 100 km, hide the station, score days 0-14 and the case with no observations ever, against the zero start and against a random station of the same climate.",
+          "kill": "Less than 3 % at days 0-7, or less than 1 % in the case with no observations.",
+          "expected": "2 to 5 % in the first week and 1 to 2 % permanently where there is no station (low-medium confidence; the published analogue is 1.5 %).",
+          "risk": "The median nearest neighbour in the pool is 163 km away, so the result holds only for dense areas. Do not report it as an average over all stations."
+        },
+        {
+          "name": "8. Audit of slow memory in the leftover error, then nine physical columns against nine plain history columns",
+          "mechanism": "Wet soil, snow and stored heat act over days. If they matter, the leftover error of the network must still remember itself 2-5 days later. The columns would give the network the last 24 hours, which it does not see today.",
+          "inputs": "Saved forecasts of year 2. Daily projection z_d = sum_h r w / sum_h w^2 with w = S/600 by day. Then the nine columns already coded, and as control nine plain ones: 24 h mean of temperature, sun, cloud and wind, 24 h maximum and minimum temperature, rain sums over 24 and 72 h, and 24 h mean humidity.",
+          "test": "One pass on the processor for the autocorrelation of z at lags 2-5 days, after rain above 5 mm and in dry spells separately, compared with the same number for the raw multi-model error. Then the queued run with the physical columns and one run with the plain columns.",
+          "kill": "Autocorrelation below 0.04 drops the rain clock, the soil memory and further work on memory lengths. Physical set below 0.15 % (registered limit), or not better than the plain columns by 0.1 %.",
+          "expected": "0.1 to 0.5 % (low confidence).",
+          "risk": "Weather regimes last for days, so autocorrelation can come from the forecast and not from the soil. Nine columns tried together can win by chance; the shuffled-day placebo must keep less than a third of the gain."
+        }
+      ],
+      "inputs": [
+        {
+          "name": "Shared helpers (compute first)",
+          "formula": "All inputs are forecasts of the same lead at the target hour or earlier; windows look back only. night = 1 if sin(h) < 0 else 0; day = 1 - night. e = 6.112*exp(17.625*Td/(243.04+Td)) in hPa. TK = T + 273.15. N = mean cloud fraction clipped to 0-1, without AIFS. Rnl = 5.67e-8*TK^4*(1-N)*(1-1.24*(e/TK)^(1/7)) in W/m2. W = U*clip(mean(obs wind)/mean(forecast wind), 0.4, 2.5) over the last 60 days known at issue time, ratio 1 if fewer than 50 pairs. Example: T 20, Td 10, clear sky gives Rnl of about 89 W/m2.",
+          "why": "Net long-wave loss drives night cooling, and the wind must be on the station's own scale. Formula verified in the source (high confidence). AIFS cloud holds impossible values in the archive and must be excluded.",
+          "url": "https://egusphere.copernicus.org/preprints/2023/egusphere-2023-451/egusphere-2023-451-manuscript-version2.pdf"
+        },
+        {
+          "name": "calm: decoupled night",
+          "formula": "Umin = 1.27*cbrt(max(Rnl-40, 0)); calm = night*clip(1 - W/max(Umin, 0.05), 0, 1), and 0 where Umin <= 0.05. Examples: Rnl 50 gives 2.7 m/s, Rnl 70 gives 3.9 m/s.",
+          "why": "Below a minimum wind the air near the ground separates from the air above and the models stay too warm. Constant recomputed for 10 m and roughness 0.03 m (high). Applying it at 10 m extends the theory beyond its strict level, so treat it as a gate and not a law. By the report's estimate trees cannot rebuild a third of it.",
+          "url": "https://downloads.psl.noaa.gov/BLO/Air-Sea/BL_radar/wiel_stable_windSpeed_jas-d-12-0107%252E1.pdf"
+        },
+        {
+          "name": "cooling: heat lost since sunset",
+          "formula": "q = exp(-1/tau); C(t) = q*C(t-1) + (1-q)*Rnl(t)*night(t); column = C/60. Use tau = 5 h (the present code uses 8 h). After 12 clear hours at 80 W/m2 the column is 1.21 with 5 h and 1.04 with 8 h.",
+          "why": "The error at dawn depends on the whole night, not on the current hour. Published times are 3-8 h by terrain, 5-6 h on plains (high for the range; low for its transfer to the surface). Fix tau before scoring and do not tune it.",
+          "url": "https://home.chpc.utah.edu/~whiteman/homepage/articles/De%20Wekker2006J%20Appl%20Met%20Clim.pdf"
+        },
+        {
+          "name": "rain_cool: rain falling into dry air",
+          "formula": "Tw = T*atan(0.151977*sqrt(RH+8.313659)) + atan(T+RH) - atan(RH-1.676331) + 0.00391838*RH^1.5*atan(0.023101*RH) - 4.686035, with RH clipped to 5-99 %; column = min(1, P)*(T - Tw), P = mean rain in mm/h without AIFS.",
+          "why": "Evaporating rain pulls the air towards its wet-bulb temperature. The wet-bulb formula reproduces the known 13.7 C at 20 C and 50 % (high). This was the column least rebuilt by trees among those available everywhere (64 % left over, report's figure). The link points to the formula as coded here; I recomputed it but did not re-open the original article.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s11/physics.py"
+        },
+        {
+          "name": "sea_u, sea_v: day wind crossed with heat contrast",
+          "formula": "h = clip(max(T over the last 24 h) - mean(T over the last 30 days), 0, 15)/5; sea_u = day*h*u/5; sea_v = day*h*v/5, with u and v in m/s from the reference model.",
+          "why": "Lets each station learn from which direction cooler air arrives on hot days, without a coastline map. The 30-day mean is only a stand-in for sea temperature; inland the column means something else. A yes/no breeze index is not usable, since it flags about 60 % of non-breeze days (linked source, high).",
+          "url": "https://studio.m-anage.com/ams/pdfpapers/41118.pdf"
+        },
+        {
+          "name": "sun_night: heat stored by day",
+          "formula": "clear = (0.75 + 2e-5*elev)*1361*max(0, sin h); K24 = clip(mean(S over 24 h)/max(mean(clear over 24 h), 20), 0, 1.2); column = night*K24.",
+          "why": "Buildings and dry ground release the previous day's sun at night. The Hamburg thesis keeps the previous day's cloud cover as a predictor of the city's extra warmth (24 % of variance alone, 42 % in the full model). Clear-sky formula from the FAO manual: https://www.fao.org/4/x0490e/x0490e07.htm (medium).",
+          "url": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/4513/1/Dissertation.pdf"
+        },
+        {
+          "name": "snow_sun, snow_cool: snow on the ground",
+          "formula": "Hourly: Wsn = max(0, Wsn + P*(T < 1) - (4/24)*max(T, 0)) in mm; s = min(1, Wsn/10); snow_sun = s*S/800; snow_cool = s*C/60.",
+          "why": "Snow reflects sun and insulates the ground; fresh snow cooled prairie stations by about 10 K in observations (high for the effect). Useful only at cold stations, zero in Brazil. The melt rate of 4 mm per degree and day is a generic value.",
+          "url": "https://www.ecmwf.int/sites/default/files/elibrary/2018/18878-addressing-biases-near-surface-forecasts.pdf"
+        },
+        {
+          "name": "lapse: height correction that depends on the weather, member by member",
+          "formula": "G = 6.5 + 3.3*day*min(1, S/Sclear)*min(1, 2*sin h) - 3.5*night*(1-N)*max(0, 1 - W/4.5) in K/km; for each member m: dT_m = (elev_station - elev_cell_m)*(6.5 - G)/1000, added to that member's temperature. For +200 m: -0.66 C in full sun, +0.70 C on a calm clear night.",
+          "why": "The provider always uses 6.5 K/km (verified in its source code), which is wrong in strong sun and in inversions. Works from day zero at a new place. The sizes 3.3 and 3.5 are heuristic (low-medium). Only about 16 % of the pool is more than 100 m off its grid cell.",
+          "url": "https://arxiv.org/html/2406.11894v1"
+        },
+        {
+          "name": "Station-trained AI member",
+          "formula": "a = T_wn3 - mean(T of the 7 members); b = Td_wn3 - mean(Td of the members); c = (p90 - p10 of T_wn3)/2.56. If the run is missing or younger than its publication delay (about 8 h 10 min), set all three to 0 and add a 0/1 flag for availability.",
+          "why": "The only new free source found whose errors should differ in kind, because it was trained on station observations. Archive from 2024 with yearly out-of-sample checkpoints. Requires the owner to request access and accept the terms.",
+          "url": "https://developers.google.com/weathernext/guides/models"
+        },
+        {
+          "name": "Plain history columns (control arm, not a candidate)",
+          "formula": "Trailing 24 h: mean T, max T, min T, mean S, mean N, mean W, mean RH; rain sums over 24 h and 72 h.",
+          "why": "The network sees only the current hour. If these nine do as well as the nine physical columns, the gain is memory and not physics, and the simpler set should be used. My proposal, no literature claim.",
+          "url": "/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s11/physics.py"
+        },
+        {
+          "name": "Second round only: night city warmth",
+          "formula": "S24 = mean S over 24 h; D = max T - min T over 24 h; U24 = mean wind over 24 h; column = night*((S24/1206)*D^3/max(U24, 0.5))^(1/4). For S24 250, D 10, U24 2 it gives 3.2 K before the city factor.",
+          "why": "First-order size of the evening heat island; the station coefficient absorbs building density and vegetation. One public implementation uses 1/3.6 instead of 1/4. Fitted in north-western Europe on fair days, so transfer to Brazil is unproven (low-medium).",
+          "url": "https://raw.githubusercontent.com/MariekeDirk/uhi_max/master/R/UHImax.R"
+        },
+        {
+          "name": "Second round only: three sensitivities of a one-column surface model",
+          "formula": "Solve lam*X + K*w*U*X*f(Rb) - q = 0 for X, with Rb = (9.81*10/TK)*X/(w*U)^2; f = exp(-10*Rb - 25*Rb^2) if Rb >= 0, else sqrt(1 - 16*Rb); q = Rnl - m*(1-albedo)*S; start lam = 7, K = 5.7 (10 m wind, roughness 0.03), w = 1. D = max(1.5, lam + K*w*U*(f + Rb*f')). Columns: K*w*U*X*(f - 2*Rb*f')/D, lam*X/D, (1-albedo)*S/D.",
+          "why": "They are the derivatives of the modelled surface deficit to wind exposure, ground coupling and moisture, so a linear station correction on them is a physical one. I re-derived the derivatives (signs dropped, which is harmless for a regression) and recomputed K. Try only if the nine columns survive, and require 0.2 points more than the plain controls.",
+          "url": "https://repository.tudelft.nl/record/uuid:18bf4e03-a850-43cd-9fc2-e7c6dffbd1b0"
+        }
+      ],
+      "not_worth_it": [
+        "Transformers or graph networks across stations: gains of 1-4 % only at stations seen in training. At unobserved stations the transformer is not significantly better and the graph network loses 8 % (https://arxiv.org/pdf/2609.07512); on a blocked European test networks lose to boosted EMOS (https://doi.org/10.21203/rs.3.rs-11244380/v1).",
+        "Time-series foundation models: worse than the physical ensemble for temperature at unseen stations (1.69 against 1.45 deg C), because history alone does not know tomorrow's weather (https://arxiv.org/html/2506.13652).",
+        "Tabular foundation models such as TabPFN: strong up to about 100 thousand rows, while trees and deep models still lead on grouped and large tables, which is our case (https://arxiv.org/abs/2606.30410). Check the licence before any use; I could not confirm it.",
+        "Swapping in another tabular network: 1 % over XGBoost on 13 million rows and a tie with LightGBM on the smaller version (https://arxiv.org/pdf/2410.24210).",
+        "Large global networks, diffusion or flow matching: at unseen stations a specialised architecture was worth 0.02 deg C over a plain U-Net (https://arxiv.org/html/2611.39922v1), and the free daily job could not carry them.",
+        "More work on memory length or fancier forgetting: fixed half-lives of 90, 270 and 540 days lose only 0.03 to 0.15 % (ledger, 2026-12-25 13:06 UTC). Let the queued per-direction run finish, but plan nothing on it.",
+        "Giving the network the lead time for cities outside training: +0.02 % [-0.67; 0.71] against the current system. Use it only for cities that are in training.",
+        "More than three seeds: going from one to three gave 0.30 %, and the usual rule predicts about 0.1 % more for eight.",
+        "Averaging the new network with the trees at pool stations: it loses 0.22 % with absolute-error trees and 0.71 % with squared-error trees. The useful partner is the current production system.",
+        "Online aggregation of experts: about zero in the local tests; the best published case moves RMSE from 1.24 to 1.21 and is significant in 36 % of station-lead pairs (https://arxiv.org/abs/2506.15216).",
+        "Repairing 3- and 6-hourly members by interpolating differences: tested, removes 10-19 % of the reconstruction error against the 30 % required, and makes the seven-model mean worse.",
+        "Neighbours' latest errors beyond 6 hours: at most 1.6 % at hours 1-6 and 0.3 % at hours 7-12 in the local study; the hourly refresh is worth more and is simpler.",
+        "Aerosol, shield error, dry-air gate, sun-phase pair and cold-pool product as inputs: ceiling below 0.5 % or 99 % rebuilt by the trees already, according to the physics report. The shield constants also hold for one shield type only (https://studio.m-anage.com/ams/pdfpapers/78111.pdf).",
+        "A yes/no sea-breeze index: it flags about 60 % of days without a breeze (https://studio.m-anage.com/ams/pdfpapers/41118.pdf). Use the continuous wind pair.",
+        "Latitude, longitude, height or station identity as inputs for new places: they memorise the training stations and cannot help where no station was seen.",
+        "The full physical twin column or the rain clock now: expensive to build and fit. First run the one-pass autocorrelation audit; below 0.04 both are dead.",
+        "Lyapunov exponents, the three-level filter, correction by the previous run and pressure inside the filter: already tested, gains of zero to 0.02 %.",
+        "Any headline built on 0.86 to 0.36, on '58 % less error', or on the words 'new equation': a hostile reviewer rejects the paper on the first page."
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Search"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Synthesis"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "prior-art",
+      "phaseIndex": 1,
+      "phaseTitle": "Search",
+      "agentId": "aaf4553fad95ce999",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798199928406,
+      "queuedAt": 1798199928191,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Verdict: this is not a new method but a defensible new appl…",
+      "promptPreview": "CONTEXT (private: never put the project, the user or any personal detail in a web request; use only generic scientific queries).\nProblem: statistical post-processing of free public numerical weather forecasts (7 global models: ECMWF IFS, GFS, ICON, GEM, JMA, ARPEGE, AIFS; hourly 2 m temperature, dew point, wind, gust, cloud, radiation, pressure, CAPE) at weather stations, lead 1-3 days, for ANY ci…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201526088,
+      "tokens": 194827,
+      "toolCalls": 221,
+      "durationMs": 1597680,
+      "resultPreview": "{\"summary\":\"Verdict: this is not a new method but a defensible new application, publishable if the claim is narrow and the missing ablations come out right. Correct this first: the quoted 0.86 -> 0.36 does come from the from-scratch model (s8/ma.py), but it is the 0.856 -> 0.356 printed by its self-check s8/t_ma.py in an artificial world built to match the model's own assumption, not a weather for…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "accuracy",
+      "phaseIndex": 1,
+      "phaseTitle": "Search",
+      "agentId": "ac02f26af2f9c2c48",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798199928407,
+      "queuedAt": 1798199928192,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The drop from 0.86 to 0.36 is not a weather result: it matc…",
+      "promptPreview": "CONTEXT (private: never put the project, the user or any personal detail in a web request; use only generic scientific queries).\nProblem: statistical post-processing of free public numerical weather forecasts (7 global models: ECMWF IFS, GFS, ICON, GEM, JMA, ARPEGE, AIFS; hourly 2 m temperature, dew point, wind, gust, cloud, radiation, pressure, CAPE) at weather stations, lead 1-3 days, for ANY ci…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201870840,
+      "tokens": 299254,
+      "toolCalls": 209,
+      "durationMs": 1940941,
+      "resultPreview": "{\"summary\":\"The drop from 0.86 to 0.36 is not a weather result: it matches the printed self-check of the from-scratch model on simulated data (s8/t_ma.py, 0.856 to 0.356), in a world built to fit the model's own assumption. On real data the same model lowers temperature MAE at held-out regions from 0.7851 (boosted trees) to 0.7605, a 3.0 % gain with 3 seeds; at the 14 unseen cities on days 1-3 (on…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "mechanisms",
+      "phaseIndex": 1,
+      "phaseTitle": "Search",
+      "agentId": "a95fc1d07077bc997",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798199928407,
+      "queuedAt": 1798199928192,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I propose 14 input transformations, all computable from for…",
+      "promptPreview": "CONTEXT (private: never put the project, the user or any personal detail in a web request; use only generic scientific queries).\nProblem: statistical post-processing of free public numerical weather forecasts (7 global models: ECMWF IFS, GFS, ICON, GEM, JMA, ARPEGE, AIFS; hourly 2 m temperature, dew point, wind, gust, cloud, radiation, pressure, CAPE) at weather stations, lead 1-3 days, for ANY ci…",
+      "promptFramed": true,
+      "lastProgressAt": 1798202834824,
+      "tokens": 187823,
+      "toolCalls": 263,
+      "durationMs": 2904925,
+      "resultPreview": "{\"summary\":\"I propose 14 input transformations, all computable from forecast fields and past observations (the aerosol one needs one extra free field), ordered by what they add to the inputs the model already has. That order comes from inputs only (100 random pool stations plus the 14 cities, February 2024 to January 2026); none was tested against forecast errors, so every gain given is a ceiling …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "blind-design",
+      "phaseIndex": 1,
+      "phaseTitle": "Search",
+      "agentId": "abf137f859257b993",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798199928408,
+      "queuedAt": 1798199928192,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I propose three small models, each aimed at a different sou…",
+      "promptPreview": "CONTEXT (private: never put the project, the user or any personal detail in a web request; use only generic scientific queries).\nProblem: statistical post-processing of free public numerical weather forecasts (7 global models: ECMWF IFS, GFS, ICON, GEM, JMA, ARPEGE, AIFS; hourly 2 m temperature, dew point, wind, gust, cloud, radiation, pressure, CAPE) at weather stations, lead 1-3 days, for ANY ci…",
+      "promptFramed": true,
+      "lastProgressAt": 1798202397445,
+      "tokens": 205702,
+      "toolCalls": 165,
+      "durationMs": 2467545,
+      "resultPreview": "{\"summary\":\"I propose three small models, each aimed at a different source of the remaining error: the ground under the station (permanent), the recent state of the soil (temporary), and the two unequal skills mixed inside each weather model. Model 1, the twin column, treats a station's error as the difference between two solutions of the same surface energy balance, so three numbers per station d…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "critic",
+      "phaseIndex": 2,
+      "phaseTitle": "Synthesis",
+      "agentId": "a241bb78a55558aaf",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798202834829,
+      "queuedAt": 1798202834826,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "CLAIM THAT CAN SURVIVE (one sentence): We are not aware of …",
+      "promptPreview": "CONTEXT (private: never put the project, the user or any personal detail in a web request; use only generic scientific queries).\nProblem: statistical post-processing of free public numerical weather forecasts (7 global models: ECMWF IFS, GFS, ICON, GEM, JMA, ARPEGE, AIFS; hourly 2 m temperature, dew point, wind, gust, cloud, radiation, pressure, CAPE) at weather stations, lead 1-3 days, for ANY ci…",
+      "promptFramed": true,
+      "lastProgressAt": 1798204318023,
+      "tokens": 318025,
+      "toolCalls": 177,
+      "durationMs": 1483194,
+      "resultPreview": "{\"checked_claims\":[{\"claim\":\"The error of the new model fell from 0.86 to 0.36.\",\"status\":\"DOES NOT HOLD as a weather result (high confidence). The two numbers belong to the from-scratch master-apprentice model, but they are its self-check in an artificial world of 160 stations built to obey the model's own assumption (error of the mean at 40 new artificial stations: 0.856 without the apprentice, …"
+    }
+  ],
+  "totalTokens": 1205631,
+  "totalToolCalls": 1035
+}
