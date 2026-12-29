@@ -1,0 +1,4 @@
+series	issued	valid	received	center	sd	x.const	x.sign
+1	500	524	500	20.1	0.9	1	-0.8
+1	501	525	501	19.9	1.2	1	0
+1	502	526	502	20	1	1	0
