@@ -1,0 +1,69 @@
+/* Print specification shared by the US English editions. */
+@page {
+  size: A4;
+  margin: 21mm 17mm;
+  @top-left { content: string(running); font: 7.5pt "Noto Sans"; color: #7a8896; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Noto Sans"; color: #7a8896; }
+}
+@page :first {
+  @top-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html { font: 9.6pt/1.45 "Noto Serif", serif; color: #1d2733; background: white; }
+body { margin: 0 6pt; }
+.cover { padding-top: 87mm; break-after: page; }
+.cover .series { color: #c0392b; font: bold 9pt/1.36 "Noto Sans"; letter-spacing: .08em; text-transform: uppercase; }
+.cover h1 { font: bold 27pt/1.15 "Noto Sans"; margin: 15pt 0 0; }
+.cover::after { display: block; content: ""; width: 38mm; margin-top: 14pt; border-top: 2.5pt solid #c0392b; }
+.cover { string-set: running attr(data-running); }
+.contents { break-after: page; font: 9pt/1.45 "Noto Sans"; }
+.contents a { display: block; color: #1d2733; text-decoration: none; margin: 2.6pt 0 0 17pt; }
+.contents a::after { content: leader(".") target-counter(attr(href), page); color: #7a8896; }
+section { break-before: page; }
+.rubric { font: bold 8.4pt/1.35 "Noto Sans"; text-transform: uppercase; color: #7a8896; letter-spacing: .045em; margin-bottom: 8pt; }
+h1,h2,h3,h4 { font-family: "Noto Sans", sans-serif; color: #1f4e79; break-after: avoid; line-height: 1.28; }
+h1 { font-size: 15pt; margin: 0 0 12pt; }
+h2 { font-size: 12.5pt; margin: 15pt 0 6pt; }
+h3,h4 { font-size: 10.3pt; margin: 12pt 0 5pt; }
+p { margin: 7pt 0; orphans: 2; widows: 2; }
+b,strong { color: #13273d; }
+a { color: #1f4e79; text-decoration: underline; text-underline-offset: 2px; }
+code { font: 8.4pt "Noto Sans Mono", monospace; background: #eef2f6; padding: 0 1pt; overflow-wrap: anywhere; }
+.big { margin: 14pt 0; display: flex; justify-content: space-between; }
+.big div { font: 8.8pt/1.4 "Noto Sans"; width: 31%; color: #3d4a57; }
+.big strong { font: bold 17pt/1.35 "Noto Sans"; display: block; color: #1f4e79; white-space: nowrap; margin-bottom: 3pt; }
+.caption,.provenance,small,figcaption { font: 7.9pt/1.43 "Noto Sans"; color: #3d4a57; margin: 6pt 0 11pt; }
+.caption b,figcaption b { color: inherit; }
+.note,blockquote { margin: 13pt 0; padding-left: 11pt; border-left: 2pt solid #1f4e79; break-inside: avoid; }
+.warm { border-color: #c0392b; }
+.warm b { color: #a13426; }
+svg,figure img { display: block; width: 100%; height: auto; margin: 9pt auto 5pt; }
+figure { margin: 10pt 0; break-inside: avoid; }
+table { font: 7.7pt/1.35 "Noto Sans"; font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; margin: 8pt 0 5pt; }
+tr { break-inside: avoid; }
+th,td { text-align: right; padding: 3.1pt 4pt; vertical-align: top; border-bottom: .5pt solid #d5dde5; }
+th { background: #1f4e79; font-weight: bold; color: white; }
+th:first-child,td:first-child,table.text td,table.text th,.role td:last-child,.role th:last-child { text-align: left; }
+tbody tr:nth-child(even) td { background: #f5f7fa; }
+.range { color: #3d4a57; white-space: nowrap; }
+.provenance { margin-top: 18pt; }
+.eq { background: #eef2f6; color: #13273d; padding: 9pt; text-align: center; font: 10.5pt "DejaVu Math TeX Gyre", serif; }
+.grid td,.grid th { padding: 2.7pt 3pt; }
+.grid.attribution td { padding: 2pt 3pt; }
+.grid .start td { border-top: .8pt solid #7a8896; }
+.grid .total td { border-top: 1pt solid #1f4e79; font-weight: bold; }
+.grid .good { color: #226b44; font-weight: bold; }
+.grid .miss { color: #a13426; font-weight: bold; }
+@media screen {
+  html { background: #eef2f6; }
+  body { margin: 0; }
+  .cover,.contents,section { max-width: 210mm; margin: 6mm auto; padding: 14mm 19mm; background: white; }
+  .contents a::after { content: none; }
+  .contents a:hover { text-decoration: underline; }
+  @media (max-width:700px) {
+    .cover,.contents,section { margin: 2mm auto; padding: 5mm; overflow-x: auto; }
+    .big strong { font-size: 12pt; }
+    td,th { padding: 3pt 2pt; }
+  }
+}
