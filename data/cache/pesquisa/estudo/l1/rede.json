@@ -1,0 +1,458 @@
+{
+ "so_v3": {
+  "todas": 1.095,
+  "ic": [
+   0.551,
+   1.593
+  ],
+  "p": 0.0005,
+  "cidades": 0.86,
+  "blocos": 0.83,
+  "mae_a": 0.9032,
+  "mae_b": 0.8933,
+  "brasil": 1.173,
+  "ic_br": [
+   0.347,
+   2.071
+  ],
+  "blocos_br": 0.67,
+  "mae_br_a": 0.9297,
+  "mae_br_b": 0.9185,
+  "por_lead": [
+   1.296,
+   1.035,
+   0.979
+  ],
+  "por_cidade": {
+   "sao_paulo": 2.27,
+   "rio_de_janeiro": 0.21,
+   "sao_jose_dos_campos": 0.92,
+   "campinas": 1.28,
+   "new_york": 2.01,
+   "los_angeles": 1.69,
+   "london": 1.47,
+   "berlin": -0.42,
+   "oslo": 2.4,
+   "tokyo": 0.21,
+   "shanghai": 1.23,
+   "chongqing": -0.77,
+   "nanjing": 1.32,
+   "dubai": 1.49
+  }
+ },
+ "mist_v3": {
+  "todas": 1.669,
+  "ic": [
+   1.379,
+   1.941
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.9032,
+  "mae_b": 0.8882,
+  "brasil": 1.583,
+  "ic_br": [
+   1.144,
+   2.066
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.9297,
+  "mae_br_b": 0.915,
+  "por_lead": [
+   1.877,
+   1.629,
+   1.532
+  ],
+  "por_cidade": {
+   "sao_paulo": 2.06,
+   "rio_de_janeiro": 1.34,
+   "sao_jose_dos_campos": 1.19,
+   "campinas": 1.74,
+   "new_york": 2.42,
+   "los_angeles": 2.46,
+   "london": 1.76,
+   "berlin": 0.79,
+   "oslo": 2.3,
+   "tokyo": 0.87,
+   "shanghai": 1.72,
+   "chongqing": 0.64,
+   "nanjing": 1.77,
+   "dubai": 2.29
+  }
+ },
+ "corr_v3": 0.9604855278880943,
+ "so_agn": {
+  "todas": 0.1,
+  "ic": [
+   -0.872,
+   0.901
+  ],
+  "p": 0.8175,
+  "cidades": 0.5,
+  "blocos": 0.83,
+  "mae_a": 0.9155,
+  "mae_b": 0.9149,
+  "brasil": 0.739,
+  "ic_br": [
+   -0.203,
+   1.637
+  ],
+  "blocos_br": 0.83,
+  "mae_br_a": 0.929,
+  "mae_br_b": 0.9226,
+  "por_lead": [
+   0.25,
+   0.074,
+   -0.016
+  ],
+  "por_cidade": {
+   "sao_paulo": 0.74,
+   "rio_de_janeiro": 1.51,
+   "sao_jose_dos_campos": 0.18,
+   "campinas": 0.53,
+   "new_york": 0.82,
+   "los_angeles": 3.01,
+   "london": -0.07,
+   "berlin": -1.83,
+   "oslo": -0.82,
+   "tokyo": -1.24,
+   "shanghai": -1.97,
+   "chongqing": -1.63,
+   "nanjing": -0.03,
+   "dubai": 2.22
+  }
+ },
+ "mist_agn": {
+  "todas": 1.25,
+  "ic": [
+   0.906,
+   1.568
+  ],
+  "p": 0.0005,
+  "cidades": 0.93,
+  "blocos": 0.83,
+  "mae_a": 0.9155,
+  "mae_b": 0.9043,
+  "brasil": 1.35,
+  "ic_br": [
+   0.892,
+   1.812
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.929,
+  "mae_br_b": 0.9169,
+  "por_lead": [
+   1.408,
+   1.271,
+   1.091
+  ],
+  "por_cidade": {
+   "sao_paulo": 1.15,
+   "rio_de_janeiro": 2.28,
+   "sao_jose_dos_campos": 0.82,
+   "campinas": 1.15,
+   "new_york": 1.61,
+   "los_angeles": 3.32,
+   "london": 1.16,
+   "berlin": 0.34,
+   "oslo": 0.99,
+   "tokyo": 0.46,
+   "shanghai": 0.47,
+   "chongqing": -0.01,
+   "nanjing": 1.29,
+   "dubai": 2.47
+  }
+ },
+ "corr_agn": 0.9549019230098527,
+ "duas_arvores": {
+  "todas": 0.41,
+  "ic": [
+   0.186,
+   0.637
+  ],
+  "p": 0.0015,
+  "cidades": 0.71,
+  "blocos": 1.0,
+  "mae_a": 0.9032,
+  "mae_b": 0.8994,
+  "brasil": 0.92,
+  "ic_br": [
+   0.535,
+   1.309
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.9297,
+  "mae_br_b": 0.9207,
+  "por_lead": [
+   0.486,
+   0.362,
+   0.395
+  ],
+  "por_cidade": {
+   "sao_paulo": 1.05,
+   "rio_de_janeiro": 0.0,
+   "sao_jose_dos_campos": 1.22,
+   "campinas": 1.41,
+   "new_york": -0.71,
+   "los_angeles": -0.33,
+   "london": 0.35,
+   "berlin": 0.54,
+   "oslo": -0.05,
+   "tokyo": 0.2,
+   "shanghai": 1.02,
+   "chongqing": -0.12,
+   "nanjing": 0.1,
+   "dubai": 1.06
+  }
+ },
+ "duas_redes_contra_v3": {
+  "todas": 1.382,
+  "ic": [
+   0.892,
+   1.88
+  ],
+  "p": 0.0005,
+  "cidades": 0.86,
+  "blocos": 1.0,
+  "mae_a": 0.9032,
+  "mae_b": 0.8907,
+  "brasil": 2.162,
+  "ic_br": [
+   1.343,
+   3.032
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.9297,
+  "mae_br_b": 0.9092,
+  "por_lead": [
+   1.61,
+   1.253,
+   1.309
+  ],
+  "por_cidade": {
+   "sao_paulo": 2.67,
+   "rio_de_janeiro": 0.96,
+   "sao_jose_dos_campos": 2.16,
+   "campinas": 2.85,
+   "new_york": 1.34,
+   "los_angeles": 2.03,
+   "london": 1.29,
+   "berlin": -0.26,
+   "oslo": 1.2,
+   "tokyo": 0.09,
+   "shanghai": 1.63,
+   "chongqing": -0.99,
+   "nanjing": 1.41,
+   "dubai": 2.97
+  }
+ },
+ "tudo_contra_v3": {
+  "todas": 1.702,
+  "ic": [
+   1.371,
+   2.045
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.9032,
+  "mae_b": 0.8879,
+  "brasil": 2.215,
+  "ic_br": [
+   1.661,
+   2.814
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.9297,
+  "mae_br_b": 0.9088,
+  "por_lead": [
+   1.917,
+   1.625,
+   1.593
+  ],
+  "por_cidade": {
+   "sao_paulo": 2.45,
+   "rio_de_janeiro": 1.43,
+   "sao_jose_dos_campos": 2.15,
+   "campinas": 2.82,
+   "new_york": 1.24,
+   "los_angeles": 2.13,
+   "london": 1.57,
+   "berlin": 0.97,
+   "oslo": 1.45,
+   "tokyo": 0.79,
+   "shanghai": 2.19,
+   "chongqing": 0.11,
+   "nanjing": 1.56,
+   "dubai": 2.96
+  }
+ },
+ "tudo_contra_media": {
+  "todas": 1.296,
+  "ic": [
+   1.082,
+   1.506
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.8994,
+  "mae_b": 0.8879,
+  "brasil": 1.307,
+  "ic_br": [
+   0.927,
+   1.716
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.9207,
+  "mae_br_b": 0.9088,
+  "por_lead": [
+   1.437,
+   1.267,
+   1.202
+  ],
+  "por_cidade": {
+   "sao_paulo": 1.42,
+   "rio_de_janeiro": 1.43,
+   "sao_jose_dos_campos": 0.95,
+   "campinas": 1.43,
+   "new_york": 1.93,
+   "los_angeles": 2.46,
+   "london": 1.22,
+   "berlin": 0.43,
+   "oslo": 1.5,
+   "tokyo": 0.59,
+   "shanghai": 1.18,
+   "chongqing": 0.23,
+   "nanjing": 1.45,
+   "dubai": 1.92
+  }
+ },
+ "corr_medias": 0.9714547097206835,
+ "crps_mistura_tabela": {
+  "todas": 1.086,
+  "ic": [
+   0.898,
+   1.27
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.6559,
+  "mae_b": 0.6489,
+  "brasil": 1.063,
+  "ic_br": [
+   0.708,
+   1.43
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.6765,
+  "mae_br_b": 0.6695,
+  "por_lead": [
+   1.216,
+   1.048,
+   1.013
+  ],
+  "por_cidade": {
+   "sao_paulo": 1.06,
+   "rio_de_janeiro": 1.33,
+   "sao_jose_dos_campos": 0.68,
+   "campinas": 1.17,
+   "new_york": 1.5,
+   "los_angeles": 2.19,
+   "london": 1.05,
+   "berlin": 0.35,
+   "oslo": 1.2,
+   "tokyo": 0.54,
+   "shanghai": 0.93,
+   "chongqing": 0.09,
+   "nanjing": 1.27,
+   "dubai": 1.83
+  }
+ },
+ "crps_mistura_escala_da_rede": {
+  "todas": 2.363,
+  "ic": [
+   2.186,
+   2.565
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.6489,
+  "mae_b": 0.6335,
+  "brasil": 3.082,
+  "ic_br": [
+   2.627,
+   3.615
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.6695,
+  "mae_br_b": 0.6486,
+  "por_lead": [
+   2.379,
+   2.409,
+   2.306
+  ],
+  "por_cidade": {
+   "sao_paulo": 3.38,
+   "rio_de_janeiro": 2.25,
+   "sao_jose_dos_campos": 3.16,
+   "campinas": 3.54,
+   "new_york": 2.19,
+   "los_angeles": 3.85,
+   "london": 1.8,
+   "berlin": 1.5,
+   "oslo": 2.24,
+   "tokyo": 1.41,
+   "shanghai": 2.27,
+   "chongqing": 1.33,
+   "nanjing": 2.03,
+   "dubai": 2.14
+  }
+ },
+ "crps_arvores_escala_da_rede": {
+  "todas": 2.231,
+  "ic": [
+   2.053,
+   2.428
+  ],
+  "p": 0.0005,
+  "cidades": 1.0,
+  "blocos": 1.0,
+  "mae_a": 0.6559,
+  "mae_b": 0.6412,
+  "brasil": 2.887,
+  "ic_br": [
+   2.449,
+   3.401
+  ],
+  "blocos_br": 1.0,
+  "mae_br_a": 0.6765,
+  "mae_br_b": 0.6567,
+  "por_lead": [
+   2.216,
+   2.274,
+   2.203
+  ],
+  "por_cidade": {
+   "sao_paulo": 3.11,
+   "rio_de_janeiro": 2.06,
+   "sao_jose_dos_campos": 3.02,
+   "campinas": 3.36,
+   "new_york": 1.97,
+   "los_angeles": 3.63,
+   "london": 1.63,
+   "berlin": 1.47,
+   "oslo": 2.17,
+   "tokyo": 1.37,
+   "shanghai": 2.12,
+   "chongqing": 1.34,
+   "nanjing": 1.92,
+   "dubai": 2.06
+  }
+ },
+ "cob80_table": 0.8494458638882437,
+ "cob80_net": 0.790971231376713
+}
