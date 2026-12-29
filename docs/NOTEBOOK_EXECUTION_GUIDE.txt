@@ -1,0 +1,290 @@
+================================================================================
+        RUSTWEATHERML - JUPYTER NOTEBOOK EXECUTION GUIDE
+================================================================================
+
+This guide explains how to run the Rust Jupyter notebooks for the
+RustWeatherML project step by step.
+
+================================================================================
+PREREQUISITES (Already Installed)
+================================================================================
+
+- Python virtual environment with Jupyter: .venv/
+- Rust kernel (evcxr_jupyter): installed in ~/.cargo/bin/
+- All 6 notebooks configured for Rust kernel
+
+================================================================================
+STEP 1: OPEN A TERMINAL
+================================================================================
+
+Open your terminal and navigate to the project directory:
+
+    cd ~/SamoraDC/RustWeatherML
+
+================================================================================
+STEP 2: ACTIVATE THE VIRTUAL ENVIRONMENT
+================================================================================
+
+Before running Jupyter, you MUST activate the Python virtual environment:
+
+    source .venv/bin/activate
+
+You should see (.venv) at the beginning of your terminal prompt:
+
+    (.venv) $
+
+================================================================================
+STEP 3: START JUPYTER
+================================================================================
+
+You have two options:
+
+OPTION A - JupyterLab (Modern Interface - RECOMMENDED):
+
+    jupyter lab
+
+OPTION B - Classic Notebook (Traditional Interface):
+
+    jupyter notebook
+
+After running the command:
+- A browser window will open automatically
+- If not, look for a URL in the terminal like:
+  http://localhost:8888/lab?token=xxxxx
+- Copy and paste that URL into your browser
+
+================================================================================
+STEP 4: NAVIGATE TO THE NOTEBOOKS FOLDER
+================================================================================
+
+In JupyterLab or Jupyter Notebook:
+
+1. Look at the left sidebar (file browser)
+2. Double-click on the "notebooks" folder
+3. You will see 6 notebook files:
+   - 01_data_collection_and_exploration.ipynb
+   - 02_preprocessing_and_feature_engineering.ipynb
+   - 03_feature_selection_and_model_training.ipynb
+   - 04_hyperparameter_tuning.ipynb
+   - 05_evaluation_and_validation.ipynb
+   - 06_drift_detection_and_monitoring.ipynb
+
+================================================================================
+STEP 5: OPEN A NOTEBOOK
+================================================================================
+
+Double-click on the notebook you want to open.
+
+START WITH: 01_data_collection_and_exploration.ipynb
+
+The notebooks MUST be executed in order (01 -> 02 -> 03 -> 04 -> 05 -> 06)
+because each one depends on the output of the previous one.
+
+================================================================================
+STEP 6: VERIFY THE KERNEL
+================================================================================
+
+When you open a notebook, check that the Rust kernel is selected:
+
+IN JUPYTERLAB:
+- Look at the top-right corner of the notebook
+- It should show "Rust" with a gear icon
+- If it shows something else, click on it and select "Rust"
+
+IN CLASSIC NOTEBOOK:
+- Look at the top-right corner
+- It should show "Rust"
+- Or go to: Kernel > Change kernel > Rust
+
+IF RUST KERNEL IS NOT AVAILABLE:
+1. Close Jupyter
+2. Run this command in terminal:
+   evcxr_jupyter --install
+3. Start Jupyter again
+
+================================================================================
+STEP 7: EXECUTE CELLS
+================================================================================
+
+Each notebook contains "cells" (blocks of code or text).
+
+TO EXECUTE A SINGLE CELL:
+- Click on the cell to select it (blue border appears)
+- Press: Shift + Enter (executes and moves to next cell)
+- Or press: Ctrl + Enter (executes and stays on same cell)
+- Or click the "Play" button (▶) in the toolbar
+
+TO EXECUTE ALL CELLS:
+- Menu: Run > Run All Cells
+- Or: Kernel > Restart Kernel and Run All Cells
+
+IMPORTANT: The first cell in each notebook loads dependencies with ":dep"
+This cell takes 30-60 seconds to compile on first run!
+
+================================================================================
+STEP 8: UNDERSTANDING CELL OUTPUT
+================================================================================
+
+After executing a cell:
+
+- Code cells show output below them
+- If there's an error, it will appear in red
+- Long operations show [*] while running
+- Completed cells show a number like [1], [2], etc.
+
+WAITING FOR COMPILATION:
+- Rust code needs to compile before running
+- The first cell with :dep (dependencies) is slow
+- Subsequent cells are faster
+
+================================================================================
+STEP 9: NOTEBOOK EXECUTION ORDER
+================================================================================
+
+Execute the notebooks in this exact order:
+
+1. 01_data_collection_and_exploration.ipynb
+   - Connects to Open-Meteo API
+   - Downloads weather data for 14 cities
+   - Saves raw data to: data/raw/weather_sample_2024_01.parquet
+   - TIME: ~5-10 minutes (API calls + compilation)
+
+2. 02_preprocessing_and_feature_engineering.ipynb
+   - Loads raw data from step 1
+   - Handles missing values
+   - Creates target variables (will_rain, weather_condition, temp forecasts)
+   - Engineers features (lag, cyclical, gradients)
+   - Saves to: data/features/train.parquet, val.parquet, test.parquet
+   - TIME: ~2-3 minutes
+
+3. 03_feature_selection_and_model_training.ipynb
+   - Loads processed data
+   - Trains models with linfa and smartcore
+   - Compares Linear Regression, Decision Trees, Random Forest
+   - Saves results to: models/model_comparison.json
+   - TIME: ~3-5 minutes
+
+4. 04_hyperparameter_tuning.ipynb
+   - Grid search and random search
+   - Cross-validation
+   - Learning curves analysis
+   - Saves to: models/best_hyperparameters.json
+   - TIME: ~5-10 minutes
+
+5. 05_evaluation_and_validation.ipynb
+   - Calculates all metrics (RMSE, MAE, R², accuracy, F1, etc.)
+   - Creates confusion matrices
+   - Error analysis by city
+   - Saves to: models/evaluation_report.json
+   - TIME: ~2-3 minutes
+
+6. 06_drift_detection_and_monitoring.ipynb
+   - PSI (Population Stability Index)
+   - Kolmogorov-Smirnov test
+   - Performance decay tracking
+   - Retraining triggers
+   - Saves to: models/monitoring_status.json
+   - TIME: ~2-3 minutes
+
+================================================================================
+STEP 10: COMMON ISSUES AND SOLUTIONS
+================================================================================
+
+ISSUE: "Kernel not found" or "No kernel"
+SOLUTION:
+    source .venv/bin/activate
+    evcxr_jupyter --install
+    # Restart Jupyter
+
+ISSUE: First cell takes forever
+SOLUTION:
+    This is normal! Rust needs to compile dependencies.
+    Wait 30-60 seconds for the first :dep cell.
+
+ISSUE: "Failed to connect to API" or network error
+SOLUTION:
+    - Check your internet connection
+    - Open-Meteo API is free and doesn't need authentication
+    - Try again in a few minutes
+
+ISSUE: "File not found" when loading data
+SOLUTION:
+    You skipped a previous notebook!
+    Execute notebooks in order: 01 -> 02 -> 03 -> 04 -> 05 -> 06
+
+ISSUE: Kernel dies or crashes
+SOLUTION:
+    - Kernel > Restart Kernel
+    - If persists, close Jupyter and run:
+      cargo clean
+      # Then start Jupyter again
+
+ISSUE: "Permission denied" errors
+SOLUTION:
+    Make sure directories exist:
+    mkdir -p data/raw data/processed data/features models
+
+================================================================================
+QUICK START COMMANDS (COPY & PASTE)
+================================================================================
+
+# Navigate to project
+cd ~/SamoraDC/RustWeatherML
+
+# Activate environment
+source .venv/bin/activate
+
+# Start JupyterLab
+jupyter lab
+
+# OR start classic notebook
+jupyter notebook
+
+================================================================================
+KEYBOARD SHORTCUTS
+================================================================================
+
+Shift + Enter     Execute cell and move to next
+Ctrl + Enter      Execute cell and stay
+Esc               Exit edit mode (cell turns blue)
+Enter             Enter edit mode (cell turns green)
+A                 Insert cell above (in command mode)
+B                 Insert cell below (in command mode)
+DD                Delete cell (press D twice in command mode)
+M                 Change cell to Markdown
+Y                 Change cell to Code
+Ctrl + S          Save notebook
+
+================================================================================
+AFTER COMPLETING ALL NOTEBOOKS
+================================================================================
+
+You will have:
+
+data/
+├── raw/
+│   └── weather_sample_2024_01.parquet    # Raw API data
+├── processed/
+│   └── weather_processed.parquet         # Cleaned data
+└── features/
+    ├── train.parquet                     # Training set
+    ├── val.parquet                       # Validation set
+    └── test.parquet                      # Test set
+
+models/
+├── model_comparison.json                 # Model performance comparison
+├── best_hyperparameters.json             # Tuned hyperparameters
+├── evaluation_report.json                # Final evaluation metrics
+└── monitoring_status.json                # Drift detection status
+
+================================================================================
+NEED HELP?
+================================================================================
+
+- Jupyter Documentation: https://jupyter.org/documentation
+- Evcxr Documentation: https://github.com/evcxr/evcxr
+- Open-Meteo API: https://open-meteo.com/en/docs
+
+================================================================================
+                    Happy experimenting with Rust ML!
+================================================================================
