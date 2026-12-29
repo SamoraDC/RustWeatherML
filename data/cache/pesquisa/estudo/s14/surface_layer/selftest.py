@@ -1,0 +1,8 @@
+"""No study data: (1) the network rewritten here equals s11/apprentice_net.py; (2) addon finds a planted column and ignores noise; (3) timing."""
+import os, sys, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import common as C, numpy as np, torch, apprentice_net as N
+torch.manual_seed(0); net = N.MasterApprentice(59, per_direction=False).eval(); Z = torch.randn(2, C.ND, 8, 59) * .7; Y = torch.randn(2, C.ND, 8); M = (torch.rand(2, C.ND, 8) > .2).float()
+with torch.no_grad(): a, b = net(Z, Y, M)
+c, d = C.forward({k: v.detach().numpy() for k, v in net.state_dict().items()}, Z.numpy(), Y.numpy(), M.numpy()); t = time.time(); C.forward({k: v.detach().numpy() for k, v in net.state_dict().items()}, Z.numpy(), Y.numpy(), M.numpy()); print('largest difference with the original', np.abs(a.numpy() - c).max(), np.abs(b.numpy() - d).max(), f'{time.time() - t:.2f}s for 2 stations')
+rng = np.random.default_rng(0); n = 120; X = [rng.normal(size=(n, C.ND, 8)).astype(np.float32) for _ in range(2)]; r = rng.laplace(size=(n, C.ND, 8)).astype(np.float32); co = .1 + .15 * rng.normal(size=n); r2 = (r + co[:, None, None] * X[0]).astype(np.float32); M = rng.random((n, C.ND, 8)) > .1; sd = np.full_like(r, 1.4)
+F = [(np.setdiff1d(np.arange(n), np.arange(k, n, 5)), np.arange(k, n, 5)) for k in range(5)]; cell = np.arange(n) // 2; t = time.time(); C.say('planted 0.10 +- 0.15', C.addon(X, r2, sd, M, F, cell)); C.say('nothing planted', C.addon(X, r, sd, M, F, cell)); print(f'{time.time() - t:.1f}s for 2 sets of 2 columns, {n} stations')
+t = time.time(); X = [rng.normal(size=(n, C.ND, 8)).astype(np.float32) for _ in range(12)]; C.say('12 noise columns', C.addon(X, r, sd, M, F, cell)); print(f'{time.time() - t:.1f}s')
