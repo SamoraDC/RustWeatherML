@@ -1,0 +1,1184 @@
+{
+ "R": {
+  "media2_contra_v3": {
+   "todas": 0.41,
+   "ic": [
+    0.186,
+    0.637
+   ],
+   "p": 0.0015,
+   "cidades": 0.71,
+   "blocos": 1.0,
+   "mae_a": 0.9032,
+   "mae_b": 0.8994,
+   "brasil": 0.92,
+   "ic_br": [
+    0.535,
+    1.309
+   ],
+   "blocos_br": 1.0,
+   "mae_br_a": 0.9297,
+   "mae_br_b": 0.9207,
+   "por_lead": [
+    0.486,
+    0.362,
+    0.395
+   ],
+   "por_cidade": {
+    "sao_paulo": 1.05,
+    "rio_de_janeiro": 0.0,
+    "sao_jose_dos_campos": 1.22,
+    "campinas": 1.41,
+    "new_york": -0.71,
+    "los_angeles": -0.33,
+    "london": 0.35,
+    "berlin": 0.54,
+    "oslo": -0.05,
+    "tokyo": 0.2,
+    "shanghai": 1.02,
+    "chongqing": -0.12,
+    "nanjing": 0.1,
+    "dubai": 1.06
+   }
+  },
+  "media2_contra_agn": {
+   "todas": 1.787,
+   "ic": [
+    1.537,
+    2.054
+   ],
+   "p": 0.0005,
+   "cidades": 1.0,
+   "blocos": 1.0,
+   "mae_a": 0.9155,
+   "mae_b": 0.8994,
+   "brasil": 0.968,
+   "ic_br": [
+    0.631,
+    1.315
+   ],
+   "blocos_br": 1.0,
+   "mae_br_a": 0.929,
+   "mae_br_b": 0.9207,
+   "por_lead": [
+    1.939,
+    1.878,
+    1.575
+   ],
+   "por_cidade": {
+    "sao_paulo": 0.78,
+    "rio_de_janeiro": 2.6,
+    "sao_jose_dos_campos": 0.41,
+    "campinas": 0.08,
+    "new_york": 2.7,
+    "los_angeles": 4.66,
+    "london": 1.34,
+    "berlin": 1.12,
+    "oslo": 1.68,
+    "tokyo": 1.56,
+    "shanghai": 1.79,
+    "chongqing": 1.94,
+    "nanjing": 2.31,
+    "dubai": 2.02
+   }
+  },
+  "boa_cid": {
+   "todas": 0.19,
+   "ic": [
+    -0.043,
+    0.396
+   ],
+   "p": 0.1095,
+   "cidades": 0.57,
+   "blocos": 0.67,
+   "mae_a": 0.8994,
+   "mae_b": 0.898,
+   "brasil": 0.195,
+   "ic_br": [
+    -0.197,
+    0.626
+   ],
+   "blocos_br": 0.67,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9194,
+   "por_lead": [
+    0.556,
+    0.066,
+    0.007
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.19,
+    "rio_de_janeiro": 1.17,
+    "sao_jose_dos_campos": -0.24,
+    "campinas": 0.04,
+    "new_york": 0.51,
+    "los_angeles": 0.97,
+    "london": 0.79,
+    "berlin": -0.41,
+    "oslo": -0.73,
+    "tokyo": 0.24,
+    "shanghai": -0.06,
+    "chongqing": -0.14,
+    "nanjing": 0.44,
+    "dubai": 0.27
+   }
+  },
+  "boa_pool": {
+   "todas": -0.104,
+   "ic": [
+    -0.403,
+    0.132
+   ],
+   "p": 0.4465,
+   "cidades": 0.36,
+   "blocos": 0.5,
+   "mae_a": 0.8994,
+   "mae_b": 0.9003,
+   "brasil": -0.416,
+   "ic_br": [
+    -0.797,
+    -0.093
+   ],
+   "blocos_br": 0.0,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9246,
+   "por_lead": [
+    -0.081,
+    -0.051,
+    -0.181
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.14,
+    "rio_de_janeiro": -0.17,
+    "sao_jose_dos_campos": -0.47,
+    "campinas": -0.89,
+    "new_york": 0.19,
+    "los_angeles": 0.87,
+    "london": -0.17,
+    "berlin": -0.38,
+    "oslo": 0.41,
+    "tokyo": 0.07,
+    "shanghai": -0.51,
+    "chongqing": 0.54,
+    "nanjing": -0.11,
+    "dubai": -0.71
+   }
+  },
+  "mlpol_cid": {
+   "todas": 0.513,
+   "ic": [
+    0.239,
+    0.769
+   ],
+   "p": 0.0005,
+   "cidades": 0.79,
+   "blocos": 1.0,
+   "mae_a": 0.8994,
+   "mae_b": 0.8951,
+   "brasil": 0.539,
+   "ic_br": [
+    0.057,
+    1.057
+   ],
+   "blocos_br": 0.67,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9163,
+   "por_lead": [
+    0.849,
+    0.324,
+    0.415
+   ],
+   "por_cidade": {
+    "sao_paulo": 0.03,
+    "rio_de_janeiro": 1.7,
+    "sao_jose_dos_campos": -0.02,
+    "campinas": 0.45,
+    "new_york": 0.3,
+    "los_angeles": 1.39,
+    "london": 0.74,
+    "berlin": 0.29,
+    "oslo": -0.16,
+    "tokyo": 0.55,
+    "shanghai": 0.81,
+    "chongqing": -0.21,
+    "nanjing": 0.56,
+    "dubai": 0.75
+   }
+  },
+  "mlpol_pool": {
+   "todas": 0.119,
+   "ic": [
+    -0.083,
+    0.346
+   ],
+   "p": 0.2645,
+   "cidades": 0.79,
+   "blocos": 0.83,
+   "mae_a": 0.8994,
+   "mae_b": 0.8983,
+   "brasil": -0.084,
+   "ic_br": [
+    -0.337,
+    0.169
+   ],
+   "blocos_br": 0.33,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9216,
+   "por_lead": [
+    0.084,
+    0.069,
+    0.192
+   ],
+   "por_cidade": {
+    "sao_paulo": 0.19,
+    "rio_de_janeiro": 0.03,
+    "sao_jose_dos_campos": -0.23,
+    "campinas": -0.33,
+    "new_york": 0.25,
+    "los_angeles": 0.22,
+    "london": 0.3,
+    "berlin": 0.11,
+    "oslo": 0.36,
+    "tokyo": 0.23,
+    "shanghai": 0.15,
+    "chongqing": 0.47,
+    "nanjing": 0.35,
+    "dubai": -0.43
+   }
+  },
+  "boa30_cid": {
+   "todas": -0.769,
+   "ic": [
+    -1.142,
+    -0.446
+   ],
+   "p": 0.0005,
+   "cidades": 0.07,
+   "blocos": 0.0,
+   "mae_a": 0.8994,
+   "mae_b": 0.9066,
+   "brasil": -0.652,
+   "ic_br": [
+    -1.258,
+    -0.061
+   ],
+   "blocos_br": 0.17,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9268,
+   "por_lead": [
+    0.029,
+    -0.937,
+    -1.277
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.46,
+    "rio_de_janeiro": -0.59,
+    "sao_jose_dos_campos": -0.87,
+    "campinas": -0.69,
+    "new_york": -1.29,
+    "los_angeles": -0.43,
+    "london": 0.45,
+    "berlin": -0.94,
+    "oslo": -1.74,
+    "tokyo": -0.47,
+    "shanghai": -1.09,
+    "chongqing": -1.7,
+    "nanjing": -0.38,
+    "dubai": -0.58
+   }
+  },
+  "boa30_pool": {
+   "todas": -0.387,
+   "ic": [
+    -0.743,
+    -0.1
+   ],
+   "p": 0.0035,
+   "cidades": 0.14,
+   "blocos": 0.0,
+   "mae_a": 0.8994,
+   "mae_b": 0.9029,
+   "brasil": -0.653,
+   "ic_br": [
+    -1.137,
+    -0.281
+   ],
+   "blocos_br": 0.0,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9268,
+   "por_lead": [
+    -0.201,
+    -0.37,
+    -0.564
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.38,
+    "rio_de_janeiro": -0.56,
+    "sao_jose_dos_campos": -0.77,
+    "campinas": -0.9,
+    "new_york": 0.03,
+    "los_angeles": 0.27,
+    "london": -0.24,
+    "berlin": -0.34,
+    "oslo": -0.53,
+    "tokyo": -0.09,
+    "shanghai": -0.63,
+    "chongqing": -0.23,
+    "nanjing": -0.24,
+    "dubai": -0.8
+   }
+  },
+  "pilha": {
+   "todas": -0.585,
+   "ic": [
+    -0.873,
+    -0.32
+   ],
+   "p": 0.0005,
+   "cidades": 0.07,
+   "blocos": 0.17,
+   "mae_a": 0.8994,
+   "mae_b": 0.9044,
+   "brasil": -0.472,
+   "ic_br": [
+    -0.865,
+    -0.091
+   ],
+   "blocos_br": 0.33,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9245,
+   "por_lead": [
+    -0.579,
+    -0.686,
+    -0.505
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.04,
+    "rio_de_janeiro": -1.75,
+    "sao_jose_dos_campos": -0.14,
+    "campinas": 0.04,
+    "new_york": -0.73,
+    "los_angeles": -2.06,
+    "london": -0.05,
+    "berlin": -0.5,
+    "oslo": -0.23,
+    "tokyo": -0.6,
+    "shanghai": -0.29,
+    "chongqing": -0.19,
+    "nanjing": -0.22,
+    "dubai": -1.44
+   }
+  },
+  "ctl_dias": {
+   "todas": -0.092,
+   "ic": [
+    -0.36,
+    0.124
+   ],
+   "p": 0.4655,
+   "cidades": 0.36,
+   "blocos": 0.67,
+   "mae_a": 0.8994,
+   "mae_b": 0.9002,
+   "brasil": -0.431,
+   "ic_br": [
+    -0.715,
+    -0.18
+   ],
+   "blocos_br": 0.17,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9248,
+   "por_lead": [
+    0.089,
+    -0.054,
+    -0.287
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.23,
+    "rio_de_janeiro": -0.2,
+    "sao_jose_dos_campos": -0.55,
+    "campinas": -0.74,
+    "new_york": 0.09,
+    "los_angeles": 0.51,
+    "london": -0.14,
+    "berlin": -0.39,
+    "oslo": 0.49,
+    "tokyo": -0.21,
+    "shanghai": 0.05,
+    "chongqing": 0.62,
+    "nanjing": -0.01,
+    "dubai": -0.55
+   }
+  },
+  "ctl_ruido": {
+   "todas": -0.104,
+   "ic": [
+    -0.39,
+    0.135
+   ],
+   "p": 0.4355,
+   "cidades": 0.36,
+   "blocos": 0.5,
+   "mae_a": 0.8994,
+   "mae_b": 0.9003,
+   "brasil": -0.415,
+   "ic_br": [
+    -0.782,
+    -0.097
+   ],
+   "blocos_br": 0.0,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9246,
+   "por_lead": [
+    -0.092,
+    -0.049,
+    -0.173
+   ],
+   "por_cidade": {
+    "sao_paulo": -0.21,
+    "rio_de_janeiro": -0.09,
+    "sao_jose_dos_campos": -0.49,
+    "campinas": -0.87,
+    "new_york": 0.13,
+    "los_angeles": 0.84,
+    "london": -0.15,
+    "berlin": -0.37,
+    "oslo": 0.39,
+    "tokyo": 0.09,
+    "shanghai": -0.48,
+    "chongqing": 0.51,
+    "nanjing": -0.1,
+    "dubai": -0.65
+   }
+  },
+  "oraculo": {
+   "todas": 0.183,
+   "ic": [
+    -0.012,
+    0.41
+   ],
+   "p": 0.0715,
+   "cidades": 0.79,
+   "blocos": 0.67,
+   "mae_a": 0.8994,
+   "mae_b": 0.8976,
+   "brasil": 0.047,
+   "ic_br": [
+    -0.206,
+    0.305
+   ],
+   "blocos_br": 0.67,
+   "mae_br_a": 0.9207,
+   "mae_br_b": 0.9201,
+   "por_lead": [
+    0.136,
+    0.14,
+    0.255
+   ],
+   "por_cidade": {
+    "sao_paulo": 0.16,
+    "rio_de_janeiro": -0.25,
+    "sao_jose_dos_campos": 0.08,
+    "campinas": 0.19,
+    "new_york": 0.39,
+    "los_angeles": -0.44,
+    "london": 0.26,
+    "berlin": 0.41,
+    "oslo": 0.28,
+    "tokyo": 0.18,
+    "shanghai": 0.49,
+    "chongqing": 0.42,
+    "nanjing": 0.52,
+    "dubai": -0.14
+   }
+  }
+ },
+ "regret_C_dia": {
+  "boa_cid": [
+   -0.77,
+   -0.49,
+   -0.52,
+   -0.01,
+   0.18,
+   0.51,
+   0.4,
+   0.45,
+   0.49,
+   0.65,
+   0.76,
+   0.78,
+   0.86,
+   0.87,
+   0.82,
+   0.93,
+   0.97,
+   1.01
+  ],
+  "boa_pool": [
+   -0.26,
+   0.03,
+   0.02,
+   0.68,
+   1.02,
+   1.29,
+   1.07,
+   1.17,
+   0.8,
+   0.91,
+   0.92,
+   0.91,
+   0.9,
+   0.89,
+   0.92,
+   0.93,
+   0.96,
+   0.96
+  ],
+  "mlpol_cid": [
+   0.03,
+   0.66,
+   0.89,
+   1.92,
+   2.53,
+   3.42,
+   3.53,
+   3.64,
+   3.74,
+   3.88,
+   4.0,
+   4.22,
+   4.33,
+   4.48,
+   4.46,
+   4.58,
+   4.86,
+   4.99
+  ],
+  "mlpol_pool": [
+   0.1,
+   0.43,
+   0.18,
+   0.91,
+   1.06,
+   1.46,
+   1.26,
+   1.57,
+   1.56,
+   1.71,
+   1.82,
+   1.79,
+   1.81,
+   1.78,
+   1.81,
+   1.82,
+   1.86,
+   1.85
+  ],
+  "boa30_cid": [
+   -0.76,
+   -0.42,
+   -0.52,
+   0.13,
+   0.15,
+   0.09,
+   -0.18,
+   -0.48,
+   -0.7,
+   -0.83,
+   -0.9,
+   -0.82,
+   -1.12,
+   -1.34,
+   -1.78,
+   -2.01,
+   -2.17,
+   -2.53
+  ],
+  "boa30_pool": [
+   -0.28,
+   -0.09,
+   -0.05,
+   0.45,
+   0.69,
+   0.83,
+   0.58,
+   0.34,
+   0.02,
+   0.1,
+   0.03,
+   -0.06,
+   -0.1,
+   -0.17,
+   -0.26,
+   -0.3,
+   -0.33,
+   -0.45
+  ],
+  "so_v3": [
+   -0.64,
+   -2.32,
+   -2.13,
+   -1.49,
+   -1.2,
+   -1.06,
+   -1.27,
+   -1.31,
+   -1.5,
+   -1.44,
+   -1.52,
+   -1.82,
+   -1.97,
+   -2.17,
+   -2.2,
+   -2.23,
+   -2.31,
+   -2.44
+  ],
+  "so_agn": [
+   -0.31,
+   -0.12,
+   -1.02,
+   -2.48,
+   -3.29,
+   -4.23,
+   -4.55,
+   -5.37,
+   -5.99,
+   -6.76,
+   -7.25,
+   -7.54,
+   -7.93,
+   -8.23,
+   -8.7,
+   -9.16,
+   -9.68,
+   -10.14
+  ],
+  "so_ancora": [
+   -1.77,
+   -2.92,
+   -5.72,
+   -5.92,
+   -7.15,
+   -8.55,
+   -11.38,
+   -15.48,
+   -18.76,
+   -22.36,
+   -25.59,
+   -28.54,
+   -30.57,
+   -32.72,
+   -36.14,
+   -39.67,
+   -43.59,
+   -47.51
+  ],
+  "so_media": [
+   -12.05,
+   -22.59,
+   -32.68,
+   -42.53,
+   -53.25,
+   -67.99,
+   -81.75,
+   -94.1,
+   -107.72,
+   -121.2,
+   -132.42,
+   -145.88,
+   -157.97,
+   -167.06,
+   -176.49,
+   -189.97,
+   -202.36,
+   -215.32
+  ]
+ },
+ "meses": [
+  "2024-08",
+  "2024-09",
+  "2024-10",
+  "2024-11",
+  "2024-12",
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01"
+ ],
+ "pesos": {
+  "boa_pool": {
+   "2024-09": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.05,
+    "c_icon_seamless": 0.0,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.026,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.001,
+    "ancora": 0.051,
+    "v3": 0.053,
+    "agn": 0.818
+   },
+   "2025-01": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.0,
+    "c_icon_seamless": 0.002,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.01,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.0,
+    "ancora": 0.176,
+    "v3": 0.812,
+    "agn": 0.0
+   },
+   "2025-07": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.0,
+    "c_icon_seamless": 0.002,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.016,
+    "c_ecmwf_aifs025_single": 0.06,
+    "media": 0.0,
+    "ancora": 0.002,
+    "v3": 0.652,
+    "agn": 0.269
+   },
+   "2025-12": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.0,
+    "c_icon_seamless": 0.0,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.004,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.0,
+    "ancora": 0.0,
+    "v3": 0.74,
+    "agn": 0.256
+   }
+  },
+  "boa_cid": {
+   "2024-09": {
+    "c_ecmwf_ifs025": 0.019,
+    "c_gfs_seamless": 0.034,
+    "c_icon_seamless": 0.008,
+    "c_gem_seamless": 0.002,
+    "c_jma_seamless": 0.019,
+    "c_meteofrance_seamless": 0.029,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.009,
+    "ancora": 0.149,
+    "v3": 0.234,
+    "agn": 0.497
+   },
+   "2025-01": {
+    "c_ecmwf_ifs025": 0.017,
+    "c_gfs_seamless": 0.036,
+    "c_icon_seamless": 0.046,
+    "c_gem_seamless": 0.008,
+    "c_jma_seamless": 0.021,
+    "c_meteofrance_seamless": 0.034,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.003,
+    "ancora": 0.106,
+    "v3": 0.52,
+    "agn": 0.209
+   },
+   "2025-07": {
+    "c_ecmwf_ifs025": 0.004,
+    "c_gfs_seamless": 0.015,
+    "c_icon_seamless": 0.012,
+    "c_gem_seamless": 0.007,
+    "c_jma_seamless": 0.006,
+    "c_meteofrance_seamless": 0.012,
+    "c_ecmwf_aifs025_single": 0.039,
+    "media": 0.001,
+    "ancora": 0.019,
+    "v3": 0.667,
+    "agn": 0.216
+   },
+   "2025-12": {
+    "c_ecmwf_ifs025": 0.002,
+    "c_gfs_seamless": 0.009,
+    "c_icon_seamless": 0.011,
+    "c_gem_seamless": 0.003,
+    "c_jma_seamless": 0.003,
+    "c_meteofrance_seamless": 0.025,
+    "c_ecmwf_aifs025_single": 0.008,
+    "media": 0.004,
+    "ancora": 0.004,
+    "v3": 0.684,
+    "agn": 0.246
+   }
+  },
+  "mlpol_pool": {
+   "2024-09": {
+    "c_ecmwf_ifs025": 0.011,
+    "c_gfs_seamless": 0.077,
+    "c_icon_seamless": 0.001,
+    "c_gem_seamless": 0.004,
+    "c_jma_seamless": 0.013,
+    "c_meteofrance_seamless": 0.041,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.014,
+    "ancora": 0.09,
+    "v3": 0.165,
+    "agn": 0.585
+   },
+   "2025-01": {
+    "c_ecmwf_ifs025": 0.004,
+    "c_gfs_seamless": 0.006,
+    "c_icon_seamless": 0.056,
+    "c_gem_seamless": 0.02,
+    "c_jma_seamless": 0.008,
+    "c_meteofrance_seamless": 0.042,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.0,
+    "ancora": 0.132,
+    "v3": 0.726,
+    "agn": 0.006
+   },
+   "2025-07": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.003,
+    "c_icon_seamless": 0.004,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.02,
+    "c_ecmwf_aifs025_single": 0.078,
+    "media": 0.0,
+    "ancora": 0.0,
+    "v3": 0.704,
+    "agn": 0.19
+   },
+   "2025-12": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.01,
+    "c_icon_seamless": 0.001,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.011,
+    "c_ecmwf_aifs025_single": 0.008,
+    "media": 0.0,
+    "ancora": 0.0,
+    "v3": 0.714,
+    "agn": 0.257
+   }
+  },
+  "boa30_pool": {
+   "2024-09": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.056,
+    "c_icon_seamless": 0.0,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.026,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.001,
+    "ancora": 0.072,
+    "v3": 0.052,
+    "agn": 0.793
+   },
+   "2025-01": {
+    "c_ecmwf_ifs025": 0.006,
+    "c_gfs_seamless": 0.0,
+    "c_icon_seamless": 0.015,
+    "c_gem_seamless": 0.001,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.012,
+    "c_ecmwf_aifs025_single": 0.0,
+    "media": 0.0,
+    "ancora": 0.138,
+    "v3": 0.828,
+    "agn": 0.0
+   },
+   "2025-07": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.002,
+    "c_icon_seamless": 0.001,
+    "c_gem_seamless": 0.001,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.008,
+    "c_ecmwf_aifs025_single": 0.051,
+    "media": 0.0,
+    "ancora": 0.016,
+    "v3": 0.563,
+    "agn": 0.358
+   },
+   "2025-12": {
+    "c_ecmwf_ifs025": 0.0,
+    "c_gfs_seamless": 0.001,
+    "c_icon_seamless": 0.0,
+    "c_gem_seamless": 0.0,
+    "c_jma_seamless": 0.0,
+    "c_meteofrance_seamless": 0.001,
+    "c_ecmwf_aifs025_single": 0.005,
+    "media": 0.0,
+    "ancora": 0.0,
+    "v3": 0.779,
+    "agn": 0.213
+   }
+  }
+ },
+ "pilha": [
+  [
+   [
+    0.025,
+    0.043,
+    0.09,
+    0.052,
+    0.025,
+    0.101,
+    0.0,
+    0.0,
+    0.0,
+    0.501,
+    0.164
+   ],
+   [
+    0.043,
+    0.032,
+    0.075,
+    0.034,
+    0.053,
+    0.053,
+    0.0,
+    0.0,
+    0.0,
+    0.587,
+    0.123
+   ],
+   [
+    0.037,
+    0.043,
+    0.083,
+    0.018,
+    0.044,
+    0.056,
+    0.0,
+    0.0,
+    0.0,
+    0.529,
+    0.189
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.0,
+    0.055,
+    0.013,
+    0.0,
+    0.058,
+    0.155,
+    0.0,
+    0.0,
+    0.515,
+    0.204
+   ],
+   [
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.0,
+    0.012,
+    0.216,
+    0.0,
+    0.0,
+    0.587,
+    0.159
+   ],
+   [
+    0.0,
+    0.0,
+    0.033,
+    0.0,
+    0.0,
+    0.009,
+    0.201,
+    0.0,
+    0.0,
+    0.555,
+    0.201
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.006,
+    0.05,
+    0.009,
+    0.0,
+    0.059,
+    0.121,
+    0.0,
+    0.0,
+    0.545,
+    0.209
+   ],
+   [
+    0.0,
+    0.0,
+    0.012,
+    0.0,
+    0.0,
+    0.015,
+    0.206,
+    0.0,
+    0.0,
+    0.611,
+    0.156
+   ],
+   [
+    0.0,
+    0.0,
+    0.012,
+    0.0,
+    0.0,
+    0.005,
+    0.241,
+    0.0,
+    0.0,
+    0.563,
+    0.18
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.005,
+    0.039,
+    0.009,
+    0.0,
+    0.057,
+    0.118,
+    0.0,
+    0.0,
+    0.548,
+    0.224
+   ],
+   [
+    0.0,
+    0.0,
+    0.006,
+    0.0,
+    0.0,
+    0.013,
+    0.199,
+    0.0,
+    0.0,
+    0.611,
+    0.171
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.002,
+    0.237,
+    0.0,
+    0.0,
+    0.574,
+    0.188
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.004,
+    0.039,
+    0.005,
+    0.0,
+    0.053,
+    0.116,
+    0.0,
+    0.0,
+    0.543,
+    0.239
+   ],
+   [
+    0.0,
+    0.0,
+    0.008,
+    0.0,
+    0.0,
+    0.012,
+    0.185,
+    0.0,
+    0.0,
+    0.607,
+    0.188
+   ],
+   [
+    0.0,
+    0.0,
+    0.007,
+    0.0,
+    0.0,
+    0.004,
+    0.218,
+    0.0,
+    0.0,
+    0.572,
+    0.2
+   ]
+  ],
+  [
+   [
+    0.0,
+    0.003,
+    0.033,
+    0.005,
+    0.0,
+    0.053,
+    0.102,
+    0.0,
+    0.0,
+    0.559,
+    0.246
+   ],
+   [
+    0.0,
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.018,
+    0.164,
+    0.0,
+    0.0,
+    0.619,
+    0.197
+   ],
+   [
+    0.0,
+    0.0,
+    0.004,
+    0.0,
+    0.0,
+    0.011,
+    0.19,
+    0.0,
+    0.0,
+    0.59,
+    0.204
+   ]
+  ]
+ ]
+}
