@@ -1,0 +1,11 @@
+"""(f) 14 cities, days 1-3, Feb 2025..Jan 2026: how much of the half-half gain with v3 comes from averaging v3 with ANY different forecast already on disk? Same rows for every line, Student t on weekly values (arnes.ganho_t)."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lib import *
+z = np.load(f'{ROOT}/s5/cid_temp.npz'); y = z['y'][..., None]; h = np.arange(y.shape[1]); yr2 = (h >= A.hora(2025, 2, 1))[None, :, None]; L = lambda f: np.load(f'{ROOT}/{f}')
+F = {'v3 (3 seeds)': L('base/v3_visto.npy'), 'v3 seed 1': L('base/v3_visto_s1.npy'), 'mean of the models': np.load(f'{ROOT}/s5/cid_cru_temp.npz')['an'], 'hierarchical filter (unseen prior)': z['an'], 'station-agnostic trees L2, cities seen (3)': L('base/agn_visto.npy'), 'trees on filter L2, cities unseen, lead-shrunk (3)': L('s4/UP_enc.npy'), 'trees on filter L2, pool + cities seen (1)': L('s4/SPC_s1.npy'),
+     'MA raw, cities seen (1) [C4]': L('s8/cid_cru_temp_lead_visto_s1.npz')['m'], 'MA filter, cities seen (1)': L('s8/cid_temp_lead_visto_s1.npz')['m'], 'MA raw, cities unseen (1)': L('s8/cid_cru_temp_base_s1.npz')['m'], 'MA filter, cities unseen (3)': np.mean([L(f's8/cid_temp_base_s{s}.npz')['m'] for s in (1, 2, 3)], 0), 'no-memory net on filter, unseen (1)': L('s8/cid_temp_sem_aprendiz_s1.npz')['m']}
+ok = yr2 & np.all([np.isfinite(v) for v in F.values()], 0) & np.isfinite(y); e = lambda p: np.where(ok, np.abs(y - p), np.nan); v3 = F['v3 (3 seeds)']; s3 = np.sign(y - v3); print('scored hours x leads', int(ok.sum()))
+print(f"{'forecast X':52s} MAE d1/d2/d3            X alone vs v3            half-half X + v3 vs v3        Brazil (blend)        corr of errors")
+for n, p in F.items():
+    a, b, c = A.ganho_t(e(v3), e(p)) if p is not v3 else None, A.ganho_t(e(v3), e(.5 * p + .5 * v3)) if p is not v3 else None, A.ganho_t(e(v3), e(.5 * p + .5 * v3), cid=range(4)) if p is not v3 else None; d = np.nanmean(e(p), (0, 1)).round(4); q = np.corrcoef((y - p)[ok], (y - v3)[ok])[0, 1]
+    if a is None: print(f'{n:52s} {d}'); continue
+    print(f"{n:52s} {d}  {a['ganho']:+6.2f} [{a['ic'][0]:+.2f}; {a['ic'][1]:+.2f}]   {b['ganho']:+6.2f} [{b['ic'][0]:+.2f}; {b['ic'][1]:+.2f}]   {c['ganho']:+6.2f} [{c['ic'][0]:+.2f}; {c['ic'][1]:+.2f}]   {q:.3f}", flush=True); log(script='s10', name=n, alone=a, blend=b, blend_brazil=c, corr=float(q))
