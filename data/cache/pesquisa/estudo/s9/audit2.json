@@ -1,0 +1,187 @@
+{
+  "summary": "Prove the anytime-valid comparison theorem and the exact programs (reference solver and certified scoreboard), then audit",
+  "agentCount": 3,
+  "logs": [
+    "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Evidence.lean: 9 proved, 0 open | /home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Exact.lean: 5 proved, 0 open"
+  ],
+  "result": {
+    "provas": [
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Evidence.lean",
+        "proved": [
+          "Evidence.gain_bounded",
+          "Evidence.exp_le_one_add",
+          "Evidence.lowerBound_valid",
+          "Evidence.false_promotion",
+          "Evidence.price_nonneg (auxiliary: 0 <= price l for l < 1)",
+          "Evidence.norm_bet_le (auxiliary: the factor of one day is a.e. at most exp 2)",
+          "Evidence.condExp_bet_le_one (auxiliary: the factor of one day has conditional mean at most 1)",
+          "Evidence.supermartingale_prod (auxiliary: a product of bounded nonnegative factors with conditional mean at most 1 is a supermartingale)",
+          "Evidence.ville (auxiliary: Ville's inequality, not found in this Mathlib by a search for the name)"
+        ],
+        "not_proved": [],
+        "axioms": "Output of #print axioms in the scratch copy /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Evidence/Axioms.lean (saved in axioms.txt beside it):\n'Evidence.gain_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.exp_le_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.norm_bet_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.condExp_bet_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.supermartingale_prod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.ville' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.lowerBound_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Evidence.false_promotion' depends on axioms: [propext, Classical.choice, Quot.sound]\nNo sorryAx.",
+        "notes": "All four theorems are proved as written; none of the statements turned out to be false.\n\nCHECKS\n- `prova Formal/Evidence.lean` on the final file: exit 0, no messages at all (no error, no warning, no \"declaration uses sorry\").\n- Statements are unchanged. A diff against enunciados2/Evidence.lean shows that the only lines removed are the four `sorry`. The definitions and the four theorem types, printed with pp.all from both files, are identical (same sha256).\n- No forbidden words in the file. The scratch copy also compiles with autoImplicit and relaxedAutoImplicit set to false. No imports were added.\n\nHOW THE PROOFS GO\n- gain_bounded: triangle inequality by induction on the list of cases, then division by max c disagreement > 0. The empty day needs no special treatment.\n- exp_le_one_add: x is fixed and the derivative is taken in the bet s, not in x. The gap log(1+xs) - (xs - price s * x^2) has derivative s^2 x^2 (1+x) / ((1-s)(1+xs)) >= 0 and is 0 at s = 0. This covers every x >= -1 in one step.\n- lowerBound_valid: the daily factor exp(l(X i - m i) - price l * X i^2), with m i the conditional mean of X i given F i, has conditional mean at most 1. The running product is therefore a supermartingale, and Ville's inequality (optional stopping at a capped hitting time, then continuity from below) gives the bound.\n- false_promotion: almost-everywhere inclusion in the event of lowerBound_valid.\n\nFOR WHOEVER INTEGRATES THIS\n1. The compiled module .lake/build/lib/lean/Formal/Evidence.olean dates from 09:26, before my file (09:40), so it still holds the version with `sorry`. I did not rebuild, because that was outside my instructions. Until it is rebuilt, Formal/Exact.lean, which imports Formal.Evidence, will still depend on sorryAx through these theorems.\n2. Formal/Formal.lean does not import Formal.Evidence, so a default build does not reach this file.\n\nMEANING OF THE STATEMENTS (no change needed)\n- false_promotion covers only the case where the cumulative true advantage is <= 0 at every time t. A model that was truly better at first and worse later is outside it, although lowerBound_valid still bounds its total advantage.\n- Its event is 0 <= lowerBound, which is slightly stronger than the \"positive\" of the doc comment.\n\nScratch folder: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Evidence/. I edited nothing else in the project."
+      },
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Exact.lean",
+        "proved": [
+          "runQ_correct",
+          "solve_correct",
+          "gainQ_correct",
+          "certifiedGain_le",
+          "certifiedGain_valid"
+        ],
+        "not_proved": [],
+        "axioms": "Output of \"#print axioms\" in the scratch copy /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Exact/Axioms.lean (saved in axioms.txt in the same folder):\n'Exact.runQ_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Exact.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Exact.gainQ_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Exact.certifiedGain_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Exact.certifiedGain_valid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nAuxiliary lemmas toReal_empty, toReal_fade, toReal_learn, mulVec_of_solves, log_twenty_le, price_half_le: each [propext, Classical.choice, Quot.sound]\n\nSource of the sorryAx in certifiedGain_valid (it comes from the import, not from Exact.lean):\n'Evidence.gain_bounded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Evidence.lowerBound_valid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nSame proof with those two theorems taken as hypotheses (scratch only):\n'Exact.certifiedGain_valid_of_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "notes": "STATUS: all five theorems of Exact.lean have complete proofs. The checker on Formal/Exact.lean exits 0 and prints nothing: no error, no warning, no \"declaration uses sorry\".\n\nOPEN DEPENDENCY: certifiedGain_valid is not unconditional yet. It uses Evidence.gain_bounded and Evidence.lowerBound_valid, which were still sorry in Formal/Evidence.lean and in its compiled .olean at my last check. When Evidence.lean is proved, rebuild it, check Exact.lean again and repeat \"#print axioms Exact.certifiedGain_valid\"; sorryAx should then be gone. The other four theorems do not depend on any unproved result.\n\nSTATEMENTS UNCHANGED: the only original lines that differ are the five \"sorry\" lines. I also printed every definition, structure and theorem statement with pp.all from the frozen original and from the final file, and the two outputs are byte-identical. No statement was found false. There are no forbidden words and no new imports.\n\nADDED: six auxiliary lemmas, each with a one-line doc comment and placed before its use: toReal_empty, toReal_fade, toReal_learn, mulVec_of_solves (the Boolean check implies (1 + S) d = b over the reals), log_twenty_le (log 20 <= 3), price_half_le (price (1/2) <= 0.1931471808).\n\nWHAT solve_correct DOES NOT SAY: it applies only when solve returns \"some d\". Nothing in the file proves that eliminate always succeeds. In a scratch run, solve returned an answer for all 200 pseudo-random histories tried (p = 0 to 4, 40 each, gamma = 97/100), and it returned none for an artificial memory with a zero pivot. So the theorem is not vacuous, but \"solve never returns none for gamma >= 0 and non-negative weights\" is tested, not proved. It should be true, because 1 + S is positive definite and so all pivots are positive; it could be a future theorem.\n\nNOT RUN: I did not run \"prova build\". The checker does not apply the autoImplicit = false of lakefile.toml, so I printed the full signatures of the six new lemmas instead: every argument is written explicitly or is the declared variable p, so that option should make no difference.\n\nScratch files are in /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Exact/. No git commands that change anything were run (only one read-only git status), and no other project file was edited."
+      }
+    ],
+    "auditoria": {
+      "build_ok": false,
+      "statements_unchanged": true,
+      "axioms_ok": true,
+      "programs_ok": true,
+      "problems": [
+        "BUILD, the only reason for build_ok = false. `prova build` ends with exit 0 but never compiles Evidence or Exact, because /home/samoradc/SamoraDC/RustWeatherML/formal/Formal.lean imports only the other four modules. In the project's build folder, Evidence.olean is still the 09:26 version with four sorry, and Exact.olean does not exist. The sources themselves are fine: the six files and Formal.lean, checked one by one, give exit 0 with no error and no sorry. In my scratch folder the six finished modules also import together, with only the three standard axioms. Fix: add `import Formal.Evidence` and `import Formal.Exact` to Formal.lean and build again. I did not make this change, because the file is outside my scratch folder.",
+        "REFERENCE PROGRAM. /home/samoradc/SamoraDC/RustWeatherML/formal/Reference.lean fails with exit 1 because Formal/Exact.olean is missing. The Rust test /home/samoradc/SamoraDC/RustWeatherML/tests/lean_reference.rs calls it, so it cannot work before the fix above (inferred, I did not run cargo). The text reader also accepts input that the theorems exclude: a fraction with denominator 0 is read as 0, a negative weight can still return an answer (weight -3 gave 3/2), and c of 0 or less is accepted.",
+        "TRUE ADVANTAGE WITH LEADS OF 1 TO 3 DAYS. What is proved concerns the gain expected when the observation day begins, with all leads pooled. For forecasts issued 2 or 3 days earlier, that already counts weather news that arrived after they were issued, so 'it is what remains after removing luck' (Evidence.lean, line 13) says too much. Read as 'expected when the forecasts were issued', the 5 % guarantee is false: a proved counterexample reaches at least 1/16 (Audit.at_issue_reading_is_false). Simulations of equally good models give 13 % within a year for news lasting 3 days, and 14 to 15 % for an ordinary case with leads 1 to 3 pooled. On the real daily gains of the exploration year, the correlation from one day to the next is 0.18 to 0.30, which corresponds to roughly 4 to 6 % (an approximation, not a proof). Smallest correct version, proved in scratch (Audit.lowerBound_valid_issued): with the information of d days before, replace log(1/alpha) by (d+1) log((d+1)/alpha). At 5 % the constant 3 becomes 12.3 for d = 2 and 17.6 for d = 3. With either constant, none of the four comparisons in garantia.py stays certified after its 365 days. Cheapest fix: keep the program and write 'the gain expected on the eve of each day'.",
+        "CHOICES MADE AFTER SEEING THE DATA break the guarantee. Start date, bet, c, alpha, the pair of models and the set of cases must be fixed before the first day. Chance of a false certificate for two equally good models (daily gain +1 or -1 at random): 0.4 % in a year when used as proved, and up to 4.8 % in the worst case tried. Best start date chosen afterwards: 28 % in one year, 97 % in ten, and certain in the long run (proved, Audit.start_chosen_afterwards). Best bet chosen afterwards: 4.2 % by day 365 and 6.0 % by day 1000, still growing. Best c chosen afterwards: 1.6 % by day 365, also growing. Restarting after every unsuccessful year, in an example with many small gains and rare total losses: 2.8 % once, 13 % after five attempts, 44 % after twenty. Each restart or extra comparison needs its own share of the 5 %. Deciding to start, pause or stop before that day's observations is fine (proved, Audit.days_chosen_in_advance).",
+        "DISAGREEMENT 'is known before the observations' (Evidence.lean, line 26) is neither proved nor used by any theorem. It is false when cases without a reading are dropped, as /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s8/garantia.py does. The guarantee does not depend on it. On the exploration data, dropping those cases changes a day's disagreement by at most 0.015 C. In principle the expected gain and the expected reduction in degrees can then have opposite signs (Audit.sign_can_flip).",
+        "'IN UNITS OF c' (Exact.lean, line 140) is true only on days when the mean disagreement is at most c. On other days the gain is divided by the disagreement, so a huge loss counts as at most one unit. Constructed example: certified +6.41 for a model that is 273 C worse in total (Audit.large_losses_are_hidden). On the exploration data with c = 0.5 C this is rare: 6 of 365 days for v3 against the new model (largest disagreement 0.54 C), none in the other three comparisons. Print the number of days above c next to the certified number.",
+        "GARANTIA.PY prints numbers for the exploration year, on which the new model was designed, and for four comparisons at once. Those numbers describe the past; they are not 95 % guarantees. A guarantee can start only with days that come after the models, c and the start date are frozen. Its conversion to degrees and its rounding to the nearest digit can also overstate the certified number.",
+        "LIVE SCOREBOARD. /home/samoradc/SamoraDC/RustWeatherML/src/evaluation/verification.rs uses a rolling 30-day window and several overlapping runs per day, so its output cannot feed certifiedGain as it is. The theorem needs a fixed start, one entry per observation day, and observations that are not revised later.",
+        "FALSE_PROMOTION covers only a new model whose total true advantage is never positive at any time. A model that was better for a while and then got worse is outside it. The sentence needed for a promotion rule has no such hypothesis: the probability that the bound is ever at or above 0 at a moment when the total true advantage is at or below 0 is at most alpha. It follows in a few lines from lowerBound_valid and is proved in scratch (Audit.promotion_rarely_wrong). I recommend adding it.",
+        "SOLVE_CORRECT says nothing when the program returns none, and the elimination step is explicitly not proved. In 79 test histories with valid weights it always returned an answer, but 'it always answers' is tested, not proved.",
+        "LOW POWER. Even a perfect new model needs 10 days before the certified number is positive, and a 30-day window would need a steady gain of 0.22 c per day. 'Not certified' must not be published as 'not better'.",
+        "EVIDENCE (for the record, not a problem). Everything is in /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Auditor2. Facts2.lean, Facts3.lean and Facts4.lean hold the audit theorems, all with only the three standard axioms. Tests.lean and tests.py hold 129 exact comparisons between Lean and independent Python, with no difference. Whole.lean imports the six finished modules together. errors.py, errors2.py, mc.py, mc2.py, overlap.py and serial.py give the probabilities and the measurements on exploration data."
+      ],
+      "honest_claims": [
+        {
+          "theorem": "Evidence.gain_bounded",
+          "may_claim": "Whatever the weather does, one day moves the total by at most one unit, up or down.",
+          "may_not_claim": "That a bad day costs at most c degrees: when the two models disagree by more than c, the loss in degrees is larger than the score shows."
+        },
+        {
+          "theorem": "Evidence.exp_le_one_add",
+          "may_claim": "The elementary inequality behind the method is machine-checked for every bet from 0 up to (not including) 1 and every score of at least -1.",
+          "may_not_claim": "Anything about forecasts: on its own it is only an inequality."
+        },
+        {
+          "theorem": "Evidence.lowerBound_valid",
+          "may_claim": "If the start date, the bet and the error level alpha are fixed before the data, then with probability at least 1 - alpha the total gain expected on the eve of each day is above the bound on all days at once, with no assumption about the weather or about independence between days.",
+          "may_not_claim": "That this is the gain expected when 2 or 3 day forecasts were issued, that any choice may be made after seeing the data, or that the advantage will continue in the future."
+        },
+        {
+          "theorem": "Evidence.false_promotion",
+          "may_claim": "If the new model's total true advantage never rises above zero, the bound ever reaches zero or more with probability at most alpha, for one scoreboard.",
+          "may_not_claim": "That a promoted model will stay better, that 5 % covers several comparisons or restarts together, or that it covers a model that was better for a while and then got worse."
+        },
+        {
+          "theorem": "Exact.runQ_correct",
+          "may_claim": "The exact program builds the same station memory as the mathematical definition, with no rounding.",
+          "may_not_claim": "That the Rust code is proved correct: it is only meant to be compared with this program on random histories."
+        },
+        {
+          "theorem": "Exact.solve_correct",
+          "may_claim": "When the forgetting factor and all weights are zero or positive, any coefficients the program returns are exactly those of the theory.",
+          "may_not_claim": "That the program always returns an answer (tested, not proved), or that the corrected forecast is accurate."
+        },
+        {
+          "theorem": "Exact.gainQ_correct",
+          "may_claim": "The program computes the gain of a day exactly as the mathematical definition says, with no rounding.",
+          "may_not_claim": "That cases left out because a reading is missing do no harm, or that the separate Python script is proved (it matched an independent formula on 159 synthetic days)."
+        },
+        {
+          "theorem": "Exact.certifiedGain_le",
+          "may_claim": "Replacing the two logarithms by fractions can only lower the printed number, never raise it.",
+          "may_not_claim": "That a number converted to degrees, rounded to the nearest digit for display, or computed by the Python script has the same protection."
+        },
+        {
+          "theorem": "Exact.certifiedGain_valid",
+          "may_claim": "For live forecasts, with the start date, c and both systems fixed in advance, the printed number stays below the new model's total true advantage (the gain expected on the eve of each day) on all days at once with probability at least 95 %.",
+          "may_not_claim": "That the number is in degrees on days when the models disagree by more than c, or that the guarantee holds for the period on which the model was designed, a rolling window, the best of several comparisons, 2 or 3 day forecasts judged at their time of issue, or future days."
+        }
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Prove"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Audit"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "prove:Evidence",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "ac47ffaeeab0adba6",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798201665495,
+      "queuedAt": 1798201665311,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Evidenc…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798202547878,
+      "tokens": 294167,
+      "toolCalls": 43,
+      "durationMs": 882383,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Evidence.lean\",\"proved\":[\"Evidence.gain_bounded\",\"Evidence.exp_le_one_add\",\"Evidence.lowerBound_valid\",\"Evidence.false_promotion\",\"Evidence.price_nonneg (auxiliary: 0 <= price l for l < 1)\",\"Evidence.norm_bet_le (auxiliary: the factor of one day is a.e. at most exp 2)\",\"Evidence.condExp_bet_le_one (auxiliary: the factor of one day has co…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "prove:Exact",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "aafa0c083bd530f1b",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798201665495,
+      "queuedAt": 1798201665311,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Exact.l…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798202043061,
+      "tokens": 142781,
+      "toolCalls": 25,
+      "durationMs": 376329,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Exact.lean\",\"proved\":[\"runQ_correct\",\"solve_correct\",\"gainQ_correct\",\"certifiedGain_le\",\"certifiedGain_valid\"],\"not_proved\":[],\"axioms\":\"Output of \\\"#print axioms\\\" in the scratch copy /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Exact/Axioms.lean (saved in axioms.txt in the same folder):\\n'Exact.runQ_correct' depe…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "auditor",
+      "phaseIndex": 2,
+      "phaseTitle": "Audit",
+      "agentId": "af881c1395f37f78e",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798202547882,
+      "queuedAt": 1798202547879,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798205839901,
+      "tokens": 140912,
+      "toolCalls": 70,
+      "durationMs": 3292019,
+      "resultPreview": "{\"build_ok\":false,\"statements_unchanged\":true,\"axioms_ok\":true,\"programs_ok\":true,\"problems\":[\"BUILD, the only reason for build_ok = false. `prova build` ends with exit 0 but never compiles Evidence or Exact, because /home/samoradc/SamoraDC/RustWeatherML/formal/Formal.lean imports only the other four modules. In the project's build folder, Evidence.olean is still the 09:26 version with four sorry,…"
+    }
+  ],
+  "totalTokens": 577860,
+  "totalToolCalls": 138
+}
