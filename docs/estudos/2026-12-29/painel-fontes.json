@@ -1,0 +1,14 @@
+{
+  "html": "8c4accd061b163ad473a114e5c566f74740631510f84369c99e49ac8c4ef748a",
+  "inputs": {
+    "data/cache/r35/native.json": "2b5bb376a5e83d2df9d380d7776a2a17a8d8528b08929ad3a84181a03c9363e0",
+    "data/cache/r48/comparison.json": "0e3f2df7742e7686444827a5055cd3478960554c77e7f940b30ae82b8bec527e",
+    "data/cache/r48/h51/station-lead.csv": "9c18129427406e0e768f1b2cf4aca5ddbc06c5aab7f3835eec8181f5fe998ade",
+    "data/cache/r48/h51/verdict-second.json": "547b21fa7f9ed9699f3e9c3a22cafb0483151bac8c20d1a7d7ffac1d50900fdf",
+    "data/cache/r48/h51/verdict.json": "1b18fe51f14a506808ac3c21f816502e9ac94bb7a4ac28d5250c9fc4d2c0a528",
+    "research/2026-12-29/painel.css": "3dc96a5319f6f7f275b063e4f1fd10f03c14ad2a5bc2edfa1796fbd929d85d8c",
+    "research/2026-12-29/painel.py": "0fa1d3adaba8ac0fad349505e569b716646f1eb195f9287d3d699ee876adf498"
+  },
+  "stage": "final",
+  "views": 8
+}
