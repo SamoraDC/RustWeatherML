@@ -1,7 +1,6 @@
 # Rust
 /target/
 **/*.rs.bk
-Cargo.lock
 
 # IDE
 .idea/
@@ -21,6 +20,9 @@ data/processed/*.parquet
 data/processed/*.csv
 data/features/*.parquet
 data/features/*.csv
+
+# Downloaded training archive (rebuilt on demand)
+data/cache/
 
 # But keep directory structure
 !data/raw/.gitkeep
@@ -69,3 +71,6 @@ docs/
 .claude
 
 z.txt
+
+# Lean build products and the prebuilt Mathlib (several GB)
+/formal/.lake/
