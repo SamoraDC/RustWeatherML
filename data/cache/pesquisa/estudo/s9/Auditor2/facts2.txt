@@ -1,0 +1,149 @@
+
+namespace Audit
+open MeasureTheory Finset Evidence
+open scoped ENNReal
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
+
+/-! Forecasts up to three days ahead: the forecast for day `i` was issued with the information `ℱ (i - 2)` (before the observations of day `i - 2`). -/
+
+open ProbabilityTheory in
+/-- **Counterexample.** Every forecast has expected advantage 0 at the moment it is issued, and still the 5 % bound of the project (same constants)
+is above the total of those advantages with probability more than 5 %. So the guarantee is false when "true advantage" is read as
+"advantage expected when the forecasts were issued" and forecasts are made up to three days ahead. -/
+theorem at_issue_reading_is_false : ∃ (Ω : Type) (m0 : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ) (ℱ : Filtration ℕ m0)
+    (X : ℕ → Ω → ℝ), (∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) ∧ (∀ i ω, |X i ω| ≤ 1) ∧ (∀ i, μ[X i | ℱ (i - 2)] =ᵐ[μ] 0) ∧
+    ENNReal.ofReal (1 / 20) < μ {ω | ∃ t, ∑ i ∈ range t, (μ[X i | ℱ (i - 2)]) ω ≤ lowerBound (1 / 2) (1 / 20) (fun i => X i ω) t} := by
+  -- one fair coin decides who wins on three consecutive days; it is tossed on the first of them
+  let P : Measure (ℕ → Bool) := Measure.infinitePi fun _ => uniformOn Set.univ
+  let f : ℕ → (ℕ → Bool) → ℝ := fun k ω => if ω k then 1 else -1
+  have hfm : ∀ k, Measurable (f k) := fun k => (measurable_of_finite fun b : Bool => if b then (1 : ℝ) else -1).comp (measurable_pi_apply k)
+  have hf : ∀ k, StronglyMeasurable (f k) := fun k => (hfm k).stronglyMeasurable
+  have hind : iIndepFun f P := iIndepFun_infinitePi (X := fun _ (b : Bool) => if b then (1 : ℝ) else -1) fun _ => measurable_of_finite _
+  have hmean : ∀ k, ∫ ω, f k ω ∂P = 0 := fun k => by
+    have h := measurePreserving_eval_infinitePi (fun _ : ℕ => uniformOn (Set.univ : Set Bool)) k
+    have h1 : ∫ ω, f k ω ∂P = ∫ b : Bool, (if b then (1 : ℝ) else -1) ∂(uniformOn Set.univ) := by
+      rw [← h.map_eq, integral_map h.measurable.aemeasurable (measurable_of_finite _).aestronglyMeasurable]
+    rw [h1, integral_fintype .of_finite, Fintype.sum_bool]
+    simp only [measureReal_def, uniformOn_univ, Measure.count_singleton]
+    simp
+  let N := Filtration.natural f hf
+  let ℱ : Filtration ℕ inferInstance := ⟨fun n => N ((n - 1) / 3), fun a b h => N.mono (by omega), fun n => N.le _⟩
+  let X : ℕ → (ℕ → Bool) → ℝ := fun i ω => if i < 3 then 0 else f (i / 3) ω
+  have hzero : ∀ i, P[X i | ℱ (i - 2)] =ᵐ[P] 0 := fun i => by
+    by_cases hi : i < 3
+    · have : X i = 0 := funext fun ω => ite_eq_left hi
+      rw [this, condExp_zero]
+    · have h1 : X i = f (i / 3) := funext fun ω => ite_eq_right hi
+      have h2 : ℱ (i - 2) = N (i / 3 - 1) := by
+        change N ((i - 2 - 1) / 3) = _
+        congr 1; omega
+      rw [h1, h2]
+      filter_upwards [hind.condExp_natural_ae_eq_of_lt hf (show i / 3 - 1 < i / 3 by omega)] with ω hω
+      rw [hω, hmean]; rfl
+  refine ⟨ℕ → Bool, inferInstance, P, inferInstance, ℱ, X, fun i => ?_, fun i ω => ?_, hzero, ?_⟩
+  · by_cases hi : i < 3
+    · have : X i = 0 := funext fun ω => ite_eq_left hi
+      rw [this]; exact stronglyMeasurable_zero
+    · have h1 : X i = f (i / 3) := funext fun ω => ite_eq_right hi
+      have h2 : ℱ (i + 1) = N (i / 3) := by
+        change N ((i + 1 - 1) / 3) = _
+        congr 1
+      rw [h1, h2]
+      exact Filtration.stronglyAdapted_natural hf _
+  · by_cases hi : i < 3
+    · simp [X, hi]
+    · by_cases h : ω (i / 3) <;> simp [X, f, hi, h]
+  · -- four wins of the same model in a row have probability 1/16
+    have hq : uniformOn (Set.univ : Set Bool) {true} = ENNReal.ofReal (1 / 2) := by
+      rw [uniformOn_univ, ENNReal.ofReal_div_of_pos two_pos]
+      simp
+    have hA : P (Set.pi (({1, 2, 3, 4} : Finset ℕ) : Set ℕ) fun _ => {true}) = ENNReal.ofReal (1 / 16) := by
+      rw [Measure.infinitePi_pi _ fun _ _ => measurableSet_singleton _]
+      simp only [hq, prod_const]
+      rw [← ENNReal.ofReal_pow (by norm_num)]
+      norm_num
+    refine lt_of_lt_of_le (b := P (Set.pi (({1, 2, 3, 4} : Finset ℕ) : Set ℕ) fun _ => {true})) ?_ (measure_mono_ae ?_)
+    · rw [hA, ENNReal.ofReal_lt_ofReal_iff (by norm_num)]
+      norm_num
+    · filter_upwards [ae_all_iff.2 hzero] with ω h0 hω
+      refine ⟨15, ?_⟩
+      have h1 : ω 1 = true := hω 1 (by simp)
+      have h2 : ω 2 = true := hω 2 (by simp)
+      have h3 : ω 3 = true := hω 3 (by simp)
+      have h4 : ω 4 = true := hω 4 (by simp)
+      have hS : ∑ i ∈ range 15, X i ω = 12 := by norm_num [sum_range_succ, X, f, h1, h2, h3, h4]
+      have hV : ∑ i ∈ range 15, X i ω ^ 2 = 12 := by norm_num [sum_range_succ, X, f, h1, h2, h3, h4]
+      have hlog : Real.log (1 / (1 / 20)) ≤ 3 := by simpa using Exact.log_twenty_le
+      have hp := Exact.price_half_le
+      simp only [h0, lowerBound, hS, hV]
+      norm_num at hlog hp ⊢
+      linarith
+
+/-- Splitting the days into three staggered groups. -/
+lemma sum_groups (f : ℕ → ℝ) (t : ℕ) : ∑ j : Fin 3, ∑ i ∈ range t, (if i % 3 = (j : ℕ) then f i else 0) = ∑ i ∈ range t, f i := by
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => ?_
+  have h : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  rcases h with h | h | h <;> simp [Fin.sum_univ_three, h]
+
+/-- **The smallest correct version for forecasts up to three days ahead**, with the advantage expected when the forecasts were issued: the same bound
+with `log (1 / α)` replaced by `3 * log (3 / α)`. For `α = 1/20` the constant 3 of the program becomes 12.3. -/
+theorem lowerBound_valid_at_issue [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ}
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α) :
+    μ {ω : Ω | ∃ t, ∑ i ∈ range t, (μ[X i | ℱ (i - 2)]) ω ≤
+      ∑ i ∈ range t, X i ω - (3 * Real.log (3 / α) + price l * ∑ i ∈ range t, X i ω ^ 2) / l} ≤ ENNReal.ofReal α := by
+  -- group `j` looks only at the days `i % 3 = j`; between two of them the forecasts of the next one were already issued
+  let 𝒢 : Fin 3 → Filtration ℕ m0 := fun j =>
+    ⟨fun i => ℱ (i - (i + 2 - j) % 3), fun a b h => ℱ.mono (by have := j.2; omega), fun i => ℱ.le _⟩
+  let Y : Fin 3 → ℕ → Ω → ℝ := fun j i ω => if i % 3 = (j : ℕ) then X i ω else 0
+  have hY : ∀ j i, StronglyMeasurable[𝒢 j (i + 1)] (Y j i) := fun j i => by
+    by_cases h : i % 3 = (j : ℕ)
+    · have h1 : Y j i = X i := funext fun ω => ite_eq_left h
+      rw [h1]
+      exact (hX i).mono (ℱ.mono (by have := j.2; omega))
+    · have h1 : Y j i = 0 := funext fun ω => ite_eq_right h
+      rw [h1]
+      exact stronglyMeasurable_zero
+  have hYb : ∀ j i ω, |Y j i ω| ≤ 1 := fun j i ω => by
+    by_cases h : i % 3 = (j : ℕ) <;> simp [Y, h, hb i ω]
+  have hc : ∀ j i ω, (μ[Y j i | 𝒢 j i]) ω = if i % 3 = (j : ℕ) then (μ[X i | ℱ (i - 2)]) ω else 0 := fun j i ω => by
+    by_cases h : i % 3 = (j : ℕ)
+    · have h1 : Y j i = X i := funext fun ω => ite_eq_left h
+      have h2 : 𝒢 j i = ℱ (i - 2) := by
+        change ℱ (i - (i + 2 - j) % 3) = _
+        congr 1
+        have := j.2
+        omega
+      rw [h1, h2, ite_eq_left h]
+    · have h1 : Y j i = 0 := funext fun ω => ite_eq_right h
+      rw [h1, condExp_zero, ite_eq_right h]
+      rfl
+  let B : Fin 3 → Set Ω := fun j => {ω | ∃ t, ∑ i ∈ range t, (μ[Y j i | 𝒢 j i]) ω ≤ lowerBound l (α / 3) (fun i => Y j i ω) t}
+  have hB : ∀ j, μ (B j) ≤ ENNReal.ofReal (α / 3) := fun j => lowerBound_valid (𝒢 j) (hY j) (hYb j) hl0 hl1 (by positivity)
+  calc μ _ ≤ μ (⋃ j, B j) := measure_mono ?_
+    _ ≤ ∑ j, μ (B j) := measure_iUnion_fintype_le _ _
+    _ ≤ ∑ _j : Fin 3, ENNReal.ofReal (α / 3) := sum_le_sum fun j _ => hB j
+    _ = ENNReal.ofReal α := by
+      rw [← ENNReal.ofReal_sum_of_nonneg fun _ _ => by positivity]
+      congr 1
+      simp
+      ring
+  rintro ω ⟨t, ht⟩
+  by_contra hω
+  simp only [B, Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_le] at hω
+  have h : ∑ j : Fin 3, lowerBound l (α / 3) (fun i => Y j i ω) t < ∑ j : Fin 3, ∑ i ∈ range t, (μ[Y j i | 𝒢 j i]) ω :=
+    sum_lt_sum_of_nonempty univ_nonempty fun j _ => hω j t
+  simp only [hc, sum_groups] at h
+  have h2 : ∑ j : Fin 3, ∑ i ∈ range t, Y j i ω = ∑ i ∈ range t, X i ω := sum_groups (fun i => X i ω) t
+  have h3 : ∑ j : Fin 3, ∑ i ∈ range t, Y j i ω ^ 2 = ∑ i ∈ range t, X i ω ^ 2 := by
+    rw [← sum_groups (fun i => X i ω ^ 2) t]
+    refine sum_congr rfl fun j _ => sum_congr rfl fun i _ => ?_
+    by_cases hj : i % 3 = (j : ℕ) <;> simp [Y, hj]
+  simp only [lowerBound, sum_sub_distrib, ← sum_div, sum_add_distrib, ← mul_sum, h2, h3] at h
+  have h4 : (1 : ℝ) / (α / 3) = 3 / α := by field_simp
+  simp only [h4, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+  push_cast at h
+  linarith
+
+end Audit
