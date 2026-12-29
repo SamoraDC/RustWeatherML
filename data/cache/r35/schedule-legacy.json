@@ -1,0 +1,182 @@
+{
+  "verified": 7888,
+  "max_error": 8.37108160567368e-14,
+  "hours": 8736,
+  "tail": 24,
+  "scheduled": {
+    "J1__J0": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -0.3300738469533287
+    },
+    "J1__J1": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 0.0
+    },
+    "J1__J1_placebo": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -0.3477737684977484
+    },
+    "J1__J2": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 0.05729628935755333
+    },
+    "J1__J3": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -0.4172178233611331
+    },
+    "J1__half": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -0.6107233372053688
+    },
+    "J1__new": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -0.7164051391357903
+    },
+    "J1__v3": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": -4.2513497146313926
+    },
+    "v3__J0": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 3.73592668042117
+    },
+    "v3__J1": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 4.05122935541751
+    },
+    "v3__J1_placebo": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 3.7187069725175106
+    },
+    "v3__J2": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 4.104512657112536
+    },
+    "v3__J3": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 3.6468202738269366
+    },
+    "v3__half": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 3.4708225947134754
+    },
+    "v3__new": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 3.3612144506701935
+    },
+    "v3__v3": {
+      "complete": true,
+      "eligible": 360654,
+      "fallback": 0,
+      "missing_challenger": 0,
+      "missing_observation": 6258,
+      "missing_reference": 0,
+      "scheduled": 366912,
+      "gain": 0.0
+    }
+  },
+  "source": "740d87bac0055794d002e1224a5add39bbc28ee01512c5afb149f7f7d6c477c4",
+  "omission": {
+    "before": 17.59672619047619,
+    "after": 24.987599206349202,
+    "accepted": false,
+    "truth_keys": {
+      "scheduled": 2016,
+      "missing_observation": 3,
+      "missing_reference": 1,
+      "missing_challenger": 2,
+      "eligible": 2012,
+      "fallback": 1
+    }
+  }
+}
