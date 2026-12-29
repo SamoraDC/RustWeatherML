@@ -1,0 +1,5 @@
+pool: missing pattern equal True, largest difference in standard deviations 1.05e-05 (dev_pres)
+base max diff 3.8146973e-06 time study 10.00s mine 0.90s
+cities day 1: missing pattern equal True, largest difference in standard deviations 9.36e-06 (dev_pres)
+cities day 2: missing pattern equal True, largest difference in standard deviations 9.39e-06 (dev_pres)
+cities day 3: missing pattern equal True, largest difference in standard deviations 9.40e-06 (dev_pres)
