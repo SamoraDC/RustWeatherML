@@ -48,7 +48,9 @@ def replay(binary):
         subprocess.run([binary, "--project-root", root, "--from-cache", ROOT / LATEST], check=True)
         validate(root)
         require((root / LATEST).read_bytes() == (ROOT / LATEST).read_bytes(), "V2 JSON round trip changed bytes")
-        require(static_content(source) == static_content((root / "README.md").read_text()), "README text lost")
+        output = (root / "README.md").read_text()
+        require(static_content(source) == static_content(output), "README text lost")
+        require("Drift measurements are unavailable for this run." in output, "cached drift mislabeled")
         for name in ("index.html", "grafana_dashboard.json", "README.md"):
             path = Path("docs/dashboard") / name
             require((root / path).read_bytes() == (ROOT / path).read_bytes(), f"dashboard changed: {name}")
@@ -58,6 +60,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
+    static_content((ROOT / "README.md").read_text())
     row = validate(ROOT)
     if args.replay:
         replay(args.replay.resolve(strict=True))
