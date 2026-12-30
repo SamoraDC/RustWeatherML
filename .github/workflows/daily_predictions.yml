@@ -1,54 +1,60 @@
-name: Weather forecast (every 3 h)
+name: Weather Predictions (every 3 h)
 
 on:
   schedule:
-    # Not on the hour: GitHub delays or drops scheduled jobs when everybody asks for minute 0.
-    - cron: '23 */3 * * *'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  # Runs are serialized so two of them never race on the commit step.
   group: weather-predictions
   cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: 2
   RUST_BACKTRACE: 1
 
 jobs:
-  forecast:
+  predict:
+    if: github.ref == 'refs/heads/main' && github.repository == 'SamoraDC/RustWeatherML'
+    name: Publish the approved forecast
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-
       - uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache the build
-        uses: actions/cache@v6
+      - name: Read the version approved on main and verify V2 artifacts
+        id: release
+        run: |
+          model=$(python3 -I -B production/gate.py active)
+          echo "model=$model" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
+            production/v2/target
             target
-          key: ${{ runner.os }}-forecast-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'src/**', 'crates/**') }}
-          restore-keys: ${{ runner.os }}-forecast-
-
-      - name: Build
-        run: cargo build --no-default-features --release --locked --bin daily_predictions
-
-      - name: Verify the reviewed forecast package offline
-        run: ./target/release/daily_predictions --validate-only
-
-      - name: Forecast
-        run: ./target/release/daily_predictions
-
-      - name: Publish
+          key: ${{ runner.os }}-production-${{ steps.release.outputs.model }}-${{ hashFiles('production/v2/Cargo.lock', 'Cargo.lock') }}
+      - name: Test and run the isolated V2 executor
+        if: steps.release.outputs.model == 'v2'
+        env:
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: 1
+        run: |
+          cargo test --locked --release --manifest-path production/v2/Cargo.toml --test integration_loadmodel
+          cargo build --locked --release --manifest-path production/v2/Cargo.toml --bin daily_predictions
+          production/v2/target/release/daily_predictions --project-root "$GITHUB_WORKSPACE"
+      - name: Revalidate a separately promoted successor before requesting data
+        if: steps.release.outputs.model == 'v3' || steps.release.outputs.model == 'v4'
+        env:
+          MODEL: ${{ steps.release.outputs.model }}
+        run: |
+          cargo build --locked --no-default-features --release --bin daily_predictions
+          python3 -I -B production/gate.py validate
+          target/release/daily_predictions --candidate "$MODEL"
+      - name: Publish only forecast outputs
         env:
           SAMORADC_GIT_EMAIL: ${{ vars.SAMORADC_GIT_EMAIL }}
-        run: >
-          .github/publish.sh "weather: predictions run $(date -u +%Y-%m-%dT%HZ) [ci skip]"
-          README.md assets data/predictions data/monitoring_history
+        run: .github/publish.sh
