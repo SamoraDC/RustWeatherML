@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: weather-predictions
@@ -25,6 +26,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
       - name: Read the version approved on main and verify V2 artifacts
         id: release
@@ -46,6 +49,11 @@ jobs:
           cargo test --locked --release --manifest-path production/v2/Cargo.toml --test integration_loadmodel
           cargo build --locked --release --manifest-path production/v2/Cargo.toml --bin daily_predictions
           production/v2/target/release/daily_predictions --project-root "$GITHUB_WORKSPACE"
+      - name: Confirm two distinct merged PRs before a successor can run
+        if: steps.release.outputs.model == 'v3' || steps.release.outputs.model == 'v4'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B production/gate.py authorize
       - name: Revalidate a separately promoted successor before requesting data
         if: steps.release.outputs.model == 'v3' || steps.release.outputs.model == 'v4'
         env:
