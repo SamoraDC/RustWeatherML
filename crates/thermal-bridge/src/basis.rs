@@ -187,7 +187,9 @@ pub(crate) fn features(
     // The first four blocks are transfer factors on four different error scales.
     let mut x = [0.; POS];
     for (block, val) in x
-        .chunks_exact_mut(18)
+        .as_chunks_mut::<18>()
+        .0
+        .iter_mut()
         .take(4)
         .zip([last, error(prev), error(prior), error(day)])
     {
