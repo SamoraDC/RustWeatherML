@@ -150,8 +150,8 @@ pub fn build_performance_block(report: &DailyReport, drift: Option<&DriftSnapsho
         report.n_successful, report.n_cities
     ));
 
+    out.push_str("\n### Drift Monitor (last run)\n\n");
     if let Some(d) = drift {
-        out.push_str("\n### Drift Monitor (last run)\n\n");
         let status_icon = if d.any_drift { "⚠" } else { "✓" };
         out.push_str(&format!(
             "{icon} Max PSI = {psi:.3}  |  observations = {n}  |  cities = {c}  |  status = {st}\n\n",
@@ -169,6 +169,8 @@ pub fn build_performance_block(report: &DailyReport, drift: Option<&DriftSnapsho
                 name, f.psi, f.ks, f.mean_shift_in_ref_std, f.status
             ));
         }
+    } else {
+        out.push_str("Drift measurements are unavailable for this run.\n");
     }
     out
 }
@@ -427,6 +429,14 @@ mod tests {
     }
 
     const MIGRATION_FIXTURE: &str = "# Title\n\n## 🌍 Live Weather Predictions\n\n> Auto-updated every 3 h via GitHub Actions | Last run: OLD\n\n### 24-Hour, 48-Hour & 72-Hour Forecast\n\nold summary table garbage\n\n### Hourly Predictions (next 24 h, per city)\n\nold hourly\n\n### Model Performance (held-out test set)\n\nold perf\n\n### Drift Monitor (last run)\n\nold drift\n\n### Hourly Predictions (next 24 h, per city)\n\nduplicate copy\n\n### Model Performance (held-out test set)\n\nduplicate copy\n\n---\n\n## 📋 Project Overview\n\nProject body stays.\n";
+
+    #[test]
+    fn unavailable_drift_keeps_the_section_without_claiming_stability() {
+        let block = build_performance_block(&stub_report(), None);
+        assert_eq!(block.matches("### Drift Monitor (last run)").count(), 1);
+        assert!(block.contains("unavailable"));
+        assert!(!block.contains("stable"));
+    }
 
     #[test]
     fn rewrite_is_idempotent() {
