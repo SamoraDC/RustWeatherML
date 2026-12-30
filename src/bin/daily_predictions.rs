@@ -1,4 +1,4 @@
-//! The scheduled job: forecasts every city and refreshes the README.
+//! Forecasts for reviewed successor packages. The V2 executable lives in production/v2.
 
 use anyhow::{ensure, Result};
 use chrono::Utc;
@@ -24,6 +24,9 @@ struct Args {
     /// Repository root.
     #[arg(long, default_value = ".")]
     project_root: PathBuf,
+    /// Release channel. Both require a package compatible with this runtime.
+    #[arg(long, default_value = "v4", value_parser = ["v3", "v4"])]
+    candidate: String,
     /// Print the README block instead of writing any file.
     #[arg(long)]
     dry_run: bool,
@@ -39,7 +42,7 @@ fn main() -> Result<()> {
         bundle,
         metrics,
         model_id,
-    } = Release::load(&root("models/v4"), Utc::now().date_naive())?;
+    } = Release::load(&root("models").join(&args.candidate), Utc::now().date_naive())?;
     if args.validate_only {
         println!("reviewed model {model_id} trained through {}", bundle.trained_through);
         return Ok(());
@@ -62,7 +65,9 @@ fn main() -> Result<()> {
     ensure!(logbook::abstentions() == 0, "numerical failure during forecast");
     check_forecast(&published)?;
 
-    let predictions = root("data/predictions");
+    // V2 dashboards index every JSON in their directories. Never mix schemas.
+    let output = root("data/releases").join(&args.candidate);
+    let predictions = output.join("predictions");
     let scoreboard = store::verify_scheduled(&predictions, issue, VERIFY_DAYS, &model_id, &inputs.series)?;
     let expected: Vec<f64> = metrics
         .by_city
@@ -93,7 +98,7 @@ fn main() -> Result<()> {
     fs::write(root(readme::CHART_BRAZIL), charts::outlook(&brazil))?;
     fs::write(root(readme::CHART_WORLD), charts::outlook(&world))?;
     store::save_issued(&predictions, &published, issue, &model_id, persistence)?;
-    fs::create_dir_all(root("data/monitoring_history"))?;
+    fs::create_dir_all(output.join("monitoring_history"))?;
     let report = serde_json::json!({
         "generated_at_utc": published.generated_at_utc,
         "rain_brier_bounds_on_reference": scoreboard.tomorrow.rain_brier_bounds(),
@@ -103,7 +108,7 @@ fn main() -> Result<()> {
         "health": STATIONS.iter().map(|s| s.city).zip(&health).collect::<std::collections::BTreeMap<_, _>>(),
     });
     fs::write(
-        root("data/monitoring_history/scoreboard.json"),
+        output.join("monitoring_history/scoreboard.json"),
         serde_json::to_string_pretty(&report)? + "\n",
     )?;
     fs::write(path, page)?;
