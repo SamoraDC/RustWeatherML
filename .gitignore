@@ -74,3 +74,6 @@ z.txt
 
 # Lean build products and the prebuilt Mathlib (several GB)
 /formal/.lake/
+
+# Isolated operational runtime
+/production/v2/target/
