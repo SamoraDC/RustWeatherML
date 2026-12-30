@@ -64,8 +64,11 @@ pub fn chance(pairs: impl IntoIterator<Item = (f32, f32)>) -> Option<Chance> {
         square += f64::from(p - y).powi(2);
         right += usize::from((p >= 0.5) == (y >= 0.5));
     }
+    if n == 0 {
+        return None;
+    }
     let count = n as f64;
-    (n > 0).then(|| Chance {
+    Some(Chance {
         n,
         frequency: happened / count,
         brier: square / count,
