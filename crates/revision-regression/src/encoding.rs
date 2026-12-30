@@ -70,8 +70,11 @@ impl Model {
             return Err(Error::InvalidModel);
         }
         let mut numbers = b[29..29 + bytes]
-            .chunks_exact(8)
-            .map(|v| f64::from_le_bytes(v.try_into().unwrap()));
+            .as_chunks::<8>()
+            .0
+            .iter()
+            .copied()
+            .map(f64::from_le_bytes);
         let mut read = |n: usize| -> Result<Vec<f64>, Error> {
             let r: Vec<_> = numbers.by_ref().take(n).collect();
             if !r.iter().all(|x| x.is_finite() && x.abs() <= 1e5) {
