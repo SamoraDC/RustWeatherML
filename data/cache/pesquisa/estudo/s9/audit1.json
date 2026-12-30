@@ -1,0 +1,389 @@
+{
+  "summary": "Prove the frozen Lean statements about the new model, the intervals and the blend, then audit them independently",
+  "agentCount": 5,
+  "logs": [
+    "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Coverage.lean: 3 proved, 0 open | /home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Aggregation.lean: 9 proved, 0 open | /home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Apprentice.lean: 13 proved, 0 open | /home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Optimality.lean: 15 proved, 0 open"
+  ],
+  "result": {
+    "provas": [
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Coverage.lean",
+        "proved": [
+          "Coverage.size_mem",
+          "Coverage.coverage",
+          "Coverage.coverage_delayed"
+        ],
+        "not_proved": [],
+        "axioms": "All 3 theorems and all 6 auxiliary lemmas print exactly [propext, Classical.choice, Quot.sound], the three standard axioms; no sorryAx. Checked on /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Coverage/Axioms.lean, a copy of the final file plus the #print axioms lines.",
+        "notes": "STATUS: the checker exits 0 on Formal/Coverage.lean, with no error and no \"declaration uses sorry\". Compared with the frozen original, the only lines removed are the three `sorry`; every original paragraph is still there verbatim and in order. None of the forbidden constructs appear.\n\nONE WARNING REMAINS, and it comes from the original file: the import Mathlib.Data.Real.Basic is deprecated in this Mathlib (the checker suggests Mathlib.Basic.Real.Basic). I left the line alone because it belongs to the original.\n\nIS THE DELAYED CONSTANT RIGHT? Yes, as written, for every T > 0, including T <= delay.\n- The first T outcomes, including those still pending at round T, are all known at round T + delay. So (miss rate - alpha) equals exactly (size(T+delay) - q0) / (eta T). This is lemma missRate_sub_eq.\n- An outcome can push the size up only if the size was below B, and down only if it was at least 0, when that round was played. That was delay + 1 rounds before the new size, so the size stays in [-(delay+1) eta alpha, B + (delay+1) eta (1-alpha)]. This is lemma size_mem_delayed; size_mem is its delay = 0 case.\n\nAUXILIARY LEMMAS ADDED: size_succ, size_drift, size_mem_delayed, size_eq_sum, missRate_sub_eq, abs_missRate_sub_le.\n\nSIMULATION (evidence, not proof): a small exact-arithmetic script, sanity.py in my scratch folder, re-implements the recursion. The band, the identity and the bound held in all 20,391 (run, T) pairs tried. With alpha = 0.01 and score always B, the error reaches 0.999, 0.997 and 0.993 of the bound for delay 0, 3 and 24, so the constant is nearly tight for small alpha. Without the delay term the bound would be false: the error is 1.27 times that smaller bound at delay 3 and 3.18 times at delay 24.\n\nPOSSIBLE SHARPER STATEMENT (follows by hand from the proved lemmas, not written in Lean): the error is at most max(B - q0 + (delay+1) eta (1-alpha), q0 + (delay+1) eta alpha) / (eta T).\n\nLIMITS TO RESPECT WHEN CITING THIS:\n1. It guarantees only the long-run average miss rate. It says nothing about interval width, coverage on a given kind of day, or being better than another model.\n2. It needs scores in [0, B] and a constant delay, with every outcome arriving. Missing observations and variable delays are not covered.\n3. The size may go below 0, which counts as a miss. An implementation that clips the stored size at 0 is not the recursion proved here.\n4. The doc comment of coverage_delayed says \"as in production\", but I found no implementation of this recursion. I only did a keyword search of src/*.rs and of the interval scripts receita.py and medidas.py in data/cache/pesquisa/estudo/i1; receita.py appears to use fixed quantiles with a trailing rescale factor. Until the recursion is implemented, the theorem describes a design and not the running system.\n\nScratch folder: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Coverage/. Draft1 and Draft3 there are failed intermediate versions; Draft4 is identical to the final file."
+      },
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Aggregation.lean",
+        "proved": [
+          "blend_causal",
+          "blend_regret",
+          "blend_mean_regret",
+          "average_le",
+          "auxiliary lemma abs_sub_le_spread: two forecasts of the same round differ by at most the spread",
+          "auxiliary lemma abs_average_sub_le: the error of a weighted average is at most the weighted average of the errors",
+          "auxiliary lemma average_exp_le: Hoeffding's lemma for a finite weighted average, source of the constant 1/8",
+          "auxiliary lemma sum_weight_succ_le: one round of the potential argument",
+          "auxiliary lemma sum_weight_le: total weight after T rounds, by induction"
+        ],
+        "not_proved": [],
+        "axioms": "All 9 theorems and lemmas of the file report exactly: depends on axioms [propext, Classical.choice, Quot.sound], which are Lean's three standard axioms. There is no sorryAx and no compiler-trust axiom. As an extra check, the frozen original text was copied word for word into a separate namespace (Frozen), with each sorry replaced by a reference to the new theorem. It type-checks, and its 4 theorems report the same three axioms. Reproducible with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Aggregation/Axioms.lean",
+        "notes": "RESULT: the checker exits 0 on Formal/Aggregation.lean, with no errors and no 'declaration uses sorry'. No statement was false or needed changing. A diff against the frozen original shows only added lines and the four sorry lines replaced. I did not run the full project build ('prova build'), because the task allowed only the per-file check.\n\nONE LINTER WARNING REMAINS: blend_causal does not need the section instance [NeZero K]. Silencing it properly means writing 'omit [NeZero K] in' before its doc comment, which changes the frozen signature (slightly more general), so I left it. It does not affect correctness.\n\nIMPORTS ADDED: Mathlib.Probability.Moments.SubGaussian and Mathlib.Probability.ProbabilityMassFunction.Integrals.\n\nPROOF IDEA: the total weight starts at K. In each round it shrinks by at least exp(-eta * blend error + eta^2/8 * spread^2), using Mathlib's Hoeffding lemma on the weights read as a probability on Fin K. Model k's own weight is at most the total, and taking logarithms gives blend_regret. blend_mean_regret plugs in the learning rate, which makes the two regret terms equal.\n\nSCOPE, important before any public claim:\n(1) The theorems are about the mathematical definitions in this file, not about the Rust code.\n(2) A pattern search of src/ and data/cache/pesquisa/codigo found no exponentially weighted blend. The code I saw uses a plain multi-model mean as baseline, with gradient-boosted corrections added. So blend_regret and blend_mean_regret describe an algorithm the project does not appear to run today. They cannot be cited as a proof of the deployed model's performance unless that blend is implemented with these exact weights. Only average_le relates to something the code does (the plain mean), and it does not cover the learned correction.\n(3) blend_regret bounds how far the blend can fall behind the best single model. It does not say the blend beats that model.\n(4) blend_mean_regret needs the horizon T and a bound B on the spread known in advance, because the learning rate depends on both. For a system running indefinitely, blend_regret with a fixed eta is the applicable statement.\n(5) blend_causal covers only the outcomes y. That the blend uses no forecasts from later rounds is clear from the definition but is not stated as a theorem.\n\nFILES: I changed only /home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Aggregation.lean and my scratch folder /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Aggregation/, which now holds only Axioms.lean."
+      },
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Apprentice.lean",
+        "proved": [
+          "run_eq_batch",
+          "run_posSemidef",
+          "system_posDef",
+          "coef_unique_minimiser",
+          "coef_bounded",
+          "certificate",
+          "share_nonneg",
+          "share_le_new_station",
+          "share_learn_le",
+          "causal",
+          "new_city_gets_master",
+          "global_model_is_special_case",
+          "run_append"
+        ],
+        "not_proved": [],
+        "axioms": "All 13 theorems and all 12 auxiliary lemmas depend on exactly [propext, Classical.choice, Quot.sound], the standard Lean/Mathlib axioms. No sorryAx, no native_decide axiom, no custom axiom. Output saved in /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Apprentice/axioms.txt (source: Axioms.lean in the same folder).",
+        "notes": "RESULT: 13 of 13 theorems proved; no statement turned out to be false. The checker on Formal/Apprentice.lean exits 0 with no errors and no warnings.\n\nFROZEN STATEMENTS: compared with the original, the only lines removed are the 13 `sorry` lines; everything else is an addition. I also printed the 13 theorem statements and 13 definitions with pp.all from the original and the final file, and the text is identical, so the new import did not change what they mean. The structures Obs and Memory were not in that dump, but their text is unchanged.\n\nADDED: one import, Mathlib.Algebra.Order.Star.Real (required: without it Lean finds no StarOrderedRing instance for the reals), and 12 auxiliary lemmas, each with a one-line doc comment: foldl_learn, run_concat, sum_age_concat, gram_posSemidef, one_add_posDef, mulVec_inv_mulVec, mulVec_coef, dotProduct_mulVec_symm, day_loss_eq, loss_eq, dotProduct_self_le_one_add, share_add_le.\n\nLIMITS OF WHAT IS PROVED (please respect these in any README or paper text):\n1. Nothing here says the model has a lower forecast error than another model. coef_unique_minimiser says the coefficients are the unique optimum of the stated penalised objective on past data. Accuracy on future days, including any comparison with other models, remains an empirical result.\n2. Everything is over exact real numbers and about the Lean model of the recipe. The doc comment of system_posDef says the production code 'never divides by zero'; what is proved is that 1 + S is positive definite, hence invertible, over the reals. Floating-point rounding and the match between the Rust code and this model are not covered.\n3. share_learn_le ('more data never hurts') is about learning an hour, not about a whole day. A day also forgets, and forgetting raises the uncertainty share. I proved both facts in scratch (Axioms.lean): for 0 <= gamma <= 1, m.share phi <= (m.fade gamma).share phi; and with p = 1, S = 1, gamma = 1/2 and a day without observations, the share goes from 1/2 to 2/3. So 'uncertainty never increases from one day to the next' would be false. share_le_fade could be added as an extra theorem if wanted; I left it out because the statements are frozen.\n4. causal covers only the station memory. The baseline f and the direction phi are inputs, so the theorem does not show that the master network or its weather inputs are free of look-ahead.\n5. certificate bounds the squared distance by the squared residual. It needs the residual computed exactly and S positive semidefinite; run_posSemidef gives the latter for exact memories with non-negative weights and gamma >= 0.\n6. gamma <= 1 is never needed; the results that depend on gamma need at most gamma >= 0.\n\nI checked only this file on its own; I did not run the full project build ('prova build'). Scratch folder: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Apprentice/. No commits and no git commands."
+      },
+      {
+        "file": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Optimality.lean",
+        "proved": [
+          "MasterApprentice.World.mse_eq",
+          "MasterApprentice.World.apprentice_eq_best",
+          "MasterApprentice.World.best_is_optimal",
+          "MasterApprentice.World.best_is_unique",
+          "MasterApprentice.World.stated_uncertainty_is_true",
+          "MasterApprentice.World.le_global_model",
+          "MasterApprentice.World.le_old_filter",
+          "MasterApprentice.world_exists (new, non-vacuity: for ANY p, n, directions and positive noise variances, independent fair-coin signs scaled by the standard deviations form a World on a finite uniform probability space; p = n = 1 is the two-sign example)",
+          "auxiliary: MasterApprentice.World.integral_sq_sum",
+          "auxiliary: MasterApprentice.World.memory_eq",
+          "auxiliary: MasterApprentice.World.precision_posDef",
+          "auxiliary: MasterApprentice.World.gain_eq_sum",
+          "auxiliary: MasterApprentice.World.best_gap",
+          "auxiliary: MasterApprentice.World.best_stationary",
+          "auxiliary: MasterApprentice.World.mse_eq_best_add"
+        ],
+        "not_proved": [],
+        "axioms": "All 15 theorems (7 frozen, 7 auxiliary, world_exists) print exactly [propext, Classical.choice, Quot.sound], the three standard axioms of Lean/Mathlib. No sorryAx. The file uses only definitions from Formal.Apprentice, none of its theorems. The report was run on a scratch copy whose text is identical to the final file (/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Optimality/Axioms.lean).",
+        "notes": "CHECKS. \"prova Formal/Optimality.lean\" exits 0 with no error and no \"declaration uses sorry\". A line-by-line comparison with the frozen file shows that only the 7 \"sorry\" lines were removed; everything else is an insertion. Two imports were added: Mathlib.MeasureTheory.Integral.Bochner.SumMeasure and Mathlib.Probability.UniformOn. The file also compiles in one scratch file together with the colleague's Apprentice.lean as it stood during this run (0 sorry left there). I did not run \"prova build\", so the compiled project outputs are still the old ones.\n\nONE WARNING REMAINS, in a frozen statement: le_global_model has an unused argument (ω : Ω), because the integrals bind their own ω. It is harmless, and the theorem is true and proved. Smallest clean-up, if wanted: delete \"(ω : Ω)\" from that statement.\n\nNO STATEMENT WAS FALSE. The theorems are, however, narrower than some of the prose around them. Points 1 and 2 were checked in Lean, in scratch only (/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Optimality/Extensions.lean, same three axioms); none of it was added to the project file.\n1. \"Linear\" means weights on the past residuals with NO constant offset. World does not assume that d and e have mean zero, and without that a rule with an offset can beat best (offset_can_win: p = 1, n = 0, d = 1 constantly; error 0 against 1). The header sentence \"ALL linear uses of the same past\" is therefore too broad for rules with an offset. Proposal: add best_is_optimal_offset (already proved in scratch), which assumes [IsProbabilityMeasure μ], ∫ d k = 0 and ∫ e i = 0 and then covers rules with any offset; or write \"linear, without offset\" in the prose.\n2. World.memory has no daily forgetting, while the apprentice in Apprentice.lean fades by γ. fade_foldl (proved in scratch) shows that fading equals multiplying the weight of every past hour by γ. So the optimality and the stated uncertainty carry over to the fading apprentice only if an hour's noise variance is taken to grow by 1/γ per day of age. With constant noise and γ < 1, best_is_unique says that the faded weights are strictly worse whenever they differ from best.\n3. (Read from the definitions, not a Lean theorem.) mse and share measure the error on the station's correction only, not the noise of the new hour. If that noise is uncorrelated with d and with the past noise, it adds the same constant to every rule and the ranking does not change.\n4. These are guarantees under the generating hypothesis (uncorrelated hourly noise with known variances, unit prior covariance). They do not prove the measured error reduction on real data and should not be presented as doing so."
+      }
+    ],
+    "auditoria": {
+      "build_ok": true,
+      "statements_unchanged": true,
+      "axioms_ok": true,
+      "problems": [
+        "CHECKED, NO DEFECT IN THE PROOFS. (1) Line by line, the only lines missing from the four files are the 3+4+13+7 `sorry`; everything else is an insertion. I also compared the modules compiled before any proof was written (09:12) with the new build. All 121 original constants are identical (types of all, values of definitions). (2) `prova build` exits 0 with no error and no sorry. All 27 original theorems and world_exists depend only on propext, Classical.choice and Quot.sound. I also sent every declaration of the four modules through the Lean kernel again on top of its imports: accepted. (3) No statement is false, vacuous or true through a junk value. mse is a genuine integral (proved). 1+S is really invertible wherever the inverse matters. The natural subtractions in run_eq_batch, loss and issue are harmless (D=0 and D=1 give an empty memory). A singular matrix in le_old_filter only turns that filter into the global model. The defects below are all about what the prose, or a public text, would claim beyond the statements. My files: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Auditor/ (Compare, Axioms, Replay, Show, Limits, Bridge .lean).",
+        "SERIOUS - the uncertainty that is proved is not the one the program prints. Optimality.lean:197-198 and header 14-15, Apprentice.lean:53-54. The theorem is about `share` alone. I proved (Limits.lean, new_hour_error) that under the same hypothesis the expected squared error against a new observation is sigma^2 + share. ma2.py:30 and src/models/master.rs:113 print sigma*sqrt(1+share), i.e. variance sigma^2*(1+share). The two agree only if sigma^2 = 1 or share = 0, and the program's value is too small when sigma < 1. In one trained network (seed 1, region 0, 12 held-out stations, network units) the gap is small: stated 0.808, additive formula 0.800, measured squared error 0.849. So the theorem cannot be cited for the published spread. Either change the formula in the program or claim nothing beyond `share`.",
+        "SERIOUS - `le_old_filter` is not about the project's old filter. Optimality.lean:213-218 and header line 13. The filter in estudo/kalman.py works on another baseline (mean of the models, line 24), has a non-zero prior mean b0 (line 76), whitens AR(1) noise (lines 88-89), clips each innovation (line 98) and adapts its noise variance to the data (line 102). The last two make it non-linear in the past. A non-linear rule can beat `best`: in a valid World I built, one is always exactly right while the best linear rule has error 4/5 (Limits.lean, coins_mse and nonlinear_can_win). `C` also stands where the prior PRECISION goes, not the 'prior covariance' of line 214. Smallest correct statement: assume a probability measure and mean-zero d and e, and compare with any FIXED linear rule plus a constant (best_is_optimal_offset in the prover's Optimality/Extensions.lean; I rechecked it, exit 0).",
+        "SERIOUS - the optimality theorems describe an apprentice the project does not run. Optimality.lean:53-58: World.memory has no daily forgetting and uses weight = 1/noise variance. The program forgets and uses kappa/sigma^2; in the trained network I opened, half-life is 157 days and kappa 0.238. By best_is_unique, with constant noise and gamma < 1 the forgetting version is strictly worse whenever its weights differ from `best`. The bridge that does hold is in Bridge.lean (forgetting_is_optimal_only_if): the theorems reach the forgetting apprentice only if the noise variance of each hour equals 1/(weight * gamma^age).",
+        "SERIOUS - the hypothesis is contradicted by the project's own numbers. Optimality.lean:36 (e_cov) requires uncorrelated hourly noise. The saved year-2 errors (541 stations, seed 1) have autocorrelation 0.355 at 3 h and 0.164 at 6 h, and kalman.py assumes 0.74 at 1 h. In a one-direction example with weights 1/variance, the true error of the correction is then about 2 times `share` (3-hourly, 0.355) and 4 to 6.6 times (hourly, 0.74). Header line 15 does say the hypothesis is not proved for the atmosphere; public text must also say it is known to be only approximate.",
+        "SERIOUS - the network's inputs already contain the station's past. The input lists include mem_h3, mem_all3, mem_h12, mem_all12, mem_h40, mem_all40, err_size and err_day, and in the version on top of the old filter also its outputs k_corr, k_sd and k_ruido. So f, phi and sigma depend on past observations. This breaks World's fixed `dir` (Optimality.lean:24-25), the phrase 'global model that ignores the station's past' (lines 14 and 208) and 'turns the weather of an hour into a baseline' (Apprentice.lean:9). `causal` (Apprentice.lean:246-250) takes f and phi as given, so it does not show that the whole forecast is free of look-ahead.",
+        "`le_global_model` (Optimality.lean:208-210), 'never worse than the global model': true only on average over stations and noise, and only against the SAME baseline f without correction. In one of four equally likely cases of a valid World the apprentice is worse (Limits.lean, worse_in_some_case). It does not cover the separately trained network without apprentice; the 3.10 % gain over that one is a measurement.",
+        "`issue` and `causal` (Apprentice.lean:242-250) cover only forecasts one day ahead (delay 2). The program uses delays 2, 3 and 4 for days 1, 2 and 3 (cid_ma.py:10, lead_ma.py:28 and 31). Smallest correct version: make the delay a parameter, `days.take (D + 1 - delay)`; proved as issueAt and causalAt in Bridge.lean.",
+        "`coef_bounded` (Apprentice.lean:199-200), 'the correction ... can never explode': weaker than the comment. It bounds the coefficients, not the correction, by the length of b, and b has no limit. One wrong reading r moves the coefficient by r/2 (Limits.lean, outlier). A more useful bound, proved in Bridge.lean (coef_le_loss_zero): the squared length of the coefficients is at most the discounted weighted sum of squared residuals.",
+        "`system_posDef` (Apprentice.lean:136-138), 'so the production code never divides by zero': proved for real numbers only. In float32 (used by ma2.py) the factorisation failed in 16 of 40 synthetic trials with hourly rows, sigma at its floor and |phi|^2 = 100. That is far from real data (99th percentile of |phi|^2 about 1.1), and float64 never failed. A single NaN observation would stay in b forever; real numbers have no NaN.",
+        "`certificate` (Apprentice.lean:203-206) is correct as mathematics, but it needs the EXACT residual and a stored S that is positive semidefinite. The comment at src/models/apprentice.rs:68 applies it to a residual computed in f64, which is not valid: in 32.5 % of 200,000 random one-dimensional cases the true distance exceeded the computed residual, once with a computed residual of exactly 0. The differences are at rounding level, but the word 'proved' does not apply to that number.",
+        "`share_learn_le` (Apprentice.lean:236-239), 'More data never hurts': true only for the STATED share after one more hour. It says nothing about the real error (a faulty sensor hurts). It is also not true from one day to the next: a day without observations raises the share, for example from 1/2 to 2/3 (Limits.lean, next_day_can_be_worse).",
+        "Coverage.lean:115 'Coverage without assumptions', line 6 'in any climate', line 126 'as in production'. It does assume scores in [0,B] with B known, a constant delay, every outcome arriving, a fixed step and exact arithmetic. No code in the project implements this recursion; production uses fixed 10 % and 90 % error quantiles (src/training/pipeline.rs). The bound can be empty: with B = 18.5 (largest standardised error in the saved forecasts), eta = 0.05 and one forecast a day for a year it is about +-102 percentage points; with hourly rounds and a 48-hour delay, about +-4.8. The promise is only an overall average: in my simulation with a promised miss rate of 20 %, the rule missed 100 % of the hard rounds and 0 % of the others.",
+        "Aggregation.lean:120-123 and 136-141: this blend is not used. The Coverage and Aggregation provers are right that production does not run these algorithms, but 'no exponentially weighted blend found' is inaccurate: l1/online.py has BOA and MLpol, which are different algorithms (gradient trick, adaptive rates, delayed feedback, missing members) and were judged to give about zero gain. The Lean blend also needs the outcome of round t-1 when forecasting round t, which production does not have. 'Vanishes as T grows' needs a different learning rate for each horizon and a spread bound B known in advance. For 7 models, a 5 C spread and 365 rounds the allowance is 0.26 C, about five times the gain measured between the old filter and the new model (0.053 C).",
+        "Optimality.lean speaks of expected SQUARED error of the correction against a noiseless truth (line 49). Training uses CRPS and the comparisons are scored in mean absolute error. A result in one measure is not a result in the other without further assumptions.",
+        "True almost by construction, so not to be presented as achievements: causal, run_append, new_city_gets_master, global_model_is_special_case, blend_causal. average_le is the triangle inequality.",
+        "Cosmetic: three warnings remain, all in frozen lines. Coverage.lean:2 has a deprecated import, Aggregation.lean:36 an unused section variable, and Optimality.lean:209 an unused argument (omega : Omega) that can simply be deleted.",
+        "Outside this audit: Evidence.lean and Exact.lean appeared in formal/Formal while I worked. Formal.lean does not import them, so `prova build` does not check them, although tests/apprentice.rs already cites Exact.lean. README.md does not mention the proofs yet, so no public claim needs correcting today."
+      ],
+      "model_vs_program": [
+        "SAME, checked numerically: order of forgetting and learning. Lean fades, then learns the day; ma2.py:11 weights day i by exp(-rate*(D-delay-i)), so the newest day has weight 1 in both. I coded the Lean recursion separately and compared it with ma2.MA.forward on random data with missing hours, an empty day and stations installed late. The largest difference in the mean was 2e-13 in float64 and 6e-6 in float32, over delays 2, 3 and 4.",
+        "DIFFERENT, day indices: Lean `issue` fixes delay 2 (days 0..D-2). The program uses delay = days ahead + 1 (2, 3, 4) and a separate memory for each of the three lead days of a city. The Lean model describes one of them at a time.",
+        "DIFFERENT, uncertainty: the program's spread is sigma*sqrt(1+share) (ma2.py:30, also src/models/master.rs:113). The Lean theorem supports sqrt(sigma^2+share). My numerical check confirms the program follows the first formula and not the second.",
+        "WEIGHTS: Apprentice.lean allows any weight >= 0, and the program satisfies this (ma2.py:29: kappa*mask*peso/sigma^2, zero before installation, with sigma >= 0.05). World in Optimality.lean fixes weight = 1/noise variance and has no kappa, no 1/3 factor for hourly rows and no forgetting.",
+        "WHAT THE MEMORY HOLDS: ma2.py stores nothing. For every day it recomputes S and b from the archive with the current network, which is the right-hand side of run_eq_batch. The stored-state version exists only in Rust (src/models/apprentice.rs with the loop in tests/master.rs:29-38, read at about 09:35 while still being written): it fades and then teaches day d-2, the same order as Lean. After the network is retrained, stored S and b refer to old directions and must be rebuilt; no theorem covers a change of network.",
+        "DAYS WITHOUT DATA: Lean forgets once per list entry, so a day without observations must be passed as an empty list. ma2.py has a dense day axis and always forgets. A pipeline that skips a missed day would not follow the model.",
+        "FLOATING POINT: Lean uses exact real numbers. ma2.py runs in float32; the Rust version uses an f32 network and an f64 memory. Rounding, overflow and NaN are outside every theorem.",
+        "INPUTS: in Lean, f, phi and the weight are given numbers. In the program they come from a trained network whose inputs include the station's own recent errors and, in one version, the outputs of the old filter. They are therefore random and correlated with the station's past, unlike World.dir.",
+        "ANCHOR AND POST-PROCESSING: the program predicts (observation - anchor)/scale, where the anchor is the old filter or the mean of the models. The final number is anchor + correction, in some variants shrunk by a factor per lead day, averaged with other models (resumo_cid.py:8-20) or cut at zero for wind. Optimality of the coefficients and 'a new city gets the master' hold only for f + phi*d, before those steps.",
+        "DRIFT: the research hypothesis says station coefficients drift slowly (ma.py:3), which is why the program forgets. World has coefficients that never change, so the optimality theorem does not justify the forgetting.",
+        "OBJECTIVE: `loss` (squared, weighted, penalised) is what the station's coefficients minimise in both. The network itself is trained on CRPS, or absolute error plus 0.2 CRPS, and scored on absolute error; no theorem covers the training.",
+        "OLD FILTER: Lean's version is a linear filter with zero prior mean on the same residuals. kalman.py has another baseline, a non-zero prior mean, AR(1) whitening, innovation clipping and a data-driven noise variance.",
+        "BLEND AND INTERVAL RULE: Aggregation.blend matches neither the plain mean used in production nor the BOA/MLpol code in l1/online.py. Coverage.size is not implemented anywhere in src or in the research scripts I searched.",
+        "Only in ma2.py and not modelled: the station permutation `mem` (negative control), the option pesos=False and training dropout. The branch p=0 returns the baseline with spread sigma, consistent with the Lean special case."
+      ],
+      "honest_claims": [
+        {
+          "theorem": "Coverage.size_mem",
+          "may_claim": "If outcomes are known at once and standardised errors never exceed B, the interval size produced by this simple update rule always stays inside a fixed band.",
+          "may_not_claim": "That the intervals are narrow, or that the running system uses this rule."
+        },
+        {
+          "theorem": "Coverage.coverage",
+          "may_claim": "For any sequence of standardised errors no larger than B, the share of misses after T forecasts differs from the promised share by at most (B+eta)/(eta*T).",
+          "may_not_claim": "That there are no assumptions, that the promise holds for each city, hour or type of weather, or that it means much after a year of daily forecasts."
+        },
+        {
+          "theorem": "Coverage.coverage_delayed",
+          "may_claim": "The same long-run promise holds, with a slightly larger margin, when every outcome arrives a fixed number of rounds late.",
+          "may_not_claim": "That this is how production works today, or that it covers missing observations or varying delays."
+        },
+        {
+          "theorem": "Aggregation.blend_causal",
+          "may_claim": "The blend for a round does not change if outcomes of that round or later change.",
+          "may_not_claim": "That it could run as is in production, since it needs the outcome of the previous round, which is not yet known there."
+        },
+        {
+          "theorem": "Aggregation.blend_regret",
+          "may_claim": "Whatever the weather, the total absolute error of this exponentially weighted blend exceeds that of any single member by at most an explicit amount.",
+          "may_not_claim": "That the blend beats the best model, or that our published forecast has this guarantee (it does not use this blend)."
+        },
+        {
+          "theorem": "Aggregation.blend_mean_regret",
+          "may_claim": "If the number of rounds and the largest disagreement B are known in advance, the average excess error over the best member is at most B*sqrt(log K/(2T)).",
+          "may_not_claim": "That one blend run forever closes the gap, or that the bound is tight enough to explain gains of hundredths of a degree (0.26 C for 7 models, 365 rounds and a 5 C spread)."
+        },
+        {
+          "theorem": "Aggregation.average_le",
+          "may_claim": "At every single hour the error of the plain mean of the models is no larger than the average of their errors.",
+          "may_not_claim": "That the mean beats the best model, or even each model."
+        },
+        {
+          "theorem": "MasterApprentice.run_eq_batch",
+          "may_claim": "In exact arithmetic and with a fixed network, updating a small memory once a day gives exactly the same result as recomputing the whole archive with older days counting less.",
+          "may_not_claim": "That the program matches bit for bit, or that a stored memory stays valid after the network is retrained."
+        },
+        {
+          "theorem": "MasterApprentice.run_posSemidef",
+          "may_claim": "In exact arithmetic the remembered matrix always keeps the mathematical property the method needs.",
+          "may_not_claim": "That rounding or an invalid reading can never break it in the program."
+        },
+        {
+          "theorem": "MasterApprentice.system_posDef",
+          "may_claim": "In exact arithmetic the station's equations always have exactly one solution, whatever was observed.",
+          "may_not_claim": "That the production code can never fail or divide by zero."
+        },
+        {
+          "theorem": "MasterApprentice.coef_unique_minimiser",
+          "may_claim": "The station's correction is the one and only optimum of a stated goal: fit past errors, count old days less, and stay close to the common behaviour of all stations.",
+          "may_not_claim": "That it minimises future error or the published mean absolute error, or that it is still optimal after later shrinking and blending."
+        },
+        {
+          "theorem": "MasterApprentice.coef_bounded",
+          "may_claim": "The coefficients are never larger, as a vector, than the accumulated evidence vector.",
+          "may_not_claim": "That the correction can never explode: one wrong reading can move it by any amount."
+        },
+        {
+          "theorem": "MasterApprentice.certificate",
+          "may_claim": "However the coefficients were computed, the exact residual of the small linear system bounds how far they are from the true ones.",
+          "may_not_claim": "That the residual printed by the Rust program is such a proof, since it is itself rounded."
+        },
+        {
+          "theorem": "MasterApprentice.share_nonneg",
+          "may_claim": "The part of the uncertainty that comes from not knowing the station is never negative.",
+          "may_not_claim": "That the stated uncertainty is calibrated."
+        },
+        {
+          "theorem": "MasterApprentice.share_le_new_station",
+          "may_claim": "A station with history never states more station-related uncertainty than a brand new one in the same weather.",
+          "may_not_claim": "That its forecasts are always more accurate than those of a new station."
+        },
+        {
+          "theorem": "MasterApprentice.share_learn_le",
+          "may_claim": "Learning one more observed hour never raises the stated station-related uncertainty, in any weather.",
+          "may_not_claim": "That more data never hurts accuracy, or that uncertainty never rises from one day to the next (forgetting can raise it)."
+        },
+        {
+          "theorem": "MasterApprentice.causal",
+          "may_claim": "The station memory used for a forecast one day ahead does not depend on anything observed from the day before the target day onwards.",
+          "may_not_claim": "That the whole system is proved free of look-ahead: the network, its inputs, its training and the forecasts two and three days ahead are not covered."
+        },
+        {
+          "theorem": "MasterApprentice.new_city_gets_master",
+          "may_claim": "A city with no history receives exactly the forecast of the shared network.",
+          "may_not_claim": "That this forecast is good, or that its stated spread is the network's own (it is larger)."
+        },
+        {
+          "theorem": "MasterApprentice.global_model_is_special_case",
+          "may_claim": "With zero directions the recipe reduces to the shared baseline.",
+          "may_not_claim": "That the new model is therefore at least as good as a separately trained global network."
+        },
+        {
+          "theorem": "MasterApprentice.run_append",
+          "may_claim": "To add one more day, only the stored memory and that day are needed.",
+          "may_not_claim": "Anything about accuracy."
+        },
+        {
+          "theorem": "MasterApprentice.World.mse_eq",
+          "may_claim": "In the idealised world of the hypothesis there is an exact formula for the expected squared error of the correction under any fixed linear weighting of past errors.",
+          "may_not_claim": "That this number is the error of real forecasts, which also contains the noise of the new hour."
+        },
+        {
+          "theorem": "MasterApprentice.World.apprentice_eq_best",
+          "may_claim": "An apprentice without forgetting, with weights equal to one over the noise variance, is the linear rule called `best`.",
+          "may_not_claim": "That this describes the running model, which forgets and uses a learned weight."
+        },
+        {
+          "theorem": "MasterApprentice.World.best_is_optimal",
+          "may_claim": "If stations differ as hypothesised and hourly noise is uncorrelated with known variances, no fixed linear weighting of the same past errors, without a constant term, has a smaller expected squared error on average over stations.",
+          "may_not_claim": "That the model is mathematically proved to be the best or better than others in the real atmosphere; measured errors do not satisfy the uncorrelated-noise condition."
+        },
+        {
+          "theorem": "MasterApprentice.World.best_is_unique",
+          "may_claim": "Under the same hypothesis, any other fixed linear weights are strictly worse.",
+          "may_not_claim": "That trees, networks or robust filters are worse: a non-linear rule can win even when the hypothesis holds."
+        },
+        {
+          "theorem": "MasterApprentice.World.stated_uncertainty_is_true",
+          "may_claim": "Under the same hypothesis, the quantity `share` equals the expected squared error of the station's correction.",
+          "may_not_claim": "That the published range or spread is proved correct: the program combines `share` with the noise by a different formula from the one the theorem supports."
+        },
+        {
+          "theorem": "MasterApprentice.World.le_global_model",
+          "may_claim": "Under the same hypothesis, and on average over stations, adding this correction never increases the expected squared error of the same baseline.",
+          "may_not_claim": "That it is never worse at a given city or day, or that it is proved better than a separately trained global network (that gain, 3.10 %, was measured, not proved)."
+        },
+        {
+          "theorem": "MasterApprentice.World.le_old_filter",
+          "may_claim": "Under the same hypothesis, no fixed linear filter with zero prior mean applied to the same residuals has a smaller expected squared error, whatever its regressors and weights.",
+          "may_not_claim": "That the project's old filter is proved worse: the real one is non-linear, has a non-zero prior mean and corrects another baseline, so that comparison rests on measurements."
+        },
+        {
+          "theorem": "MasterApprentice.world_exists (added by the prover, not in the originals)",
+          "may_claim": "The hypothesis is not self-contradictory: worlds that satisfy it exist for any directions and any positive noise variances.",
+          "may_not_claim": "That the real atmosphere is such a world."
+        }
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Prove"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Audit"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "prove:Coverage",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "aba6f2efae3d54475",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798200822717,
+      "queuedAt": 1798200822494,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Coverag…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201309591,
+      "tokens": 140247,
+      "toolCalls": 21,
+      "durationMs": 486871,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Coverage.lean\",\"proved\":[\"Coverage.size_mem\",\"Coverage.coverage\",\"Coverage.coverage_delayed\"],\"not_proved\":[],\"axioms\":\"All 3 theorems and all 6 auxiliary lemmas print exactly [propext, Classical.choice, Quot.sound], the three standard axioms; no sorryAx. Checked on /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Cove…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "prove:Aggregation",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "ab1baa35fa8599c0e",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798200822718,
+      "queuedAt": 1798200822494,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Aggrega…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201161136,
+      "tokens": 133496,
+      "toolCalls": 22,
+      "durationMs": 336844,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Aggregation.lean\",\"proved\":[\"blend_causal\",\"blend_regret\",\"blend_mean_regret\",\"average_le\",\"auxiliary lemma abs_sub_le_spread: two forecasts of the same round differ by at most the spread\",\"auxiliary lemma abs_average_sub_le: the error of a weighted average is at most the weighted average of the errors\",\"auxiliary lemma average_exp_le: H…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "prove:Apprentice",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "a63feb4f453dc70c5",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798200822719,
+      "queuedAt": 1798200822494,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Apprent…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201112931,
+      "tokens": 155354,
+      "toolCalls": 25,
+      "durationMs": 288638,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Apprentice.lean\",\"proved\":[\"run_eq_batch\",\"run_posSemidef\",\"system_posDef\",\"coef_unique_minimiser\",\"coef_bounded\",\"certificate\",\"share_nonneg\",\"share_le_new_station\",\"share_learn_le\",\"causal\",\"new_city_gets_master\",\"global_model_is_special_case\",\"run_append\"],\"not_proved\":[],\"axioms\":\"All 13 theorems and all 12 auxiliary lemmas depend on…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "prove:Optimality",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "a0eb439d82cceb509",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798200822719,
+      "queuedAt": 1798200822495,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Optimal…",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798201462269,
+      "tokens": 173837,
+      "toolCalls": 30,
+      "durationMs": 637976,
+      "resultPreview": "{\"file\":\"/home/samoradc/SamoraDC/RustWeatherML/formal/Formal/Optimality.lean\",\"proved\":[\"MasterApprentice.World.mse_eq\",\"MasterApprentice.World.apprentice_eq_best\",\"MasterApprentice.World.best_is_optimal\",\"MasterApprentice.World.best_is_unique\",\"MasterApprentice.World.stated_uncertainty_is_true\",\"MasterApprentice.World.le_global_model\",\"MasterApprentice.World.le_old_filter\",\"MasterApprentice.world…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "auditor",
+      "phaseIndex": 2,
+      "phaseTitle": "Audit",
+      "agentId": "aa94e5bdff2a59a50",
+      "model": "claude-opus-5-6",
+      "state": "done",
+      "startedAt": 1798201462273,
+      "queuedAt": 1798201462270,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You work in a Lean 4 project with Mathlib v4.37.0 at /home/samoradc/SamoraDC/RustWeatherML/formal (Lean v4.37.0, prebuilt cache already there: never build Mathlib, never run \"lake update\", never delete .lake).\nType-check ONLY with: /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/codigo/prova Formal/<File>.lean   (it limits heat and memory, waits for a free slot, prints Lean messages; pat…",
+      "promptFramed": true,
+      "lastProgressAt": 1798202716038,
+      "tokens": 337404,
+      "toolCalls": 57,
+      "durationMs": 1253765,
+      "resultPreview": "{\"build_ok\":true,\"statements_unchanged\":true,\"axioms_ok\":true,\"problems\":[\"CHECKED, NO DEFECT IN THE PROOFS. (1) Line by line, the only lines missing from the four files are the 3+4+13+7 `sorry`; everything else is an insertion. I also compared the modules compiled before any proof was written (09:12) with the new build. All 121 original constants are identical (types of all, values of definitions…"
+    }
+  ],
+  "totalTokens": 940338,
+  "totalToolCalls": 155
+}

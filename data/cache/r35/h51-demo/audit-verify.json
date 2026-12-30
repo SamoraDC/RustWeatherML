@@ -1,0 +1,38 @@
+[
+  {
+    "extra": 0,
+    "forecast_sha256": "b4e97ae29a04ddb8574abcf0813b059421b09515a89ad7c57a3d82f557af8d16",
+    "forecasts": 108864,
+    "max_errors": {
+      "crps": 6.38378239159465e-16,
+      "density": 4.884981308350689e-15,
+      "features": 1.1102230246251565e-16,
+      "pit": 5.551115123125783e-16,
+      "probability": 1.6653345369377348e-15,
+      "quadrature": 5.828670879282072e-16,
+      "temperature": 2.842170943040401e-14
+    },
+    "missing_thermometer": 258,
+    "planned": 18144,
+    "quadratures": 70,
+    "scores_sha256": "56c344e5fa0d529100b2cb918f068d02392694356392a97eb8d98637bcff5e16"
+  },
+  {
+    "extra": 1,
+    "forecast_sha256": "d54058d53dfa8c2fa4942fb400da7289c7bcaf06150546875dcd2a4433a5341e",
+    "forecasts": 108864,
+    "max_errors": {
+      "crps": 6.661338147750939e-16,
+      "density": 4.884981308350689e-15,
+      "features": 1.1102230246251565e-16,
+      "pit": 4.440892098500626e-16,
+      "probability": 1.6653345369377348e-15,
+      "quadrature": 5.828670879282072e-16,
+      "temperature": 2.842170943040401e-14
+    },
+    "missing_thermometer": 258,
+    "planned": 18144,
+    "quadratures": 70,
+    "scores_sha256": "b7c2b9cd344c0e3fc1a8a9ea78857e31ad3ab25eba48a8e1af4089df4a36e1ed"
+  }
+]

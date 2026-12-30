@@ -1,0 +1,22 @@
+# Amendment 51t — 2026-12-29 UTC. Revisions to training readings
+
+## Question
+
+If the provider corrects thermometer readings used to train the distribution, will the median remain on the same side of the pilot center? Examine only the final-stage labels. Hold inputs, including the pilots, keys, weights, times, and fitting rule fixed. Changes that also alter network training or feature construction fall outside this calculation. Stability provides no evidence of accuracy. This analysis uses no future verification data, selects no candidates, and creates no new forecasting rule.
+
+## Bound proposed before calculation
+
+Count a correction once per series and valid time, regardless of the number of leads. Within a group, a reading correction has the same sign for every lead. Use the same quadratic loss as in 51n. Let Q be its displacement energy, g the gap at the observed solution, and h an admissible gap after correcting readings. Compare the two oracle conditions in the directions connecting the solutions. For an optimum after revision, h = 0.
+
+For row i, v is the rank of the reading in the pilot, a is the logistic scale, J = 20, L is the linear part of risk.rs, and w is the weight divided by the sum of weights. Compute cⱼ = a |Lⱼ(v') − Lⱼ(v)| at the admissible extreme in each revision direction, with j between 1 and J−1. Each hat function has a positive integral. For an intermediate correction, the cⱼ values lie between zero and the values at the extreme. Form dᵣ = Σ_{j≥r} cⱼ with the last cell zero. Subtracting a constant from the dᵣ values leaves the product with each row of the profile difference unchanged because each row sums to zero.
+
+- By the Cauchy inequality and the penalty, the absolute linear change in the displacement direction, without the factor 2, is bounded by √Q times the sum of w ‖x‖₂ SD(d) / √λ. Use the population standard deviation over J cells. The variance can be expressed in terms of squared differences across all pairs. Each difference depends on a segment of the cⱼ values and is largest at the extreme.
+- Another bound is the sum of 2 B w ‖x‖∞ mean(|d−median(d)|), using the profile budget B = 0.9. In descending order of d, use cell J/2 as the median. Distances to this cell are also segment sums.
+- Sum the coefficients by reading and direction. For each bound, take the larger direction per reading and sum the k largest values. Call the two sums A and D, respectively. The readings on the two lists may differ. Then 2 Q ≤ g + h + 2 min(A √Q, D). Use the smaller of D+(g+h)/2 and the square of (A + √(A²+2(g+h)))/2. Propagate the bound through 51n to probabilities and quantiles. This is a deterministic bound in real arithmetic. The f64 calculation is approximate.
+
+## Falsification tests and reporting
+
+1. Verify the central algebra in Lean and identify which steps still rely on analytic arguments. Implement an optional interface in standard Rust. Preserve every weight and every byte of ordinary forecasts. Keep memory proportional to the correction budget without duplicating the training table. Distinguish an optimum from a second interrupted run. The latter requires including its own gap.
+2. Test mixed signs across leads, very different weights, zero and collinear rows, zero corrections, fewer than k readings, intermediate changes, unbounded extremes, actual label changes in synthetic training, and input errors. Also check that counting rows as readings can provide a false guarantee. Any numerical counterexample beyond 10⁻⁸ on the scale 1 + |reference| invalidates the implementation.
+3. Before joining the evaluation targets in 51, run the audit on the previously registered training data and all issuances of the main arm, without filtering forecasts. Fix k = 1 and k = 24, with changes of up to 0.5 °C or unrestricted changes per selected reading. Compute the bound up to the revised optimum. For each delay and lead, report the median, 95th percentile, and maximum widths and the fraction of signs preserved relative to the center. Include the 51n reference and compare with an independent Python calculation, including the coefficients for each budget. A wide bound indicates uncertainty. Leave the choice, timing, and verdicts of 51 unchanged.
+4. Keep the current verifier, scientific binaries, 51n results, and previous library archived. This amendment concerns training corrections. Amendments 50 and 51q addressed missing or revised evaluation measurements. Stability in 51g refers to forecast inputs.

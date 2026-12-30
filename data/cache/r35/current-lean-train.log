@@ -1,0 +1,18 @@
+    Finished `release` profile [optimized] target(s) in 0.20s
+     Running tests/flux_reference.rs (target/release/deps/flux_reference-3cd5c7e92c76e4cf)
+
+running 1 test
+test rational_distribution_reference ... 1296 rational ranks, largest absolute difference 9.769962616701378e-15
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+     Running tests/lean_reference.rs (target/release/deps/lean_reference-940fd2f54bbb70b8)
+
+running 2 tests
+test lean_refuses_a_negative_weight ... ok
+test rust_and_lean_agree_on_random_histories ... 300 histories, largest relative difference 4.6e-15
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.89s
+

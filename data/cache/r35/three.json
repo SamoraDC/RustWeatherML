@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "cid_raw_live_s1.npz": "29733eead26e381d5a09a959c411795541019afcca69ac8caf17831c9e095efb",
+    "cid_raw_live_s2.npz": "19e7aff1af5c01d1127acdd41d2c08392ced246bae2c03369ffc58cfb893820f",
+    "cid_raw_live_s3.npz": "35fe4e1ac94fd6879360897196ab85df6a7f0dedbd65206ecff2d317f3cb0cca"
+  },
+  "sha256": "f85ab701c1b8145201643aa3b264124bddf8f506ad6d2be443570924c89acd35",
+  "shape": [
+    14,
+    8760,
+    3,
+    2
+  ],
+  "max_rounding": [
+    0.0,
+    0.0
+  ]
+}

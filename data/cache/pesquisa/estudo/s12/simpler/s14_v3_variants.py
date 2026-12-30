@@ -1,0 +1,19 @@
+"""Is the v3 comparator of C4 the strongest form of the production model? Two facts read from the source: (1) v3 is trained on SQUARED error (src/training/hourly.rs, Loss::Squared) while C4 is scored on ABSOLUTE error; Amendment 11 made
+the pool comparator fair in this respect, not v3. (2) Production = teacher + small per-city students; base/gera.py and confirm/run_v3.py re-run the teacher only.
+Reduced settings for BOTH arms because the machine is throttled (every 6th hour in training instead of every 2nd, 250 trees at rate .1 instead of 500 at .05): only the RELATIVE effects are meant to be read. Three 2-month test blocks (Feb, Jun, Oct 2025). usage: s14_v3_variants.py seed"""
+import os, sys, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from lib import *; import lightgbm as lgb
+seed = int(sys.argv[1]); t = time.time(); D = A.carrega(chaves=['T', 'obs', 'I_dew', 'I_cloud', 'I_ws', 'I_wd', 'I_gust', 'I_pres', 'I_rad', 'G_cape', 'G_cloud']); y = D['obs'][..., 0][..., None]; X, N, b = A.tabela_v3(D); del D; nc, n, nl, k = X.shape; Z = X.reshape(-1, k); r = (y - b).reshape(-1); h = np.broadcast_to(np.arange(n)[None, :, None], (nc, n, nl)).reshape(-1); c = np.broadcast_to(np.arange(nc)[:, None, None], (nc, n, nl)).reshape(-1); P = {q: np.full(r.shape, np.nan, np.float32) for q in ('l2', 'l1', 'l2 + students', 'l1 + students')}; cpu = {}
+nth = int(os.environ.get('FIOS', 2)); base = dict(A.GBDT, seed=seed, num_threads=nth, learning_rate=.1, min_data_in_leaf=100); stu = dict(base, learning_rate=.02, num_leaves=15, lambda_l2=50.)
+for a, e in [q for i, q in enumerate(A.blocos()) if i % 2 == 0]:
+    tr = np.flatnonzero(np.isfinite(r) & (h >= 28 * 24) & (h % 6 == (c % 6)) & (h < a - A.EMBARGO)); te = np.flatnonzero((h >= a) & (h < e)); zt, zv = Z[tr], Z[te]
+    for tag, obj in (('l2', 'regression'), ('l1', 'regression_l1')):
+        c0 = time.process_time()
+        with A.vaga(): f = lgb.train(dict(base, objective=obj), lgb.Dataset(zt, r[tr], free_raw_data=True), 250)
+        cpu[tag] = cpu.get(tag, 0) + time.process_time() - c0; P[tag][te] = f.predict(zv, num_threads=nth); rest = r[tr] - f.predict(zt, num_threads=nth); s = P[tag][te].copy()
+        with A.vaga():
+            for q in range(nc): i, j = c[tr] == q, c[te] == q; s[j] += lgb.train(dict(stu, objective=obj), lgb.Dataset(zt[i], rest[i], free_raw_data=True), 150).predict(zv[j], num_threads=nth)
+        P[tag + ' + students'][te] = s
+    print((a, e), len(tr), 'rows', f'{time.time() - t:.0f}s', {q: round(v) for q, v in cpu.items()}, flush=True)
+P = {q: v.reshape(nc, n, nl) + b for q, v in P.items()}; np.savez_compressed(f'{OUT}/v3_variants_s{seed}.npz', **{q.replace(' + ', '_'): v for q, v in P.items()}); full = np.load(f'{ROOT}/base/v3_visto_s1.npy'); v33 = np.load(f'{ROOT}/base/v3_visto.npy'); ma = np.load(f'{ROOT}/s8/cid_cru_temp_lead_visto_s1.npz')['m']; ok = np.all([np.isfinite(v) for v in P.values()], 0) & np.isfinite(y) & np.isfinite(full) & np.isfinite(ma); L = lambda p: np.where(ok, np.abs(y - p), np.nan)
+for nme, p, q in (('full v3 seed 1 -> reduced v3 (cost of the reduction)', full, P['l2']), ('reduced v3: squared -> absolute error', P['l2'], P['l1']), ('reduced v3: teacher -> teacher + students, squared', P['l2'], P['l2 + students']), ('reduced v3: teacher -> teacher + students, absolute', P['l1'], P['l1 + students']), ('reduced v3: squared teacher -> absolute + students', P['l2'], P['l1 + students']), ('on these blocks, v3 (3 seeds) -> MA raw seen', v33, ma), ('on these blocks, v3 (3 seeds) -> MA raw seen + v3', v33, .5 * ma + .5 * v33)):
+    g, z = A.ganho_t(L(p), L(q)), A.ganho_t(L(p), L(q), cid=range(4)); print(f"{nme:62s} {np.nanmean(L(q), (0, 1)).round(4)} all {g['ganho']:+.2f} [{g['ic'][0]:+.2f}; {g['ic'][1]:+.2f}]  Brazil {z['ganho']:+.2f} [{z['ic'][0]:+.2f}; {z['ic'][1]:+.2f}]"); log(script='s14', seed=seed, name=nme, all=g, brazil=z)

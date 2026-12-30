@@ -1,0 +1,2 @@
+roundtrip 5461344 fields, checks {'checks': 40, 'max_error': 0.0}, 42 cells, 18 weeks. Tampering refused.
+[CPU] 53.6s, peak sampled 95.6°C, pauses 23s

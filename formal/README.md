@@ -1,0 +1,125 @@
+# What the mathematics guarantees and where to look for failures
+
+This directory uses Lean 4 and Mathlib to verify properties of RustWeatherML methods. Start with [Formal.lean](Formal.lean). Each claim holds under the assumptions in its theorem. A successful build, an accepted proof, and a measured improvement in weather forecasts are three separate checks.
+
+## Before the first observation
+
+| Question | Applicable result | What to do if the condition fails |
+|---|---|---|
+| Could the station already know the error used for fitting? | For issuance at UTC hour h, the previous day is complete only if the delay L satisfies h+1 ≥ L. With L=24, this first happens at 23:00. The daily state changes only after midnight, even if the 23:00 reading is available. [Diaries](Formal/Diaries.lean) and [Forward](Formal/Forward.lean) | Use an older daily state. In simulations, physically truncate the data before training. Label the test as nominal if receipt times are unknown. |
+| Were all hours of a daily forecast available at the same issuance? | A 25-hour local day may require another archive column. [Vintage](Formal/Vintage.lean), [Availability](Formal/Availability.lean), [Receipts](Formal/Receipts.lean), and [AlertClock](Formal/AlertClock.lean) | Reject the unavailable column. An hourly clock can hide a delay of several minutes. Require receipts to claim actual availability. |
+| Can the new distribution become negative or produce crossing quantiles? | Under the H51 budget, relative densities range from 0.1 to 1.9 and preserve the original total mass. The cumulative distribution function is increasing. [Flux](Formal/Flux.lean) | Reject parameters outside the domain. Apply the same check when loading weights. |
+| How far can the median move? | The corrected median lies between the 5/19 and 14/19 quantiles of the initial distribution. For a logistic starting point, the maximum shift is about 0.568 standard deviations. [FluxStability](Formal/FluxStability.lean) | The proposed family cannot accommodate a larger systematic shift. Investigate the original center before extending training. The minimum error against an observation can be assessed only after it arrives. |
+| Could more optimization reverse a decision? | [FluxFit](Formal/FluxFit.lean) relates the training gap to a probability margin and explains the tridiagonal elimination steps. See the [calculation details](../research/2026-12-29/optimizer.md). | If the band contains the threshold, the fit gives no guaranteed direction. Reject unsafe pivots. The result assumes the same sample and provides no measure of weather uncertainty. |
+| How much can a data revision change an alert? | Given a closed interval for each feature and a budget satisfied throughout the box, the CDF and quantiles have attainable extrema. [FluxEnvelope](Formal/FluxEnvelope.lean) | Compute bounds in Rust and reproduce each extreme with the vector that attains it. If a decision threshold lies inside the band, the decision is sensitive to the specified revision. |
+| Does the guarantee survive a change in the relationship between variables? | Under the assumptions of the construction, mixing an ideal distribution with its reflection can eliminate the entire CRPS advantage when the reflection has 25% weight. [FluxShift](Formal/FluxShift.lean) | Check for regime and input source changes. The 25% applies to this counterexample. It provides no estimate of the real-time failure rate. |
+| How can we decompose a quantile shift? | [FluxParts](Formal/FluxParts.lean) proves that the contributions sum to the shift via the odds transformation and that the cross terms in the loss split symmetrically. | When different inputs convey the same information, show how attribution depends on representation. Contributions cannot establish physical causation. |
+| Would a training correction change the distribution? | [FluxLabels](Formal/FluxLabels.lean) bounds the squared shift using both optimization errors, profile energy, and the mass budget. The direction of a reading revision must be the same across all lead times for that reading. | The program's coefficient integration and retention of the largest values require additional checks. The bound excludes changes to the pilot or inputs. |
+| Can rounding erase a heat probability? | [FluxTail](Formal/FluxTail.lean) proves a bound that depends on machine spacing and the slope budget. At 38.072 logistic scales or more above the center, rounding the ideal CDF of any admissible profile to the nearest 64-bit value gives one. Cancellation is already a risk at lower thresholds and in narrow intervals. | Use the reflected direction and compute interval masses directly. In [51r](../research/2026-12-29/rare-probability.md), 390-digit arithmetic provides an independent check. |
+| Can computing a Gaussian tail by subtraction reverse a probability? | [NormalTails](Formal/NormalTails.lean) shows the effect on the derivative and bounds the error of Laplace's continued fraction by 1.2 × 10⁻¹⁷ for x ≥ 2, with a nonnegative inner remainder and 112 levels. | [NormalIntegral](Formal/NormalIntegral.lean) proves the nonnegative remainder for the Gaussian integral. [NormalCenter](Formal/NormalCenter.lean) bounds the central formula's truncation error by 10⁻¹⁷ for 0 ≤ x ≤ 2. Density evaluation and floating-point rounding require separate checks. See the [numerical experiment](../research/2026-12-29/normal.md). |
+| Is an extreme update to the rain tree safe? | Logistic loss has a global upper bound function. A step based solely on local curvature can increase the loss. [TreeRisk](Formal/TreeRisk.lean) | Check descent over the covered domain, use the conservative bound, and verify the root of the log-odds fit. See [tree construction](../src/models/gbdt/builder.rs). |
+
+The box extrema are exact in the mathematical model for the specified inputs. Combining values from strongly correlated sources can yield a physically impossible point. The program provides a conditional sensitivity analysis. Its extrema have no interpretation as quantiles of weather uncertainty. A mathematical bound for one model family also tells us nothing about the quality of other families.
+
+## Guide to the proofs
+
+### Learning and memory
+
+- [Apprentice](Formal/Apprentice.lean) relates rank-one memory to batch fitting with forgetting. [Optimality](Formal/Optimality.lean) states the optimality conditions. [Limits](Formal/Limits.lean) constructs cases where more data hurt performance, variance is too small, or the mean loses.
+- [Slopes](Formal/Slopes.lean) addresses dependence between the coefficient and variance in the linear system. [Diaries](Formal/Diaries.lean) justifies partitioning hours by delay. Even a row with no direct loss can affect a later forecast through memory. The decomposition applies when both calculations use identical data and masks and the training error precedes the station correction.
+- [WeatherKernel](Formal/WeatherKernel.lean) verifies properties of the similarity-based memory kernel. [Aggregation](Formal/Aggregation.lean), [Coverage](Formal/Coverage.lean), and [Window](Formal/Window.lean) establish limits for combination, update, and coverage rules. Check each assumption against the clock in use and the actual sample.
+- [NativeTree](Formal/NativeTree.lean) covers selection, quadratic gain, and leaf bounds. [TreeRisk](Formal/TreeRisk.lean) covers the logistic update. The Rust implementation still requires tests for ordering, missing data, ties, and finite-precision arithmetic.
+
+### Methods under study
+
+- [Contrast](Formal/Contrast.lean), [Persistence](Formal/Persistence.lean), [Bridge](Formal/Bridge.lean), [Revision](Formal/Revision.lean), and [Propagation](Formal/Propagation.lean) formalize proposed corrections and cases where they can lose. These proofs give no grounds to reinstate a rejected variant.
+- [Flux](Formal/Flux.lean) establishes the H51 distribution. [FluxOracle](Formal/FluxOracle.lean) addresses the linear subproblem and optimization step. [FluxRisk](Formal/FluxRisk.lean) decomposes the probabilistic loss and bounds optimization error in training. A precise optimizer can still produce a poor weather model.
+- [FluxStability](Formal/FluxStability.lean), [FluxEnvelope](Formal/FluxEnvelope.lean), and [FluxShift](Formal/FluxShift.lean) address three distinct changes. Perturbing a vector, varying inputs within a box, and changing the error distribution have different consequences. The [probability-flux](../crates/probability-flux/README.md) API can examine the first two without labels. The third requires explicit assumptions about the data-generating distribution.
+
+### Verification and counterexamples
+
+- [LiveSchedule](Formal/LiveSchedule.lean) proves that a paired mean represents the entire baseline schedule for every loss if and only if no scheduled cases are omitted. It also bounds the contribution of missing cases for a bounded loss such as the Brier score. [AlertClock](Formal/AlertClock.lean) verifies the 25-hour day, bulletin cutoff, and a possible false alert.
+- [QuantileAudit](Formal/QuantileAudit.lean) shows why the independent verifier can search for extrema over a finite list of values. It proves the interval decomposition and constructs a case in which allowing different temperatures for one reading reverses the verdict. See the [verifier](../crates/forecast-audit/README.md).
+- [SensorGaps](Formal/SensorGaps.lean) proves that checking the absolute error gain at the six forecasts is equivalent to checking it over the entire real line. It also bounds the gain inside a segment using admissible slopes. For CRPS, supply slope and tail bounds, check that the program reconstructs each distribution, and control floating-point error independently. See the [procedure](../research/2026-12-29/missing.md) and [count](../research/2026-12-29/missing-count.md).
+- [Calendar](Formal/Calendar.lean) bounds the effect of changing weights across weeks and shows the cost of omitting difficult forecasts. [Instrument](Formal/Instrument.lean) and [NormalRisk](Formal/NormalRisk.lean) study a perturbation of a single observation applied across horizons.
+- [DecisionScore](Formal/DecisionScore.lean) explains why every model must answer the same question. [Thresholds](Formal/Thresholds.lean) relates threshold loss to MAE and WIS and proves the worst-case reweighting of a set of areas. [Controls](Formal/Controls.lean) shows how a gain can survive even when the correspondence between days has been destroyed.
+- [Evidence](Formal/Evidence.lean) and [EvidenceLimits](Formal/EvidenceLimits.lean) state the timing assumptions behind sequential claims. Sharing a verification time across lead times or retrospectively choosing the start of a series can invalidate an informal interpretation of a guarantee.
+
+### Delayed thermometer readings in sequential monitoring
+
+[Sequential](Formal/Sequential.lean) extends the conservative issuance calculation to forecasts at three lead times verified with delays of up to 24 hours. The proof uses five time groups and assigns zero scores to four initial indices. Signed integer division rounds down. Relative to the calculation with rational constants, the loss from both rounding operations is less than 3 × 10⁻¹⁰ per day. The theorem `Sequential.valid` applies the time bound to the normalized score. The theorem `Sequential.too_early` rules out a positive lower bound in the first 75 completed days of a comparison at the 5% level. The freedom to check the same score repeatedly does not permit changing models, scale, or start date in response to observations.
+
+The proof assumes that the records available at closing determine each day, disagreement bounds the gain, and the denominator is positive. It cannot authenticate receipts. The [contract and examples](../crates/forecast-audit/README.md) specify the clock and scale. This calculation has yet to be applied to historical evaluations in this project.
+
+### Changing an observation used for fitting
+
+In [51t](../research/2026-12-29/label-revisions.md), the second linear term in the risk function depends on the reading. The coefficients at each boundary are integrals of nonnegative triangular functions. An intermediate revision therefore covers only part of the interval integrated up to an extreme. The proof starts from this monotonicity assumption. The sequence of sums starting at each cell controls the weight shift.
+
+In real arithmetic, [FluxLabels](Formal/FluxLabels.lean) verifies invariance to an additive constant, the pairwise-difference identity for variance, the Cauchy bound for a row, the budget bound, grouping by direction, and the quadratic step for two solutions with specified gaps. [FluxFit](Formal/FluxFit.lean) translates energy into a distribution bound. Tests check selection of the largest costs, clocks, the floating-point integral, and the correspondence between files and assumptions. A Rust counterexample illustrates the difference between changing one row and changing every lead time associated with one reading.
+
+### How an average or two counts can reverse the decision
+
+[JointDecision.lean](Formal/JointDecision.lean) checks the arithmetic of the [second implementation of the decision rule](../research/2026-12-29/verdict.md). For a station with positive total baseline loss R and challenger loss C, the gain is 100 (R − C) / R. A value of 0.5 means a reduction of half a percentage point. The verifier guards against three interpretation errors.
+
+1. **Count the intersection.** Suppose MAE improves in 10 of 14 cities and CRPS also improves in 10. The two sets may overlap in only 6. Over 18 weeks, two sets of 12 successes may likewise overlap in only 6. Lean checks the bounds and constructs examples attaining them. The test requires both metrics to improve together in 10 cities and 12 weeks.
+2. **Distinguish the mean of ratios from the ratio of means.** In two cities with baseline errors of 0.50 and 1.50, the challenger achieves 0.45 and 1.58. With equal weights, the mean city-level gain is +2.33%. Aggregating errors before division gives a gain of −1.50%. This synthetic counterexample has equal reading counts in each city. Changing the denominator can even reverse the sign.
+3. **Assess fragility before rounding.** Fix the threshold τ ≤ 100. Allow the baseline's total loss to fall by up to dR and the challenger's loss to rise by up to dC. If dR < R, the condition guaranteeing the station meets the threshold even at the worst corner of this rectangle is (100 − τ) dR + 100 dC ≤ (100 − τ) R − 100 C. The city-level bounds can be summed. They do not describe the distribution of instrument errors. A separate analysis that requires one thermometer reading across lead times can yield tighter bounds.
+
+The module also proves that weekly contributions have the correct mean, the influences used to compute the standard error sum to zero, and the ratio changes according to a specific identity when a week is removed. A week can contribute favorably even if removing it improves the result. Renormalization explains the difference. These proofs do not establish the statistical coverage of the confidence interval.
+
+## When an entire issuance is missing
+
+[IssueHours.lean](Formal/IssueHours.lean) addresses the UTC schedule defined before reading files from the same generation. Every window of 720 full hours contains exactly 240 hours divisible by three, even if the start is out of phase. A manual forecast file at a different hour cannot fill a gap. A substitution can preserve the file count while changing the population.
+
+The counting identity uses the intersection of present timestamps with the schedule and the set difference. The contract in [store.rs](../src/production/store.rs) rejects duplicates and checks that the counts agree. The [test](../tests/issue_calendar.rs) also generates the schedule from calendar dates, checking the earliest minute, February 29, the year boundary, and all 24 starting phases. The proof assumes correct identification of the generation and clock. It cannot authenticate a file's origin.
+
+**What an omission can hide.** A single missing loss can push mean absolute error above any finite ceiling without changing the observed losses. The theorem `hidden_loss` assumes only nonnegativity. If a physical limit is known, the finite bound from [LiveSchedule.lean](Formal/LiveSchedule.lean) applies. Missing temperature data with forecasts present raise a different question. The triangle inequality can still bound the difference between absolute errors, as in [SensorGaps.lean](Formal/SensorGaps.lean).
+
+## How much could change if fitting finished?
+
+[StopImpact.lean](Formal/StopImpact.lean) uses the same minimizer of the training problem for all hours. [Question 51x](../research/2026-12-29/stop-impact.md) asks how much the aggregate CRPS in a later window could change if we finished minimizing **exactly the same training loss**. Estimating a band for each hour and then summing the bands implicitly allows different weights for each forecast.
+
+1. Optimality on the segment to the current point and the gap computed during training bound the profile difference. The magnitude of the directional derivative toward the optimum must cover at least twice the quadratic energy of this difference.
+2. We can examine the evaluation quadratic form in both directions with fixed weights. The theorem `identity` expresses the difference between the bound and the actual effect as two slack terms plus a sum of squares. Equality holds when all three terms vanish.
+3. The result `best_multiplier` reduces the slack for each admissible factorization. The result `threshold` translates the band into a conclusion about the threshold. The calculation does not search for the weight change that would attain the bound. The code uses only two triangular systems with the same factor and different right-hand sides.
+
+The [Rust calculation](../research/2026-12-29/stop_impact.rs) orders the computation by probability boundary. The [Python check](../research/2026-12-29/stop_check.py) uses feature order, a dense matrix, and quadrature. The scalar test includes 15,720 checks with a known optimum. The proof over the reals requires correct products and factorization. The program rejects inadequate pivots. Numerical agreement cannot establish a formal rounding bound. The proof concerns optimization of a fixed loss on the measured sample. It gives no guarantee of generalization.
+
+## Would a smaller correction in the same direction have helped?
+
+[TransferCost.lean](Formal/TransferCost.lean) addresses [post hoc diagnostic 51y](../research/2026-12-29/transfer-cost.md). Extending the fit and uniformly shrinking a completed correction pose different mathematical questions. Here the profile direction stays fixed and the change in loss relative to the initial distribution is `tL + t²Q`. The quadratic expansion uses CRPS without the training penalty.
+
+- `aggregate` permits interchanging summation and expansion for fixed weights, including the reciprocals of city-level baseline losses. This application requires a strictly positive baseline loss in each city.
+- `beyond` rules out improvement when the linear term and curvature are nonnegative. The theorem `overshoot` proves that a negative derivative at the origin and a net loss increase at the endpoint imply a reduction at some smaller displacement. This reduction is relative to the initial distribution. It need not beat a different baseline.
+- `lower` and `gain_ceiling` bound the gain for any common nonnegative factor, provided the aggregate curvature is strictly positive. Restricting the search to valid distributions can only narrow the set further. The calculation requires no choice of factor.
+- `attribution` decomposes the change between windows. The counterexample `shared_cost_can_be_negative` shows why it is unsafe to interpret each cost contribution as a positive norm. Two inputs pointing in opposite directions share the cross term.
+
+The [Rust measurement code](../research/2026-12-29/transfer_cost.rs) operates on probability boundaries and checks the projection and its transpose. The [second implementation](../research/2026-12-29/transfer_check.py) uses aggregate quadratic forms, saved gradients, and previously measured contributions. Machine arithmetic provides tests of the application. The theorem over the reals requires the correct expansion and coefficients. It supports neither causal inference nor a guarantee of stability under population changes.
+
+## What must a weak signal add?
+
+The [application note](../research/2026-12-29/VALOR_DO_SINAL.md) distinguishes the weather result, the examples designed after seeing that result, and a possible follow-up study.
+
+- [SignalValue.lean](Formal/SignalValue.lean) formalizes the convex combination in the CRPS integrand and comparison against a constant intensity. In the finite case, the benefit of selecting an hour equals the association between weight variation and potential help minus the quadratic cost of varying that weight. The theorem `helpful_iff` establishes the equivalence. The result `constant_response` rules out an advantage when the association fails to vary in proportion to cost. The result `needed` translates a prior ceiling into a necessary condition. The example `weak_flag_counterexample` shows a positive association with a negative result. Division requires a positive aggregate cost term. No step divides by the cost of an individual forecast.
+- [SignalRisk.lean](Formal/SignalRisk.lean) considers a two-point distribution. If the original probability is already correct conditional on all information, `calibrated` rules out an expected improvement at that threshold. Calibration only within groups of the original forecast leaves another possibility open. The results `balanced`, `value`, `profitable`, and `constant_cost` verify the example of a warning without directional information. The theorem `step_budget` gives a bound observable before the outcome for CRPS over intervals of constant probability. The results `median_bracket` and `point_guard` bound a change in the median and its effect on absolute error. The example `jump` illustrates why a small probability shift alone cannot provide that guarantee.
+- [ScaleWarning.lean](Formal/ScaleWarning.lean) applies [NormalRisk.lean](Formal/NormalRisk.lean) at both endpoints of a change in Gaussian scale. The results `bracket` and `weighted` constrain the gain after observing the temperature. Before the reading arrives, `extrema` and `exact_at_center` bound the cost of widening the distribution. The proofs `conservative` and `guard` establish that 0.234 per degree of widening is a conservative constant over the reals. The result `positive_label` shows when the local term changes sign. The score inequality requires no normality assumption for thermometer readings. The forecast being evaluated is Gaussian with a fixed median.
+
+The December 29, 2026 audit, including the appendices, covered 1,124 declarations in 55 modules. The standalone library package includes only the subset described in that package. The appendices leave the saved model unchanged and make no assumption that the arrival time of an observation is known.
+
+## Reproduction
+
+Run the following commands from the project root with the [specified Lean version](lean-toolchain), [pinned proof dependencies](lake-manifest.json), and local Cargo dependencies available. Install Lean and Mathlib separately from the Rust package. The checks below require no weather data.
+
+```bash
+(cd formal && lake build Formal && lake env lean Axioms.lean)
+cargo test --release --locked --offline -p rust_weather_ml --features train \
+  --test lean_reference --test flux_reference -- --ignored --nocapture
+```
+
+[Axioms.lean](Axioms.lean) reads theorem declaration dependencies from imported local modules and allows only `propext`, `Classical.choice`, and `Quot.sound`. It rejects local axiom declarations and proofs that depend on an admitted claim. The count covers declarations, including auxiliaries generated by the elaborator. It gives no count of verified ML methods.
+
+[Exact](Formal/Exact.lean) and [FluxExact](Formal/FluxExact.lean) relate rational programs to real-valued specifications. The [memory tests](../tests/lean_reference.rs) and [distribution tests](../tests/flux_reference.rs) use these programs as independent references for finite inputs. Other checks compare the implementation against separate Python formulas. These tests can detect Rust errors without proving the machine code correct for every input.
+
+## Limits of the conclusion
+
+Formal verification covers the listed properties. There is no comprehensive proof of the trained network, all floating-point gradients, the provenance of old records, station quality, or future forecast accuracy. The [experimental schedule](../research/2026-12-29/registration.md) and decision history serve a separate purpose. Promotion requires empirical results, controls, and actual availability dates.

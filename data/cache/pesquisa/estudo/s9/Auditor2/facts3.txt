@@ -1,0 +1,122 @@
+
+namespace Audit
+open MeasureTheory Finset Evidence
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
+
+/-- Splitting the days into `d + 1` staggered groups. -/
+lemma sum_staggered (d : ℕ) (f : ℕ → ℝ) (t : ℕ) :
+    ∑ j : Fin (d + 1), ∑ i ∈ range t, (if i % (d + 1) = (j : ℕ) then f i else 0) = ∑ i ∈ range t, f i := by
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => ?_
+  rw [Fin.sum_univ_eq_sum_range (fun j => if i % (d + 1) = j then f i else 0) (d + 1), sum_ite_eq]
+  exact ite_eq_left (mem_range.2 (Nat.mod_lt _ d.succ_pos))
+
+/-- **Version for forecasts issued up to `d` days before** (information `ℱ (i - d)`), with the advantage expected when the forecasts were issued:
+the same bound with `log (1 / α)` replaced by `(d + 1) * log ((d + 1) / α)`. For `d = 0` it is `lowerBound_valid`. -/
+theorem lowerBound_valid_issued [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ} (d : ℕ)
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α) :
+    μ {ω : Ω | ∃ t, ∑ i ∈ range t, (μ[X i | ℱ (i - d)]) ω ≤
+      ∑ i ∈ range t, X i ω - ((d + 1) * Real.log ((d + 1) / α) + price l * ∑ i ∈ range t, X i ω ^ 2) / l} ≤ ENNReal.ofReal α := by
+  -- group `j` looks only at the days `i % (d + 1) = j`; `g j i` is the moment after its last day before `i`
+  let g : Fin (d + 1) → ℕ → ℕ := fun j i => (d + 1) * ((i + d - j) / (d + 1)) + j - d
+  have hg : ∀ (j : Fin (d + 1)) i, i % (d + 1) = (j : ℕ) → g j i = i - d ∧ g j (i + 1) = i + 1 := fun j i h => by
+    have hj := j.2
+    have hi := Nat.div_add_mod i (d + 1)
+    have h1 : (i + d - j) / (d + 1) = i / (d + 1) := by
+      rw [show i + d - j = d + (d + 1) * (i / (d + 1)) by omega, Nat.add_mul_div_left _ _ d.succ_pos, Nat.div_eq_of_lt d.lt_succ_self, zero_add]
+    have h2 : (i + 1 + d - j) / (d + 1) = i / (d + 1) + 1 := by
+      rw [show i + 1 + d - j = (d + 1) + (d + 1) * (i / (d + 1)) by omega, Nat.add_mul_div_left _ _ d.succ_pos, Nat.div_self d.succ_pos, add_comm]
+    refine ⟨?_, ?_⟩
+    · change (d + 1) * ((i + d - j) / (d + 1)) + j - d = i - d
+      rw [h1]; omega
+    · change (d + 1) * ((i + 1 + d - j) / (d + 1)) + j - d = i + 1
+      rw [h2, mul_add, mul_one]; omega
+  have hmono : ∀ j, Monotone (g j) := fun j a b h => by
+    have h1 : (d + 1) * ((a + d - j) / (d + 1)) ≤ (d + 1) * ((b + d - j) / (d + 1)) := Nat.mul_le_mul_left _ (Nat.div_le_div_right (by omega))
+    change _ - _ ≤ _ - _
+    omega
+  let 𝒢 : Fin (d + 1) → Filtration ℕ m0 := fun j => ⟨fun i => ℱ (g j i), fun a b h => ℱ.mono (hmono j h), fun i => ℱ.le _⟩
+  let Y : Fin (d + 1) → ℕ → Ω → ℝ := fun j i ω => if i % (d + 1) = (j : ℕ) then X i ω else 0
+  have hY : ∀ j i, StronglyMeasurable[𝒢 j (i + 1)] (Y j i) := fun j i => by
+    by_cases h : i % (d + 1) = (j : ℕ)
+    · have h1 : Y j i = X i := funext fun ω => ite_eq_left h
+      rw [h1]
+      exact (hX i).mono (ℱ.mono (hg j i h).2.ge)
+    · have h1 : Y j i = 0 := funext fun ω => ite_eq_right h
+      rw [h1]
+      exact stronglyMeasurable_zero
+  have hYb : ∀ j i ω, |Y j i ω| ≤ 1 := fun j i ω => by
+    by_cases h : i % (d + 1) = (j : ℕ) <;> simp [Y, h, hb i ω]
+  have hc : ∀ j i ω, (μ[Y j i | 𝒢 j i]) ω = if i % (d + 1) = (j : ℕ) then (μ[X i | ℱ (i - d)]) ω else 0 := fun j i ω => by
+    by_cases h : i % (d + 1) = (j : ℕ)
+    · have h1 : Y j i = X i := funext fun ω => ite_eq_left h
+      have h2 : 𝒢 j i = ℱ (i - d) := congrArg ℱ (hg j i h).1
+      rw [h1, h2, ite_eq_left h]
+    · have h1 : Y j i = 0 := funext fun ω => ite_eq_right h
+      rw [h1, condExp_zero, ite_eq_right h]
+      rfl
+  have hd : (0 : ℝ) < d + 1 := by positivity
+  let B : Fin (d + 1) → Set Ω := fun j => {ω | ∃ t, ∑ i ∈ range t, (μ[Y j i | 𝒢 j i]) ω ≤ lowerBound l (α / (d + 1)) (fun i => Y j i ω) t}
+  have hB : ∀ j, μ (B j) ≤ ENNReal.ofReal (α / (d + 1)) := fun j => lowerBound_valid (𝒢 j) (hY j) (hYb j) hl0 hl1 (by positivity)
+  calc μ _ ≤ μ (⋃ j, B j) := measure_mono ?_
+    _ ≤ ∑ j, μ (B j) := measure_iUnion_fintype_le _ _
+    _ ≤ ∑ _j : Fin (d + 1), ENNReal.ofReal (α / (d + 1)) := sum_le_sum fun j _ => hB j
+    _ = ENNReal.ofReal α := by
+      rw [← ENNReal.ofReal_sum_of_nonneg fun _ _ => by positivity]
+      congr 1
+      simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast
+      field_simp
+  rintro ω ⟨t, ht⟩
+  by_contra hω
+  simp only [B, Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_le] at hω
+  have h : ∑ j : Fin (d + 1), lowerBound l (α / (d + 1)) (fun i => Y j i ω) t < ∑ j : Fin (d + 1), ∑ i ∈ range t, (μ[Y j i | 𝒢 j i]) ω :=
+    sum_lt_sum_of_nonempty univ_nonempty fun j _ => hω j t
+  simp only [hc, sum_staggered] at h
+  have h2 : ∑ j : Fin (d + 1), ∑ i ∈ range t, Y j i ω = ∑ i ∈ range t, X i ω := sum_staggered d (fun i => X i ω) t
+  have h3 : ∑ j : Fin (d + 1), ∑ i ∈ range t, Y j i ω ^ 2 = ∑ i ∈ range t, X i ω ^ 2 := by
+    rw [← sum_staggered d (fun i => X i ω ^ 2) t]
+    refine sum_congr rfl fun j _ => sum_congr rfl fun i _ => ?_
+    by_cases hj : i % (d + 1) = (j : ℕ) <;> simp [Y, hj]
+  simp only [lowerBound, sum_sub_distrib, ← sum_div, sum_add_distrib, ← mul_sum, h2, h3] at h
+  have h4 : (1 : ℝ) / (α / (d + 1)) = (d + 1) / α := by field_simp
+  simp only [h4, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+  push_cast at h
+  linarith
+
+/-- The program with the constant for forecasts issued up to three days before (`4 * log 80 < 17.6`). -/
+def certifiedGainIssued (c : ℚ) (days : List (List Exact.CaseZ)) : ℚ :=
+  (days.map (Exact.gainQ c)).sum - 2 * (176 / 10 + 1931471808 / 10000000000 * (days.map fun d => Exact.gainQ c d ^ 2).sum)
+
+lemma log_eighty_le : Real.log 80 ≤ 44 / 10 := by
+  rw [Real.log_le_iff_le_exp (by norm_num)]
+  calc (80 : ℝ) ≤ 2.7182818283 ^ 4 * (1 + 4 / 10 + (4 / 10) ^ 2 / 2) := by norm_num
+    _ ≤ Real.exp 1 ^ 4 * Real.exp (4 / 10) := by
+      gcongr
+      · exact Real.exp_one_gt_d9.le
+      · exact Real.quadratic_le_exp_of_nonneg (by norm_num)
+    _ = Real.exp (44 / 10) := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
+
+/-- **A number that is a guarantee also when the advantage is the one expected at the time of issue**, for forecasts up to three days ahead. -/
+theorem certifiedGainIssued_valid [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {c : ℚ} (hc : 0 < c)
+    (day : ℕ → Ω → List Exact.CaseZ) (hm : ∀ i, StronglyMeasurable[ℱ (i + 1)] fun ω => (Exact.gainQ c (day i ω) : ℝ)) :
+    μ {ω : Ω | ∃ t, ∑ i ∈ range t, (μ[fun ω => (Exact.gainQ c (day i ω) : ℝ) | ℱ (i - 3)]) ω ≤
+      (certifiedGainIssued c ((List.range t).map fun i => day i ω) : ℝ)} ≤ ENNReal.ofReal (1 / 20) := by
+  refine (measure_mono ?_).trans (lowerBound_valid_issued ℱ 3 hm (fun i ω => ?_) one_half_pos one_half_lt_one (by norm_num : (0 : ℝ) < 1 / 20))
+  · rintro ω ⟨t, ht⟩
+    refine ⟨t, ht.trans ?_⟩
+    have hsq : 0 ≤ ∑ i ∈ range t, (Exact.gainQ c (day i ω) : ℝ) ^ 2 := sum_nonneg fun i _ => sq_nonneg _
+    have hprice := mul_le_mul_of_nonneg_right Exact.price_half_le hsq
+    have hsum (f : ℕ → ℝ) : ((List.range t).map f).sum = ∑ i ∈ range t, f i := rfl
+    have hlog : Real.log ((((3 : ℕ) : ℝ) + 1) / (1 / 20)) ≤ 44 / 10 := by
+      rw [show (((3 : ℕ) : ℝ) + 1) / (1 / 20) = 80 by norm_num]; exact log_eighty_le
+    simp only [certifiedGainIssued]
+    push_cast
+    simp only [List.map_map, Function.comp_def, Rat.cast_pow, hsum]
+    push_cast at hlog
+    linarith
+  · rw [Exact.gainQ_correct]
+    exact gain_bounded (by exact_mod_cast hc) _
+
+end Audit

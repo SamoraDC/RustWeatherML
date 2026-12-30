@@ -1,0 +1,10 @@
+"""H-R3: chance of rain in 6-hour windows. How much is lost when the city was never seen in training? Three seeds averaged, Feb 2025 to Jan 2026, days 1-3."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import arnes as A, numpy as np
+y = np.load('s6/cid.npz')['y']; n = y.shape[1]; a = A.hora(2025, 2, 1) // 6; w = np.arange(n); ok = (w >= a) & (w < A.hora(2026, 2, 1) // 6)
+R, F = ([np.load(f's6/{k}_s{s}.npz') for s in (1, 2, 3)] for k in ('r', 'f')); m = lambda L, k: np.mean([z[k] for z in L], 0)
+P = {'seen: cities': m(R, 'C'), 'seen: cities + pool': m(R, 'M'), 'seen: blend': .5 * m(R, 'C') + .5 * m(R, 'P'), 'unseen: other cities': m(F, 'Cfr'), 'unseen: other cities + pool': m(F, 'Mfr'), 'pool only': m(R, 'P'), 'share of wet models': m(R, 'ref')}; P['unseen: blend with pool only'] = .5 * P['unseen: other cities'] + .5 * P['pool only']
+Y = y[..., None]; v = ok[None, :, None] & np.isfinite(Y) & np.all([np.isfinite(p) for p in P.values()], 0); L = {k: np.where(v, (p - Y)**2, np.nan) for k, p in P.items()}
+for k, l in L.items(): print(f"{k:30} Brier x100 {(100 * np.nanmean(l, (0, 1))).round(2)} Brazil {(100 * np.nanmean(l[:4], (0, 1))).round(2)}")
+s = (w[ok] - a) // 28; ns = s.max() + 1; rng = np.random.default_rng(0); B = np.stack([np.bincount(rng.integers(0, ns, ns), minlength=ns) for _ in range(2000)], 1)
+def cmp(x, z, c): p, q = (np.array([np.nansum(L[k][c][:, ok][:, s == j]) for j in range(ns)]) for k in (x, z)); d = 100 * (1 - (q @ B) / (p @ B)); return f"{100 * (1 - q.sum() / p.sum()):+.2f}% [{np.percentile(d, 2.5):+.2f}; {np.percentile(d, 97.5):+.2f}]"
+for x, z in (('seen: cities', 'unseen: other cities + pool'), ('seen: cities + pool', 'unseen: other cities + pool'), ('seen: blend', 'unseen: other cities + pool'), ('unseen: other cities', 'unseen: other cities + pool'), ('share of wet models', 'unseen: other cities + pool')): u, b = cmp(x, z, slice(None)), cmp(x, z, slice(0, 4)); print(f'{x} -> {z}: all {u} | Brazil {b}'); A.registra(f's11_rain_{x}_to_{z}', hypothesis='H-R3', seeds=3, all=u, brazil=b)

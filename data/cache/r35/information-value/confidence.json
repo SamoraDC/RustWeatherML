@@ -1,0 +1,77 @@
+{
+  "cases": 400,
+  "choice": "notice",
+  "crps_gain": 0.5952380952380952,
+  "difference_pp": 5,
+  "distributions": 427,
+  "first_improvement_pp": 3,
+  "forecast_outcomes": {
+    "always_small": {
+      "changed_point": 0.0,
+      "crps": 0.425,
+      "crps_on_base_failures": 0.845,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.25,
+      "within_one": 0.7,
+      "worst": 2.0
+    },
+    "neutral": {
+      "changed_point": 0.5,
+      "crps": 0.5,
+      "crps_on_base_failures": 0.5,
+      "mae": 1.0,
+      "mean_neutral_weight": 1.0,
+      "within_one": 0.5,
+      "worst": 2.0
+    },
+    "notice": {
+      "changed_point": 0.0,
+      "crps": 0.4175,
+      "crps_on_base_failures": 0.90125,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.125,
+      "within_one": 0.7,
+      "worst": 2.0
+    },
+    "opposite": {
+      "changed_point": 0.0,
+      "crps": 0.4275,
+      "crps_on_base_failures": 0.92375,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.125,
+      "within_one": 0.7,
+      "worst": 2.0
+    },
+    "same_mean": {
+      "changed_point": 0.0,
+      "crps": 0.42125,
+      "crps_on_base_failures": 0.91125,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.125,
+      "within_one": 0.7,
+      "worst": 2.0
+    },
+    "unchanged": {
+      "changed_point": 0.0,
+      "crps": 0.42,
+      "crps_on_base_failures": 0.98,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.0,
+      "within_one": 0.7,
+      "worst": 2.0
+    },
+    "uniform_exact": {
+      "changed_point": 0.0,
+      "crps": 0.4225,
+      "crps_on_base_failures": 0.9125,
+      "mae": 0.6,
+      "mean_neutral_weight": 0.125,
+      "within_one": 0.7,
+      "worst": 2.0
+    }
+  },
+  "mode": "designed_example",
+  "previous_weather_used": false,
+  "release": false,
+  "sha256": "f1532b8784d4e06313f2591f8cdb9e349264e05508f73d8ecd58820a444bb786"
+}

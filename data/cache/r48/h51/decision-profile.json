@@ -1,0 +1,4938 @@
+{
+  "all": {
+    "cells": [
+      {
+        "area": {
+          "adverse": 0.002658918124952543,
+          "candidate": 0.0762494041982822,
+          "favorable": 0.005801682984411572,
+          "reference": 0.07939216905774123
+        },
+        "counterexample": {
+          "candidate_units": 771,
+          "end_exclusive": 17.97286825810628,
+          "reference_units": 622,
+          "start_inclusive": 17.972786965220898
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0034370474709950437,
+          "candidate": 0.21370426577197288,
+          "favorable": 0.005362611124506013,
+          "reference": 0.21562982942548384
+        },
+        "counterexample": {
+          "candidate_units": 1336,
+          "end_exclusive": 16.82098917463858,
+          "reference_units": 1164,
+          "start_inclusive": 16.816771856002354
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.005106048326750693,
+          "candidate": 0.4617508454501441,
+          "favorable": 0.004360814568130494,
+          "reference": 0.46100561169152393
+        },
+        "counterexample": {
+          "candidate_units": 4760,
+          "end_exclusive": 19.99262147101858,
+          "reference_units": 4460,
+          "start_inclusive": 19.992287296945854
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0025145001091872146,
+          "candidate": 0.2065560816743279,
+          "favorable": 0.0020012310901905456,
+          "reference": 0.20604281265533123
+        },
+        "counterexample": {
+          "candidate_units": 792,
+          "end_exclusive": 30.74113257659808,
+          "reference_units": 596,
+          "start_inclusive": 30.72555238472071
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0019272337552521076,
+          "candidate": 0.07087910604106082,
+          "favorable": 0.0014787833158627845,
+          "reference": 0.0704306556016715
+        },
+        "counterexample": {
+          "candidate_units": 568,
+          "end_exclusive": 18.97998938581073,
+          "reference_units": 476,
+          "start_inclusive": 18.97912204697287
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.003285048557018276,
+          "candidate": 0.08119312419652634,
+          "favorable": 0.005022021090159868,
+          "reference": 0.08293009672966795
+        },
+        "counterexample": {
+          "candidate_units": 811,
+          "end_exclusive": 17.77880699561386,
+          "reference_units": 658,
+          "start_inclusive": 17.778692583360222
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0030722510172135438,
+          "candidate": 0.22575424695202098,
+          "favorable": 0.005764525224694942,
+          "reference": 0.2284465211595024
+        },
+        "counterexample": {
+          "candidate_units": 1832,
+          "end_exclusive": 17.99319683185059,
+          "reference_units": 1668,
+          "start_inclusive": 17.991436873367977
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.004587270851255577,
+          "candidate": 0.49149890336905977,
+          "favorable": 0.005893138794268406,
+          "reference": 0.49280477131207256
+        },
+        "counterexample": {
+          "candidate_units": 3260,
+          "end_exclusive": 17.689749921911975,
+          "reference_units": 2980,
+          "start_inclusive": 17.689592361450195
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.002455267624641305,
+          "candidate": 0.22168302947143917,
+          "favorable": 0.002690028547597209,
+          "reference": 0.22191779039439508
+        },
+        "counterexample": {
+          "candidate_units": 1992,
+          "end_exclusive": 18.927115477308572,
+          "reference_units": 1864,
+          "start_inclusive": 18.926853514109855
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.001772642619622524,
+          "candidate": 0.07855730553057953,
+          "favorable": 0.001755756757628248,
+          "reference": 0.07854041966858526
+        },
+        "counterexample": {
+          "candidate_units": 495,
+          "end_exclusive": 27.947263272980223,
+          "reference_units": 438,
+          "start_inclusive": 27.942769676077674
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0034776452119186156,
+          "candidate": 0.08204697658888939,
+          "favorable": 0.006253182889643158,
+          "reference": 0.08482251426661393
+        },
+        "counterexample": {
+          "candidate_units": 1005,
+          "end_exclusive": 18.82899229474019,
+          "reference_units": 833,
+          "start_inclusive": 18.828234934750757
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0038301131120512446,
+          "candidate": 0.23155319801056698,
+          "favorable": 0.006773929358587337,
+          "reference": 0.23449701425710306
+        },
+        "counterexample": {
+          "candidate_units": 2612,
+          "end_exclusive": 19.656558537896977,
+          "reference_units": 2432,
+          "start_inclusive": 19.65318507264687
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.005233506986035916,
+          "candidate": 0.5158734208850376,
+          "favorable": 0.00564028580243588,
+          "reference": 0.5162801997014376
+        },
+        "counterexample": {
+          "candidate_units": 4520,
+          "end_exclusive": 24.554969787597656,
+          "reference_units": 4200,
+          "start_inclusive": 24.545263664001062
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0028225298892278765,
+          "candidate": 0.2312881437654576,
+          "favorable": 0.002788807792193137,
+          "reference": 0.23125442166842286
+        },
+        "counterexample": {
+          "candidate_units": 1088,
+          "end_exclusive": 28.78590155004423,
+          "reference_units": 908,
+          "start_inclusive": 28.781993382838728
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0018699852067257973,
+          "candidate": 0.08111422797031027,
+          "favorable": 0.0018196805142451514,
+          "reference": 0.08106392327782963
+        },
+        "counterexample": {
+          "candidate_units": 654,
+          "end_exclusive": 26.891532124751123,
+          "reference_units": 590,
+          "start_inclusive": 26.891462447636176
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.002873890375798006,
+          "candidate": 0.06394972200888521,
+          "favorable": 0.0035755952523022893,
+          "reference": 0.0646514268853895
+        },
+        "counterexample": {
+          "candidate_units": 809,
+          "end_exclusive": 20.99855386442894,
+          "reference_units": 672,
+          "start_inclusive": 20.998493048028894
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.003446670570034781,
+          "candidate": 0.18799751619497992,
+          "favorable": 0.003747457715477454,
+          "reference": 0.1882983033404226
+        },
+        "counterexample": {
+          "candidate_units": 1648,
+          "end_exclusive": 20.903831855893714,
+          "reference_units": 1388,
+          "start_inclusive": 20.903737997902724
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.006367167197480962,
+          "candidate": 0.415960356588052,
+          "favorable": 0.0038549008851883363,
+          "reference": 0.4134480902757594
+        },
+        "counterexample": {
+          "candidate_units": 4660,
+          "end_exclusive": 21.823862075805664,
+          "reference_units": 4160,
+          "start_inclusive": 21.822663411701974
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.002622639286797009,
+          "candidate": 0.18254202887657356,
+          "favorable": 0.0025586113140724743,
+          "reference": 0.18247800090384902
+        },
+        "counterexample": {
+          "candidate_units": 2628,
+          "end_exclusive": 23.0,
+          "reference_units": 2220,
+          "start_inclusive": 22.997404240965313
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0010923304052465558,
+          "candidate": 0.06329180943261926,
+          "favorable": 0.002161484732971638,
+          "reference": 0.06436096376034434
+        },
+        "counterexample": {
+          "candidate_units": 681,
+          "end_exclusive": 23.89929271364859,
+          "reference_units": 591,
+          "start_inclusive": 23.899052705781795
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0032482078842238802,
+          "candidate": 0.0678201664189876,
+          "favorable": 0.002877035208110997,
+          "reference": 0.0674489937428747
+        },
+        "counterexample": {
+          "candidate_units": 623,
+          "end_exclusive": 20.249914415112205,
+          "reference_units": 478,
+          "start_inclusive": 20.24584937528773
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.004196405962662074,
+          "candidate": 0.19533168089328248,
+          "favorable": 0.0025364023646981463,
+          "reference": 0.19367167729531856
+        },
+        "counterexample": {
+          "candidate_units": 2736,
+          "end_exclusive": 23.484150557004757,
+          "reference_units": 2464,
+          "start_inclusive": 23.484021640801387
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0071785965416366355,
+          "candidate": 0.42235474463590006,
+          "favorable": 0.0023560092360225124,
+          "reference": 0.4175321573302859
+        },
+        "counterexample": {
+          "candidate_units": 6280,
+          "end_exclusive": 25.41727638244629,
+          "reference_units": 5820,
+          "start_inclusive": 25.415023215872353
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0023781417740670256,
+          "candidate": 0.18795723042887222,
+          "favorable": 0.002276945148149442,
+          "reference": 0.18785603380295463
+        },
+        "counterexample": {
+          "candidate_units": 3148,
+          "end_exclusive": 26.918380889668864,
+          "reference_units": 2796,
+          "start_inclusive": 26.91690420978613
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0012082672787482702,
+          "candidate": 0.06518804260131507,
+          "favorable": 0.0022201005008705686,
+          "reference": 0.06619987582343737
+        },
+        "counterexample": {
+          "candidate_units": 750,
+          "end_exclusive": 28.12998372975106,
+          "reference_units": 637,
+          "start_inclusive": 28.125834389597422
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.004091156241412792,
+          "candidate": 0.06930717903109888,
+          "favorable": 0.0032276757343734654,
+          "reference": 0.06844369852405956
+        },
+        "counterexample": {
+          "candidate_units": 943,
+          "end_exclusive": 20.90752633223797,
+          "reference_units": 784,
+          "start_inclusive": 20.905713298417453
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0038885472036054216,
+          "candidate": 0.2030121673172986,
+          "favorable": 0.0031305641481770468,
+          "reference": 0.20225418426187022
+        },
+        "counterexample": {
+          "candidate_units": 2860,
+          "end_exclusive": 23.488389862944224,
+          "reference_units": 2644,
+          "start_inclusive": 23.487245294810336
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.008224509728513433,
+          "candidate": 0.4443209290300783,
+          "favorable": 0.002334328987028732,
+          "reference": 0.4384307482885936
+        },
+        "counterexample": {
+          "candidate_units": 5040,
+          "end_exclusive": 21.798738479614258,
+          "reference_units": 4600,
+          "start_inclusive": 21.796792256318557
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.002582200428271714,
+          "candidate": 0.1994054186524087,
+          "favorable": 0.0021084509115307025,
+          "reference": 0.1989316691356677
+        },
+        "counterexample": {
+          "candidate_units": 3312,
+          "end_exclusive": 26.979457716567616,
+          "reference_units": 3076,
+          "start_inclusive": 26.978651248126926
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0012346358416308403,
+          "candidate": 0.070201021552395,
+          "favorable": 0.00188860804686957,
+          "reference": 0.07085499375763372
+        },
+        "counterexample": {
+          "candidate_units": 1086,
+          "end_exclusive": 27.92080567178303,
+          "reference_units": 941,
+          "start_inclusive": 27.920255765636846
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0021385989621157814,
+          "candidate": 0.0830921769671888,
+          "favorable": 0.006880964892858122,
+          "reference": 0.08783454289793115
+        },
+        "counterexample": {
+          "candidate_units": 564,
+          "end_exclusive": 18.0,
+          "reference_units": 482,
+          "start_inclusive": 17.997806930263593
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002055086133211602,
+          "candidate": 0.24734371798690935,
+          "favorable": 0.00489349246886266,
+          "reference": 0.2501821243225604
+        },
+        "counterexample": {
+          "candidate_units": 1724,
+          "end_exclusive": 18.347350260838763,
+          "reference_units": 1536,
+          "start_inclusive": 18.345176558354858
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.00906178491902611,
+          "candidate": 0.5253279613104254,
+          "favorable": 0.006519811915771867,
+          "reference": 0.5227859883071712
+        },
+        "counterexample": {
+          "candidate_units": 4820,
+          "end_exclusive": 20.268875921853393,
+          "reference_units": 4440,
+          "start_inclusive": 20.263646878721584
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.004236642518687901,
+          "candidate": 0.21792334881780825,
+          "favorable": 0.0023973937960198267,
+          "reference": 0.21608410009514017
+        },
+        "counterexample": {
+          "candidate_units": 1884,
+          "end_exclusive": 22.410528045505853,
+          "reference_units": 1776,
+          "start_inclusive": 22.40962857681864
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0035572487771870125,
+          "candidate": 0.07504123663053221,
+          "favorable": 0.0009670439756132241,
+          "reference": 0.07245103182895841
+        },
+        "counterexample": {
+          "candidate_units": 600,
+          "end_exclusive": 23.691596692805177,
+          "reference_units": 546,
+          "start_inclusive": 23.691257818081958
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0023516458619158194,
+          "candidate": 0.09451889729481126,
+          "favorable": 0.00565749760963275,
+          "reference": 0.09782474904252819
+        },
+        "counterexample": {
+          "candidate_units": 559,
+          "end_exclusive": 17.689502490872112,
+          "reference_units": 461,
+          "start_inclusive": 17.689127154034015
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002225226043481581,
+          "candidate": 0.26478612504679366,
+          "favorable": 0.00417112840274446,
+          "reference": 0.26673202740605656
+        },
+        "counterexample": {
+          "candidate_units": 2988,
+          "end_exclusive": 21.08869318346929,
+          "reference_units": 2816,
+          "start_inclusive": 21.074382082413315
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.007641081899266831,
+          "candidate": 0.5569964438393725,
+          "favorable": 0.006562174812018188,
+          "reference": 0.5559175367521239
+        },
+        "counterexample": {
+          "candidate_units": 5040,
+          "end_exclusive": 19.047113954375384,
+          "reference_units": 4680,
+          "start_inclusive": 19.045047760009766
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0036751165877018255,
+          "candidate": 0.23448240434673281,
+          "favorable": 0.0023272335691979745,
+          "reference": 0.23313452132822896
+        },
+        "counterexample": {
+          "candidate_units": 1780,
+          "end_exclusive": 20.383322281498092,
+          "reference_units": 1672,
+          "start_inclusive": 20.382750760656453
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.003408457058171748,
+          "candidate": 0.07935491356483004,
+          "favorable": 0.0012535024017786384,
+          "reference": 0.07719995890843694
+        },
+        "counterexample": {
+          "candidate_units": 616,
+          "end_exclusive": 22.751682282608137,
+          "reference_units": 567,
+          "start_inclusive": 22.75115321151327
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002134935941412582,
+          "candidate": 0.09621268005610366,
+          "favorable": 0.006406715254232303,
+          "reference": 0.10048445936892338
+        },
+        "counterexample": {
+          "candidate_units": 524,
+          "end_exclusive": 17.757489309926314,
+          "reference_units": 431,
+          "start_inclusive": 17.756359833037045
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002494015743590957,
+          "candidate": 0.27936136743082973,
+          "favorable": 0.004375972473290759,
+          "reference": 0.28124332416052955
+        },
+        "counterexample": {
+          "candidate_units": 1960,
+          "end_exclusive": 18.190150580042715,
+          "reference_units": 1712,
+          "start_inclusive": 18.189690060438558
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.00917285473582069,
+          "candidate": 0.5885602639376478,
+          "favorable": 0.0065557050145400204,
+          "reference": 0.5859431142163671
+        },
+        "counterexample": {
+          "candidate_units": 5660,
+          "end_exclusive": 22.09354591369629,
+          "reference_units": 5260,
+          "start_inclusive": 22.090791702270508
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0037527910540293527,
+          "candidate": 0.24145080965884785,
+          "favorable": 0.0024824135441435823,
+          "reference": 0.24018043214896206
+        },
+        "counterexample": {
+          "candidate_units": 1448,
+          "end_exclusive": 26.60346265337947,
+          "reference_units": 1332,
+          "start_inclusive": 26.59347350516768
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0036317629381950474,
+          "candidate": 0.08200728498887885,
+          "favorable": 0.0010685978447900707,
+          "reference": 0.07944411989547387
+        },
+        "counterexample": {
+          "candidate_units": 670,
+          "end_exclusive": 22.629054333021497,
+          "reference_units": 622,
+          "start_inclusive": 22.6288008408421
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0026101491535427904,
+          "candidate": 0.07707342931395873,
+          "favorable": 0.005758765491040647,
+          "reference": 0.08022204565145659
+        },
+        "counterexample": {
+          "candidate_units": 800,
+          "end_exclusive": 19.43990331490907,
+          "reference_units": 653,
+          "start_inclusive": 19.43576460172111
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0032758490160659953,
+          "candidate": 0.22266636778497095,
+          "favorable": 0.003585680818745472,
+          "reference": 0.22297619958765044
+        },
+        "counterexample": {
+          "candidate_units": 1592,
+          "end_exclusive": 19.0,
+          "reference_units": 1392,
+          "start_inclusive": 18.997745258944203
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.00498259596622016,
+          "candidate": 0.4746770448357817,
+          "favorable": 0.005777402502021957,
+          "reference": 0.4754718513715835
+        },
+        "counterexample": {
+          "candidate_units": 3520,
+          "end_exclusive": 19.059732301286715,
+          "reference_units": 3240,
+          "start_inclusive": 19.05903002753003
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0026193055369521335,
+          "candidate": 0.20085918052819537,
+          "favorable": 0.003369743745023816,
+          "reference": 0.20160961873626704
+        },
+        "counterexample": {
+          "candidate_units": 1476,
+          "end_exclusive": 20.622790789650672,
+          "reference_units": 1356,
+          "start_inclusive": 20.622757909507033
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0023046514578481613,
+          "candidate": 0.06765239872821205,
+          "favorable": 0.002610818760272154,
+          "reference": 0.06795856603063603
+        },
+        "counterexample": {
+          "candidate_units": 255,
+          "end_exclusive": 18.387254419125806,
+          "reference_units": 201,
+          "start_inclusive": 18.378924039767433
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002650480804681132,
+          "candidate": 0.08113564936786288,
+          "favorable": 0.0044834980740982465,
+          "reference": 0.08296866663728
+        },
+        "counterexample": {
+          "candidate_units": 957,
+          "end_exclusive": 19.362616161365473,
+          "reference_units": 809,
+          "start_inclusive": 19.361879457027893
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0030841960828109937,
+          "candidate": 0.23620105503041897,
+          "favorable": 0.004449693044636841,
+          "reference": 0.23756655199224483
+        },
+        "counterexample": {
+          "candidate_units": 2460,
+          "end_exclusive": 19.932777422264955,
+          "reference_units": 2236,
+          "start_inclusive": 19.931349671496413
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.004747892641860995,
+          "candidate": 0.4946144427447312,
+          "favorable": 0.006832868552908758,
+          "reference": 0.496699418655779
+        },
+        "counterexample": {
+          "candidate_units": 4560,
+          "end_exclusive": 20.46944071362516,
+          "reference_units": 4200,
+          "start_inclusive": 20.467559814453125
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002402749321535248,
+          "candidate": 0.21166332756243023,
+          "favorable": 0.003193343313979833,
+          "reference": 0.2124539215548748
+        },
+        "counterexample": {
+          "candidate_units": 2224,
+          "end_exclusive": 21.826246121552206,
+          "reference_units": 2108,
+          "start_inclusive": 21.824449720669385
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0021366390832643035,
+          "candidate": 0.07267667930928917,
+          "favorable": 0.0033004831786101786,
+          "reference": 0.07384052340463505
+        },
+        "counterexample": {
+          "candidate_units": 288,
+          "end_exclusive": 18.68656907072155,
+          "reference_units": 228,
+          "start_inclusive": 18.685537001466425
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002867249615237693,
+          "candidate": 0.08431333051054833,
+          "favorable": 0.004938836965684035,
+          "reference": 0.08638491786099467
+        },
+        "counterexample": {
+          "candidate_units": 687,
+          "end_exclusive": 18.552421873192454,
+          "reference_units": 547,
+          "start_inclusive": 18.551952489486233
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.003537469488908338,
+          "candidate": 0.2471339016478284,
+          "favorable": 0.004597143014308515,
+          "reference": 0.24819357517322854
+        },
+        "counterexample": {
+          "candidate_units": 1628,
+          "end_exclusive": 18.84093201119483,
+          "reference_units": 1436,
+          "start_inclusive": 18.840800199012953
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.004327110555294101,
+          "candidate": 0.5272247717658455,
+          "favorable": 0.00676046161532349,
+          "reference": 0.5296581228258749
+        },
+        "counterexample": {
+          "candidate_units": 6740,
+          "end_exclusive": 21.019067986552077,
+          "reference_units": 6440,
+          "start_inclusive": 21.0172176361084
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0022578610611990683,
+          "candidate": 0.2308204190822728,
+          "favorable": 0.004020647124898998,
+          "reference": 0.23258320514597275
+        },
+        "counterexample": {
+          "candidate_units": 2552,
+          "end_exclusive": 22.62978282065747,
+          "reference_units": 2436,
+          "start_inclusive": 22.6277358829822
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0018643641035064498,
+          "candidate": 0.07816546733765393,
+          "favorable": 0.0034416961091250304,
+          "reference": 0.07974279934327251
+        },
+        "counterexample": {
+          "candidate_units": 257,
+          "end_exclusive": 18.998726933831573,
+          "reference_units": 200,
+          "start_inclusive": 18.993515276918558
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0037117160891446694,
+          "candidate": 0.055894842349266685,
+          "favorable": 0.003983862630543383,
+          "reference": 0.0561669888906654
+        },
+        "counterexample": {
+          "candidate_units": 319,
+          "end_exclusive": 1.986668641682311,
+          "reference_units": 267,
+          "start_inclusive": 1.9817396220864543
+        },
+        "lead": 1,
+        "n": 3021,
+        "numerator": 1,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0041950290016460326,
+          "candidate": 0.15680990016777208,
+          "favorable": 0.0025946312518867346,
+          "reference": 0.1552095024180128
+        },
+        "counterexample": {
+          "candidate_units": 832,
+          "end_exclusive": -0.22600999882328354,
+          "reference_units": 724,
+          "start_inclusive": -0.2280323209183086
+        },
+        "lead": 1,
+        "n": 3021,
+        "numerator": 4,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.006775245708420646,
+          "candidate": 0.335073701437247,
+          "favorable": 0.006105558055931881,
+          "reference": 0.33440401378475826
+        },
+        "counterexample": {
+          "candidate_units": 1940,
+          "end_exclusive": -0.9780473205568039,
+          "reference_units": 1680,
+          "start_inclusive": -0.9823286533355713
+        },
+        "lead": 1,
+        "n": 3021,
+        "numerator": 20,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.003891693851815177,
+          "candidate": 0.14737732695681569,
+          "favorable": 0.0027264815065631575,
+          "reference": 0.14621211461156366
+        },
+        "counterexample": {
+          "candidate_units": 540,
+          "end_exclusive": -3.289008918002874,
+          "reference_units": 452,
+          "start_inclusive": -3.2915793526231907
+        },
+        "lead": 1,
+        "n": 3021,
+        "numerator": 36,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.00285850292223454,
+          "candidate": 0.049791426751958655,
+          "favorable": 0.0026257113074635205,
+          "reference": 0.04955863513718763
+        },
+        "counterexample": {
+          "candidate_units": 344,
+          "end_exclusive": 4.064314713111902,
+          "reference_units": 303,
+          "start_inclusive": 4.061019798017212
+        },
+        "lead": 1,
+        "n": 3021,
+        "numerator": 39,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.003939626323300101,
+          "candidate": 0.06173731231947372,
+          "favorable": 0.0035673435324083957,
+          "reference": 0.06136502952858201
+        },
+        "counterexample": {
+          "candidate_units": 313,
+          "end_exclusive": 1.606353919685637,
+          "reference_units": 264,
+          "start_inclusive": 1.6052231688662775
+        },
+        "lead": 2,
+        "n": 3021,
+        "numerator": 1,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.004941270119621643,
+          "candidate": 0.1760512120042739,
+          "favorable": 0.0028287069984393154,
+          "reference": 0.17393864888309157
+        },
+        "counterexample": {
+          "candidate_units": 1204,
+          "end_exclusive": 2.800115632003836,
+          "reference_units": 1072,
+          "start_inclusive": 2.799999952316284
+        },
+        "lead": 2,
+        "n": 3021,
+        "numerator": 4,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0074224018580938585,
+          "candidate": 0.3777358411063895,
+          "favorable": 0.0063484200268770965,
+          "reference": 0.37666185927517276
+        },
+        "counterexample": {
+          "candidate_units": 2080,
+          "end_exclusive": 0.12947518756465323,
+          "reference_units": 1820,
+          "start_inclusive": 0.12700888514518738
+        },
+        "lead": 2,
+        "n": 3021,
+        "numerator": 20,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0033351503693557108,
+          "candidate": 0.17472315558077353,
+          "favorable": 0.004634021624604751,
+          "reference": 0.17602202683602258
+        },
+        "counterexample": {
+          "candidate_units": 1372,
+          "end_exclusive": 3.8017742887615507,
+          "reference_units": 1260,
+          "start_inclusive": 3.7974462734392365
+        },
+        "lead": 2,
+        "n": 3021,
+        "numerator": 36,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.002459132187818411,
+          "candidate": 0.058811605868291594,
+          "favorable": 0.0037428799200353753,
+          "reference": 0.06009535360050856
+        },
+        "counterexample": {
+          "candidate_units": 355,
+          "end_exclusive": 1.2816959399461854,
+          "reference_units": 319,
+          "start_inclusive": 1.2754346315610947
+        },
+        "lead": 2,
+        "n": 3021,
+        "numerator": 39,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.004072414664330385,
+          "candidate": 0.06668915252047852,
+          "favorable": 0.004864751354480366,
+          "reference": 0.0674814892106285
+        },
+        "counterexample": {
+          "candidate_units": 373,
+          "end_exclusive": 2.4057400268703035,
+          "reference_units": 314,
+          "start_inclusive": 2.4040864977104217
+        },
+        "lead": 3,
+        "n": 3021,
+        "numerator": 1,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.005509907849819331,
+          "candidate": 0.205634309417019,
+          "favorable": 0.0038601608567095263,
+          "reference": 0.20398456242390917
+        },
+        "counterexample": {
+          "candidate_units": 1280,
+          "end_exclusive": 1.7498662806709713,
+          "reference_units": 1168,
+          "start_inclusive": 1.7431197042563091
+        },
+        "lead": 3,
+        "n": 3021,
+        "numerator": 4,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.008396929057099073,
+          "candidate": 0.46058869239549294,
+          "favorable": 0.005801472291264158,
+          "reference": 0.457993235629658
+        },
+        "counterexample": {
+          "candidate_units": 2780,
+          "end_exclusive": 0.061268631368875504,
+          "reference_units": 2460,
+          "start_inclusive": 0.055538471788167953
+        },
+        "lead": 3,
+        "n": 3021,
+        "numerator": 20,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0036989305712794174,
+          "candidate": 0.2162781979933384,
+          "favorable": 0.005048297678304582,
+          "reference": 0.21762756510036355
+        },
+        "counterexample": {
+          "candidate_units": 1128,
+          "end_exclusive": 13.149582722435989,
+          "reference_units": 1008,
+          "start_inclusive": 13.146398908449434
+        },
+        "lead": 3,
+        "n": 3021,
+        "numerator": 36,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0024431065518064256,
+          "candidate": 0.07473140921949989,
+          "favorable": 0.004990468211677825,
+          "reference": 0.0772787708793713
+        },
+        "counterexample": {
+          "candidate_units": 517,
+          "end_exclusive": 10.400588493204161,
+          "reference_units": 420,
+          "start_inclusive": 10.400577427929107
+        },
+        "lead": 3,
+        "n": 3021,
+        "numerator": 39,
+        "station": 4
+      },
+      {
+        "area": {
+          "adverse": 0.0009402488066102029,
+          "candidate": 0.07150523441460246,
+          "favorable": 0.00544921096054347,
+          "reference": 0.07601419656853572
+        },
+        "counterexample": {
+          "candidate_units": 911,
+          "end_exclusive": 13.516018708318999,
+          "reference_units": 820,
+          "start_inclusive": 13.512196738713515
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.002206628245937883,
+          "candidate": 0.19946959658142996,
+          "favorable": 0.0029494959898179853,
+          "reference": 0.20021246432531006
+        },
+        "counterexample": {
+          "candidate_units": 2128,
+          "end_exclusive": 18.02259840199998,
+          "reference_units": 1936,
+          "start_inclusive": 18.021473148399824
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.005776020461157522,
+          "candidate": 0.4062897983671085,
+          "favorable": 0.003979405622353755,
+          "reference": 0.4044931835283047
+        },
+        "counterexample": {
+          "candidate_units": 6500,
+          "end_exclusive": 16.155751986141237,
+          "reference_units": 6100,
+          "start_inclusive": 16.155637576220837
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0028381420407379084,
+          "candidate": 0.18069855920169817,
+          "favorable": 0.0021786765941134737,
+          "reference": 0.18003909375507374
+        },
+        "counterexample": {
+          "candidate_units": 2888,
+          "end_exclusive": 15.959945071709324,
+          "reference_units": 2580,
+          "start_inclusive": 15.959901742058165
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0011941776921710417,
+          "candidate": 0.06215869765300963,
+          "favorable": 0.0028955810248104392,
+          "reference": 0.06386010098564902
+        },
+        "counterexample": {
+          "candidate_units": 850,
+          "end_exclusive": 16.099657300918928,
+          "reference_units": 779,
+          "start_inclusive": 16.09779563829918
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0011015010019176763,
+          "candidate": 0.0810594058783974,
+          "favorable": 0.006412211732025483,
+          "reference": 0.0863701166085052
+        },
+        "counterexample": {
+          "candidate_units": 1176,
+          "end_exclusive": 13.969435399042878,
+          "reference_units": 1098,
+          "start_inclusive": 13.967817461248298
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0021779988870306477,
+          "candidate": 0.22355346242604085,
+          "favorable": 0.005104036177769333,
+          "reference": 0.22647949971677955
+        },
+        "counterexample": {
+          "candidate_units": 700,
+          "end_exclusive": 10.43418186766679,
+          "reference_units": 492,
+          "start_inclusive": 10.432726757944224
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0060395613955278,
+          "candidate": 0.45620710207553444,
+          "favorable": 0.006962218452540055,
+          "reference": 0.4571297591325467
+        },
+        "counterexample": {
+          "candidate_units": 7320,
+          "end_exclusive": 16.532175513379165,
+          "reference_units": 6820,
+          "start_inclusive": 16.531575330691318
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.003776418590770913,
+          "candidate": 0.1974147661533339,
+          "favorable": 0.002662827945203296,
+          "reference": 0.1963011755077663
+        },
+        "counterexample": {
+          "candidate_units": 2740,
+          "end_exclusive": 15.925542847906826,
+          "reference_units": 2512,
+          "start_inclusive": 15.92443314328059
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0018894731711153686,
+          "candidate": 0.06573678562013466,
+          "favorable": 0.0018861876787713214,
+          "reference": 0.06573350012779061
+        },
+        "counterexample": {
+          "candidate_units": 1093,
+          "end_exclusive": 17.7082073024769,
+          "reference_units": 998,
+          "start_inclusive": 17.707963264786464
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.001467806420786879,
+          "candidate": 0.08814817215481928,
+          "favorable": 0.006487852012526663,
+          "reference": 0.09316821774655906
+        },
+        "counterexample": {
+          "candidate_units": 865,
+          "end_exclusive": 13.300000190734863,
+          "reference_units": 747,
+          "start_inclusive": 13.299913140416377
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0021545278482794123,
+          "candidate": 0.24101850699646507,
+          "favorable": 0.0054676716898227435,
+          "reference": 0.2443316508380084
+        },
+        "counterexample": {
+          "candidate_units": 1804,
+          "end_exclusive": 12.758166907607613,
+          "reference_units": 1632,
+          "start_inclusive": 12.756264136218057
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.005812038849781079,
+          "candidate": 0.4903389882619453,
+          "favorable": 0.007873498115403362,
+          "reference": 0.49240044752756756
+        },
+        "counterexample": {
+          "candidate_units": 7980,
+          "end_exclusive": 16.009136199951172,
+          "reference_units": 7600,
+          "start_inclusive": 16.0083451948561
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0033448494010176917,
+          "candidate": 0.2150638790049064,
+          "favorable": 0.0029109428632503836,
+          "reference": 0.21462997246713908
+        },
+        "counterexample": {
+          "candidate_units": 3608,
+          "end_exclusive": 16.646699262564937,
+          "reference_units": 3356,
+          "start_inclusive": 16.644979706199777
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.0019835133795211386,
+          "candidate": 0.07147834838602415,
+          "favorable": 0.002594936401029719,
+          "reference": 0.07208977140753274
+        },
+        "counterexample": {
+          "candidate_units": 1151,
+          "end_exclusive": 18.07370403538217,
+          "reference_units": 1005,
+          "start_inclusive": 18.072194181178528
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 5
+      },
+      {
+        "area": {
+          "adverse": 0.003071328557284722,
+          "candidate": 0.0419651500135031,
+          "favorable": 0.0030471773238156374,
+          "reference": 0.04194099878003402
+        },
+        "counterexample": {
+          "candidate_units": 421,
+          "end_exclusive": 11.879816293784884,
+          "reference_units": 356,
+          "start_inclusive": 11.878791638719948
+        },
+        "lead": 1,
+        "n": 3022,
+        "numerator": 1,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.003971000679901604,
+          "candidate": 0.12211099157215834,
+          "favorable": 0.0028453349066979382,
+          "reference": 0.12098532579895467
+        },
+        "counterexample": {
+          "candidate_units": 928,
+          "end_exclusive": 7.305477968126704,
+          "reference_units": 752,
+          "start_inclusive": 7.305037492643451
+        },
+        "lead": 1,
+        "n": 3022,
+        "numerator": 4,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.0076788050074618145,
+          "candidate": 0.26806100734861865,
+          "favorable": 0.00548859812872497,
+          "reference": 0.2658708004698818
+        },
+        "counterexample": {
+          "candidate_units": 1780,
+          "end_exclusive": 3.9417039995622716,
+          "reference_units": 1360,
+          "start_inclusive": 3.941145420074463
+        },
+        "lead": 1,
+        "n": 3022,
+        "numerator": 20,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.0026995125178650528,
+          "candidate": 0.11893641603744638,
+          "favorable": 0.0017814029783601994,
+          "reference": 0.11801830649794152
+        },
+        "counterexample": {
+          "candidate_units": 920,
+          "end_exclusive": 4.734866869726295,
+          "reference_units": 692,
+          "start_inclusive": 4.734519592853555
+        },
+        "lead": 1,
+        "n": 3022,
+        "numerator": 36,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.0009192470769327073,
+          "candidate": 0.039094221168392035,
+          "favorable": 0.0007776081162572769,
+          "reference": 0.0389525822077166
+        },
+        "counterexample": {
+          "candidate_units": 366,
+          "end_exclusive": 13.752726545952553,
+          "reference_units": 313,
+          "start_inclusive": 13.750496788799305
+        },
+        "lead": 1,
+        "n": 3022,
+        "numerator": 39,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.004034082365690585,
+          "candidate": 0.050895668913498976,
+          "favorable": 0.0023381200614493586,
+          "reference": 0.04919970660925775
+        },
+        "counterexample": {
+          "candidate_units": 469,
+          "end_exclusive": 8.544418443559858,
+          "reference_units": 384,
+          "start_inclusive": 8.541832314698258
+        },
+        "lead": 2,
+        "n": 3022,
+        "numerator": 1,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.005617967536078774,
+          "candidate": 0.14503617571531335,
+          "favorable": 0.0027011929049036874,
+          "reference": 0.14211940108413826
+        },
+        "counterexample": {
+          "candidate_units": 1412,
+          "end_exclusive": 8.839452433288619,
+          "reference_units": 1256,
+          "start_inclusive": 8.836335508540373
+        },
+        "lead": 2,
+        "n": 3022,
+        "numerator": 4,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.008519965474772644,
+          "candidate": 0.32261894310869066,
+          "favorable": 0.004605921420159343,
+          "reference": 0.31870489905407734
+        },
+        "counterexample": {
+          "candidate_units": 3900,
+          "end_exclusive": 9.917948722839355,
+          "reference_units": 3540,
+          "start_inclusive": 9.916636450445164
+        },
+        "lead": 2,
+        "n": 3022,
+        "numerator": 20,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.003677304185267748,
+          "candidate": 0.14313125249494763,
+          "favorable": 0.001528125739529475,
+          "reference": 0.14098207404920934
+        },
+        "counterexample": {
+          "candidate_units": 1892,
+          "end_exclusive": 12.974632808449442,
+          "reference_units": 1652,
+          "start_inclusive": 12.970364701667773
+        },
+        "lead": 2,
+        "n": 3022,
+        "numerator": 36,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.0013075207975892904,
+          "candidate": 0.04767889900263158,
+          "favorable": 0.0007659007445453162,
+          "reference": 0.04713727894958761
+        },
+        "counterexample": {
+          "candidate_units": 357,
+          "end_exclusive": 6.490694919804628,
+          "reference_units": 264,
+          "start_inclusive": 6.483780760586113
+        },
+        "lead": 2,
+        "n": 3022,
+        "numerator": 39,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.003580955599739075,
+          "candidate": 0.06368651860298334,
+          "favorable": 0.0024125646883417255,
+          "reference": 0.06251812769158599
+        },
+        "counterexample": {
+          "candidate_units": 469,
+          "end_exclusive": 9.01797349445619,
+          "reference_units": 385,
+          "start_inclusive": 9.017473152233652
+        },
+        "lead": 3,
+        "n": 3022,
+        "numerator": 1,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.00558232605540098,
+          "candidate": 0.17665706332989867,
+          "favorable": 0.002475619505337252,
+          "reference": 0.17355035677983494
+        },
+        "counterexample": {
+          "candidate_units": 1760,
+          "end_exclusive": 8.73470215509435,
+          "reference_units": 1556,
+          "start_inclusive": 8.730484082307168
+        },
+        "lead": 3,
+        "n": 3022,
+        "numerator": 4,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.008872262099878942,
+          "candidate": 0.3768114825336543,
+          "favorable": 0.0046068554544936155,
+          "reference": 0.372546075888269
+        },
+        "counterexample": {
+          "candidate_units": 4620,
+          "end_exclusive": 10.960631370544434,
+          "reference_units": 4200,
+          "start_inclusive": 10.957556198131726
+        },
+        "lead": 3,
+        "n": 3022,
+        "numerator": 20,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.004607501067082532,
+          "candidate": 0.17180693311026082,
+          "favorable": 0.0018924382161093795,
+          "reference": 0.16909187025928768
+        },
+        "counterexample": {
+          "candidate_units": 2060,
+          "end_exclusive": 10.703148428181201,
+          "reference_units": 1720,
+          "start_inclusive": 10.702595921183402
+        },
+        "lead": 3,
+        "n": 3022,
+        "numerator": 36,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.0015829830602697216,
+          "candidate": 0.0580078402286716,
+          "favorable": 0.0012199057489082755,
+          "reference": 0.057644762917310154
+        },
+        "counterexample": {
+          "candidate_units": 692,
+          "end_exclusive": 7.923423051101886,
+          "reference_units": 528,
+          "start_inclusive": 7.918158940365274
+        },
+        "lead": 3,
+        "n": 3022,
+        "numerator": 39,
+        "station": 6
+      },
+      {
+        "area": {
+          "adverse": 0.002731606216007922,
+          "candidate": 0.06327395489001736,
+          "favorable": 0.004411454985308536,
+          "reference": 0.06495380365931797
+        },
+        "counterexample": {
+          "candidate_units": 448,
+          "end_exclusive": 0.9645044685388724,
+          "reference_units": 387,
+          "start_inclusive": 0.9607789651242808
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.0034677957826682133,
+          "candidate": 0.1746501612843573,
+          "favorable": 0.004150214605923126,
+          "reference": 0.1753325801076122
+        },
+        "counterexample": {
+          "candidate_units": 1144,
+          "end_exclusive": 0.9019320578635985,
+          "reference_units": 1060,
+          "start_inclusive": 0.9007787433252337
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.004614221737279002,
+          "candidate": 0.3652827943602841,
+          "favorable": 0.005935778818964593,
+          "reference": 0.3666043514419697
+        },
+        "counterexample": {
+          "candidate_units": 1780,
+          "end_exclusive": 8.288985252380371,
+          "reference_units": 1520,
+          "start_inclusive": 8.285441547641982
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.0015128841123543163,
+          "candidate": 0.1620112592981367,
+          "favorable": 0.0025193333052125305,
+          "reference": 0.16301770849099492
+        },
+        "counterexample": {
+          "candidate_units": 808,
+          "end_exclusive": 8.7497156017732,
+          "reference_units": 636,
+          "start_inclusive": 8.749415529128926
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.001379308175853007,
+          "candidate": 0.05555828151255011,
+          "favorable": 0.0018482884978181637,
+          "reference": 0.056027261834515264
+        },
+        "counterexample": {
+          "candidate_units": 380,
+          "end_exclusive": 2.2753266114115265,
+          "reference_units": 321,
+          "start_inclusive": 2.2751382945868004
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.002566068567951146,
+          "candidate": 0.07731144861340308,
+          "favorable": 0.005334937101929733,
+          "reference": 0.08008031714738167
+        },
+        "counterexample": {
+          "candidate_units": 504,
+          "end_exclusive": 0.8294366454870825,
+          "reference_units": 434,
+          "start_inclusive": 0.8289876797154232
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.00397986597459813,
+          "candidate": 0.20821227397522743,
+          "favorable": 0.0030329335846032107,
+          "reference": 0.2072653415852325
+        },
+        "counterexample": {
+          "candidate_units": 1244,
+          "end_exclusive": -5.820622829275823,
+          "reference_units": 1128,
+          "start_inclusive": -5.820816028793353
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.005933591067970301,
+          "candidate": 0.4088509223886357,
+          "favorable": 0.0074845177379317725,
+          "reference": 0.41040184905859717
+        },
+        "counterexample": {
+          "candidate_units": 2040,
+          "end_exclusive": -2.1635119915008545,
+          "reference_units": 1760,
+          "start_inclusive": -2.164641857147217
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.0017397788542359972,
+          "candidate": 0.17594691632556453,
+          "favorable": 0.0029096647368450188,
+          "reference": 0.17711680220817355
+        },
+        "counterexample": {
+          "candidate_units": 1116,
+          "end_exclusive": 8.983994186114977,
+          "reference_units": 980,
+          "start_inclusive": 8.98186366111991
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.0017759632052032723,
+          "candidate": 0.06174732372284608,
+          "favorable": 0.001375735154797658,
+          "reference": 0.06134709567244047
+        },
+        "counterexample": {
+          "candidate_units": 400,
+          "end_exclusive": -0.20361931525088206,
+          "reference_units": 346,
+          "start_inclusive": -0.20765704026111687
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.002926414327372663,
+          "candidate": 0.09346911708315639,
+          "favorable": 0.0067005660697283,
+          "reference": 0.09724326882551203
+        },
+        "counterexample": {
+          "candidate_units": 655,
+          "end_exclusive": 0.8864384895250135,
+          "reference_units": 593,
+          "start_inclusive": 0.8828945910272532
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.004394963031810647,
+          "candidate": 0.24633878948591828,
+          "favorable": 0.002722491805345903,
+          "reference": 0.24466631825945354
+        },
+        "counterexample": {
+          "candidate_units": 944,
+          "end_exclusive": -3.6899290364139126,
+          "reference_units": 816,
+          "start_inclusive": -3.69039141298793
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.006244468828470892,
+          "candidate": 0.48983446262494656,
+          "favorable": 0.007247800874509743,
+          "reference": 0.49083779467098543
+        },
+        "counterexample": {
+          "candidate_units": 1940,
+          "end_exclusive": -2.036365509033203,
+          "reference_units": 1580,
+          "start_inclusive": -2.0369272232055664
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.0027892882054494517,
+          "candidate": 0.233229728993934,
+          "favorable": 0.003267695390041862,
+          "reference": 0.2337081361785264
+        },
+        "counterexample": {
+          "candidate_units": 1160,
+          "end_exclusive": 12.408368741085264,
+          "reference_units": 976,
+          "start_inclusive": 12.401421732952791
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.001652852598404133,
+          "candidate": 0.08833869671691963,
+          "favorable": 0.003576169946628453,
+          "reference": 0.09026201406514395
+        },
+        "counterexample": {
+          "candidate_units": 689,
+          "end_exclusive": 6.782760268305788,
+          "reference_units": 623,
+          "start_inclusive": 6.781535418372213
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 7
+      },
+      {
+        "area": {
+          "adverse": 0.004311894886079021,
+          "candidate": 0.058465931945240704,
+          "favorable": 0.002589844092151916,
+          "reference": 0.0567438811513136
+        },
+        "counterexample": {
+          "candidate_units": 315,
+          "end_exclusive": 2.200000047683716,
+          "reference_units": 249,
+          "start_inclusive": 2.1995449616692424
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.005209720395771813,
+          "candidate": 0.17023108879785787,
+          "favorable": 0.004383592229195649,
+          "reference": 0.1694049606312817
+        },
+        "counterexample": {
+          "candidate_units": 1136,
+          "end_exclusive": 3.866702656331102,
+          "reference_units": 992,
+          "start_inclusive": 3.866672505600116
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.006232970887562701,
+          "candidate": 0.3799120361456844,
+          "favorable": 0.006520550276263391,
+          "reference": 0.38019961553438514
+        },
+        "counterexample": {
+          "candidate_units": 2180,
+          "end_exclusive": -7.60843563079834,
+          "reference_units": 1840,
+          "start_inclusive": -7.609904588548689
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0029042343744385226,
+          "candidate": 0.1627414685909576,
+          "favorable": 0.002282995434449324,
+          "reference": 0.1621202296509684
+        },
+        "counterexample": {
+          "candidate_units": 1348,
+          "end_exclusive": -1.0038552249614325,
+          "reference_units": 1140,
+          "start_inclusive": -1.0048037745941354
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0018620197153877212,
+          "candidate": 0.058408763030507724,
+          "favorable": 0.0015279202201337384,
+          "reference": 0.05807466353525374
+        },
+        "counterexample": {
+          "candidate_units": 461,
+          "end_exclusive": -0.19308868569732418,
+          "reference_units": 374,
+          "start_inclusive": -0.19485751448575206
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.005107021657121011,
+          "candidate": 0.06514362212498438,
+          "favorable": 0.001958985460027976,
+          "reference": 0.06199558592789134
+        },
+        "counterexample": {
+          "candidate_units": 326,
+          "end_exclusive": 1.7534268267824475,
+          "reference_units": 261,
+          "start_inclusive": 1.7495543596029748
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0057840744283108765,
+          "candidate": 0.19127173045963403,
+          "favorable": 0.0030949137944448852,
+          "reference": 0.18858256982576801
+        },
+        "counterexample": {
+          "candidate_units": 936,
+          "end_exclusive": 7.013019349784017,
+          "reference_units": 804,
+          "start_inclusive": 7.009776093082435
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.01183904727316735,
+          "candidate": 0.44029050474502357,
+          "favorable": 0.006115268871555606,
+          "reference": 0.4345667263434118
+        },
+        "counterexample": {
+          "candidate_units": 2620,
+          "end_exclusive": -8.194141387939453,
+          "reference_units": 2200,
+          "start_inclusive": -8.194800943750506
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0045556253475474645,
+          "candidate": 0.188813073661223,
+          "favorable": 0.0025952279605139764,
+          "reference": 0.1868526762741895
+        },
+        "counterexample": {
+          "candidate_units": 1236,
+          "end_exclusive": -6.599999904632568,
+          "reference_units": 956,
+          "start_inclusive": -6.605850377290447
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0017394299290851081,
+          "candidate": 0.06451784920797136,
+          "favorable": 0.0029379767659767726,
+          "reference": 0.06571639604486303
+        },
+        "counterexample": {
+          "candidate_units": 249,
+          "end_exclusive": -8.31287975154761,
+          "reference_units": 172,
+          "start_inclusive": -8.32827174368929
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.004630356190599886,
+          "candidate": 0.08462454178058507,
+          "favorable": 0.002929101461915934,
+          "reference": 0.0829232870519011
+        },
+        "counterexample": {
+          "candidate_units": 424,
+          "end_exclusive": 1.4470452124005915,
+          "reference_units": 348,
+          "start_inclusive": 1.4464848070256244
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.006147428510981798,
+          "candidate": 0.23569112132702952,
+          "favorable": 0.0035225978600095633,
+          "reference": 0.23306629067605728
+        },
+        "counterexample": {
+          "candidate_units": 1476,
+          "end_exclusive": -2.759017240150441,
+          "reference_units": 1336,
+          "start_inclusive": -2.7605572793269832
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.01382971917462752,
+          "candidate": 0.5310215216464872,
+          "favorable": 0.006523437085763941,
+          "reference": 0.5237152395576237
+        },
+        "counterexample": {
+          "candidate_units": 1620,
+          "end_exclusive": -10.09490985892976,
+          "reference_units": 1320,
+          "start_inclusive": -10.09683895111084
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.007257189758872272,
+          "candidate": 0.23529815729186992,
+          "favorable": 0.003373921655984991,
+          "reference": 0.23141488918898265
+        },
+        "counterexample": {
+          "candidate_units": 1152,
+          "end_exclusive": -8.641181928221247,
+          "reference_units": 868,
+          "start_inclusive": -8.668054318987222
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.0026096707088858417,
+          "candidate": 0.08455354234708098,
+          "favorable": 0.0024419191851972203,
+          "reference": 0.08438579082339236
+        },
+        "counterexample": {
+          "candidate_units": 703,
+          "end_exclusive": -7.96585236325992,
+          "reference_units": 471,
+          "start_inclusive": -7.98451368217844
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 8
+      },
+      {
+        "area": {
+          "adverse": 0.003257952373885616,
+          "candidate": 0.058504406670560845,
+          "favorable": 0.004062606408278873,
+          "reference": 0.0593090607049541
+        },
+        "counterexample": {
+          "candidate_units": 378,
+          "end_exclusive": 8.446352945569078,
+          "reference_units": 320,
+          "start_inclusive": 8.44460642236842
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0036567068547359964,
+          "candidate": 0.1747897039080346,
+          "favorable": 0.003674539965243062,
+          "reference": 0.17480753701854168
+        },
+        "counterexample": {
+          "candidate_units": 1608,
+          "end_exclusive": 12.303377416803736,
+          "reference_units": 1496,
+          "start_inclusive": 12.303009918661479
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.005893692498450025,
+          "candidate": 0.3839707976174864,
+          "favorable": 0.0035773416875842516,
+          "reference": 0.3816544468066207
+        },
+        "counterexample": {
+          "candidate_units": 2580,
+          "end_exclusive": 7.164863590607859,
+          "reference_units": 2360,
+          "start_inclusive": 7.159884928120767
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003220466366330619,
+          "candidate": 0.1663131998431366,
+          "favorable": 0.0021480436175484135,
+          "reference": 0.16524077709435442
+        },
+        "counterexample": {
+          "candidate_units": 1784,
+          "end_exclusive": 14.888885110155739,
+          "reference_units": 1508,
+          "start_inclusive": 14.887021440213175
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0021152443261578265,
+          "candidate": 0.05617918177590614,
+          "favorable": 0.002470426155739668,
+          "reference": 0.05653436360548798
+        },
+        "counterexample": {
+          "candidate_units": 484,
+          "end_exclusive": 16.81507847830228,
+          "reference_units": 419,
+          "start_inclusive": 16.814452230447934
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0032532427324426178,
+          "candidate": 0.0669399532143562,
+          "favorable": 0.00541332279979674,
+          "reference": 0.06910003328171033
+        },
+        "counterexample": {
+          "candidate_units": 420,
+          "end_exclusive": 8.49991909899746,
+          "reference_units": 361,
+          "start_inclusive": 8.492058963151644
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003315719156171443,
+          "candidate": 0.2018602684419598,
+          "favorable": 0.004046458580788317,
+          "reference": 0.20259100786657666
+        },
+        "counterexample": {
+          "candidate_units": 1320,
+          "end_exclusive": 14.800952845211247,
+          "reference_units": 1208,
+          "start_inclusive": 14.79882782080611
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0060815932739042775,
+          "candidate": 0.4354264308578904,
+          "favorable": 0.003768673712978703,
+          "reference": 0.43311351129696485
+        },
+        "counterexample": {
+          "candidate_units": 2760,
+          "end_exclusive": 7.024598589588394,
+          "reference_units": 2460,
+          "start_inclusive": 7.018167495727539
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003244623847922704,
+          "candidate": 0.18181302314695663,
+          "favorable": 0.002134188077972874,
+          "reference": 0.1807025873770068
+        },
+        "counterexample": {
+          "candidate_units": 1376,
+          "end_exclusive": 10.96850205810816,
+          "reference_units": 1196,
+          "start_inclusive": 10.967359211112726
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0023510381986555115,
+          "candidate": 0.05996639414072218,
+          "favorable": 0.0021443567184120968,
+          "reference": 0.05975971266047877
+        },
+        "counterexample": {
+          "candidate_units": 336,
+          "end_exclusive": 17.0,
+          "reference_units": 270,
+          "start_inclusive": 16.998915007217583
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003961669943760087,
+          "candidate": 0.07346037064452694,
+          "favorable": 0.00514550245322433,
+          "reference": 0.07464420315399119
+        },
+        "counterexample": {
+          "candidate_units": 615,
+          "end_exclusive": 10.550210759587893,
+          "reference_units": 545,
+          "start_inclusive": 10.546420421752078
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003928375204066196,
+          "candidate": 0.22157506473663838,
+          "favorable": 0.006373452588185716,
+          "reference": 0.2240201421207579
+        },
+        "counterexample": {
+          "candidate_units": 2068,
+          "end_exclusive": 12.891474062528225,
+          "reference_units": 1916,
+          "start_inclusive": 12.891413208600403
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.006922485257932059,
+          "candidate": 0.4767403025917895,
+          "favorable": 0.004793127467009821,
+          "reference": 0.4746109448008673
+        },
+        "counterexample": {
+          "candidate_units": 4020,
+          "end_exclusive": 8.906776428222656,
+          "reference_units": 3700,
+          "start_inclusive": 8.905014991760254
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0038245138093868153,
+          "candidate": 0.20099724908961125,
+          "favorable": 0.002411835931595597,
+          "reference": 0.19958457121182002
+        },
+        "counterexample": {
+          "candidate_units": 1512,
+          "end_exclusive": 9.743666935513879,
+          "reference_units": 1216,
+          "start_inclusive": 9.743599471649546
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.0023924792750852257,
+          "candidate": 0.06553444040527873,
+          "favorable": 0.0016069089458937238,
+          "reference": 0.06474887007608723
+        },
+        "counterexample": {
+          "candidate_units": 293,
+          "end_exclusive": 21.655472587454526,
+          "reference_units": 209,
+          "start_inclusive": 21.647718714507246
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 9
+      },
+      {
+        "area": {
+          "adverse": 0.003087961299876355,
+          "candidate": 0.06008035362460329,
+          "favorable": 0.00453564290853841,
+          "reference": 0.061528035233265346
+        },
+        "counterexample": {
+          "candidate_units": 420,
+          "end_exclusive": 16.182846003470814,
+          "reference_units": 370,
+          "start_inclusive": 16.18072056363303
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0038424102857080662,
+          "candidate": 0.16687833003952396,
+          "favorable": 0.002693566386466639,
+          "reference": 0.16572948614028254
+        },
+        "counterexample": {
+          "candidate_units": 640,
+          "end_exclusive": 10.20153854065029,
+          "reference_units": 528,
+          "start_inclusive": 10.200672582942177
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.006232718494535723,
+          "candidate": 0.3409328167480172,
+          "favorable": 0.0060506992368467225,
+          "reference": 0.34075079749032816
+        },
+        "counterexample": {
+          "candidate_units": 1900,
+          "end_exclusive": 10.395219428224141,
+          "reference_units": 1660,
+          "start_inclusive": 10.389080946723167
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0038061376365182116,
+          "candidate": 0.1505705112812932,
+          "favorable": 0.003195659977244284,
+          "reference": 0.1499600336220193
+        },
+        "counterexample": {
+          "candidate_units": 792,
+          "end_exclusive": 9.608828638157823,
+          "reference_units": 704,
+          "start_inclusive": 9.607399831313678
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0029806256811275647,
+          "candidate": 0.05240175842811648,
+          "favorable": 0.002453462403151797,
+          "reference": 0.051874595150140715
+        },
+        "counterexample": {
+          "candidate_units": 285,
+          "end_exclusive": 16.346063919271774,
+          "reference_units": 240,
+          "start_inclusive": 16.34444910861666
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0037156141323011036,
+          "candidate": 0.06307134545933299,
+          "favorable": 0.004739723699049028,
+          "reference": 0.06409545502608091
+        },
+        "counterexample": {
+          "candidate_units": 356,
+          "end_exclusive": 8.592085602164877,
+          "reference_units": 290,
+          "start_inclusive": 8.590641337160053
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.004681316887242317,
+          "candidate": 0.17974390715429228,
+          "favorable": 0.0030924013833537995,
+          "reference": 0.17815499165040377
+        },
+        "counterexample": {
+          "candidate_units": 816,
+          "end_exclusive": 19.02426530375286,
+          "reference_units": 700,
+          "start_inclusive": 19.02335113346994
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.006828041060365275,
+          "candidate": 0.37325071997586123,
+          "favorable": 0.007412634679133098,
+          "reference": 0.37383531359462907
+        },
+        "counterexample": {
+          "candidate_units": 2540,
+          "end_exclusive": 9.155052764630293,
+          "reference_units": 2320,
+          "start_inclusive": 9.149988174438477
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.003797094298090149,
+          "candidate": 0.16768762662452383,
+          "favorable": 0.003389094150061576,
+          "reference": 0.16727962647649525
+        },
+        "counterexample": {
+          "candidate_units": 852,
+          "end_exclusive": 15.207312795422524,
+          "reference_units": 764,
+          "start_inclusive": 15.203747602198394
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.003256554243654563,
+          "candidate": 0.0574493155731285,
+          "favorable": 0.0028084793414197722,
+          "reference": 0.0570012406708937
+        },
+        "counterexample": {
+          "candidate_units": 336,
+          "end_exclusive": 16.034134629964214,
+          "reference_units": 297,
+          "start_inclusive": 16.026299436836624
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0039782675238532374,
+          "candidate": 0.0673464212280623,
+          "favorable": 0.004573482502416643,
+          "reference": 0.0679416362066257
+        },
+        "counterexample": {
+          "candidate_units": 441,
+          "end_exclusive": 15.938912622511669,
+          "reference_units": 363,
+          "start_inclusive": 15.93544649958585
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.005396538858654795,
+          "candidate": 0.19065096909469206,
+          "favorable": 0.004628919815123206,
+          "reference": 0.18988335005116047
+        },
+        "counterexample": {
+          "candidate_units": 1228,
+          "end_exclusive": 6.830026037100776,
+          "reference_units": 1104,
+          "start_inclusive": 6.82006035976167
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.00573290806187598,
+          "candidate": 0.40050140565041353,
+          "favorable": 0.00726632387205757,
+          "reference": 0.4020348214605951
+        },
+        "counterexample": {
+          "candidate_units": 2660,
+          "end_exclusive": 9.82104149214285,
+          "reference_units": 2460,
+          "start_inclusive": 9.814614279093966
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0031744048982835387,
+          "candidate": 0.17404528898381671,
+          "favorable": 0.002690169418239719,
+          "reference": 0.1735610535037729
+        },
+        "counterexample": {
+          "candidate_units": 776,
+          "end_exclusive": 19.9482822106929,
+          "reference_units": 688,
+          "start_inclusive": 19.94208684099672
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.003247543322417562,
+          "candidate": 0.060300117809392706,
+          "favorable": 0.0015678091298887038,
+          "reference": 0.05862038361686385
+        },
+        "counterexample": {
+          "candidate_units": 280,
+          "end_exclusive": 7.96541119984196,
+          "reference_units": 225,
+          "start_inclusive": 7.963552679703554
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 10
+      },
+      {
+        "area": {
+          "adverse": 0.0033523357630470146,
+          "candidate": 0.0556896043723158,
+          "favorable": 0.00491113828972095,
+          "reference": 0.05724840689898973
+        },
+        "counterexample": {
+          "candidate_units": 555,
+          "end_exclusive": 7.8343863671746234,
+          "reference_units": 468,
+          "start_inclusive": 7.834331191228475
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.002395233884956999,
+          "candidate": 0.16750862997646987,
+          "favorable": 0.0044926405598388645,
+          "reference": 0.16960603665135174
+        },
+        "counterexample": {
+          "candidate_units": 1468,
+          "end_exclusive": 8.416264714057201,
+          "reference_units": 1264,
+          "start_inclusive": 8.415943162932892
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.009250112333418489,
+          "candidate": 0.38850594301117564,
+          "favorable": 0.0043087806376547405,
+          "reference": 0.38356461131541186
+        },
+        "counterexample": {
+          "candidate_units": 4580,
+          "end_exclusive": 15.004811460141124,
+          "reference_units": 4160,
+          "start_inclusive": 15.00243854522705
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.004702702617769015,
+          "candidate": 0.17089649333291326,
+          "favorable": 0.0019833530906867773,
+          "reference": 0.16817714380583104
+        },
+        "counterexample": {
+          "candidate_units": 1848,
+          "end_exclusive": 10.371265320477276,
+          "reference_units": 1668,
+          "start_inclusive": 10.371031225286798
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0034088520821819483,
+          "candidate": 0.056550327392628566,
+          "favorable": 0.0021943913554731504,
+          "reference": 0.05533586666591977
+        },
+        "counterexample": {
+          "candidate_units": 509,
+          "end_exclusive": 10.960042989135173,
+          "reference_units": 419,
+          "start_inclusive": 10.95608495714691
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0031980983544000305,
+          "candidate": 0.05917922277095167,
+          "favorable": 0.004808249864395812,
+          "reference": 0.060789374280947446
+        },
+        "counterexample": {
+          "candidate_units": 580,
+          "end_exclusive": 8.058817108826013,
+          "reference_units": 492,
+          "start_inclusive": 8.058375278434482
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.002774379695086029,
+          "candidate": 0.1782189863066964,
+          "favorable": 0.005748131707435465,
+          "reference": 0.1811927383190458
+        },
+        "counterexample": {
+          "candidate_units": 2096,
+          "end_exclusive": 8.109741460106095,
+          "reference_units": 1864,
+          "start_inclusive": 8.109708279546233
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.012149929071371293,
+          "candidate": 0.41676477348718327,
+          "favorable": 0.004141410268545441,
+          "reference": 0.4087562546843574
+        },
+        "counterexample": {
+          "candidate_units": 4440,
+          "end_exclusive": 15.044595433540135,
+          "reference_units": 3860,
+          "start_inclusive": 15.04397201538086
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.004598630472744836,
+          "candidate": 0.18526170631613278,
+          "favorable": 0.001873867836825221,
+          "reference": 0.18253694368021317
+        },
+        "counterexample": {
+          "candidate_units": 1392,
+          "end_exclusive": 16.798476705996684,
+          "reference_units": 1244,
+          "start_inclusive": 16.795606786802683
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0036880678299737934,
+          "candidate": 0.06156740070050578,
+          "favorable": 0.0012229634197056896,
+          "reference": 0.05910229629023768
+        },
+        "counterexample": {
+          "candidate_units": 578,
+          "end_exclusive": 11.500473091631964,
+          "reference_units": 506,
+          "start_inclusive": 11.499567413780126
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0031219405497765296,
+          "candidate": 0.06354199145569148,
+          "favorable": 0.004805029484501852,
+          "reference": 0.0652250803904168
+        },
+        "counterexample": {
+          "candidate_units": 696,
+          "end_exclusive": 7.619182133303462,
+          "reference_units": 610,
+          "start_inclusive": 7.6185393101466445
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0036210687056132565,
+          "candidate": 0.1889693512583804,
+          "favorable": 0.005255414908651075,
+          "reference": 0.19060369746141823
+        },
+        "counterexample": {
+          "candidate_units": 2012,
+          "end_exclusive": 8.684050389360351,
+          "reference_units": 1776,
+          "start_inclusive": 8.683977736306968
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.012549235008585931,
+          "candidate": 0.43590450824599064,
+          "favorable": 0.004812003004702577,
+          "reference": 0.4281672762421073
+        },
+        "counterexample": {
+          "candidate_units": 5100,
+          "end_exclusive": 9.258153272038214,
+          "reference_units": 4560,
+          "start_inclusive": 9.257165908813477
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.004881126252799982,
+          "candidate": 0.196927525700429,
+          "favorable": 0.0017467529115767352,
+          "reference": 0.19379315235920577
+        },
+        "counterexample": {
+          "candidate_units": 1772,
+          "end_exclusive": 10.930221052220247,
+          "reference_units": 1624,
+          "start_inclusive": 10.923188788450384
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0032195720553893944,
+          "candidate": 0.06580363862457805,
+          "favorable": 0.0017567080652486841,
+          "reference": 0.06434077463443735
+        },
+        "counterexample": {
+          "candidate_units": 639,
+          "end_exclusive": 11.419008861512825,
+          "reference_units": 576,
+          "start_inclusive": 11.418873008364567
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 11
+      },
+      {
+        "area": {
+          "adverse": 0.0038266946610736835,
+          "candidate": 0.07296600243417177,
+          "favorable": 0.005639355947802931,
+          "reference": 0.07477866372090101
+        },
+        "counterexample": {
+          "candidate_units": 250,
+          "end_exclusive": 14.870077909799459,
+          "reference_units": 203,
+          "start_inclusive": 14.869911949965516
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.004565589154385468,
+          "candidate": 0.20142033958782113,
+          "favorable": 0.004533488757293183,
+          "reference": 0.20138823919072885
+        },
+        "counterexample": {
+          "candidate_units": 636,
+          "end_exclusive": 13.228229472011803,
+          "reference_units": 532,
+          "start_inclusive": 13.226824520016109
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.00793627656452111,
+          "candidate": 0.4217326928680566,
+          "favorable": 0.005518746973876883,
+          "reference": 0.41931516327741236
+        },
+        "counterexample": {
+          "candidate_units": 2780,
+          "end_exclusive": 9.48575210571289,
+          "reference_units": 2520,
+          "start_inclusive": 9.48543930053711
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.003435538055825113,
+          "candidate": 0.18465659887280259,
+          "favorable": 0.0032942789253434055,
+          "reference": 0.18451533974232087
+        },
+        "counterexample": {
+          "candidate_units": 1256,
+          "end_exclusive": 8.749430075837656,
+          "reference_units": 1124,
+          "start_inclusive": 8.747090197431534
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.0024942762227417835,
+          "candidate": 0.06284959156597092,
+          "favorable": 0.003444222449899752,
+          "reference": 0.0637995377931289
+        },
+        "counterexample": {
+          "candidate_units": 268,
+          "end_exclusive": 15.102816576007486,
+          "reference_units": 233,
+          "start_inclusive": 15.100356317402806
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.0037616855207043974,
+          "candidate": 0.07522100274161592,
+          "favorable": 0.0068680925273937425,
+          "reference": 0.07832740974830525
+        },
+        "counterexample": {
+          "candidate_units": 326,
+          "end_exclusive": 1.7146225013385807,
+          "reference_units": 282,
+          "start_inclusive": 1.7135013875907443
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.004315423419330834,
+          "candidate": 0.21508124863295786,
+          "favorable": 0.005129731682180162,
+          "reference": 0.21589555689580717
+        },
+        "counterexample": {
+          "candidate_units": 628,
+          "end_exclusive": 22.349993252159045,
+          "reference_units": 500,
+          "start_inclusive": 22.34883888794778
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.007728896404807124,
+          "candidate": 0.45657311842965886,
+          "favorable": 0.007525402857912256,
+          "reference": 0.456369624882764
+        },
+        "counterexample": {
+          "candidate_units": 2800,
+          "end_exclusive": 4.360024929046631,
+          "reference_units": 2580,
+          "start_inclusive": 4.358736038208008
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.0039526098581651676,
+          "candidate": 0.20059497508464913,
+          "favorable": 0.005259193600999593,
+          "reference": 0.20190155882748356
+        },
+        "counterexample": {
+          "candidate_units": 1216,
+          "end_exclusive": 4.418757406887691,
+          "reference_units": 1092,
+          "start_inclusive": 4.407565764283086
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.0031287904894456466,
+          "candidate": 0.06714106218068781,
+          "favorable": 0.00438215597356081,
+          "reference": 0.06839442766480297
+        },
+        "counterexample": {
+          "candidate_units": 353,
+          "end_exclusive": 5.492555707912061,
+          "reference_units": 311,
+          "start_inclusive": 5.492550234933191
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.004248443668108387,
+          "candidate": 0.0821898976761622,
+          "favorable": 0.007333450474768551,
+          "reference": 0.08527490448282235
+        },
+        "counterexample": {
+          "candidate_units": 326,
+          "end_exclusive": 12.34737390872754,
+          "reference_units": 251,
+          "start_inclusive": 12.344609057158193
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.004668581535725398,
+          "candidate": 0.2300979343235951,
+          "favorable": 0.004951743025870448,
+          "reference": 0.23038109581374014
+        },
+        "counterexample": {
+          "candidate_units": 876,
+          "end_exclusive": 12.411959715110601,
+          "reference_units": 752,
+          "start_inclusive": 12.41048517111037
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.010367528765758527,
+          "candidate": 0.49578466919131253,
+          "favorable": 0.006409571462821763,
+          "reference": 0.4918267118883758
+        },
+        "counterexample": {
+          "candidate_units": 2960,
+          "end_exclusive": 3.7627739906311035,
+          "reference_units": 2720,
+          "start_inclusive": 3.7609141096991054
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.004973738884002772,
+          "candidate": 0.2171592250536099,
+          "favorable": 0.005249507421118842,
+          "reference": 0.21743499359072596
+        },
+        "counterexample": {
+          "candidate_units": 1380,
+          "end_exclusive": 5.752786898702641,
+          "reference_units": 1264,
+          "start_inclusive": 5.750664884637871
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.0033885965790404035,
+          "candidate": 0.07381868798732438,
+          "favorable": 0.0037863984531701384,
+          "reference": 0.07421648986145413
+        },
+        "counterexample": {
+          "candidate_units": 466,
+          "end_exclusive": 5.420067895160824,
+          "reference_units": 398,
+          "start_inclusive": 5.419260933528719
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 12
+      },
+      {
+        "area": {
+          "adverse": 0.002998049495491912,
+          "candidate": 0.04878030619054654,
+          "favorable": 0.0019860412017263583,
+          "reference": 0.047768297896780984
+        },
+        "counterexample": {
+          "candidate_units": 324,
+          "end_exclusive": 26.700667918481383,
+          "reference_units": 266,
+          "start_inclusive": 26.698100145335125
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.003564488361358974,
+          "candidate": 0.13223205132116028,
+          "favorable": 0.002902243220220851,
+          "reference": 0.13156980618002215
+        },
+        "counterexample": {
+          "candidate_units": 1112,
+          "end_exclusive": 29.744144454064536,
+          "reference_units": 984,
+          "start_inclusive": 29.73778241377168
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0055053261216414014,
+          "candidate": 0.291549463686975,
+          "favorable": 0.005676296906079331,
+          "reference": 0.29172043447141294
+        },
+        "counterexample": {
+          "candidate_units": 1820,
+          "end_exclusive": 19.657069019665247,
+          "reference_units": 1580,
+          "start_inclusive": 19.656918562060365
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.003504213076616076,
+          "candidate": 0.1349760772139853,
+          "favorable": 0.0027493273674627674,
+          "reference": 0.134221191504832
+        },
+        "counterexample": {
+          "candidate_units": 916,
+          "end_exclusive": 29.654141288858135,
+          "reference_units": 792,
+          "start_inclusive": 29.652614249973727
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.002423794238062637,
+          "candidate": 0.04852655377983071,
+          "favorable": 0.0018016317439351463,
+          "reference": 0.04790439128570322
+        },
+        "counterexample": {
+          "candidate_units": 339,
+          "end_exclusive": 31.830940046143763,
+          "reference_units": 285,
+          "start_inclusive": 31.83084506888947
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0033402955251242406,
+          "candidate": 0.05189080500863842,
+          "favorable": 0.00202672297886657,
+          "reference": 0.05057723246238075
+        },
+        "counterexample": {
+          "candidate_units": 512,
+          "end_exclusive": 21.41134252454981,
+          "reference_units": 441,
+          "start_inclusive": 21.411239764522254
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0034860276316615404,
+          "candidate": 0.14072754567753518,
+          "favorable": 0.002588468755558265,
+          "reference": 0.1398299868014319
+        },
+        "counterexample": {
+          "candidate_units": 964,
+          "end_exclusive": 29.321633446651997,
+          "reference_units": 816,
+          "start_inclusive": 29.319663695344758
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.00566057079902336,
+          "candidate": 0.300953115701217,
+          "favorable": 0.006637391462651306,
+          "reference": 0.301929936364845
+        },
+        "counterexample": {
+          "candidate_units": 2440,
+          "end_exclusive": 30.18595189427419,
+          "reference_units": 2160,
+          "start_inclusive": 30.185794830322266
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0033229508466621114,
+          "candidate": 0.1398556065915648,
+          "favorable": 0.002957105881752069,
+          "reference": 0.13948976162665475
+        },
+        "counterexample": {
+          "candidate_units": 956,
+          "end_exclusive": 29.634359474521588,
+          "reference_units": 824,
+          "start_inclusive": 29.63377079659274
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0023390810354884358,
+          "candidate": 0.050984287604360676,
+          "favorable": 0.002278715349005921,
+          "reference": 0.05092392191787816
+        },
+        "counterexample": {
+          "candidate_units": 403,
+          "end_exclusive": 24.817387235187617,
+          "reference_units": 331,
+          "start_inclusive": 24.80993767790323
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.003083724608593148,
+          "candidate": 0.054850387878104756,
+          "favorable": 0.001984912179721944,
+          "reference": 0.053751575449233556
+        },
+        "counterexample": {
+          "candidate_units": 399,
+          "end_exclusive": 29.02562792279918,
+          "reference_units": 316,
+          "start_inclusive": 29.025142197657605
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0034474260904665275,
+          "candidate": 0.15118577408294703,
+          "favorable": 0.002581616819044406,
+          "reference": 0.1503199648115249
+        },
+        "counterexample": {
+          "candidate_units": 1032,
+          "end_exclusive": 26.44050266567059,
+          "reference_units": 860,
+          "start_inclusive": 26.439500774653485
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.004520653733416415,
+          "candidate": 0.32032680415380105,
+          "favorable": 0.00812414416269881,
+          "reference": 0.3239302945830835
+        },
+        "counterexample": {
+          "candidate_units": 2200,
+          "end_exclusive": 32.12055703404926,
+          "reference_units": 1880,
+          "start_inclusive": 32.11760561503429
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0034320271522833845,
+          "candidate": 0.1499439511565435,
+          "favorable": 0.0038496894935669164,
+          "reference": 0.15036161349782703
+        },
+        "counterexample": {
+          "candidate_units": 892,
+          "end_exclusive": 20.609445152903298,
+          "reference_units": 740,
+          "start_inclusive": 20.60635899350619
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 13
+      },
+      {
+        "area": {
+          "adverse": 0.0022097958715660898,
+          "candidate": 0.05393655275681051,
+          "favorable": 0.002625736362204697,
+          "reference": 0.05435249324744911
+        },
+        "counterexample": {
+          "candidate_units": 414,
+          "end_exclusive": 27.60859055198648,
+          "reference_units": 308,
+          "start_inclusive": 27.608583220518753
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 13
+      }
+    ],
+    "median": {
+      "area": {
+        "adverse": 0.014475125556192393,
+        "candidate": 0.8555712137692689,
+        "favorable": 0.011479512014807106,
+        "reference": 0.8525756002278836
+      },
+      "critical": "NoInitialAdvantage",
+      "worst": [
+        -0.0029956135413852867,
+        -0.006614394930433385,
+        -0.01747073909757768,
+        -0.060896115766154855
+      ]
+    },
+    "observed": 41657,
+    "scheduled": 42336,
+    "wis": {
+      "area": {
+        "adverse": 0.00801348292210239,
+        "candidate": 0.37999587176128347,
+        "favorable": 0.007773967386450124,
+        "reference": 0.3797563562256312
+      },
+      "critical": "NoInitialAdvantage",
+      "worst": [
+        -0.00023951553565226564,
+        -0.002242886266177863,
+        -0.008252998457754655,
+        -0.03229344722406183
+      ]
+    }
+  },
+  "br": {
+    "cells": [
+      {
+        "area": {
+          "adverse": 0.002658918124952543,
+          "candidate": 0.0762494041982822,
+          "favorable": 0.005801682984411572,
+          "reference": 0.07939216905774123
+        },
+        "counterexample": {
+          "candidate_units": 771,
+          "end_exclusive": 17.97286825810628,
+          "reference_units": 622,
+          "start_inclusive": 17.972786965220898
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0034370474709950437,
+          "candidate": 0.21370426577197288,
+          "favorable": 0.005362611124506013,
+          "reference": 0.21562982942548384
+        },
+        "counterexample": {
+          "candidate_units": 1336,
+          "end_exclusive": 16.82098917463858,
+          "reference_units": 1164,
+          "start_inclusive": 16.816771856002354
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.005106048326750693,
+          "candidate": 0.4617508454501441,
+          "favorable": 0.004360814568130494,
+          "reference": 0.46100561169152393
+        },
+        "counterexample": {
+          "candidate_units": 4760,
+          "end_exclusive": 19.99262147101858,
+          "reference_units": 4460,
+          "start_inclusive": 19.992287296945854
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0025145001091872146,
+          "candidate": 0.2065560816743279,
+          "favorable": 0.0020012310901905456,
+          "reference": 0.20604281265533123
+        },
+        "counterexample": {
+          "candidate_units": 792,
+          "end_exclusive": 30.74113257659808,
+          "reference_units": 596,
+          "start_inclusive": 30.72555238472071
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0019272337552521076,
+          "candidate": 0.07087910604106082,
+          "favorable": 0.0014787833158627845,
+          "reference": 0.0704306556016715
+        },
+        "counterexample": {
+          "candidate_units": 568,
+          "end_exclusive": 18.97998938581073,
+          "reference_units": 476,
+          "start_inclusive": 18.97912204697287
+        },
+        "lead": 1,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.003285048557018276,
+          "candidate": 0.08119312419652634,
+          "favorable": 0.005022021090159868,
+          "reference": 0.08293009672966795
+        },
+        "counterexample": {
+          "candidate_units": 811,
+          "end_exclusive": 17.77880699561386,
+          "reference_units": 658,
+          "start_inclusive": 17.778692583360222
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0030722510172135438,
+          "candidate": 0.22575424695202098,
+          "favorable": 0.005764525224694942,
+          "reference": 0.2284465211595024
+        },
+        "counterexample": {
+          "candidate_units": 1832,
+          "end_exclusive": 17.99319683185059,
+          "reference_units": 1668,
+          "start_inclusive": 17.991436873367977
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.004587270851255577,
+          "candidate": 0.49149890336905977,
+          "favorable": 0.005893138794268406,
+          "reference": 0.49280477131207256
+        },
+        "counterexample": {
+          "candidate_units": 3260,
+          "end_exclusive": 17.689749921911975,
+          "reference_units": 2980,
+          "start_inclusive": 17.689592361450195
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.002455267624641305,
+          "candidate": 0.22168302947143917,
+          "favorable": 0.002690028547597209,
+          "reference": 0.22191779039439508
+        },
+        "counterexample": {
+          "candidate_units": 1992,
+          "end_exclusive": 18.927115477308572,
+          "reference_units": 1864,
+          "start_inclusive": 18.926853514109855
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.001772642619622524,
+          "candidate": 0.07855730553057953,
+          "favorable": 0.001755756757628248,
+          "reference": 0.07854041966858526
+        },
+        "counterexample": {
+          "candidate_units": 495,
+          "end_exclusive": 27.947263272980223,
+          "reference_units": 438,
+          "start_inclusive": 27.942769676077674
+        },
+        "lead": 2,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0034776452119186156,
+          "candidate": 0.08204697658888939,
+          "favorable": 0.006253182889643158,
+          "reference": 0.08482251426661393
+        },
+        "counterexample": {
+          "candidate_units": 1005,
+          "end_exclusive": 18.82899229474019,
+          "reference_units": 833,
+          "start_inclusive": 18.828234934750757
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 1,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0038301131120512446,
+          "candidate": 0.23155319801056698,
+          "favorable": 0.006773929358587337,
+          "reference": 0.23449701425710306
+        },
+        "counterexample": {
+          "candidate_units": 2612,
+          "end_exclusive": 19.656558537896977,
+          "reference_units": 2432,
+          "start_inclusive": 19.65318507264687
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 4,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.005233506986035916,
+          "candidate": 0.5158734208850376,
+          "favorable": 0.00564028580243588,
+          "reference": 0.5162801997014376
+        },
+        "counterexample": {
+          "candidate_units": 4520,
+          "end_exclusive": 24.554969787597656,
+          "reference_units": 4200,
+          "start_inclusive": 24.545263664001062
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 20,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0028225298892278765,
+          "candidate": 0.2312881437654576,
+          "favorable": 0.002788807792193137,
+          "reference": 0.23125442166842286
+        },
+        "counterexample": {
+          "candidate_units": 1088,
+          "end_exclusive": 28.78590155004423,
+          "reference_units": 908,
+          "start_inclusive": 28.781993382838728
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 36,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.0018699852067257973,
+          "candidate": 0.08111422797031027,
+          "favorable": 0.0018196805142451514,
+          "reference": 0.08106392327782963
+        },
+        "counterexample": {
+          "candidate_units": 654,
+          "end_exclusive": 26.891532124751123,
+          "reference_units": 590,
+          "start_inclusive": 26.891462447636176
+        },
+        "lead": 3,
+        "n": 3017,
+        "numerator": 39,
+        "station": 0
+      },
+      {
+        "area": {
+          "adverse": 0.002873890375798006,
+          "candidate": 0.06394972200888521,
+          "favorable": 0.0035755952523022893,
+          "reference": 0.0646514268853895
+        },
+        "counterexample": {
+          "candidate_units": 809,
+          "end_exclusive": 20.99855386442894,
+          "reference_units": 672,
+          "start_inclusive": 20.998493048028894
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.003446670570034781,
+          "candidate": 0.18799751619497992,
+          "favorable": 0.003747457715477454,
+          "reference": 0.1882983033404226
+        },
+        "counterexample": {
+          "candidate_units": 1648,
+          "end_exclusive": 20.903831855893714,
+          "reference_units": 1388,
+          "start_inclusive": 20.903737997902724
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.006367167197480962,
+          "candidate": 0.415960356588052,
+          "favorable": 0.0038549008851883363,
+          "reference": 0.4134480902757594
+        },
+        "counterexample": {
+          "candidate_units": 4660,
+          "end_exclusive": 21.823862075805664,
+          "reference_units": 4160,
+          "start_inclusive": 21.822663411701974
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.002622639286797009,
+          "candidate": 0.18254202887657356,
+          "favorable": 0.0025586113140724743,
+          "reference": 0.18247800090384902
+        },
+        "counterexample": {
+          "candidate_units": 2628,
+          "end_exclusive": 23.0,
+          "reference_units": 2220,
+          "start_inclusive": 22.997404240965313
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0010923304052465558,
+          "candidate": 0.06329180943261926,
+          "favorable": 0.002161484732971638,
+          "reference": 0.06436096376034434
+        },
+        "counterexample": {
+          "candidate_units": 681,
+          "end_exclusive": 23.89929271364859,
+          "reference_units": 591,
+          "start_inclusive": 23.899052705781795
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0032482078842238802,
+          "candidate": 0.0678201664189876,
+          "favorable": 0.002877035208110997,
+          "reference": 0.0674489937428747
+        },
+        "counterexample": {
+          "candidate_units": 623,
+          "end_exclusive": 20.249914415112205,
+          "reference_units": 478,
+          "start_inclusive": 20.24584937528773
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.004196405962662074,
+          "candidate": 0.19533168089328248,
+          "favorable": 0.0025364023646981463,
+          "reference": 0.19367167729531856
+        },
+        "counterexample": {
+          "candidate_units": 2736,
+          "end_exclusive": 23.484150557004757,
+          "reference_units": 2464,
+          "start_inclusive": 23.484021640801387
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0071785965416366355,
+          "candidate": 0.42235474463590006,
+          "favorable": 0.0023560092360225124,
+          "reference": 0.4175321573302859
+        },
+        "counterexample": {
+          "candidate_units": 6280,
+          "end_exclusive": 25.41727638244629,
+          "reference_units": 5820,
+          "start_inclusive": 25.415023215872353
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0023781417740670256,
+          "candidate": 0.18795723042887222,
+          "favorable": 0.002276945148149442,
+          "reference": 0.18785603380295463
+        },
+        "counterexample": {
+          "candidate_units": 3148,
+          "end_exclusive": 26.918380889668864,
+          "reference_units": 2796,
+          "start_inclusive": 26.91690420978613
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0012082672787482702,
+          "candidate": 0.06518804260131507,
+          "favorable": 0.0022201005008705686,
+          "reference": 0.06619987582343737
+        },
+        "counterexample": {
+          "candidate_units": 750,
+          "end_exclusive": 28.12998372975106,
+          "reference_units": 637,
+          "start_inclusive": 28.125834389597422
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.004091156241412792,
+          "candidate": 0.06930717903109888,
+          "favorable": 0.0032276757343734654,
+          "reference": 0.06844369852405956
+        },
+        "counterexample": {
+          "candidate_units": 943,
+          "end_exclusive": 20.90752633223797,
+          "reference_units": 784,
+          "start_inclusive": 20.905713298417453
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0038885472036054216,
+          "candidate": 0.2030121673172986,
+          "favorable": 0.0031305641481770468,
+          "reference": 0.20225418426187022
+        },
+        "counterexample": {
+          "candidate_units": 2860,
+          "end_exclusive": 23.488389862944224,
+          "reference_units": 2644,
+          "start_inclusive": 23.487245294810336
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.008224509728513433,
+          "candidate": 0.4443209290300783,
+          "favorable": 0.002334328987028732,
+          "reference": 0.4384307482885936
+        },
+        "counterexample": {
+          "candidate_units": 5040,
+          "end_exclusive": 21.798738479614258,
+          "reference_units": 4600,
+          "start_inclusive": 21.796792256318557
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.002582200428271714,
+          "candidate": 0.1994054186524087,
+          "favorable": 0.0021084509115307025,
+          "reference": 0.1989316691356677
+        },
+        "counterexample": {
+          "candidate_units": 3312,
+          "end_exclusive": 26.979457716567616,
+          "reference_units": 3076,
+          "start_inclusive": 26.978651248126926
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0012346358416308403,
+          "candidate": 0.070201021552395,
+          "favorable": 0.00188860804686957,
+          "reference": 0.07085499375763372
+        },
+        "counterexample": {
+          "candidate_units": 1086,
+          "end_exclusive": 27.92080567178303,
+          "reference_units": 941,
+          "start_inclusive": 27.920255765636846
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 1
+      },
+      {
+        "area": {
+          "adverse": 0.0021385989621157814,
+          "candidate": 0.0830921769671888,
+          "favorable": 0.006880964892858122,
+          "reference": 0.08783454289793115
+        },
+        "counterexample": {
+          "candidate_units": 564,
+          "end_exclusive": 18.0,
+          "reference_units": 482,
+          "start_inclusive": 17.997806930263593
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002055086133211602,
+          "candidate": 0.24734371798690935,
+          "favorable": 0.00489349246886266,
+          "reference": 0.2501821243225604
+        },
+        "counterexample": {
+          "candidate_units": 1724,
+          "end_exclusive": 18.347350260838763,
+          "reference_units": 1536,
+          "start_inclusive": 18.345176558354858
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.00906178491902611,
+          "candidate": 0.5253279613104254,
+          "favorable": 0.006519811915771867,
+          "reference": 0.5227859883071712
+        },
+        "counterexample": {
+          "candidate_units": 4820,
+          "end_exclusive": 20.268875921853393,
+          "reference_units": 4440,
+          "start_inclusive": 20.263646878721584
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.004236642518687901,
+          "candidate": 0.21792334881780825,
+          "favorable": 0.0023973937960198267,
+          "reference": 0.21608410009514017
+        },
+        "counterexample": {
+          "candidate_units": 1884,
+          "end_exclusive": 22.410528045505853,
+          "reference_units": 1776,
+          "start_inclusive": 22.40962857681864
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0035572487771870125,
+          "candidate": 0.07504123663053221,
+          "favorable": 0.0009670439756132241,
+          "reference": 0.07245103182895841
+        },
+        "counterexample": {
+          "candidate_units": 600,
+          "end_exclusive": 23.691596692805177,
+          "reference_units": 546,
+          "start_inclusive": 23.691257818081958
+        },
+        "lead": 1,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0023516458619158194,
+          "candidate": 0.09451889729481126,
+          "favorable": 0.00565749760963275,
+          "reference": 0.09782474904252819
+        },
+        "counterexample": {
+          "candidate_units": 559,
+          "end_exclusive": 17.689502490872112,
+          "reference_units": 461,
+          "start_inclusive": 17.689127154034015
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002225226043481581,
+          "candidate": 0.26478612504679366,
+          "favorable": 0.00417112840274446,
+          "reference": 0.26673202740605656
+        },
+        "counterexample": {
+          "candidate_units": 2988,
+          "end_exclusive": 21.08869318346929,
+          "reference_units": 2816,
+          "start_inclusive": 21.074382082413315
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.007641081899266831,
+          "candidate": 0.5569964438393725,
+          "favorable": 0.006562174812018188,
+          "reference": 0.5559175367521239
+        },
+        "counterexample": {
+          "candidate_units": 5040,
+          "end_exclusive": 19.047113954375384,
+          "reference_units": 4680,
+          "start_inclusive": 19.045047760009766
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0036751165877018255,
+          "candidate": 0.23448240434673281,
+          "favorable": 0.0023272335691979745,
+          "reference": 0.23313452132822896
+        },
+        "counterexample": {
+          "candidate_units": 1780,
+          "end_exclusive": 20.383322281498092,
+          "reference_units": 1672,
+          "start_inclusive": 20.382750760656453
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.003408457058171748,
+          "candidate": 0.07935491356483004,
+          "favorable": 0.0012535024017786384,
+          "reference": 0.07719995890843694
+        },
+        "counterexample": {
+          "candidate_units": 616,
+          "end_exclusive": 22.751682282608137,
+          "reference_units": 567,
+          "start_inclusive": 22.75115321151327
+        },
+        "lead": 2,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002134935941412582,
+          "candidate": 0.09621268005610366,
+          "favorable": 0.006406715254232303,
+          "reference": 0.10048445936892338
+        },
+        "counterexample": {
+          "candidate_units": 524,
+          "end_exclusive": 17.757489309926314,
+          "reference_units": 431,
+          "start_inclusive": 17.756359833037045
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 1,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.002494015743590957,
+          "candidate": 0.27936136743082973,
+          "favorable": 0.004375972473290759,
+          "reference": 0.28124332416052955
+        },
+        "counterexample": {
+          "candidate_units": 1960,
+          "end_exclusive": 18.190150580042715,
+          "reference_units": 1712,
+          "start_inclusive": 18.189690060438558
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 4,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.00917285473582069,
+          "candidate": 0.5885602639376478,
+          "favorable": 0.0065557050145400204,
+          "reference": 0.5859431142163671
+        },
+        "counterexample": {
+          "candidate_units": 5660,
+          "end_exclusive": 22.09354591369629,
+          "reference_units": 5260,
+          "start_inclusive": 22.090791702270508
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 20,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0037527910540293527,
+          "candidate": 0.24145080965884785,
+          "favorable": 0.0024824135441435823,
+          "reference": 0.24018043214896206
+        },
+        "counterexample": {
+          "candidate_units": 1448,
+          "end_exclusive": 26.60346265337947,
+          "reference_units": 1332,
+          "start_inclusive": 26.59347350516768
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 36,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0036317629381950474,
+          "candidate": 0.08200728498887885,
+          "favorable": 0.0010685978447900707,
+          "reference": 0.07944411989547387
+        },
+        "counterexample": {
+          "candidate_units": 670,
+          "end_exclusive": 22.629054333021497,
+          "reference_units": 622,
+          "start_inclusive": 22.6288008408421
+        },
+        "lead": 3,
+        "n": 2357,
+        "numerator": 39,
+        "station": 2
+      },
+      {
+        "area": {
+          "adverse": 0.0026101491535427904,
+          "candidate": 0.07707342931395873,
+          "favorable": 0.005758765491040647,
+          "reference": 0.08022204565145659
+        },
+        "counterexample": {
+          "candidate_units": 800,
+          "end_exclusive": 19.43990331490907,
+          "reference_units": 653,
+          "start_inclusive": 19.43576460172111
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0032758490160659953,
+          "candidate": 0.22266636778497095,
+          "favorable": 0.003585680818745472,
+          "reference": 0.22297619958765044
+        },
+        "counterexample": {
+          "candidate_units": 1592,
+          "end_exclusive": 19.0,
+          "reference_units": 1392,
+          "start_inclusive": 18.997745258944203
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.00498259596622016,
+          "candidate": 0.4746770448357817,
+          "favorable": 0.005777402502021957,
+          "reference": 0.4754718513715835
+        },
+        "counterexample": {
+          "candidate_units": 3520,
+          "end_exclusive": 19.059732301286715,
+          "reference_units": 3240,
+          "start_inclusive": 19.05903002753003
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0026193055369521335,
+          "candidate": 0.20085918052819537,
+          "favorable": 0.003369743745023816,
+          "reference": 0.20160961873626704
+        },
+        "counterexample": {
+          "candidate_units": 1476,
+          "end_exclusive": 20.622790789650672,
+          "reference_units": 1356,
+          "start_inclusive": 20.622757909507033
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0023046514578481613,
+          "candidate": 0.06765239872821205,
+          "favorable": 0.002610818760272154,
+          "reference": 0.06795856603063603
+        },
+        "counterexample": {
+          "candidate_units": 255,
+          "end_exclusive": 18.387254419125806,
+          "reference_units": 201,
+          "start_inclusive": 18.378924039767433
+        },
+        "lead": 1,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002650480804681132,
+          "candidate": 0.08113564936786288,
+          "favorable": 0.0044834980740982465,
+          "reference": 0.08296866663728
+        },
+        "counterexample": {
+          "candidate_units": 957,
+          "end_exclusive": 19.362616161365473,
+          "reference_units": 809,
+          "start_inclusive": 19.361879457027893
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0030841960828109937,
+          "candidate": 0.23620105503041897,
+          "favorable": 0.004449693044636841,
+          "reference": 0.23756655199224483
+        },
+        "counterexample": {
+          "candidate_units": 2460,
+          "end_exclusive": 19.932777422264955,
+          "reference_units": 2236,
+          "start_inclusive": 19.931349671496413
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.004747892641860995,
+          "candidate": 0.4946144427447312,
+          "favorable": 0.006832868552908758,
+          "reference": 0.496699418655779
+        },
+        "counterexample": {
+          "candidate_units": 4560,
+          "end_exclusive": 20.46944071362516,
+          "reference_units": 4200,
+          "start_inclusive": 20.467559814453125
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002402749321535248,
+          "candidate": 0.21166332756243023,
+          "favorable": 0.003193343313979833,
+          "reference": 0.2124539215548748
+        },
+        "counterexample": {
+          "candidate_units": 2224,
+          "end_exclusive": 21.826246121552206,
+          "reference_units": 2108,
+          "start_inclusive": 21.824449720669385
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0021366390832643035,
+          "candidate": 0.07267667930928917,
+          "favorable": 0.0033004831786101786,
+          "reference": 0.07384052340463505
+        },
+        "counterexample": {
+          "candidate_units": 288,
+          "end_exclusive": 18.68656907072155,
+          "reference_units": 228,
+          "start_inclusive": 18.685537001466425
+        },
+        "lead": 2,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.002867249615237693,
+          "candidate": 0.08431333051054833,
+          "favorable": 0.004938836965684035,
+          "reference": 0.08638491786099467
+        },
+        "counterexample": {
+          "candidate_units": 687,
+          "end_exclusive": 18.552421873192454,
+          "reference_units": 547,
+          "start_inclusive": 18.551952489486233
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 1,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.003537469488908338,
+          "candidate": 0.2471339016478284,
+          "favorable": 0.004597143014308515,
+          "reference": 0.24819357517322854
+        },
+        "counterexample": {
+          "candidate_units": 1628,
+          "end_exclusive": 18.84093201119483,
+          "reference_units": 1436,
+          "start_inclusive": 18.840800199012953
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 4,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.004327110555294101,
+          "candidate": 0.5272247717658455,
+          "favorable": 0.00676046161532349,
+          "reference": 0.5296581228258749
+        },
+        "counterexample": {
+          "candidate_units": 6740,
+          "end_exclusive": 21.019067986552077,
+          "reference_units": 6440,
+          "start_inclusive": 21.0172176361084
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 20,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0022578610611990683,
+          "candidate": 0.2308204190822728,
+          "favorable": 0.004020647124898998,
+          "reference": 0.23258320514597275
+        },
+        "counterexample": {
+          "candidate_units": 2552,
+          "end_exclusive": 22.62978282065747,
+          "reference_units": 2436,
+          "start_inclusive": 22.6277358829822
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 36,
+        "station": 3
+      },
+      {
+        "area": {
+          "adverse": 0.0018643641035064498,
+          "candidate": 0.07816546733765393,
+          "favorable": 0.0034416961091250304,
+          "reference": 0.07974279934327251
+        },
+        "counterexample": {
+          "candidate_units": 257,
+          "end_exclusive": 18.998726933831573,
+          "reference_units": 200,
+          "start_inclusive": 18.993515276918558
+        },
+        "lead": 3,
+        "n": 3024,
+        "numerator": 39,
+        "station": 3
+      }
+    ],
+    "median": {
+      "area": {
+        "adverse": 0.012771736724860351,
+        "candidate": 0.986526688065346,
+        "favorable": 0.010574650447609774,
+        "reference": 0.9843296017880955
+      },
+      "critical": "NoInitialAdvantage",
+      "worst": [
+        -0.0021970862772505775,
+        -0.005390020458465665,
+        -0.014968823002110929,
+        -0.05328403317669198
+      ]
+    },
+    "observed": 11422,
+    "scheduled": 12096,
+    "wis": {
+      "area": {
+        "adverse": 0.00699630628819067,
+        "candidate": 0.43605597969887117,
+        "favorable": 0.007796712677552351,
+        "reference": 0.43685638608823285
+      },
+      "critical": {
+        "Ratio": 1.1144041378966951
+      },
+      "worst": [
+        0.000800406389361681,
+        -0.0009486701826859865,
+        -0.006195899898828989,
+        -0.027184818763400998
+      ]
+    }
+  },
+  "candidate": "f0a13718dd1e27ed042d8f5efc68ad81af9df11b5cf2587bfce65083d37481c5",
+  "reference": "824f5f9e36da0a2bae84185039e59e1928999384aabafea2f4e3e69931bb4915"
+}

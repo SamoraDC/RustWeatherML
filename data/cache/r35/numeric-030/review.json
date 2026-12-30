@@ -1,0 +1,193 @@
+{
+  "digits": 390,
+  "grid": {
+    "G_mass": {
+      "n": 2400,
+      "absolute": 6.014127925651801e-16,
+      "relative": 3.4751355997333855,
+      "zeros_normal": 627,
+      "bound": 785,
+      "failures": 956,
+      "tail_tested": 1350,
+      "tail_error": 3.4751355997333855,
+      "subnormal": 26,
+      "zeros_subnormal": 13,
+      "below_rounding": 0,
+      "wrong_positive": 0
+    },
+    "G_exceed": {
+      "n": 2400,
+      "absolute": 3.6765637946202615e-16,
+      "relative": 1.0,
+      "zeros_normal": 576,
+      "bound": 688,
+      "failures": 784,
+      "tail_tested": 664,
+      "tail_error": 1.0,
+      "subnormal": 0,
+      "zeros_subnormal": 0,
+      "below_rounding": 0,
+      "wrong_positive": 0
+    },
+    "A_mass": {
+      "n": 370,
+      "absolute": 3.554988249258428e-16,
+      "relative": 4.012837569561714,
+      "zeros_normal": 131,
+      "bound": 185,
+      "failures": 185,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 40,
+      "zeros_subnormal": 20,
+      "below_rounding": 70,
+      "wrong_positive": 0
+    },
+    "A_exceed": {
+      "n": 370,
+      "absolute": 3.6765637946202615e-16,
+      "relative": 1.0,
+      "zeros_normal": 72,
+      "bound": 86,
+      "failures": 86,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 21,
+      "zeros_subnormal": 21,
+      "below_rounding": 14,
+      "wrong_positive": 0
+    },
+    "T_mass": {
+      "n": 560,
+      "absolute": 8.504557704930296e-309,
+      "relative": 1.0307635654835217e-16,
+      "zeros_normal": 0,
+      "bound": 0,
+      "failures": 0,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 280,
+      "zeros_subnormal": 130,
+      "below_rounding": 267,
+      "wrong_positive": 3
+    },
+    "T_exceed": {
+      "n": 560,
+      "absolute": 8.504943828782753e-309,
+      "relative": 8.50494382878275e-309,
+      "zeros_normal": 0,
+      "bound": 0,
+      "failures": 0,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 168,
+      "zeros_subnormal": 168,
+      "below_rounding": 112,
+      "wrong_positive": 0
+    },
+    "K_mass": {
+      "n": 475,
+      "absolute": 5.613287612503536e-16,
+      "relative": 104.26315789473901,
+      "zeros_normal": 158,
+      "bound": 255,
+      "failures": 255,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 3,
+      "zeros_subnormal": 3,
+      "below_rounding": 12,
+      "wrong_positive": 0
+    },
+    "K_exceed": {
+      "n": 475,
+      "absolute": 2.3816943410010316e-16,
+      "relative": 4.763388681913867e-14,
+      "zeros_normal": 0,
+      "bound": 0,
+      "failures": 0,
+      "tail_tested": 0,
+      "tail_error": 0.0,
+      "subnormal": 0,
+      "zeros_subnormal": 0,
+      "below_rounding": 0,
+      "wrong_positive": 0
+    }
+  },
+  "examples": [
+    [
+      "A",
+      "0",
+      -0.5,
+      -0.49999999999999994,
+      0.0,
+      1.3045326607929713e-17,
+      0.6224593312018545,
+      0.6224593312018546
+    ],
+    [
+      "A",
+      "0",
+      -1.0,
+      -0.9999999999999999,
+      5.551115123125783e-17,
+      2.182830952007573e-17,
+      0.7310585786300049,
+      0.7310585786300049
+    ],
+    [
+      "G",
+      "0",
+      -10.0,
+      -9.99999999,
+      4.5395811269126687e-13,
+      4.5395811718976116e-13,
+      0.9999546021312976,
+      0.9999546021312976
+    ],
+    [
+      "G",
+      "0",
+      -15.0,
+      -14.99999999,
+      3.0590216901636345e-15,
+      3.059021601894183e-15,
+      0.9999996940977731,
+      0.9999996940977731
+    ],
+    [
+      "G",
+      "0",
+      -20.0,
+      -19.99999999,
+      2.061153802467639e-17,
+      2.061153794788234e-17,
+      0.9999999979388464,
+      0.9999999979388464
+    ],
+    [
+      "G",
+      "0",
+      -25.0,
+      -24.99999999,
+      1.3887945017049937e-19,
+      1.388794508311163e-19,
+      0.9999999999861121,
+      0.9999999999861121
+    ],
+    [
+      "G",
+      "0",
+      40.0,
+      41.0,
+      0.0,
+      2.6854720659566028e-18,
+      0.0,
+      4.248354255291593e-18
+    ]
+  ],
+  "failures": 2266,
+  "profiles": 5,
+  "inverse_cases": 0,
+  "maximum_inverse_relative": 0.0
+}

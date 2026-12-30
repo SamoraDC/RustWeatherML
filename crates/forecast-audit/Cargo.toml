@@ -1,0 +1,8 @@
+[package]
+name = "forecast-audit"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Independent paired verification of quantiles with a shared sensor reading"
+readme = "README.md"

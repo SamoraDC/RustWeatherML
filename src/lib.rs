@@ -1,30 +1,20 @@
 //! # RustWeatherML
 //!
-//! A production-grade machine learning system for weather prediction built entirely in Rust.
-//!
-//! ## Modules
-//!
-//! - `data`         - Data loading and API client for Open-Meteo
-//! - `preprocessing`- Data cleaning and transformation utilities
-//! - `features`     - Feature engineering and selection
-//! - `models`       - ML model implementations
-//! - `training`     - Training utilities and cross-validation
-//! - `evaluation`   - Metrics and visualization
-//! - `monitoring`   - Drift detection and performance tracking
-//! - `production`   - Runtime consumer of the Notebook 05 artifacts
-//!                    (model bundle, feature pipeline, daily predictor).
+//! Weather forecasts for 14 cities. Seven numerical weather prediction models are
+//! corrected by station memories, a shared network and native boosted trees.
+//! The experimental libraries are usable independently of this application's data stack.
 
+pub use probability_flux;
+pub use revision_regression;
+pub use thermal_bridge;
+pub use thermal_contrast;
+
+pub mod clock;
 pub mod data;
-pub mod preprocessing;
+pub mod evaluation;
 pub mod features;
 pub mod models;
-pub mod training;
-pub mod evaluation;
-pub mod monitoring;
-
-// Production pipeline (Notebook 05 consumer).
 pub mod production;
-
-/// Re-export commonly used types
-pub use data::schema::{City, WeatherRecord, WeatherCondition};
-pub use data::api::OpenMeteoClient;
+pub mod stations;
+#[cfg(feature = "train")]
+pub mod training;

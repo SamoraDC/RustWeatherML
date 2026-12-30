@@ -1,0 +1,6 @@
+- Train dedicated +48 h and +72 h models. The Parquet file already has the targets.
+  Add them to Notebook 05 and serialize the models.
+- Replace the 85/15 rain probabilities with individually calibrated probabilities
+  from probabilistic bagging.
+- Monitor production drift by reading monitoring_status.json over time.
+- Build a Grafana dashboard that reads data/predictions/*.json.

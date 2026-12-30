@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="462" height="167" viewBox="67 442 462 167">
+
+
+<path transform="matrix(1,0,0,-1,76.535,255.224)" d="M0 1.99255V94.41745C0 95.51791 .89207 96.41 1.99255 96.41H440.21788C441.31834 96.41 442.21043 95.51791 442.21043 94.41745V1.99255C442.21043 .89207 441.31834 0 440.21788 0H1.99255C.89207 0 0 .89207 0 1.99255Z" fill="#fbebe2"/>
+<path transform="matrix(1,0,0,-1,76.535,255.224)" d="M0 1.99255V94.41745C0 95.51791 .89207 96.41 1.99255 96.41H440.21788C441.31834 96.41 442.21043 95.51791 442.21043 94.41745V1.99255C442.21043 .89207 441.31834 0 440.21788 0H1.99255C.89207 0 0 .89207 0 1.99255Z" fill="#fbebe2"/>
+
+
+
+
+
+<path transform="matrix(1,0,0,-1,284.651,219.251)" d="M0 2.09218V8.04588C0 9.20137 .93669 10.13808 2.09218 10.13808H6.86316C8.01865 10.13808 8.95534 9.20137 8.95534 8.04588V2.09218C8.95534 .93669 8.01865 0 6.86316 0H2.09218C.93669 0 0 .93669 0 2.09218Z" fill="#2f8f5b"/>
+<path transform="matrix(1,0,0,-1,284.651,219.251)" d="M.49814 2.09218V8.04588C.49814 8.92625 1.2118 9.63994 2.09218 9.63994H6.86316C7.74353 9.63994 8.4572 8.92625 8.4572 8.04588V2.09218C8.4572 1.2118 7.74353 .49814 6.86316 .49814H2.09218C1.2118 .49814 .49814 1.2118 .49814 2.09218Z" fill="#2f8f5b"/>
+
+
+<path transform="matrix(1,0,0,-1,76.535,322.173)" d="M0 1.99255V54.9949C0 56.09537 .89207 56.98746 1.99255 56.98746H440.21788C441.31834 56.98746 442.21043 56.09537 442.21043 54.9949V1.99255C442.21043 .89207 441.31834 0 440.21788 0H1.99255C.89207 0 0 .89207 0 1.99255Z" fill="#e4eff2"/>
+<path transform="matrix(1,0,0,-1,76.535,322.173)" d="M0 1.99255V54.9949C0 56.09537 .89207 56.98746 1.99255 56.98746H440.21788C441.31834 56.98746 442.21043 56.09537 442.21043 54.9949V1.99255C442.21043 .89207 441.31834 0 440.21788 0H1.99255C.89207 0 0 .89207 0 1.99255Z" fill="#e4eff2"/>
+
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" stroke-width=".8727" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1d2733" d="M4.535-377.359H446.74"/>
+
+
+
+
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" stroke-width=".5455" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1d2733" d="M4.535-410.022H446.74"/>
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M144.696-454.529H197.392V-428.01499H144.696Z" fill="#bd5a2c"/>
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M92-468.88H144.696V-454.529H92Z" fill="#bd5a2c"/>
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M144.696-468.88H197.392V-454.529H144.696Z" fill="#bd5a2c"/>
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M197.391-495.394H250.087V-468.88H197.391Z" fill="#bd5a2c"/>
+
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M302.783-495.394H355.479V-468.88H302.783Z" fill="#bd5a2c"/>
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M302.783-509.745H355.479V-495.39399H302.783Z" fill="#bd5a2c"/>
+
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" d="M250.087-524.097H302.78303V-509.74598H250.087Z" fill="#bd5a2c"/>
+
+
+
+<path transform="matrix(1,0,0,-1,72,72)" stroke-width=".8727" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1d2733" d="M4.535-526.606H446.74"/>
+
+
+
+
+
+
+<text transform="translate(107.647 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Planted flaw</text>
+<text transform="translate(190.348 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Shuffled</text>
+<text transform="translate(190.348 475.372) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">target</text>
+<text transform="translate(243.044 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Single</text>
+<text transform="translate(243.048 475.372) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">column</text>
+<text transform="translate(295.821 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Group</text>
+<text transform="translate(295.739 475.372) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">folds</text>
+<text transform="translate(348.435 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Time</text>
+<text transform="translate(348.439 475.372) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">split</text>
+<text transform="translate(401.127 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Train vs.</text>
+<text transform="translate(401.135 475.372) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">test</text>
+<text transform="translate(456.694 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Expected</text>
+<text transform="translate(500.319 463.209) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#2a78d6">Actual</text>
+<text transform="translate(113.762 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Clean data</text>
+<text transform="translate(190.348 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.50</text>
+<text transform="translate(243.044 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.63</text>
+<text transform="translate(295.740 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.75</text>
+<text transform="translate(348.435 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.74</text>
+<text transform="translate(401.131 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.51</text>
+<text transform="translate(456.690 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.75</text>
+<text transform="translate(500.315 495.709) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.75</text>
+<text transform="translate(114.988 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Column contains</text>
+<text transform="translate(114.988 522.223) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">target</text>
+<text transform="translate(190.348 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.50</text>
+<text transform="translate(243.043 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.89</text>
+<text transform="translate(295.740 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.92</text>
+<text transform="translate(348.435 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.92</text>
+<text transform="translate(401.131 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.52</text>
+<text transform="translate(456.690 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.92</text>
+<text transform="translate(500.315 510.061) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#eb6834">0.59</text>
+<text transform="translate(115.045 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Out-of-fold leakage</text>
+<text transform="translate(190.347 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.91</text>
+<text transform="translate(243.043 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.92</text>
+<text transform="translate(295.740 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.95</text>
+<text transform="translate(348.435 536.575) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.94</text>
+<text transform="translate(401.131 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.51</text>
+<text transform="translate(456.690 536.575) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.95</text>
+<text transform="translate(500.315 536.574) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#eb6834">0.59</text>
+<text transform="translate(116.562 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Customers repeat</text>
+<text transform="translate(116.562 563.088) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">across folds</text>
+<text transform="translate(190.348 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.50</text>
+<text transform="translate(243.044 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.59</text>
+<text transform="translate(295.739 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.67</text>
+<text transform="translate(348.435 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.70</text>
+<text transform="translate(401.131 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.63</text>
+<text transform="translate(456.690 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.70</text>
+<text transform="translate(500.315 550.926) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#eb6834">0.68</text>
+<text transform="translate(113.862 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Shifted inputs</text>
+<text transform="translate(190.348 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.50</text>
+<text transform="translate(243.044 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.63</text>
+<text transform="translate(295.740 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.75</text>
+<text transform="translate(348.435 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.74</text>
+<text transform="translate(401.131 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.97</text>
+<text transform="translate(456.690 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.75</text>
+<text transform="translate(500.315 577.440) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#eb6834">0.70</text>
+<text transform="translate(115.322 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">Reversed rule</text>
+<text transform="translate(190.348 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.49</text>
+<text transform="translate(243.044 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.60</text>
+<text transform="translate(295.740 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.71</text>
+<text transform="translate(348.435 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#ffffff">0.42</text>
+<text transform="translate(401.131 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.51</text>
+<text transform="translate(456.690 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#1d2733">0.71</text>
+<text transform="translate(500.315 591.791) rotate(0)" text-anchor="middle" font-family="Noto Sans" font-size="8.667" fill="#eb6834">0.59</text>
+</svg>

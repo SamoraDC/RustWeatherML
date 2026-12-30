@@ -1,0 +1,94 @@
+
+/-! # Auditor: what the statements of Evidence.lean and Exact.lean do and do not say. Nothing here belongs to the project. -/
+namespace Audit
+open MeasureTheory Finset Evidence
+open scoped ENNReal
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
+
+/-- The "true advantage" is a genuine conditional expectation, never the value 0 that Lean gives when the expectation does not exist:
+it has the same average as the score over every event known before the observations. -/
+theorem advantage_is_genuine [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ}
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) (i : ℕ) :
+    Integrable (X i) μ ∧ ∀ s, MeasurableSet[ℱ i] s → ∫ ω in s, (μ[X i | ℱ i]) ω ∂μ = ∫ ω in s, X i ω ∂μ := by
+  have hi : Integrable (X i) μ := .of_bound ((hX i).mono (ℱ.le _)).aestronglyMeasurable 1 (ae_of_all _ (hb i))
+  exact ⟨hi, fun s hs => setIntegral_condExp (ℱ.le i) hi hs⟩
+
+/-- The meaning rests on the chosen information. If the information is taken too large (everything is "known"), the true advantage is the
+observed score, no luck is removed, and the guarantee holds without saying anything. -/
+theorem empty_if_everything_is_known [IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ} (hX : ∀ i, StronglyMeasurable (X i)) (hb : ∀ i ω, |X i ω| ≤ 1)
+    {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α) (hα1 : α < 1) :
+    (∀ i, μ[X i | (Filtration.const ℕ m0 le_rfl : Filtration ℕ m0) i] = X i) ∧
+      {ω | ∃ t, ∑ i ∈ range t, (μ[X i | (Filtration.const ℕ m0 le_rfl : Filtration ℕ m0) i]) ω ≤ lowerBound l α (fun i => X i ω) t} = ∅ := by
+  have h : ∀ i, μ[X i | (Filtration.const ℕ m0 le_rfl : Filtration ℕ m0) i] = X i := fun i =>
+    condExp_of_stronglyMeasurable (μ := μ) le_rfl (hX i) (.of_bound (hX i).aestronglyMeasurable 1 (ae_of_all _ (hb i)))
+  refine ⟨h, Set.eq_empty_iff_forall_notMem.2 fun ω ⟨t, ht⟩ => ?_⟩
+  simp only [h, lowerBound] at ht
+  have h1 : 0 < Real.log (1 / α) := Real.log_pos (by rw [lt_div_iff₀ hα]; linarith)
+  have h2 : 0 ≤ price l * ∑ i ∈ range t, X i ω ^ 2 := mul_nonneg (price_nonneg hl1) (sum_nonneg fun i _ => sq_nonneg _)
+  have h3 : 0 < (Real.log (1 / α) + price l * ∑ i ∈ range t, X i ω ^ 2) / l := by positivity
+  linarith
+
+/-- What a promotion rule needs, without any hypothesis about the model: the chance of ever showing a bound `≥ 0` at a moment when the total
+true advantage so far is `≤ 0` is at most `α`. It covers a model that is better at first and worse later. -/
+theorem promotion_rarely_wrong [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ}
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α) :
+    μ {ω | ∃ t, ∑ i ∈ range t, (μ[X i | ℱ i]) ω ≤ 0 ∧ 0 ≤ lowerBound l α (fun i => X i ω) t} ≤ ENNReal.ofReal α := by
+  refine (measure_mono ?_).trans (lowerBound_valid ℱ hX hb hl0 hl1 hα)
+  rintro ω ⟨t, h, h'⟩
+  exact ⟨t, h.trans h'⟩
+
+/-- `false_promotion` is the special case in which the total true advantage is never positive. -/
+theorem false_promotion_of [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ}
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α)
+    (hnull : ∀ t, ∀ᵐ ω ∂μ, ∑ i ∈ range t, (μ[X i | ℱ i]) ω ≤ 0) : μ {ω | ∃ t, 0 ≤ lowerBound l α (fun i => X i ω) t} ≤ ENNReal.ofReal α := by
+  refine (measure_mono_ae ?_).trans (promotion_rarely_wrong ℱ hX hb hl0 hl1 hα)
+  filter_upwards [ae_all_iff.2 hnull] with ω hω ⟨t, ht⟩
+  exact ⟨t, hω t, ht⟩
+
+/-- Starting, pausing or stopping is allowed when it is decided BEFORE the observations of each day (`A i` = "day `i` counts", known in advance):
+the guarantee then speaks about the days that count. -/
+theorem days_chosen_in_advance [IsProbabilityMeasure μ] (ℱ : Filtration ℕ m0) {X : ℕ → Ω → ℝ}
+    (hX : ∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) (hb : ∀ i ω, |X i ω| ≤ 1) {A : ℕ → Set Ω} (hA : ∀ i, MeasurableSet[ℱ i] (A i))
+    {l : ℝ} (hl0 : 0 < l) (hl1 : l < 1) {α : ℝ} (hα : 0 < α) :
+    μ {ω | ∃ t, ∑ i ∈ range t, (A i).indicator (μ[X i | ℱ i]) ω ≤ lowerBound l α (fun i => (A i).indicator (X i) ω) t} ≤ ENNReal.ofReal α := by
+  have hi : ∀ i, Integrable (X i) μ := fun i => (advantage_is_genuine ℱ hX hb i).1
+  refine (measure_mono_ae ?_).trans (lowerBound_valid ℱ (X := fun i => (A i).indicator (X i))
+    (fun i => (hX i).indicator (ℱ.mono i.le_succ _ (hA i))) (fun i ω => ?_) hl0 hl1 hα)
+  · filter_upwards [ae_all_iff.2 fun i => condExp_indicator (hi i) (hA i)] with ω hω ⟨t, ht⟩
+    exact ⟨t, by simpa only [hω] using ht⟩
+  · by_cases h : ω ∈ A i <;> simp [h, hb i ω]
+
+/-- While the two models never disagree by more than `c` on average, `c * gain` is the mean reduction of the error in degrees ... -/
+theorem gain_in_degrees {c : ℝ} (hc : 0 < c) {day : List Case} (h : disagreement day ≤ c) :
+    c * gain c day = (day.map fun k => |k.old - k.obs| - |k.new - k.obs|).sum / day.length := by
+  rw [gain, max_eq_left h]
+  field_simp
+
+/-- ... and beyond `c` a loss is cut to one unit, however large it is in degrees: 27 days won by 1 degree and 3 days lost by 100 degrees
+(`c` = 1 degree) give a positive "guarantee", while the new model is 273 degrees worse in total. -/
+theorem large_losses_are_hidden : ∃ days : List (List Exact.CaseZ), 6 < Exact.certifiedGain 100 days ∧
+    (days.map fun d => ((d.map fun k => |k.old - k.obs| - |k.new - k.obs|).sum : ℤ)).sum = -27300 := by
+  refine ⟨List.replicate 27 [⟨0, 100, 100⟩] ++ List.replicate 3 [⟨0, 10000, 0⟩], ?_, ?_⟩
+  · norm_num [Exact.certifiedGain, Exact.gainQ, List.replicate]
+  · simp [List.replicate]
+
+/-- The unit may change sign when the disagreement of the day is NOT known before the observations (here: which of two stations reports).
+Both cases equally likely, `c` = 1 degree: the expected gain is positive and the expected change of the error is a loss of 4 degrees. -/
+theorem sign_can_flip : ∃ a b : List Exact.CaseZ, 0 < (Exact.gainQ 100 a + Exact.gainQ 100 b) / 2 ∧
+    ((a.map fun k => |k.old - k.obs| - |k.new - k.obs|).sum + (b.map fun k => |k.old - k.obs| - |k.new - k.obs|).sum : ℤ) / 2 = -400 := by
+  refine ⟨[⟨0, 100, 100⟩], [⟨0, 1000, 50⟩], ?_, ?_⟩ <;> norm_num [Exact.gainQ]
+
+/-- When the divisor of the day IS known before the observations, the true advantage times the divisor is the expected reduction in degrees. -/
+theorem advantage_in_degrees [IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ m0) {D N : Ω → ℝ} (hN : StronglyMeasurable[m] N)
+    (hpos : ∀ ω, 0 < N ω) (hD : Integrable D μ) (hb : ∀ ω, |D ω / N ω| ≤ 1) :
+    ∀ᵐ ω ∂μ, (μ[fun ω => D ω / N ω | m]) ω * N ω = (μ[D | m]) ω := by
+  have hdiv : Integrable (fun ω => D ω / N ω) μ := by
+    refine .of_bound ?_ 1 (ae_of_all _ hb)
+    exact (hD.1.mul (hN.mono hm).aestronglyMeasurable.inv₀).congr (ae_of_all _ fun ω => (div_eq_mul_inv _ _).symm)
+  have he : (fun ω => D ω / N ω) * N = D := funext fun ω => div_mul_cancel₀ _ (hpos ω).ne'
+  have h := condExp_mul_of_stronglyMeasurable_right (μ := μ) hN (by rwa [he]) hdiv
+  rw [he] at h
+  filter_upwards [h] with ω hω using hω.symm
+
+end Audit

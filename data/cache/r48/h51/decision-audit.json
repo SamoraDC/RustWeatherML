@@ -1,0 +1,94 @@
+{
+  "compared": 1665,
+  "largest": 7.207776042683633e-16,
+  "profile_sha256": "fa14ec2f3fadf4a0397779cd8599af99c73db6857661010f409c6a8ee3fd13d5",
+  "regions": {
+    "all": {
+      "adverse": 210,
+      "adverse_by_level": [
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "cells": 210,
+      "dominates": false,
+      "mae": {
+        "candidate": 0.8555712137692688,
+        "critical": "NoInitialAdvantage",
+        "gain": -0.0029956135413852936,
+        "reference": 0.8525756002278838,
+        "worst": [
+          -0.0029956135413852867,
+          -0.006614394930433385,
+          -0.01747073909757768,
+          -0.060896115766154855
+        ]
+      },
+      "station_hours": 41657,
+      "stations": 14,
+      "wis": {
+        "candidate": 0.37999587176128313,
+        "critical": "NoInitialAdvantage",
+        "gain": -0.00023951553565226737,
+        "reference": 0.3797563562256316,
+        "worst": [
+          -0.00023951553565226564,
+          -0.002242886266177863,
+          -0.008252998457754655,
+          -0.03229344722406183
+        ]
+      }
+    },
+    "br": {
+      "adverse": 60,
+      "adverse_by_level": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "cells": 60,
+      "dominates": false,
+      "mae": {
+        "candidate": 0.986526688065346,
+        "critical": "NoInitialAdvantage",
+        "gain": -0.0021970862772505793,
+        "reference": 0.9843296017880955,
+        "worst": [
+          -0.0021970862772505775,
+          -0.005390020458465665,
+          -0.014968823002110929,
+          -0.05328403317669198
+        ]
+      },
+      "station_hours": 11422,
+      "stations": 4,
+      "wis": {
+        "candidate": 0.4360559796988711,
+        "critical": {
+          "Ratio": 1.1144041378966951
+        },
+        "gain": 0.0008004063893616792,
+        "reference": 0.4368563860882329,
+        "worst": [
+          0.000800406389361681,
+          -0.0009486701826859865,
+          -0.006195899898828989,
+          -0.027184818763400998
+        ]
+      }
+    }
+  },
+  "segments": 1604627,
+  "source_sha256": {
+    "decision-candidate.bin": "f0a13718dd1e27ed042d8f5efc68ad81af9df11b5cf2587bfce65083d37481c5",
+    "decision-targets.bin": "824f5f9e36da0a2bae84185039e59e1928999384aabafea2f4e3e69931bb4915",
+    "forecast0.bin": "c8ab1cc0effd2ae9d86de7883be39732d9bb3401df83215f44e34a986fa9aa9b",
+    "lagged.csv": "15312dc2b52aa788cdece7ff3fa0b202394fa550bad158c017a9991b5da0687c",
+    "thermometer-8760.bin": "2da075c44f3404459666658bc460274cc78c77bda59f1d1df3edae7fffe17f1e"
+  },
+  "trial": "separated"
+}

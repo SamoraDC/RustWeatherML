@@ -1,0 +1,8 @@
+"""Is the gain an artefact of the archive? Between the native steps of a model (3 or 6 hours) the archived value is interpolated with the next step, which may come from a run up to 5 h younger than the rule allows (audit H-D1, PROTOCOL line 102).
+At 00, 06, 12 and 18 UTC every model has a native step and nothing is interpolated. usage: check_native_hours.py label seeds"""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import arnes as A, numpy as np
+label, seeds = sys.argv[1], sys.argv[2].split(','); y = np.load('s5/cid_cru_temp.npz')['y'][..., None]; hour = np.arange(y.shape[1]); v3 = np.load('base/v3_visto.npy'); new = np.mean([np.load(f's8/cid_{label}_s{s}.npz')['m'] for s in seeds], 0); arms = dict(v3=v3, new=new, average=(v3 + new) / 2); year2 = hour >= A.hora(2025, 2, 1)
+print('steps of 6 h: every model native at 0, 6, 12, 18 UTC; "between" = the other hours; "far" = hours 1-3 after a common step, where the next step of the 6-hourly models is 3 to 5 h away')
+for name, pick in (('all hours', hour >= 0), ('native', hour % 6 == 0), ('between', hour % 6 != 0), ('far', np.isin(hour % 6, (1, 2, 3)))):
+    loss = {k: np.where((year2 & pick)[None, :, None], np.abs(y - a), np.nan) for k, a in arms.items()}
+    for b in ('average', 'new'): g, h = A.ganho_t(loss['v3'], loss[b]), A.ganho_t(loss['v3'], loss[b], cid=range(4)); print(f"{name:10} v3 -> {b:8} {np.nanmean(loss['v3'], (0, 1)).round(3)} -> {np.nanmean(loss[b], (0, 1)).round(3)} | all {g['ganho']:+.2f}% [{g['ic'][0]:+.2f}; {g['ic'][1]:+.2f}] | Brazil {h['ganho']:+.2f}% [{h['ic'][0]:+.2f}; {h['ic'][1]:+.2f}]"); A.registra(f's11_native_hours_{label}_{seeds}_{name}_{b}', all=str(g), brazil=str(h))

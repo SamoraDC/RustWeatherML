@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "published": {
+      "reported": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": 0.0005067130631982108,
+        "achievement": 2.6020852139652106e-18,
+        "critical": 0.05777558440685307,
+        "positive_weeks": 9
+      },
+      "lower": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": -0.014200829744715723,
+        "achievement": 6.938893903907228e-18,
+        "critical": 0.0,
+        "positive_weeks": 0
+      },
+      "rounding": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": 0.0005126390594317877,
+        "achievement": 1.3010426069826053e-18,
+        "critical": 0.06161588203073557,
+        "positive_weeks": 10
+      }
+    }
+  },
+  "sha": "717f1e27142727447de4fc6628af35cc176dac1e0c9c1333522992598c3f1a48"
+}

@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "all": {
+        "abs_move_median": 0.06927785731082775,
+        "direction": 0.10250535399344923,
+        "down": 5004,
+        "n": 127008,
+        "unresolved": 113989,
+        "up": 8015,
+        "width_max": 1.51195736705996,
+        "width_median": 0.3084080701114671,
+        "width_p95": 0.5808295238711839,
+        "width_to_structural_median": 0.2669935882500515
+      },
+      "extra": 0,
+      "leads": [
+        {
+          "abs_move_median": 0.06906519265902578,
+          "direction": 0.1166619425547997,
+          "down": 1800,
+          "n": 42336,
+          "unresolved": 37397,
+          "up": 3139,
+          "width_max": 1.51195736705996,
+          "width_median": 0.2978523791499521,
+          "width_p95": 0.5714424273810923,
+          "width_to_structural_median": 0.28166134299173756
+        },
+        {
+          "abs_move_median": 0.06664969085262573,
+          "direction": 0.10730820105820106,
+          "down": 1599,
+          "n": 42336,
+          "unresolved": 37793,
+          "up": 2944,
+          "width_max": 1.4317274795210544,
+          "width_median": 0.28893321366124525,
+          "width_p95": 0.54059861365282,
+          "width_to_structural_median": 0.2507735476900467
+        },
+        {
+          "abs_move_median": 0.07209586484351771,
+          "direction": 0.08354591836734694,
+          "down": 1605,
+          "n": 42336,
+          "unresolved": 38799,
+          "up": 1932,
+          "width_max": 1.3779967487718316,
+          "width_median": 0.33771566583978263,
+          "width_p95": 0.6185539116970973,
+          "width_to_structural_median": 0.266722955264438
+        }
+      ]
+    },
+    {
+      "all": {
+        "abs_move_median": 0.06928863838641419,
+        "direction": 0.10248960695389267,
+        "down": 4990,
+        "n": 127008,
+        "unresolved": 113991,
+        "up": 8027,
+        "width_max": 1.508449419935335,
+        "width_median": 0.3085945785691031,
+        "width_p95": 0.5807742112714146,
+        "width_to_structural_median": 0.266960414769181
+      },
+      "extra": 1,
+      "leads": [
+        {
+          "abs_move_median": 0.06921890733023695,
+          "direction": 0.11675642479213907,
+          "down": 1807,
+          "n": 42336,
+          "unresolved": 37393,
+          "up": 3136,
+          "width_max": 1.508449419935335,
+          "width_median": 0.2982161893789481,
+          "width_p95": 0.5723872754809509,
+          "width_to_structural_median": 0.28153993107388164
+        },
+        {
+          "abs_move_median": 0.06657789802703595,
+          "direction": 0.1073318216175359,
+          "down": 1591,
+          "n": 42336,
+          "unresolved": 37792,
+          "up": 2953,
+          "width_max": 1.4332838712955116,
+          "width_median": 0.28899187811700866,
+          "width_p95": 0.5412379618147498,
+          "width_to_structural_median": 0.2507351300181785
+        },
+        {
+          "abs_move_median": 0.07206144943213433,
+          "direction": 0.08338057445200302,
+          "down": 1592,
+          "n": 42336,
+          "unresolved": 38806,
+          "up": 1938,
+          "width_max": 1.3789945201982405,
+          "width_median": 0.3378699109270198,
+          "width_p95": 0.61826839676029,
+          "width_to_structural_median": 0.2667885200977932
+        }
+      ]
+    }
+  ],
+  "full_system_error": 1.6768808563938364e-12,
+  "gap": 0.00011455863278813287,
+  "hashes": {
+    "fit-band0.bin": "cbc0c403e43833cb6919641e349d053e545297cc752a1effe0e366f9c7c04e58",
+    "fit-band1.bin": "dead46b01e1028fe7c7149147a4a31f0edf451ca1744a4df465e02ed514e59e8",
+    "fit.json": "04d0d4b84299425009fce2ee77a057629dfc117611fd1f98228f5ff04fac8e7c",
+    "forecast0.bin": "c8ab1cc0effd2ae9d86de7883be39732d9bb3401df83215f44e34a986fa9aa9b",
+    "forecast1.bin": "e86d793e2eb547df4b61861e3b1f0edcfeb22fe62ffffc88ef964d5f2d82b488",
+    "full.flux": "9690a5d013533fbbe82b000e857b0a4e0551831b6097e8137ed0fe9c0ea970c0",
+    "input-5568-0.bin": "f84120e90a956aff92d7fb350c29e5f50f57b3a7f92f523f7d999230446ac215",
+    "input-8760-0.bin": "9fbebc916cb246995f02358ebf1ae201bfec85f470f54d0e06a55b90c7ea3872",
+    "input-8760-1.bin": "3329790c6c51b6c2f5177b9bb93ab8883ad70f3637e665033ec06f2914648d32",
+    "thermometer-5568.bin": "e05b7121d918260e70a37c5fe9275f8db8aeb72cfeaf70b931a60d5dd53e5234"
+  },
+  "highest": 1.4497242116093572,
+  "lowest": -1.832662236025372e-17,
+  "max_errors": {
+    "cdf": 1.1746159600534156e-13,
+    "full_system_radius": 1.249000902703301e-16,
+    "quantiles": 1.3073986337985843e-12,
+    "radius": 1.1751710715657282e-13
+  },
+  "mode": "separated"
+}

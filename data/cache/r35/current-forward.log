@@ -1,0 +1,20 @@
+     Running tests/forward.rs (target/release/deps/forward-4b5eea05cb5424d3)
+e322a525c2e9b3232e555482e62170c2b6580decc3ec31ba8dfd8d44b8dcb0a8  target/release/deps/forward-4b5eea05cb5424d3
+68535af958dc598257b0aa4a41b92298da9e28c734ead7833472c80c005e4c13  tests/forward.rs
+
+running 1 test
+test all_secondary_learners_fit_and_replay_past_the_embargo ... [CPU +90s] 88.2°C, peak 95.1°C, 169 MiB, pauses 83s
+[CPU +180s] 88.8°C, peak 95.6°C, 198 MiB, pauses 162s
+[CPU +270s] 91.6°C, peak 95.6°C, 225 MiB, pauses 241s
+[CPU +360s] 87.9°C, peak 95.6°C, 204 MiB, pauses 323s
+[CPU +450s] 88.4°C, peak 96.9°C, 204 MiB, pauses 404s
+[CPU +540s] 89.6°C, peak 96.9°C, 232 MiB, pauses 482s
+[CPU +630s] 87.8°C, peak 96.9°C, 186 MiB, pauses 559s
+[CPU +720s] 89.5°C, peak 96.9°C, 181 MiB, pauses 619s
+[CPU +810s] 90.8°C, peak 96.9°C, 186 MiB, pauses 697s
+synthetic 8064 rows, protected 2127 forecasts including 42 first, 5937 later forecasts changed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 886.14s
+
+[CPU] 889.6s, peak sampled 96.9°C, pauses 748s

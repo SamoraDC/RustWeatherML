@@ -1,0 +1,438 @@
+structure Exact.ObsQ (p : Nat) : Type
+number of parameters: 1
+fields:
+  Exact.ObsQ.dir : Vector.{0} Rat p
+  Exact.ObsQ.weight : Rat
+  Exact.ObsQ.resid : Rat
+constructor:
+  Exact.ObsQ.mk {p : Nat} (dir : Vector.{0} Rat p) (weight resid : Rat) : Exact.ObsQ p
+structure Exact.MemoryQ (p : Nat) : Type
+number of parameters: 1
+fields:
+  Exact.MemoryQ.S : Vector.{0} (Vector.{0} Rat p) p
+  Exact.MemoryQ.b : Vector.{0} Rat p
+constructor:
+  Exact.MemoryQ.mk {p : Nat} (S : Vector.{0} (Vector.{0} Rat p) p) (b : Vector.{0} Rat p) : Exact.MemoryQ p
+structure Exact.CaseZ : Type
+number of parameters: 0
+fields:
+  Exact.CaseZ.old : Int
+  Exact.CaseZ.new : Int
+  Exact.CaseZ.obs : Int
+constructor:
+  Exact.CaseZ.mk (old new obs : Int) : Exact.CaseZ
+def Exact.ObsQ.toReal : {p : Nat} → (o : Exact.ObsQ p) → MasterApprentice.Obs p :=
+fun {p : Nat} (o : Exact.ObsQ p) =>
+  @MasterApprentice.Obs.mk p
+    (fun (i : Fin p) =>
+      @Rat.cast.{0} Real Real.instRatCast
+        (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+          (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+          (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+            (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+            (@Vector.instGetElemNatLt.{0} Rat p))
+          (@Exact.ObsQ.dir p o) i (@Exact.ObsQ.toReal._proof_2 p i)))
+    (@Rat.cast.{0} Real Real.instRatCast (@Exact.ObsQ.weight p o))
+    (@Rat.cast.{0} Real Real.instRatCast (@Exact.ObsQ.resid p o))
+def Exact.MemoryQ.toReal : {p : Nat} → (m : Exact.MemoryQ p) → MasterApprentice.Memory p :=
+fun {p : Nat} (m : Exact.MemoryQ p) =>
+  @MasterApprentice.Memory.mk p
+    (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (Fin p → Fin p → Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real))
+      (Fin p → Fin p → Real) (fun (x : Fin p → Fin p → Real) => Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+      (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} (Fin p → Fin p → Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real))
+        (Fin p → Fin p → Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)
+        (@Equiv.instEquivLike.{1, 1} (Fin p → Fin p → Real) (Matrix.{0, 0, 0} (Fin p) (Fin p) Real)))
+      (@Matrix.of.{0, 0, 0} (Fin p) (Fin p) Real) fun (i j : Fin p) =>
+      @Rat.cast.{0} Real Real.instRatCast
+        (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+          (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+          (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+            (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+            (@Vector.instGetElemNatLt.{0} Rat p))
+          (@GetElem.getElem.{0, 0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Fin p) (Vector.{0} Rat p)
+            (fun (xs : Vector.{0} (Vector.{0} Rat p) p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+            (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Vector.{0} Rat p)
+              (fun (x : Vector.{0} (Vector.{0} Rat p) p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+              (@Vector.instGetElemNatLt.{0} (Vector.{0} Rat p) p))
+            (@Exact.MemoryQ.S p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+          j (@Exact.ObsQ.toReal._proof_2 p j)))
+    fun (i : Fin p) =>
+    @Rat.cast.{0} Real Real.instRatCast
+      (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+        (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+        (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+          (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p (@Vector.instGetElemNatLt.{0} Rat p))
+        (@Exact.MemoryQ.b p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+def Exact.MemoryQ.empty : {p : Nat} → Exact.MemoryQ p :=
+fun {p : Nat} =>
+  @Exact.MemoryQ.mk p
+    (@Vector.replicate.{0} (Vector.{0} Rat p) p
+      (@Vector.replicate.{0} Rat p (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))))
+    (@Vector.replicate.{0} Rat p (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))))
+def Exact.MemoryQ.learn : {p : Nat} → (m : Exact.MemoryQ p) → (o : Exact.ObsQ p) → Exact.MemoryQ p :=
+fun {p : Nat} (m : Exact.MemoryQ p) (o : Exact.ObsQ p) =>
+  @Exact.MemoryQ.mk p
+    (@Vector.ofFn.{0} p (Vector.{0} Rat p) fun (i : Fin p) =>
+      @Vector.ofFn.{0} p Rat fun (j : Fin p) =>
+        @HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+          (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+            (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+            (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+              (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+              (@Vector.instGetElemNatLt.{0} Rat p))
+            (@GetElem.getElem.{0, 0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Fin p) (Vector.{0} Rat p)
+              (fun (xs : Vector.{0} (Vector.{0} Rat p) p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+              (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Vector.{0} Rat p)
+                (fun (x : Vector.{0} (Vector.{0} Rat p) p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                (@Vector.instGetElemNatLt.{0} (Vector.{0} Rat p) p))
+              (@Exact.MemoryQ.S p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+            j (@Exact.ObsQ.toReal._proof_2 p j))
+          (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) (@Exact.ObsQ.weight p o)
+            (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+              (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+                (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+                  (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                  (@Vector.instGetElemNatLt.{0} Rat p))
+                (@Exact.ObsQ.dir p o) i (@Exact.ObsQ.toReal._proof_2 p i))
+              (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+                (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+                  (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                  (@Vector.instGetElemNatLt.{0} Rat p))
+                (@Exact.ObsQ.dir p o) j (@Exact.ObsQ.toReal._proof_2 p j)))))
+    (@Vector.ofFn.{0} p Rat fun (i : Fin p) =>
+      @HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+        (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+          (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+          (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+            (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+            (@Vector.instGetElemNatLt.{0} Rat p))
+          (@Exact.MemoryQ.b p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) (@Exact.ObsQ.weight p o)
+            (@Exact.ObsQ.resid p o))
+          (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+            (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+            (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+              (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+              (@Vector.instGetElemNatLt.{0} Rat p))
+            (@Exact.ObsQ.dir p o) i (@Exact.ObsQ.toReal._proof_2 p i))))
+def Exact.MemoryQ.fade : {p : Nat} → (γ : Rat) → (m : Exact.MemoryQ p) → Exact.MemoryQ p :=
+fun {p : Nat} (γ : Rat) (m : Exact.MemoryQ p) =>
+  @Exact.MemoryQ.mk p
+    (@Vector.ofFn.{0} p (Vector.{0} Rat p) fun (i : Fin p) =>
+      @Vector.ofFn.{0} p Rat fun (j : Fin p) =>
+        @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) γ
+          (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+            (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+            (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+              (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+              (@Vector.instGetElemNatLt.{0} Rat p))
+            (@GetElem.getElem.{0, 0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Fin p) (Vector.{0} Rat p)
+              (fun (xs : Vector.{0} (Vector.{0} Rat p) p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+              (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Vector.{0} Rat p)
+                (fun (x : Vector.{0} (Vector.{0} Rat p) p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                (@Vector.instGetElemNatLt.{0} (Vector.{0} Rat p) p))
+              (@Exact.MemoryQ.S p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+            j (@Exact.ObsQ.toReal._proof_2 p j)))
+    (@Vector.ofFn.{0} p Rat fun (i : Fin p) =>
+      @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul) γ
+        (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+          (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+          (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+            (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+            (@Vector.instGetElemNatLt.{0} Rat p))
+          (@Exact.MemoryQ.b p m) i (@Exact.ObsQ.toReal._proof_2 p i)))
+def Exact.runQ : {p : Nat} → (γ : Rat) → (days : List.{0} (List.{0} (Exact.ObsQ p))) → Exact.MemoryQ p :=
+fun {p : Nat} (γ : Rat) (days : List.{0} (List.{0} (Exact.ObsQ p))) =>
+  @List.foldl.{0, 0} (Exact.MemoryQ p) (List.{0} (Exact.ObsQ p))
+    (fun (m : Exact.MemoryQ p) (hours : List.{0} (Exact.ObsQ p)) =>
+      @List.foldl.{0, 0} (Exact.MemoryQ p) (Exact.ObsQ p) (@Exact.MemoryQ.learn p) (@Exact.MemoryQ.fade p γ m) hours)
+    (@Exact.MemoryQ.empty p) days
+def Exact.solves : {p : Nat} → (m : Exact.MemoryQ p) → (d : Vector.{0} Rat p) → Bool :=
+fun {p : Nat} (m : Exact.MemoryQ p) (d : Vector.{0} Rat p) =>
+  @List.all.{0} (Fin p) (List.finRange p) fun (i : Fin p) =>
+    @BEq.beq.{0} Rat (@instBEqOfDecidableEq.{0} Rat instDecidableEqRat)
+      (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+        (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+          (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+          (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+            (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+            (@Vector.instGetElemNatLt.{0} Rat p))
+          d i (@Exact.ObsQ.toReal._proof_2 p i))
+        (@List.sum.{0} Rat Rat.instAdd (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+          (@List.map.{0, 0} (Fin p) Rat
+            (fun (j : Fin p) =>
+              @HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+                (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+                  (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                  (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+                    (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                    (@Vector.instGetElemNatLt.{0} Rat p))
+                  (@GetElem.getElem.{0, 0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Fin p) (Vector.{0} Rat p)
+                    (fun (xs : Vector.{0} (Vector.{0} Rat p) p) (i : Fin p) =>
+                      @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                    (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Vector.{0} Rat p)
+                      (fun (x : Vector.{0} (Vector.{0} Rat p) p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                      (@Vector.instGetElemNatLt.{0} (Vector.{0} Rat p) p))
+                    (@Exact.MemoryQ.S p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+                  j (@Exact.ObsQ.toReal._proof_2 p j))
+                (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+                  (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                  (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+                    (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                    (@Vector.instGetElemNatLt.{0} Rat p))
+                  d j (@Exact.ObsQ.toReal._proof_2 p j)))
+            (List.finRange p))))
+      (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+        (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+        (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+          (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p (@Vector.instGetElemNatLt.{0} Rat p))
+        (@Exact.MemoryQ.b p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+def Exact.eliminate : {p : Nat} → (m : Exact.MemoryQ p) → Vector.{0} Rat p :=
+fun {p : Nat} (m : Exact.MemoryQ p) =>
+  @Id.run.{0} (Vector.{0} Rat p)
+    (have a : Array.{0} (Array.{0} Rat) :=
+      @Array.ofFn.{0} (Array.{0} Rat) p fun (i : Fin p) =>
+        @Array.push.{0} Rat
+          (@Array.ofFn.{0} Rat p fun (j : Fin p) =>
+            @HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+              (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+                (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+                  (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                  (@Vector.instGetElemNatLt.{0} Rat p))
+                (@GetElem.getElem.{0, 0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Fin p) (Vector.{0} Rat p)
+                  (fun (xs : Vector.{0} (Vector.{0} Rat p) p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+                  (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} (Vector.{0} Rat p) p) (Vector.{0} Rat p)
+                    (fun (x : Vector.{0} (Vector.{0} Rat p) p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+                    (@Vector.instGetElemNatLt.{0} (Vector.{0} Rat p) p))
+                  (@Exact.MemoryQ.S p m) i (@Exact.ObsQ.toReal._proof_2 p i))
+                j (@Exact.ObsQ.toReal._proof_2 p j))
+              (@ite.{1} Rat (@Eq.{1} (Fin p) i j) (instDecidableEqFin p i j)
+                (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+                (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))))
+          (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+            (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+            (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+              (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p
+              (@Vector.instGetElemNatLt.{0} Rat p))
+            (@Exact.MemoryQ.b p m) i (@Exact.ObsQ.toReal._proof_2 p i));
+    @Bind.bind.{0, 0} Id.{0} (@Monad.toBind.{0, 0} Id.{0} Id.instMonad.{0}) (Array.{0} (Array.{0} Rat))
+      (Vector.{0} Rat p)
+      (@ForIn.forIn.{0, 0, 0, 0} Id.{0} Std.Legacy.Range Nat
+        (@instForInOfForIn'.{0, 0, 0, 0} Id.{0} Std.Legacy.Range Nat
+          (@inferInstance.{1} (Membership.{0, 0} Nat Std.Legacy.Range) Std.Legacy.instMembershipNatRange)
+          (@Std.Legacy.Range.instForIn'NatInferInstanceMembershipOfMonad.{0, 0} Id.{0} Id.instMonad.{0}))
+        (Array.{0} (Array.{0} Rat))
+        (Std.Legacy.Range.mk (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) p
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) Nat.zero_lt_one)
+        a fun (k : Nat) (__s : Array.{0} (Array.{0} Rat)) =>
+        have a : Array.{0} (Array.{0} Rat) := __s;
+        have pivot : Rat :=
+          @GetElem?.getElem!.{0, 0, 0} (Array.{0} Rat) Nat Rat
+            (fun (xs : Array.{0} Rat) (i : Nat) => @LT.lt.{0} Nat instLTNat i (@Array.size.{0} Rat xs))
+            (@Array.instGetElem?NatLtSize.{0} Rat) instInhabitedRat
+            (@GetElem?.getElem!.{0, 0, 0} (Array.{0} (Array.{0} Rat)) Nat (Array.{0} Rat)
+              (fun (xs : Array.{0} (Array.{0} Rat)) (i : Nat) =>
+                @LT.lt.{0} Nat instLTNat i (@Array.size.{0} (Array.{0} Rat) xs))
+              (@Array.instGetElem?NatLtSize.{0} (Array.{0} Rat)) (@Array.instInhabited.{0} Rat) a k)
+            k;
+        have row : Array.{0} Rat :=
+          @Array.map.{0, 0} Rat Rat
+            (fun (x : Rat) => @HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv) x pivot)
+            (@GetElem?.getElem!.{0, 0, 0} (Array.{0} (Array.{0} Rat)) Nat (Array.{0} Rat)
+              (fun (xs : Array.{0} (Array.{0} Rat)) (i : Nat) =>
+                @LT.lt.{0} Nat instLTNat i (@Array.size.{0} (Array.{0} Rat) xs))
+              (@Array.instGetElem?NatLtSize.{0} (Array.{0} Rat)) (@Array.instInhabited.{0} Rat) a k);
+        have a : Array.{0} (Array.{0} Rat) :=
+          @Array.mapIdx.{0, 0} (Array.{0} Rat) (Array.{0} Rat)
+            (fun (i : Nat) (r : Array.{0} Rat) =>
+              @ite.{1} (Array.{0} Rat) (@Eq.{1} Nat i k) (instDecidableEqNat i k) row
+                (@Array.mapIdx.{0, 0} Rat Rat
+                  (fun (j : Nat) (x : Rat) =>
+                    @HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub) x
+                      (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+                        (@GetElem?.getElem!.{0, 0, 0} (Array.{0} Rat) Nat Rat
+                          (fun (xs : Array.{0} Rat) (i : Nat) => @LT.lt.{0} Nat instLTNat i (@Array.size.{0} Rat xs))
+                          (@Array.instGetElem?NatLtSize.{0} Rat) instInhabitedRat r k)
+                        (@GetElem?.getElem!.{0, 0, 0} (Array.{0} Rat) Nat Rat
+                          (fun (xs : Array.{0} Rat) (i : Nat) => @LT.lt.{0} Nat instLTNat i (@Array.size.{0} Rat xs))
+                          (@Array.instGetElem?NatLtSize.{0} Rat) instInhabitedRat row j)))
+                  r))
+            a;
+        @Pure.pure.{0, 0} Id.{0}
+          (@Applicative.toPure.{0, 0} Id.{0} (@Monad.toApplicative.{0, 0} Id.{0} Id.instMonad.{0}))
+          (ForInStep.{0} (Array.{0} (Array.{0} Rat))) (@ForInStep.yield.{0} (Array.{0} (Array.{0} Rat)) a))
+      fun (__s : Array.{0} (Array.{0} Rat)) =>
+      have a : Array.{0} (Array.{0} Rat) := __s;
+      @Pure.pure.{0, 0} Id.{0} (@Applicative.toPure.{0, 0} Id.{0} (@Monad.toApplicative.{0, 0} Id.{0} Id.instMonad.{0}))
+        (Vector.{0} Rat p)
+        (@Vector.ofFn.{0} p Rat fun (i : Fin p) =>
+          @GetElem?.getElem!.{0, 0, 0} (Array.{0} Rat) Nat Rat
+            (fun (xs : Array.{0} Rat) (i : Nat) => @LT.lt.{0} Nat instLTNat i (@Array.size.{0} Rat xs))
+            (@Array.instGetElem?NatLtSize.{0} Rat) instInhabitedRat
+            (@GetElem?.getElem!.{0, 0, 0} (Array.{0} (Array.{0} Rat)) Nat (Array.{0} Rat)
+              (fun (xs : Array.{0} (Array.{0} Rat)) (i : Nat) =>
+                @LT.lt.{0} Nat instLTNat i (@Array.size.{0} (Array.{0} Rat) xs))
+              (@Array.instGetElem?NatLtSize.{0} (Array.{0} Rat)) (@Array.instInhabited.{0} Rat) a (@Fin.val p i))
+            p))
+def Exact.solve : {p : Nat} → (m : Exact.MemoryQ p) → Option.{0} (Vector.{0} Rat p) :=
+fun {p : Nat} (m : Exact.MemoryQ p) =>
+  @ite.{1} (Option.{0} (Vector.{0} Rat p)) (@Eq.{1} Bool (@Exact.solves p m (@Exact.eliminate p m)) Bool.true)
+    (instDecidableEqBool (@Exact.solves p m (@Exact.eliminate p m)) Bool.true)
+    (@Option.some.{0} (Vector.{0} Rat p) (@Exact.eliminate p m)) (@Option.none.{0} (Vector.{0} Rat p))
+def Exact.CaseZ.toReal : (k : Exact.CaseZ) → Evidence.Case :=
+fun (k : Exact.CaseZ) =>
+  Evidence.Case.mk (@Int.cast.{0} Real Real.instIntCast (Exact.CaseZ.old k))
+    (@Int.cast.{0} Real Real.instIntCast (Exact.CaseZ.new k)) (@Int.cast.{0} Real Real.instIntCast (Exact.CaseZ.obs k))
+def Exact.gainQ : (c : Rat) → (day : List.{0} Exact.CaseZ) → Rat :=
+fun (c : Rat) (day : List.{0} Exact.CaseZ) =>
+  @HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+    (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+      (@Int.cast.{0} Rat Rat.instIntCast
+        (@List.sum.{0} Int Int.instAdd
+          (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+          (@List.map.{0, 0} Exact.CaseZ Int
+            (fun (k : Exact.CaseZ) =>
+              @HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (Exact.CaseZ.old k)
+                    (Exact.CaseZ.obs k)))
+                (@abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (Exact.CaseZ.new k)
+                    (Exact.CaseZ.obs k))))
+            day)))
+      (@Nat.cast.{0} Rat Rat.instNatCast (@List.length.{0} Exact.CaseZ day)))
+    (@Max.max.{0} Rat Rat.instMax c
+      (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+        (@Int.cast.{0} Rat Rat.instIntCast
+          (@List.sum.{0} Int Int.instAdd
+            (@MulZeroClass.toZero.{0} Int (@instMulZeroClassOfSemiring.{0} Int Int.instSemiring))
+            (@List.map.{0, 0} Exact.CaseZ Int
+              (fun (k : Exact.CaseZ) =>
+                @abs.{0} Int instLatticeInt Int.instAddGroup
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) (Exact.CaseZ.old k)
+                    (Exact.CaseZ.new k)))
+              day)))
+        (@Nat.cast.{0} Rat Rat.instNatCast (@List.length.{0} Exact.CaseZ day))))
+def Exact.certifiedGain : (c : Rat) → (days : List.{0} (List.{0} Exact.CaseZ)) → Rat :=
+fun (c : Rat) (days : List.{0} (List.{0} Exact.CaseZ)) =>
+  @HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+    (@List.sum.{0} Rat Rat.instAdd (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+      (@List.map.{0, 0} (List.{0} Exact.CaseZ) Rat (Exact.gainQ c) days))
+    (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+      (@OfNat.ofNat.{0} Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2)))
+      (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+        (@OfNat.ofNat.{0} Rat (nat_lit 3) (@Rat.instOfNat (nat_lit 3)))
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+            (@OfNat.ofNat.{0} Rat (nat_lit 1931471808) (@Rat.instOfNat (nat_lit 1931471808)))
+            (@OfNat.ofNat.{0} Rat (nat_lit 10000000000) (@Rat.instOfNat (nat_lit 10000000000))))
+          (@List.sum.{0} Rat Rat.instAdd
+            (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+            (@List.map.{0, 0} (List.{0} Exact.CaseZ) Rat
+              (fun (d : List.{0} Exact.CaseZ) =>
+                @HPow.hPow.{0, 0, 0} Rat Nat Rat
+                  (@instHPow.{0, 0} Rat Nat (@NPow.toPow.{0} Rat (@Monoid.toNPow.{0} Rat Rat.monoid))) (Exact.gainQ c d)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              days)))))
+@Exact.runQ_correct : ∀ {p : Nat} (γ : Rat) (days : List.{0} (List.{0} (Exact.ObsQ p))),
+  @Eq.{1} (MasterApprentice.Memory p) (@Exact.MemoryQ.toReal p (@Exact.runQ p γ days))
+    (@MasterApprentice.Memory.run p (@Rat.cast.{0} Real Real.instRatCast γ)
+      (@List.map.{0, 0} (List.{0} (Exact.ObsQ p)) (List.{0} (MasterApprentice.Obs p))
+        (fun (hours : List.{0} (Exact.ObsQ p)) =>
+          @List.map.{0, 0} (Exact.ObsQ p) (MasterApprentice.Obs p) (@Exact.ObsQ.toReal p) hours)
+        days))
+@Exact.solve_correct : ∀ {p : Nat} {γ : Rat}
+  (hγ : @LE.le.{0} Rat Rat.instLE (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) γ)
+  {days : List.{0} (List.{0} (Exact.ObsQ p))}
+  (hw :
+    ∀ (hours : List.{0} (Exact.ObsQ p)),
+      @Membership.mem.{0, 0} (List.{0} (Exact.ObsQ p)) (List.{0} (List.{0} (Exact.ObsQ p)))
+          (@List.instMembership.{0} (List.{0} (Exact.ObsQ p))) days hours →
+        ∀ (o : Exact.ObsQ p),
+          @Membership.mem.{0, 0} (Exact.ObsQ p) (List.{0} (Exact.ObsQ p)) (@List.instMembership.{0} (Exact.ObsQ p))
+              hours o →
+            @LE.le.{0} Rat Rat.instLE (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))
+              (@Exact.ObsQ.weight p o))
+  {d : Vector.{0} Rat p}
+  (h :
+    @Eq.{1} (Option.{0} (Vector.{0} Rat p)) (@Exact.solve p (@Exact.runQ p γ days))
+      (@Option.some.{0} (Vector.{0} Rat p) d))
+  (i : Fin p),
+  @Eq.{1} Real
+    (@Rat.cast.{0} Real Real.instRatCast
+      (@GetElem.getElem.{0, 0, 0} (Vector.{0} Rat p) (Fin p) Rat
+        (fun (xs : Vector.{0} Rat p) (i : Fin p) => @LT.lt.{0} Nat instLTNat (@Fin.val p i) p)
+        (@Fin.instGetElemFinVal.{0, 0} (Vector.{0} Rat p) Rat
+          (fun (x : Vector.{0} Rat p) (i : Nat) => @LT.lt.{0} Nat instLTNat i p) p (@Vector.instGetElemNatLt.{0} Rat p))
+        d i
+        (@Decidable.byContradiction (@LT.lt.{0} Nat instLTNat (@Fin.val p i) p) (Nat.decLt (@Fin.val p i) p)
+          fun (a : Not (@LT.lt.{0} Nat instLTNat (@Fin.val p i) p)) => @Exact.ObsQ.toReal._proof_1 p i a)))
+    (@MasterApprentice.Memory.coef p
+      (@MasterApprentice.Memory.run p (@Rat.cast.{0} Real Real.instRatCast γ)
+        (@List.map.{0, 0} (List.{0} (Exact.ObsQ p)) (List.{0} (MasterApprentice.Obs p))
+          (fun (hours : List.{0} (Exact.ObsQ p)) =>
+            @List.map.{0, 0} (Exact.ObsQ p) (MasterApprentice.Obs p) (@Exact.ObsQ.toReal p) hours)
+          days))
+      i)
+Exact.gainQ_correct : ∀ (c : Rat) (day : List.{0} Exact.CaseZ),
+  @Eq.{1} Real (@Rat.cast.{0} Real Real.instRatCast (Exact.gainQ c day))
+    (Evidence.gain (@Rat.cast.{0} Real Real.instRatCast c)
+      (@List.map.{0, 0} Exact.CaseZ Evidence.Case Exact.CaseZ.toReal day))
+Exact.certifiedGain_le : ∀ (c : Rat) (day : Nat → List.{0} Exact.CaseZ) (t : Nat),
+  @LE.le.{0} Real Real.instLE
+    (@Rat.cast.{0} Real Real.instRatCast
+      (Exact.certifiedGain c (@List.map.{0, 0} Nat (List.{0} Exact.CaseZ) day (List.range t))))
+    (Evidence.lowerBound
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 20)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 20) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 19) (instOfNatNat (nat_lit 19)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18))))))))
+      (fun (i : Nat) => @Rat.cast.{0} Real Real.instRatCast (Exact.gainQ c (day i))) t)
+@Exact.certifiedGain_valid.{u_1} : ∀ {Ω : Type u_1} {m0 : MeasurableSpace.{u_1} Ω}
+  {μ : @MeasureTheory.Measure.{u_1} Ω m0} [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω m0 μ]
+  (ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder m0) {c : Rat}
+  (hc : @LT.lt.{0} Rat Rat.instLT (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))) c)
+  (day : Nat → Ω → List.{0} Exact.CaseZ)
+  (hm :
+    ∀ (i : Nat),
+      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        fun (ω : Ω) => @Rat.cast.{0} Real Real.instRatCast (Exact.gainQ c (day i ω))),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω m0) (Set.{u_1} Ω)
+      (fun (x : Set.{u_1} Ω) => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω m0) μ
+      (@Set.ofPred.{u_1} Ω fun (ω : Ω) =>
+        @Exists.{1} Nat fun (t : Nat) =>
+          @LE.le.{0} Real Real.instLE
+            (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range t) fun (i : Nat) =>
+              @MeasureTheory.condExp.{u_1, 0} Ω Real
+                (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ i) m0 Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                μ (fun (ω : Ω) => @Rat.cast.{0} Real Real.instRatCast (Exact.gainQ c (day i ω))) ω)
+            (@Rat.cast.{0} Real Real.instRatCast
+              (Exact.certifiedGain c
+                (@List.map.{0, 0} Nat (List.{0} Exact.CaseZ) (fun (i : Nat) => day i ω) (List.range t))))))
+    (ENNReal.ofReal
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (@OfNat.ofNat.{0} Real (nat_lit 20)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 20) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 19) (instOfNatNat (nat_lit 19)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18)))))))))

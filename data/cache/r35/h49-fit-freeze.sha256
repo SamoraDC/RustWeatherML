@@ -1,0 +1,15 @@
+2f6b75850e723bc3f3eea7df6fdead9afbb320061a20b3c2dd2752b2580235f2  data/cache/r35/h49/model-Directed.bin
+9f4a43370ff0c5b5f0a88121e6c6c19d2201935cbcf8733b5ac643e1c5354fbd  data/cache/r35/h49/model-Old.bin
+09a757e38399b17a656fe031c20a82f714abe357dec02a4397ed9b39e846b56a  data/cache/r35/h49/model-Permuted.bin
+e3a7075266861dcbd6bc2722adedff354899f1a0f7a3e2b0a332b1a5170e3434  data/cache/r35/h49/model-Radial.bin
+ef939fd52d31481dfa6123c65dbfd2e8268133b9c6b52d6c8e2e051a1e6b4721  data/cache/r35/h49/model-Directed.json
+54ea66fd5228844b273f6ccaab2e39370c35eb434fe67cb1956af40a61cefa95  data/cache/r35/h49/model-Old.json
+f085cfd6218415c51eed813f70a5f9ea7c702fc8efbf1ccb3d9c1d022596d40a  data/cache/r35/h49/model-Permuted.json
+2b7122ef12237b6ce43ef491d885e8c936cb6717f417d62593b1bde73511de20  data/cache/r35/h49/model-Radial.json
+3b5e0dcdeee6d505d1e1881a9415f8b318fdb6ff330225391e7d02c305ead050  data/cache/r35/h49/fit-Directed.f64
+2d2d8f6a47de6a0b4b47b21d635ff7194d156c9d3a1fce5559485c6436b3070a  data/cache/r35/h49/fit-Old.f64
+b02448c78a647dc810bdac2ca7c23731df12bd9ff3d519efc8b3ead784fa7ecf  data/cache/r35/h49/fit-Permuted.f64
+073fbb697df8a4b36c8d83dba1a600a77a711dc455254af323f797deef8d4e0c  data/cache/r35/h49/fit-Radial.f64
+042bf490f6f9d38235691861ab06d252bc9e01a664a09f655f35f3c4d4f4b3ed  data/cache/r35/h49/fit-audit.json
+25f2d2ea10ce31bcfd7c35102b585a1105b657329a72ce4b2bedda7684e352a3  data/cache/r35/h49-learn.log
+6841319a7ae5f5c0df72b1da319e25c1498180bc06dae26b883fee3d44fd0c02  data/cache/r35/h49-prefix-freeze.sha256

@@ -1,0 +1,10 @@
+"""H-A13: correction of the pool trees times a factor per lead. Factor = least-squares slope on the OTHER city groups, only hours before the block minus 7 days (from Oct 2024 on). Then the plain 1/2 blend with v3 (H-B1)."""
+import sys,os,glob; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); import arnes as A,piscina as Q,numpy as np
+br=sys.argv[1] if len(sys.argv)>1 else 'UP'; y=A.carrega(chaves=['obs'])['obs'][...,0][...,None]; h=np.arange(y.shape[1]); a0=A.hora(2025,2,1); an=np.load('s4/filtro_p618+lead.npy'); m=lambda p:np.mean([np.load(f) for f in sorted(glob.glob(p))],0); F=sorted(glob.glob(f's4/{br}_s*.npy')); up=m(f's4/{br}_s*.npy'); pre=m(f's4/pre_{br}_s*.npy'); up=np.where((h<a0)[None,:,None],pre,up); c=up-an; r=y-an; Z=np.full_like(up,np.nan); K=[]
+for a,b in A.blocos(meses=4):
+    for g,fora in Q.FORA:
+        o=[i for i in range(14) if i not in fora]
+        for l in range(3): x,z=c[o,:a-A.EMBARGO,l],r[o,:a-A.EMBARGO,l]; ok=np.isfinite(x)&np.isfinite(z); k=float(np.clip((x[ok]*z[ok]).sum()/(x[ok]**2).sum(),0,1.2)); K.append((l+1,k)); Z[g,a:b,l]=an[g,a:b,l]+k*c[g,a:b,l]
+np.save(f's4/{br}_enc.npy',Z.astype(np.float32)); print(br,'sementes',len(F),'fatores',{l:np.round([k for q,k in K if q==l],2).tolist() for l in(1,2,3)}); te=(h>=a0)[None,:,None]; pe=lambda P:np.where(te,np.abs(y-P),np.nan); v3=np.load('base/v3_visto.npy'); L={'v3':pe(v3),'filtro':pe(an),br:pe(up),br+'_enc':pe(Z),'mistura':pe(.5*Z+.5*v3)}
+for n,l in L.items(): print(f"{n:9} MAE {np.nanmean(l,(0,1)).round(4)} Brasil {np.nanmean(l[:4],(0,1)).round(4)}")
+for p,q in((br,br+'_enc'),('filtro',br+'_enc'),('v3',br+'_enc'),('v3','mistura'),(br+'_enc','mistura')): g,b=A.ganho(L[p],L[q]),A.ganho(L[p],L[q],cid=range(4)); print(f"{q} x {p}: {g['ganho']:+.2f}% {g['ic95']} Brasil {b['ganho']:+.2f}% {b['ic95']} {list(g['por_cidade'].values())}"); A.registra(f's4_{q}_x_{p}_{br}',tipo='H-A13/H-B1',sementes=len(F),ganho=g['ganho'],ic=g['ic95'],brasil=b['ganho'],ic_br=b['ic95'])

@@ -1,0 +1,106 @@
+{
+  "activations": 994,
+  "forecast_outcomes": {
+    "always_full": {
+      "crps": 0.8182,
+      "harmed": 0.53,
+      "mae": 1.06,
+      "mean_weight": 1.0,
+      "rescued": 0.47,
+      "within_one": 0.47,
+      "worst": 2.0
+    },
+    "always_small": {
+      "crps": 0.5014,
+      "harmed": 0.53,
+      "mae": 1.06,
+      "mean_weight": 0.1,
+      "rescued": 0.47,
+      "within_one": 0.47,
+      "worst": 2.0
+    },
+    "reversal": {
+      "crps": 0.5038048,
+      "harmed": 0.2885,
+      "mae": 1.1,
+      "mean_weight": 0.0497,
+      "rescued": 0.2085,
+      "within_one": 0.45,
+      "worst": 2.0
+    },
+    "same_mean": {
+      "crps": 0.4989904288,
+      "harmed": 0.0,
+      "mae": 0.94,
+      "mean_weight": 0.0497,
+      "rescued": 0.0,
+      "within_one": 0.53,
+      "worst": 2.0
+    },
+    "unchanged": {
+      "crps": 0.4982,
+      "harmed": 0.0,
+      "mae": 0.94,
+      "mean_weight": 0.0,
+      "rescued": 0.0,
+      "within_one": 0.53,
+      "worst": 2.0
+    },
+    "uniform_exact": {
+      "crps": 0.4997904,
+      "harmed": 0.26341,
+      "mae": 0.99964,
+      "mean_weight": 0.0497,
+      "rescued": 0.23359,
+      "within_one": 0.50018,
+      "worst": 2.0
+    },
+    "weak_signal": {
+      "crps": 0.4958048,
+      "harmed": 0.2385,
+      "mae": 0.9,
+      "mean_weight": 0.0497,
+      "rescued": 0.2585,
+      "within_one": 0.55,
+      "worst": 2.0
+    }
+  },
+  "gains": {
+    "crps": 0.4807707747892413,
+    "mae": 4.25531914893617
+  },
+  "information": 0.0039856,
+  "input_sha256": "95e9ccfe7ebaf8c5753eba32148876408ace712668b6ce0a3ae2b0c7526f6b67",
+  "mode": "designed_example",
+  "previous_weather_used": false,
+  "release": false,
+  "tables": 941,
+  "thresholds": {
+    "beats_base_crps": {
+      "accuracy": 0.521,
+      "hits": 488
+    },
+    "beats_base_mae": {
+      "accuracy": 0.531,
+      "hits": 498
+    },
+    "beats_constant_crps": {
+      "accuracy": 0.511,
+      "hits": 478
+    },
+    "half_both": {
+      "accuracy": 0.552,
+      "hits": 519
+    },
+    "half_crps": {
+      "accuracy": 0.552,
+      "hits": 519
+    },
+    "half_mae": {
+      "accuracy": 0.533,
+      "hits": 500
+    }
+  },
+  "total": 2000,
+  "variation": 0.0007999712
+}

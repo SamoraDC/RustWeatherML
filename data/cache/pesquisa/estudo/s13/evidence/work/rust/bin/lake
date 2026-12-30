@@ -1,0 +1,4 @@
+#!/bin/bash
+# stands in for `lake env lean --run Reference.lean`: runs the draft under the thermal brake
+[ "$*" = "env lean --run Reference.lean" ] || { echo "unexpected call: $*" >&2; exit 9; }
+exec env PATH="${PATH#*rust/bin:}" /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s13/evidence/work/run.sh Reference

@@ -1,0 +1,5 @@
+"""Reads only: how good are the study's fully trained separate u and v networks (saved, 600 steps, filter inputs) at the 71 stations of check 3, same year and days, in m/s."""
+from base14 import *
+J = Q.info(); U = np.flatnonzero(J['usa']); O = np.asarray(np.load(f'{A.R}/explora_pool/obs.npy', mmap_mode='r')[U, :A0, 2:4]); calm = np.nanmean(np.where(np.isfinite(O[..., 0]), O[..., 0] == 0, np.nan), 1); have = np.isfinite(O[..., 0] + O[..., 1]).mean(1); U = U[(calm < .5) & (have > .3)]; fo, cell, _ = folds(U); te = U[fo == 0]
+z = np.load('s14/flow/leftover_uv_dry.npz'); i = np.flatnonzero(np.isin(z['U'], te)); r, M, E = z['r'][i], z['M'][i], z['esc'][i]; e = np.abs(r) * np.concatenate([E, E], 2); m = np.concatenate([M, M], 2); m[:, :45] = False; k = m & np.isfinite(e)
+print(len(te), len(i), 'pooled MAE of the full separate networks, m/s:', round(float(e[k].mean()), 4), 'u', round(float(e[..., :8][k[..., :8]].mean()), 4), 'v', round(float(e[..., 8:][k[..., 8:]].mean()), 4), 'rows', int(k.sum()))

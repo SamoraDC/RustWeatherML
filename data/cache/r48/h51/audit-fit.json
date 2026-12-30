@@ -1,0 +1,57 @@
+{
+  "eligible": 229764,
+  "feature_error": 4.440892098500626e-16,
+  "models": {
+    "full": {
+      "active": 12,
+      "budget": 0.8572200499512949,
+      "gap": 0.00011455863278809293,
+      "gradient_error": 2.239744847920555e-15,
+      "objective": 0.6279218630667626,
+      "risk_and_gap_error": 1.9950707752514063e-12,
+      "sha256": "9690a5d013533fbbe82b000e857b0a4e0551831b6097e8137ed0fe9c0ea970c0",
+      "steps": 512
+    },
+    "magnitude": {
+      "active": 11,
+      "budget": 0.8012243298184781,
+      "gap": 6.684114313884772e-05,
+      "gradient_error": 1.034870973637414e-15,
+      "objective": 0.6304810453585165,
+      "risk_and_gap_error": 1.9950707752514063e-12,
+      "sha256": "bc0b3cb1bdff8f4ae9186b1ba3d28936d28941fbae0515cb4cff76ad8084a1e0",
+      "steps": 512
+    },
+    "old": {
+      "active": 20,
+      "budget": 0.7645766756023523,
+      "gap": 6.285765798041086e-05,
+      "gradient_error": 6.081561036014316e-16,
+      "objective": 0.6307803794900098,
+      "risk_and_gap_error": 1.9950707752514063e-12,
+      "sha256": "2262d7a1b725f386523cdda4bee00cacbe072e67208087c99b163eb4db0584b5",
+      "steps": 512
+    },
+    "residual": {
+      "active": 15,
+      "budget": 0.8361101031549436,
+      "gap": 0.00010925039912288727,
+      "gradient_error": 1.926193579637747e-15,
+      "objective": 0.6352074514520407,
+      "risk_and_gap_error": 2.0142776335774215e-12,
+      "sha256": "96215874e8c1e82bfab18031c8d2651d80a4f94e30452c9159f2124b2db8d6a7",
+      "steps": 512
+    },
+    "static": {
+      "active": 3,
+      "budget": 0.3117185532113986,
+      "gap": 1.0197228214185087e-05,
+      "gradient_error": 1.2343641733747468e-16,
+      "objective": 0.6312106348890838,
+      "risk_and_gap_error": 1.9950707752514063e-12,
+      "sha256": "bad340c861954e5f7194604f460548512bd53debbc15ae89f6e7351d48b641d1",
+      "steps": 512
+    }
+  },
+  "planned": 233856
+}

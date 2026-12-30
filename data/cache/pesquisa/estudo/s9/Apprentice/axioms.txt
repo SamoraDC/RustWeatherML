@@ -1,0 +1,39 @@
+'MasterApprentice.run_eq_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.run_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.system_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.coef_unique_minimiser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.coef_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.share_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.share_le_new_station' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.share_learn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.new_city_gets_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.global_model_is_special_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.run_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.foldl_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.run_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.sum_age_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.gram_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.one_add_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.mulVec_inv_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.mulVec_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.dotProduct_mulVec_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.day_loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.dotProduct_self_le_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MasterApprentice.share_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Apprentice/Axioms.lean:308:42: warning: This simp argument is unused:
+  Matrix.inv_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [share, day, fade, Matrix.det_fin_one, dotProduct, mulVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo/s9/Apprentice/Axioms.lean:308:58: warning: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [share, day, fade, Matrix.inv_def, dotProduct, mulVec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

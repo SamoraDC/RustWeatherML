@@ -1,0 +1,22 @@
+'Exact.runQ_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.gainQ_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.certifiedGain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.certifiedGain_valid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Exact.toReal_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.toReal_fade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.toReal_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.mulVec_of_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.log_twenty_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.price_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.gain_bounded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Evidence.lowerBound_valid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Exact.certifiedGain_valid_of_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.toReal_empty : ∀ {p : ℕ}, Exact.MemoryQ.empty.toReal = MasterApprentice.Memory.empty
+@Exact.toReal_fade : ∀ {p : ℕ} (γ : ℚ) (m : Exact.MemoryQ p),
+  (Exact.MemoryQ.fade γ m).toReal = MasterApprentice.Memory.fade (↑γ) m.toReal
+@Exact.toReal_learn : ∀ {p : ℕ} (m : Exact.MemoryQ p) (o : Exact.ObsQ p), (m.learn o).toReal = m.toReal.learn o.toReal
+@Exact.mulVec_of_solves : ∀ {p : ℕ} {m : Exact.MemoryQ p} {d : Vector ℚ p},
+  Exact.solves m d = true → ((1 + m.toReal.S).mulVec fun i => ↑d[i]) = m.toReal.b
+Exact.log_twenty_le : Real.log 20 ≤ 3
+Exact.price_half_le : Evidence.price (1 / 2) ≤ 1931471808 / 10000000000

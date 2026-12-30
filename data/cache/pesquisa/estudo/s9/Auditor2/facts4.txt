@@ -1,0 +1,88 @@
+
+namespace Audit
+open MeasureTheory Finset Evidence
+
+open ProbabilityTheory in
+/-- **The start date must not be chosen after seeing the data.** Two equally good models (true advantage 0 on every day, in the sense of the project);
+with probability 1 there are a start `s` and ten days from it on which the 5 % bound of the project is above the true advantage. -/
+theorem start_chosen_afterwards : ∃ (Ω : Type) (m0 : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ) (ℱ : Filtration ℕ m0)
+    (X : ℕ → Ω → ℝ), (∀ i, StronglyMeasurable[ℱ (i + 1)] (X i)) ∧ (∀ i ω, |X i ω| ≤ 1) ∧ (∀ i, μ[X i | ℱ i] =ᵐ[μ] 0) ∧
+    ∀ᵐ ω ∂μ, ∃ s, ∑ i ∈ range 10, (μ[X (s + i) | ℱ (s + i)]) ω ≤ lowerBound (1 / 2) (1 / 20) (fun i => X (s + i) ω) 10 := by
+  let P : Measure (ℕ → Bool) := Measure.infinitePi fun _ => uniformOn Set.univ
+  let f : ℕ → (ℕ → Bool) → ℝ := fun k ω => if ω k then 1 else -1
+  have hf : ∀ k, StronglyMeasurable (f k) := fun k =>
+    ((measurable_of_finite fun b : Bool => if b then (1 : ℝ) else -1).comp (measurable_pi_apply k)).stronglyMeasurable
+  have hind : iIndepFun f P := iIndepFun_infinitePi (X := fun _ (b : Bool) => if b then (1 : ℝ) else -1) fun _ => measurable_of_finite _
+  have hmean : ∀ k, ∫ ω, f k ω ∂P = 0 := fun k => by
+    have h := measurePreserving_eval_infinitePi (fun _ : ℕ => uniformOn (Set.univ : Set Bool)) k
+    have h1 : ∫ ω, f k ω ∂P = ∫ b : Bool, (if b then (1 : ℝ) else -1) ∂(uniformOn Set.univ) := by
+      rw [← h.map_eq, integral_map h.measurable.aemeasurable (measurable_of_finite _).aestronglyMeasurable]
+    rw [h1, integral_fintype .of_finite, Fintype.sum_bool]
+    simp only [measureReal_def, uniformOn_univ, Measure.count_singleton]
+    simp
+  let N := Filtration.natural f hf
+  let ℱ : Filtration ℕ inferInstance := ⟨fun n => N (n - 1), fun a b h => N.mono (by omega), fun n => N.le _⟩
+  let X : ℕ → (ℕ → Bool) → ℝ := fun i ω => if i = 0 then 0 else f i ω
+  have hzero : ∀ i, P[X i | ℱ i] =ᵐ[P] 0 := fun i => by
+    by_cases hi : i = 0
+    · have : X i = 0 := funext fun ω => ite_eq_left hi
+      rw [this, condExp_zero]
+    · have h1 : X i = f i := funext fun ω => ite_eq_right hi
+      rw [h1]
+      filter_upwards [hind.condExp_natural_ae_eq_of_lt hf (show i - 1 < i by omega)] with ω hω
+      exact hω.trans (hmean i)
+  refine ⟨ℕ → Bool, inferInstance, P, inferInstance, ℱ, X, fun i => ?_, fun i ω => ?_, hzero, ?_⟩
+  · by_cases hi : i = 0
+    · have : X i = 0 := funext fun ω => ite_eq_left hi
+      rw [this]; exact stronglyMeasurable_zero
+    · have h1 : X i = f i := funext fun ω => ite_eq_right hi
+      rw [h1]
+      exact Filtration.stronglyAdapted_natural hf _
+  · by_cases hi : i = 0
+    · simp [X, hi]
+    · by_cases h : ω i <;> simp [X, f, hi, h]
+  · -- block `b` = the ten days after day `10 b`; "all won" has probability 2^-10, independently, so it happens again and again
+    let S : ℕ → Finset ℕ := fun b => (range 10).image fun r => 10 * b + r + 1
+    have hS : ∀ b, (S b).card = 10 := fun b => by
+      rw [card_image_of_injective _ fun x y h => by simpa using h, card_range]
+    let E : ℕ → Set (ℕ → Bool) := fun b => Set.pi (S b : Set ℕ) fun _ => {true}
+    have hq : uniformOn (Set.univ : Set Bool) {true} = 1 / 2 := by
+      rw [uniformOn_univ]; simp
+    have hP : ∀ T : Finset ℕ, P (Set.pi (T : Set ℕ) fun _ => {true}) = (1 / 2) ^ T.card := fun T => by
+      rw [Measure.infinitePi_pi _ fun _ _ => measurableSet_singleton _]
+      simp only [hq, prod_const]
+    have hEm : ∀ b, MeasurableSet (E b) := fun b => .pi (S b).countable_toSet fun _ _ => measurableSet_singleton _
+    have hE : iIndepSet E P := (iIndepSet_iff_meas_biInter hEm).2 fun T => by
+      have h1 : ⋂ b ∈ T, E b = Set.pi ((T.biUnion S : Finset ℕ) : Set ℕ) fun _ => {true} := by
+        ext ω
+        simp only [E, Set.mem_iInter, Set.mem_pi, mem_coe, mem_biUnion]
+        exact ⟨fun h i ⟨b, hb, hi⟩ => h b hb i hi, fun h b hb i hi => h i ⟨b, hb, hi⟩⟩
+      have h2 : (T.biUnion S).card = ∑ b ∈ T, (S b).card := card_biUnion fun a _ b _ hab => by
+        change Disjoint (S a) (S b)
+        rw [Finset.disjoint_left]
+        intro x hx hy
+        simp only [S, mem_image, mem_range] at hx hy
+        omega
+      rw [h1, hP, h2, ← prod_pow_eq_pow_sum]
+      exact prod_congr rfl fun b _ => (hP _).symm
+    have hsum : ∑' b, P (E b) = ⊤ := by
+      have h1 : ∀ b, P (E b) = (1 / 2) ^ 10 := fun b => by rw [hP, hS]
+      simp only [h1]
+      exact ENNReal.tsum_const_eq_top_of_ne_zero (by simp)
+    have hlim : ∀ᵐ ω ∂P, ω ∈ Filter.limsup E Filter.atTop :=
+      (mem_ae_iff_prob_eq_one (.measurableSet_limsup hEm)).2 (measure_limsup_eq_one hEm hE hsum)
+    filter_upwards [ae_all_iff.2 hzero, hlim] with ω h0 hω
+    obtain ⟨b, hb⟩ := (Filter.mem_limsup_iff_frequently_mem.1 hω).exists
+    refine ⟨10 * b + 1, ?_⟩
+    have hx : ∀ i ∈ range 10, X (10 * b + 1 + i) ω = 1 := fun i hi => by
+      have h1 : ω (10 * b + 1 + i) = true := hb _ (by simp only [S, coe_image, Set.mem_image, mem_coe]; exact ⟨i, hi, by ring⟩)
+      simp [X, f, h1]
+    have hS1 : ∑ i ∈ range 10, X (10 * b + 1 + i) ω = 10 := by rw [sum_congr rfl hx]; simp
+    have hV : ∑ i ∈ range 10, X (10 * b + 1 + i) ω ^ 2 = 10 := by rw [sum_congr rfl fun i hi => by rw [hx i hi]]; simp
+    have hlog : Real.log (1 / (1 / 20)) ≤ 3 := by simpa using Exact.log_twenty_le
+    have hp := Exact.price_half_le
+    simp only [h0, lowerBound, hS1, hV]
+    norm_num at hlog hp ⊢
+    linarith
+
+end Audit

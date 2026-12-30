@@ -1,0 +1,11 @@
+[package]
+name = "front-transport"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Learning bounded thermal transitions on an irregular network of stations"
+
+[features]
+default = []
+research = []

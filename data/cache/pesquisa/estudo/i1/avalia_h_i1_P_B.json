@@ -1,0 +1,490 @@
+{
+"B": {
+"is80": 4.2508,
+"is95": 6.3291,
+"crps": 0.674,
+"is80_d": 4.3371,
+"is95_d": 6.4057,
+"crps_d": 0.6926,
+"c80": 0.8263,
+"c95": 0.9616,
+"c80_d": 0.8151,
+"c95_d": 0.9586,
+"w80": 2.9924,
+"w95": 5.1517,
+"br": {
+"is80": 4.5673,
+"is95": 6.832,
+"crps": 0.7172,
+"c80": 0.807,
+"c95": 0.9507,
+"w80": 3.0038
+},
+"por_antecedencia": {
+"is80": [
+3.9081,
+4.2317,
+4.6125
+],
+"is95": [
+5.8628,
+6.3256,
+6.7991
+],
+"crps": [
+0.6185,
+0.6708,
+0.7326
+],
+"w80": [
+2.7245,
+2.9842,
+3.2686
+],
+"w95": [
+4.6988,
+5.16,
+5.5965
+],
+"c80": [
+0.8254,
+0.8276,
+0.826
+],
+"c95": [
+0.9601,
+0.9627,
+0.9621
+]
+},
+"fatias": {
+"quintil": [
+82.6,
+82.9,
+82.3,
+83.1,
+83.0
+],
+"largura_quintil": [
+2.57,
+2.75,
+2.96,
+3.13,
+3.55
+],
+"quintil_na_cidade": [
+82.6,
+82.6,
+82.5,
+83.0,
+83.2
+],
+"quintil95": [
+96.1,
+96.2,
+96.1,
+96.3,
+96.4
+],
+"bloco_hora": [
+82.5,
+82.9,
+82.5,
+82.7,
+83.0,
+82.6,
+82.5,
+83.4
+],
+"estacao(inv,pri,ver,out)": [
+82.0,
+81.0,
+81.8,
+85.7
+],
+"quente5": 79.6,
+"frio5": 78.6,
+"quente5_95": 95.0,
+"frio5_95": 93.5,
+"cidade": {
+"sao_paulo": 80.5,
+"rio_de_ja": 87.4,
+"sao_jose_": 74.1,
+"campinas": 80.8,
+"new_york": 82.4,
+"los_angel": 86.2,
+"london": 89.0,
+"berlin": 81.5,
+"oslo": 79.4,
+"tokyo": 85.7,
+"shanghai": 84.6,
+"chongqing": 79.0,
+"nanjing": 80.5,
+"dubai": 85.7
+},
+"antecedencia": [
+82.7,
+82.9,
+82.7
+],
+"antecedencia95": [
+96.1,
+96.3,
+96.2
+]
+},
+"ganho": {}
+},
+"P": {
+"is80": 4.1489,
+"is95": 6.0309,
+"crps": 0.6688,
+"is80_d": 4.2515,
+"is95_d": 6.1369,
+"crps_d": 0.6884,
+"c80": 0.8091,
+"c95": 0.9552,
+"c80_d": 0.795,
+"c95_d": 0.9504,
+"w80": 2.8671,
+"w95": 4.8036,
+"br": {
+"is80": 4.4524,
+"is95": 6.5216,
+"crps": 0.7114,
+"c80": 0.8021,
+"c95": 0.9494,
+"w80": 2.9699
+},
+"por_antecedencia": {
+"is80": [
+3.8137,
+4.1316,
+4.5012
+],
+"is95": [
+5.5635,
+6.0139,
+6.5151
+],
+"crps": [
+0.6137,
+0.6657,
+0.727
+],
+"w80": [
+2.6174,
+2.8561,
+3.1278
+],
+"w95": [
+4.3808,
+4.7752,
+5.2547
+],
+"c80": [
+0.8081,
+0.8102,
+0.8088
+],
+"c95": [
+0.954,
+0.9552,
+0.9564
+]
+},
+"fatias": {
+"quintil": [
+80.7,
+80.4,
+80.8,
+80.9,
+81.9
+],
+"largura_quintil": [
+2.09,
+2.45,
+2.75,
+3.11,
+3.9
+],
+"quintil_na_cidade": [
+79.4,
+80.8,
+81.2,
+81.2,
+82.2
+],
+"quintil95": [
+95.2,
+95.4,
+95.6,
+95.6,
+96.0
+],
+"bloco_hora": [
+80.6,
+81.2,
+80.7,
+81.1,
+81.6,
+81.0,
+80.3,
+81.2
+],
+"estacao(inv,pri,ver,out)": [
+81.5,
+80.7,
+80.9,
+80.7
+],
+"quente5": 81.1,
+"frio5": 80.5,
+"quente5_95": 95.2,
+"frio5_95": 94.5,
+"cidade": {
+"sao_paulo": 79.8,
+"rio_de_ja": 82.4,
+"sao_jose_": 78.0,
+"campinas": 80.6,
+"new_york": 81.4,
+"los_angel": 82.2,
+"london": 82.3,
+"berlin": 80.4,
+"oslo": 79.4,
+"tokyo": 81.7,
+"shanghai": 81.7,
+"chongqing": 79.9,
+"nanjing": 81.1,
+"dubai": 81.8
+},
+"antecedencia": [
+80.9,
+81.1,
+80.9
+],
+"antecedencia95": [
+95.4,
+95.5,
+95.7
+]
+},
+"ganho": {
+"is80": {
+"todas": 2.519,
+"ic": [
+2.048,
+3.015
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 2.581,
+"ic_br": [
+1.706,
+3.544
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 0.89,
+"rio_de_janeiro": 4.71,
+"sao_jose_dos_campos": 2.23,
+"campinas": 2.5,
+"new_york": 1.15,
+"los_angeles": 5.47,
+"london": 4.95,
+"berlin": 0.6,
+"oslo": 1.51,
+"tokyo": 3.64,
+"shanghai": 0.93,
+"chongqing": 0.17,
+"nanjing": 0.73,
+"dubai": 5.79
+}
+},
+"is95": {
+"todas": 4.931,
+"ic": [
+4.023,
+5.859
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 4.686,
+"ic_br": [
+2.914,
+6.584
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 1.49,
+"rio_de_janeiro": 8.13,
+"sao_jose_dos_campos": 3.58,
+"campinas": 5.54,
+"new_york": 2.23,
+"los_angeles": 11.49,
+"london": 10.09,
+"berlin": 1.96,
+"oslo": 2.8,
+"tokyo": 8.39,
+"shanghai": 2.21,
+"chongqing": 1.26,
+"nanjing": 0.91,
+"dubai": 8.95
+}
+},
+"crps": {
+"todas": 0.81,
+"ic": [
+0.663,
+0.963
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 0.851,
+"ic_br": [
+0.576,
+1.154
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 0.29,
+"rio_de_janeiro": 1.58,
+"sao_jose_dos_campos": 0.71,
+"campinas": 0.83,
+"new_york": 0.33,
+"los_angeles": 1.67,
+"london": 1.59,
+"berlin": 0.17,
+"oslo": 0.55,
+"tokyo": 1.15,
+"shanghai": 0.3,
+"chongqing": 0.05,
+"nanjing": 0.21,
+"dubai": 1.91
+}
+},
+"is80_d": {
+"todas": 2.053,
+"ic": [
+1.616,
+2.497
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 2.204,
+"ic_br": [
+1.366,
+3.101
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 0.69,
+"rio_de_janeiro": 3.51,
+"sao_jose_dos_campos": 2.34,
+"campinas": 2.27,
+"new_york": 1.05,
+"los_angeles": 5.11,
+"london": 3.35,
+"berlin": 0.34,
+"oslo": 1.51,
+"tokyo": 2.68,
+"shanghai": 0.46,
+"chongqing": 0.18,
+"nanjing": 0.67,
+"dubai": 4.56
+}
+},
+"is95_d": {
+"todas": 4.382,
+"ic": [
+3.494,
+5.293
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 4.21,
+"ic_br": [
+2.419,
+6.139
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 1.12,
+"rio_de_janeiro": 6.86,
+"sao_jose_dos_campos": 3.75,
+"campinas": 5.11,
+"new_york": 2.07,
+"los_angeles": 11.19,
+"london": 8.55,
+"berlin": 1.57,
+"oslo": 2.8,
+"tokyo": 7.39,
+"shanghai": 1.41,
+"chongqing": 0.88,
+"nanjing": 0.79,
+"dubai": 7.86
+}
+},
+"crps_d": {
+"todas": 0.638,
+"ic": [
+0.506,
+0.776
+],
+"p": 0.0005,
+"cid": 1.0,
+"blocos": 1.0,
+"brasil": 0.702,
+"ic_br": [
+0.448,
+0.971
+],
+"p_br": 0.0005,
+"blocos_br": 1.0,
+"por_cidade": {
+"sao_paulo": 0.23,
+"rio_de_janeiro": 1.09,
+"sao_jose_dos_campos": 0.75,
+"campinas": 0.73,
+"new_york": 0.3,
+"los_angeles": 1.54,
+"london": 1.02,
+"berlin": 0.1,
+"oslo": 0.55,
+"tokyo": 0.82,
+"shanghai": 0.12,
+"chongqing": 0.06,
+"nanjing": 0.19,
+"dubai": 1.42
+}
+},
+"is80_por_antecedencia": [
+[
+2.535,
+2.057,
+3.048
+],
+[
+2.49,
+1.986,
+3.012
+],
+[
+2.541,
+2.033,
+3.077
+]
+]
+}
+}
+}

@@ -1,0 +1,95 @@
+{
+ "checks": [
+  [
+   "pool, 5 random stations",
+   24,
+   3001,
+   [],
+   [],
+   true
+  ],
+  [
+   "pool, 5 random stations",
+   24,
+   4507,
+   [],
+   [],
+   true
+  ],
+  [
+   "pool, 5 random stations",
+   24,
+   5210,
+   [],
+   [],
+   true
+  ],
+  [
+   "pool, PLANTED one-hour leak",
+   24,
+   4507,
+   [
+    "mem_h3",
+    "mem_all3",
+    "mem_h12",
+    "mem_all12",
+    "mem_h40",
+    "mem_all40",
+    "err_size",
+    "err_day"
+   ],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 1",
+   24,
+   3001,
+   [],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 1",
+   24,
+   4999,
+   [],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 2",
+   48,
+   3001,
+   [],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 2",
+   48,
+   4999,
+   [],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 3",
+   72,
+   3001,
+   [],
+   [],
+   true
+  ],
+  [
+   "14 cities, day 3",
+   72,
+   4999,
+   [],
+   [],
+   true
+  ]
+ ],
+ "table_difference": 0,
+ "empty_columns": []
+}

@@ -1,0 +1,11 @@
+{
+  "rows": 252,
+  "checked": 34524,
+  "witness_error": 2.3647750424515834e-14,
+  "quadrature_error": 3.552713678800501e-15,
+  "max_tail": 5.950035939277803e-13,
+  "max_slack": 9.999739163879529e-06,
+  "evals": 14266,
+  "inputs": "54a07925da278456f59c71b7617554623d4e8c246792ca66e03bbd5e9823a7a5",
+  "evidence": "8175ac0f4225f1d9d2ebd32c27abf5950427a4d1901ca28540cbad26beae27b8"
+}

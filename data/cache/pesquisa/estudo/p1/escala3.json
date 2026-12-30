@@ -1,0 +1,208 @@
+{
+ "trees_all": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1595,
+    "ic": [
+     0.134,
+     0.184
+    ]
+   },
+   "crps": [
+    1.976,
+    [
+     1.576,
+     2.415
+    ]
+   ],
+   "interval": [
+    5.932,
+    [
+     4.82,
+     7.148
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    6.157,
+    6.178,
+    5.487
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.7104,
+    0.696
+   ],
+   "by_city": {
+    "sao_paulo": 6.63,
+    "rio_de_janeiro": 3.59,
+    "sao_jose_dos_campos": 7.0,
+    "campinas": 6.51
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.1215,
+    "ic": [
+     0.103,
+     0.14
+    ]
+   },
+   "crps": [
+    1.344,
+    [
+     1.173,
+     1.506
+    ]
+   ],
+   "interval": [
+    4.044,
+    [
+     3.564,
+     4.501
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.257,
+    4.058,
+    3.851
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.678,
+    0.6689
+   ],
+   "by_city": {
+    "new_york": 4.13,
+    "los_angeles": 7.16,
+    "london": 4.17,
+    "berlin": 2.48,
+    "oslo": 6.45,
+    "tokyo": 2.05,
+    "shanghai": 3.47,
+    "chongqing": 4.04,
+    "nanjing": 4.4,
+    "dubai": 2.1
+   }
+  }
+ },
+ "trees_vs_small": {
+  "BR": {
+   "rank_ref": 0.2847,
+   "rank_gain": {
+    "v": 0.0145,
+    "ic": [
+     0.007,
+     0.023
+    ]
+   },
+   "crps": [
+    0.171,
+    [
+     0.003,
+     0.319
+    ]
+   ],
+   "interval": [
+    0.545,
+    [
+     -0.033,
+     1.048
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 0.75,
+   "interval_by_lead": [
+    0.649,
+    0.532,
+    0.464
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.6973,
+    0.696
+   ],
+   "by_city": {
+    "sao_paulo": 1.31,
+    "rio_de_janeiro": -0.57,
+    "sao_jose_dos_campos": 0.95,
+    "campinas": 0.49
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.2234,
+   "rank_gain": {
+    "v": 0.0063,
+    "ic": [
+     -0.001,
+     0.013
+    ]
+   },
+   "crps": [
+    0.086,
+    [
+     0.006,
+     0.159
+    ]
+   ],
+   "interval": [
+    0.185,
+    [
+     -0.067,
+     0.418
+    ]
+   ],
+   "blocks": 0.5,
+   "cities": 0.6,
+   "interval_by_lead": [
+    0.134,
+    0.035,
+    0.352
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.6694,
+    0.6689
+   ],
+   "by_city": {
+    "new_york": 0.59,
+    "los_angeles": 1.23,
+    "london": 0.02,
+    "berlin": -0.42,
+    "oslo": 0.22,
+    "tokyo": -0.38,
+    "shanghai": 0.71,
+    "chongqing": -0.09,
+    "nanjing": 0.45,
+    "dubai": -0.47
+   }
+  }
+ },
+ "gain_share": {
+  "spread": 0.195,
+  "own20": 0.14,
+  "timing": 0.124,
+  "jump": 0.067,
+  "s_cos": 0.066,
+  "s_sin": 0.057,
+  "city": 0.046,
+  "own3": 0.039,
+  "wind": 0.038,
+  "spread24": 0.031,
+  "dt3": 0.029,
+  "cape": 0.028,
+  "cloud": 0.026,
+  "dt24": 0.025,
+  "h_cos": 0.023,
+  "h_sin": 0.022,
+  "hour": 0.018,
+  "cloud_dis": 0.012,
+  "growth": 0.009,
+  "lead": 0.004
+ }
+}

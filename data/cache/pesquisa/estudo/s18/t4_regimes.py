@@ -1,0 +1,34 @@
+"""H-T4: are there hidden regimes ("two possible days")? A mixture of kinds of day leaves a third-order cumulant array of the day's error curve that is not zero, and its leading direction is the direction that separates the kinds.
+Null: one random sign per 8-degree cell and day (every odd moment vanishes, everything else stays). Then: does the forecast weather tell on which side the surprise falls? Band with two sides fitted on year 1 (or on other cells), scored on year 2 against a band with equal sides and the same recalibration."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from common import *
+rng = np.random.default_rng(18); p1, p2 = pool(1), pool(2); ns = len(p2['cell']); lon = np.array(json.load(open(f'{A.R}/explora_pool/pool.json'))['lon'])[p2['U']]; names = ['cloud', 'gap', 'ws', 'rad_6h', 'cape', 'std', 'dev_b', 'dt24', 'dp24', 'gust']
+h = 2 * np.pi * (3. * np.arange(8)[None] + phase(ns)[:, None] + lon[:, None] / 15) / 24; W = np.stack([np.ones_like(h), np.sqrt(2) * np.cos(h), np.sqrt(2) * np.sin(h), np.sqrt(2) * np.cos(2 * h), np.sqrt(2) * np.sin(2 * h)], -1) / np.sqrt(8)
+def curves(p): u = p['e'] / p['s']; k = np.isfinite(u); ok = k.sum(2) >= 7; x = np.einsum('sdq,sqw->sdw', np.nan_to_num(u), W) * 8 / np.maximum(k.sum(2), 1)[..., None]; return x, ok
+def top(K, starts=400, it=60):   # largest value of a symmetric 5 x 5 x 5 array over all directions
+    v = np.random.default_rng(0).standard_normal((starts, 5)); v /= np.linalg.norm(v, axis=1, keepdims=True)
+    for _ in range(it): w = np.einsum('abc,sb,sc->sa', K, v, v); v = w / np.linalg.norm(w, axis=1, keepdims=True)
+    val = np.einsum('abc,sa,sb,sc->s', K, v, v, v); i = abs(val).argmax(); return val[i] * 1., v[i] * np.sign(val[i])
+for year, p in ((1, p1), (2, p2)):
+    x, ok = curves(p); X = x[ok]; X = X - X.mean(0); w, V = np.linalg.eigh(np.cov(X.T)); R = V / np.sqrt(w) @ V.T; Z = X @ R; s, d = np.nonzero(ok); g = np.unique(p['cell'][s] * 1000 + d, return_inverse=True)[1]
+    P = np.zeros((g.max() + 1, 125)); T3 = np.einsum('na,nb,nc->nabc', Z, Z, Z).reshape(len(Z), 125); [P.__setitem__((slice(None), j), np.bincount(g, T3[:, j])) for j in range(125)]; val, v = top((P.sum(0) / len(Z)).reshape(5, 5, 5)); null = np.array([abs(top((rng.choice([-1., 1.], len(P)) @ P / len(Z)).reshape(5, 5, 5), 60, 30)[0]) for _ in range(300)]); y = Z @ v
+    print(f"year {year}: {len(Z)} station-days; largest third-order value {abs(val):.3f} (null 95 % {np.quantile(null, .95):.3f}), p={(1 + (null >= abs(val)).sum()) / 301:.3f}; direction in waves (level, day cos, day sin, half-day cos, half-day sin) {v.round(2)}; along it: skewness {(y**3).mean() / (y**2).mean()**1.5:+.2f}, excess kurtosis {(y**4).mean() / (y**2).mean()**2 - 3:+.2f}, days beyond 3 sd: {100 * (y > 3).mean():.2f} % against {100 * (y < -3).mean():.2f} %", clock(), flush=True); note(f'H-T4_cumulant_year{year}', dict(value=float(abs(val)), null95=float(np.quantile(null, .95)), direction=v.round(3).tolist()))
+    F = columns(names, year); Fd = np.nanmean(F, 2)[ok]; Fd = np.nan_to_num(np.clip((Fd - np.nanmean(Fd, 0)) / np.nanstd(Fd, 0), -4, 4)); lev = Z[:, 0]; tab = {}
+    for j, n in enumerate(names): c = lev**3 * Fd[:, j]; G = np.bincount(g, c); tab[n] = (round(float(c.mean()), 3), round(float(G.sum() / np.sqrt((G**2).sum())), 1))
+    print('   cumulant of the level x forecast weather (value, value over its error by cell and day):', tab, clock(), flush=True); del F
+# value of a band with two sides: half widths s * exp(theta'g) below and above, pinball loss at 10 and 90 %
+from scipy.optimize import minimize
+gn = ['cloud', 'gap', 'ws', 'rad_6h', 'cape', 'std', 'dev_b', 'dt24', 'dp24', 'gust']; X1, X2 = columns(gn, 1), columns(gn, 2); me, sd = np.nanmean(X1, (0, 1, 2)), np.nanstd(X1, (0, 1, 2)); prep = lambda X: np.concatenate([np.ones((*X.shape[:3], 1), np.float32), np.nan_to_num(np.clip((X - me) / sd, -4, 4)).astype(np.float32)], -1); G1, G2 = prep(X1), prep(X2); del X1, X2
+def fit(u, G, sided, lam=1e-4):   # u = standardised errors
+    k = G.shape[1]
+    def f(t):
+        a, b = (t[:k], t[k:]) if sided else (t, t); lo, hi = np.exp(G @ a), np.exp(G @ b); ql, qh = -1.2816 * lo, 1.2816 * hi; il, ih = u < ql, u > qh; L = 1.2816 * (lo + hi) + 10 * ((ql - u) * il + (u - qh) * ih); dl, dh = 1.2816 * lo * (1 - 10 * il), 1.2816 * hi * (1 - 10 * ih); gl, gh = G.T @ dl / len(u), G.T @ dh / len(u); g = np.concatenate([gl, gh]) if sided else gl + gh; return L.mean() + lam * (t[1:]**2).sum(), g + 2 * lam * np.r_[0, t[1:]]
+    r = minimize(f, np.zeros(2 * k if sided else k), jac=True, method='L-BFGS-B', options=dict(maxiter=200)); t = r.x; return (t[:k], t[k:]) if sided else (t, t)
+def iscore(p, G, th, f=None):
+    lo, hi = (np.exp(np.einsum('sdqk,sk->sdq', G, t)) for t in th); a, b = -1.2816 * lo * p['s'], 1.2816 * hi * p['s']; e = p['e']; return A.intervalo(e, a, b), np.where(np.isfinite(e), (e >= a) & (e <= b), np.nan)
+full = lambda t: tuple(np.tile(q, (ns, 1)) for q in t); u1, u2 = (p['e'] / p['s'] for p in (p1, p2)); r = np.nonzero(np.isfinite(u1)); i = rng.choice(len(r[0]), 400000, replace=False); r = tuple(q[i] for q in r); sym, two = fit(u1[r].astype(float), G1[r].astype(float), False), fit(u1[r].astype(float), G1[r].astype(float), True); print('sides fitted on year 1, log ratio of the upper to the lower side per input:', dict(zip(['constant'] + gn, (two[1] - two[0]).round(3))), clock(), flush=True)
+base, cb = iscore(p2, G2, full((np.zeros(len(sym[0])),) * 2)); a, ca = iscore(p2, G2, full(sym)); b, cc = iscore(p2, G2, full(two)); print('coverage as it is, equal sides, two sides', [round(100 * float(np.nanmean(q)), 1) for q in (cb, ca, cc)]); x = gain_pool(base, a, p2['cell']); show('H-T4 equal sides recalibrated on year 1, against the band as it is (interval score)', x); note('H-T4_equal_sides', x); x = gain_pool(a, b, p2['cell']); show('H-T4 two sides against equal sides, fitted on year 1, scored on year 2 (interval score)', x); note('H-T4_two_sides_year1', x)
+f = folds(p2['cell']); S, B = (np.zeros((ns, len(sym[0]))) for _ in range(2)), (np.zeros((ns, len(sym[0]))) for _ in range(2)); S, B = tuple(S), tuple(B)
+for k in range(5):
+    r = np.nonzero(np.isfinite(u2) & (f != k)[:, None, None]); i = rng.choice(len(r[0]), 300000, replace=False); r = tuple(q[i] for q in r)
+    for out, sided in ((S, False), (B, True)): t = fit(u2[r].astype(float), G2[r].astype(float), sided); [o.__setitem__(f == k, q) for o, q in zip(out, t)]
+a, _ = iscore(p2, G2, S); b, _ = iscore(p2, G2, B); x = gain_pool(a, b, p2['cell']); show('H-T4 two sides against equal sides, fitted on other cells of the same year (generous)', x); note('H-T4_two_sides_other_cells', x); x = gain_pool(base, a, p2['cell']); show('H-T4 equal sides that follow the weather, other cells, against the band as it is', x); note('H-T4_equal_sides_other_cells', x)

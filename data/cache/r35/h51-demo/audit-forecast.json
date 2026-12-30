@@ -1,0 +1,26 @@
+[
+  {
+    "extra": 0,
+    "forecast_sha256": "b4e97ae29a04ddb8574abcf0813b059421b09515a89ad7c57a3d82f557af8d16",
+    "forecasts": 108864,
+    "max_errors": {
+      "density": 4.884981308350689e-15,
+      "features": 1.1102230246251565e-16,
+      "probability": 1.6653345369377348e-15,
+      "temperature": 2.842170943040401e-14
+    },
+    "planned": 18144
+  },
+  {
+    "extra": 1,
+    "forecast_sha256": "d54058d53dfa8c2fa4942fb400da7289c7bcaf06150546875dcd2a4433a5341e",
+    "forecasts": 108864,
+    "max_errors": {
+      "density": 4.884981308350689e-15,
+      "features": 1.1102230246251565e-16,
+      "probability": 1.6653345369377348e-15,
+      "temperature": 2.842170943040401e-14
+    },
+    "planned": 18144
+  }
+]

@@ -1,0 +1,23 @@
+{"name": "frozen_pool_month", "month": 1, "base": 1.1353768110275269, "trees": 0.8188965320587158, "ma18": 0.7974668022575466, "gain_over_trees": 2.242, "ci": [0.944, 3.54]}
+{"name": "frozen_pool_month", "month": 2, "base": 1.0935823917388916, "trees": 0.7970468401908875, "ma18": 0.7779147880908412, "gain_over_trees": 2.335, "ci": [1.623, 3.047]}
+{"name": "frozen_pool_month", "month": 3, "base": 1.013974666595459, "trees": 0.7486099004745483, "ma18": 0.7308927550255395, "gain_over_trees": 1.733, "ci": [0.698, 2.767]}
+{"name": "frozen_pool_month", "month": 4, "base": 1.065427303314209, "trees": 0.7299004197120667, "ma18": 0.7088150828307189, "gain_over_trees": 2.304, "ci": [1.001, 3.607]}
+{"name": "frozen_pool_month", "month": 5, "base": 1.1295709609985352, "trees": 0.7633405923843384, "ma18": 0.7467979736968113, "gain_over_trees": 1.602, "ci": [0.157, 3.048]}
+{"name": "frozen_pool_month", "month": 6, "base": 1.1695377826690674, "trees": 0.7714990377426147, "ma18": 0.752118254484253, "gain_over_trees": 1.931, "ci": [0.464, 3.397]}
+{"name": "frozen_pool_month", "month": 7, "base": 1.1559475660324097, "trees": 0.7661955952644348, "ma18": 0.7419080596579447, "gain_over_trees": 2.76, "ci": [1.363, 4.156]}
+{"name": "frozen_pool_month", "month": 8, "base": 1.1180131435394287, "trees": 0.771018385887146, "ma18": 0.7496930721916357, "gain_over_trees": 2.347, "ci": [0.928, 3.765]}
+{"name": "frozen_pool_month", "month": 9, "base": 1.076542615890503, "trees": 0.7638896107673645, "ma18": 0.7479432415965015, "gain_over_trees": 1.851, "ci": [0.415, 3.287]}
+{"name": "frozen_pool_month", "month": 10, "base": 1.0949532985687256, "trees": 0.795839250087738, "ma18": 0.7830036535349832, "gain_over_trees": 1.546, "ci": [0.786, 2.306]}
+{"name": "frozen_pool_month", "month": 11, "base": 1.1083838939666748, "trees": 0.820597767829895, "ma18": 0.8125574854860513, "gain_over_trees": 0.966, "ci": [0.35, 1.581]}
+{"name": "frozen_pool_month", "month": 12, "base": 1.1076691150665283, "trees": 0.8233055472373962, "ma18": 0.8105941532837337, "gain_over_trees": 1.475, "ci": [0.799, 2.151]}
+{"name": "frozen_pool_block", "block": "months 1-4", "over_trees": 2.324, "ci": [1.876, 2.773], "over_base": 27.649, "ci_base": [26.097, 29.2]}
+{"name": "frozen_pool_block", "block": "5-8", "over_trees": 2.215, "ci": [1.353, 3.077], "over_base": 30.619, "ci_base": [28.133, 33.106]}
+{"name": "frozen_pool_block", "block": "9-12", "over_trees": 1.495, "ci": [1.099, 1.89], "over_base": 26.292, "ci_base": [24.221, 28.363]}
+{"name": "refit_cities", "block": 11664, "trained": 8784, "gain": 1.594, "ci": [1.212, 1.976], "brazil": 0.78, "ci_brazil": [-0.103, 1.663]}
+{"name": "refit_cities", "block": 14592, "trained": 8784, "gain": 2.531, "ci": [1.562, 3.501], "brazil": 2.542, "ci_brazil": [1.397, 3.688]}
+{"name": "refit_cities", "block": 14592, "trained": 11664, "gain": 0.547, "ci": [0.145, 0.949], "brazil": 0.786, "ci_brazil": [0.306, 1.267]}
+{"name": "frozen_vs_v3", "arm": "frozen since Jan 2025", "gain": -1.413, "ci": [-2.094, -0.732], "blend": 1.391, "ci_blend": [1.059, 1.723]}
+{"name": "frozen_vs_v3", "arm": "refitted every 4 months", "gain": 0.016, "ci": [-0.508, 0.54], "blend": 1.856, "ci_blend": [1.583, 2.128]}
+{"name": "precision", "max": 8.784834374608863e-06, "mean": 4.93779713540339e-07}
+{"name": "extra_delay_day_memory_only", "gain": -0.006, "ci": [-0.027, 0.015], "oslo": -0.12}
+{"name": "nudge", "bins": [[0, 3], [3, 6], [6, 12], [12, 24], [24, 48], [48, 72], [0, 24], [0, 72]], "new_False": [3.466, 3.463, 3.459, 3.467, 1.76, 1.025, 3.465, 2.003], "blend_False": [3.727, 3.726, 3.725, 3.73, 2.728, 2.182, 3.728, 2.829], "unseen_False": [2.145, 2.139, 2.131, 2.148, 0.193, -0.721, 2.142, 0.449], "new_True": [2.851, 2.976, 3.062, 3.145, 1.76, 1.025, 3.074, 1.87], "blend_True": [3.067, 3.358, 3.46, 3.493, 2.728, 2.182, 3.425, 2.728], "unseen_True": [2.241, 1.775, 1.726, 1.779, 0.193, -0.721, 1.811, 0.33]}

@@ -1,0 +1,17 @@
+METAR cache files used ['2024-02-01_2024-05-22.csv', '2024-05-23_2024-09-11.csv', '2024-09-12_2025-01-01.csv', '2025-01-02_2025-04-23.csv', '2025-04-24_2025-08-13.csv', '2025-08-14_2025-12-03.csv']
+station: hours in both, only live, only study | mean difference, share equal within .06 C, largest difference | share of whole degrees in the study
+  sao_paulo             16087    0    0 | +0.0000 1.0000 0.00 | 1.00
+  rio_de_janeiro        16102    0    0 | +0.0000 1.0000 0.00 | 1.00
+  sao_jose_dos_campos   12426    0    0 | +0.0000 1.0000 0.00 | 1.00
+  campinas              16101    0    0 | +0.0000 1.0000 0.00 | 1.00
+  new_york              16045    0    2 | +0.0002 0.9998 0.40 | 0.13
+  los_angeles           16082    0    1 | +0.0007 1.0000 0.04 | 0.11
+  london                16097    0    0 | +0.0000 1.0000 0.00 | 1.00
+  berlin                16104    0    0 | +0.0000 1.0000 0.00 | 1.00
+  tokyo                 16104    0    0 | +0.0000 1.0000 0.00 | 1.00
+  shanghai              16102    0    0 | +0.0000 1.0000 0.00 | 1.00
+  chongqing             16103    0    0 | +0.0000 1.0000 0.00 | 1.00
+  nanjing               16103    0    0 | +0.0000 1.0000 0.00 | 1.00
+  dubai                 16080    0    0 | +0.0000 1.0000 0.00 | 1.00
+forecast fields: live cache (one file per city, 2025-04-24 to 2025-08-13) against explora_ms
+  largest absolute difference after dividing wind speed and gust by 3.6: {'T': 0.0, 'I_dew': 0.0, 'I_cloud': 0.0, 'I_ws': 0.0, 'I_wd': 0.0, 'I_gust': 0.0, 'I_pres': 0.0, 'I_rad': 0.0, 'G_cape': 0.0, 'G_cloud': 0.0}

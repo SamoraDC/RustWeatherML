@@ -1,0 +1,30 @@
+import Formal
+/-! Auditor: axioms behind every theorem of the frozen originals (list generated from the originals themselves) and of the added ones. -/
+#print axioms Coverage.size_mem
+#print axioms Coverage.coverage
+#print axioms Coverage.coverage_delayed
+#print axioms Aggregation.blend_causal
+#print axioms Aggregation.blend_regret
+#print axioms Aggregation.blend_mean_regret
+#print axioms Aggregation.average_le
+#print axioms MasterApprentice.run_eq_batch
+#print axioms MasterApprentice.run_posSemidef
+#print axioms MasterApprentice.system_posDef
+#print axioms MasterApprentice.coef_unique_minimiser
+#print axioms MasterApprentice.coef_bounded
+#print axioms MasterApprentice.certificate
+#print axioms MasterApprentice.share_nonneg
+#print axioms MasterApprentice.share_le_new_station
+#print axioms MasterApprentice.share_learn_le
+#print axioms MasterApprentice.causal
+#print axioms MasterApprentice.new_city_gets_master
+#print axioms MasterApprentice.global_model_is_special_case
+#print axioms MasterApprentice.run_append
+#print axioms MasterApprentice.World.mse_eq
+#print axioms MasterApprentice.World.apprentice_eq_best
+#print axioms MasterApprentice.World.best_is_optimal
+#print axioms MasterApprentice.World.best_is_unique
+#print axioms MasterApprentice.World.stated_uncertainty_is_true
+#print axioms MasterApprentice.World.le_global_model
+#print axioms MasterApprentice.World.le_old_filter
+#print axioms MasterApprentice.world_exists

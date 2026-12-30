@@ -1,0 +1,6 @@
+0746e8b6f689559643e0e4695d949a6f4ac6ded321245b6ebdeff387296c28b6  tests/native_trees.rs
+1644396d748664ce46ef3038ddb40c17c4834b73223b22f72b8c79887491764f  src/models/gbdt/builder.rs
+bba7dbebd0f62434452eaf86168dfe317bbeb60d2c68717becd7645a3a3b172a  src/training/rain.rs
+e5a455d5a3fc99b554470c140a6635c15ee9e0bd6d7dbd168564473fcae8daa4  research/2026-12-29/tree_counterexamples.py
+75ce99b59b861a2736f0c1b17e33ebaba8c52caec62a583191ba4f7f7c840da4  data/cache/r35/tree-fix1.log
+723bcc4a2275039888ee214feda37146e0fcea273063dfe403476e3476611f8f  data/cache/r35/synthetic-tree.txt

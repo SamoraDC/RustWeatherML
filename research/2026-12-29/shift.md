@@ -1,0 +1,11 @@
+# Amendment 51d — 2026-12-29 UTC. Engineering sensitivity of a fixed rank forecast
+
+The reversal in 51c motivated a new diagnostic. This is post hoc relative to that simulation. The weather binaries, forecasts, learner, declared hypotheses and gates remain frozen. No new meteorological fit, threshold or comparison may use this diagnostic. No claim of original mathematical priority.
+
+**Question.** Before seeing any outcome, can one quantify the vulnerability of a probability adjustment to a sign mistake or an extreme event? Given an uncertain observation, can one bound its effect on the paired CRPS without assuming a uniform distribution of rounding errors?
+
+Let P be the pilot CDF, F the fixed adjusted CDF, d = F − P, E = ∫d², D = sup |d|. Define gain as pilot CRPS minus adjusted CRPS. The following checks use known analytic laws exclusively.
+
+1. The reflected CDF P − d exists because the learned density ratios are between 0.1 and 1.9. Under the artificial law (1−p) F + p (P−d), expected gain is (1−4p) E. A 25 percent reversal is the tie for any nonzero profile. This is a fraction in a specified conditional mixture, **not** an estimate of weather risk. Under arbitrary change of truth within an L² radius r of F, expected gain is at least E−2√E r. This is conditional on a radius specified externally. The midpoint attains the tie.
+2. Paired gain as a function of the verifying temperature has derivative −2d. Its absolute slope is bounded by 2D. On a finite interval, extrema are attained at endpoints, pilot knots, or zeros of the linear interpolant of d between knots. The same construction at pilot ranks 0 and 1 gives the limiting bounds before observing. Allow floating point tolerances. No candidate may see the result of a test measurement as a predictor.
+3. Validate in Lean under explicit analytic assumptions. Exercise a flat pilot, the known triangular shift and alternating signs that create interior stationary points. Independently recompute E and actual ranges using quadrature and the saved probabilities, with absolute tolerance 1e−9 on the synthetic standard-scale examples. Include invalid inputs and tail limits. Record mismatches. These are software checks. They do not alter the weather selection protocol.

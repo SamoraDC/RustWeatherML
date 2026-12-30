@@ -1,0 +1,156 @@
+#### run_eq_batch
+/-- Auxiliary: learning a list of hours adds its weighted normal equations to the memory. -/
+lemma foldl_learn (hours : List (Obs p)) (m : Memory p) :
+    hours.foldl learn m = ⟨m.S + gram hours, m.b + rhs hours⟩ := by
+  induction hours generalizing m with
+  | nil => simp [gram, rhs]
+  | cons o hours ih => simp [ih, learn, gram, rhs, add_assoc]
+
+/-- Auxiliary: one more day multiplies the old memory by `γ` and adds the normal equations of that day. -/
+lemma run_concat (γ : ℝ) (days : List (List (Obs p))) (today : List (Obs p)) :
+    run γ (days ++ [today]) =
+      ⟨γ • (run γ days).S + gram today, γ • (run γ days).b + rhs today⟩ := by
+  simp [run, day, fade, foldl_learn]
+
+/-- Auxiliary: an age-weighted sum over one more day is `γ` times the old sum plus the term of that day. -/
+lemma sum_age_concat {E : Type*} [AddCommMonoid E] [Module ℝ E] (γ : ℝ) (days : List (List (Obs p)))
+    (today : List (Obs p)) (F : List (Obs p) → E) :
+    ∑ i : Fin (days ++ [today]).length,
+        γ ^ ((days ++ [today]).length - 1 - (i : ℕ)) • F ((days ++ [today]).get i) =
+      γ • ∑ i : Fin days.length, γ ^ (days.length - 1 - (i : ℕ)) • F (days.get i) + F today := by
+  have hlen : days.length + 1 = (days ++ [today]).length := by simp
+  rw [← Fin.sum_congr' _ hlen, Fin.sum_univ_castSucc, Finset.smul_sum]
+  congr 1
+  · refine Finset.sum_congr rfl fun i _ => ?_
+    have hage : days.length - (i : ℕ) = days.length - 1 - (i : ℕ) + 1 := by omega
+    simp [hage, pow_succ', smul_smul]
+  · simp
+---- proof
+  induction days using List.reverseRecOn with
+  | nil => simp [run, empty]
+  | append_singleton days today ih =>
+    rw [sum_age_concat γ days today gram, sum_age_concat γ days today rhs, ← ih.1, ← ih.2, run_concat]
+    exact ⟨rfl, rfl⟩
+#### run_posSemidef
+/-- Auxiliary: the normal matrix of one day is positive semidefinite. -/
+lemma gram_posSemidef {hours : List (Obs p)} (hw : ∀ o ∈ hours, 0 ≤ o.weight) :
+    (gram hours).PosSemidef := by
+  induction hours with
+  | nil => simpa [gram] using PosSemidef.zero
+  | cons o hours ih =>
+    rw [List.forall_mem_cons] at hw
+    simpa [gram] using ((posSemidef_vecMulVec_self_star o.dir).smul hw.1).add (ih hw.2)
+---- proof
+  rw [(run_eq_batch γ days).1]
+  exact posSemidef_sum _ fun i _ =>
+    (gram_posSemidef (hw _ (List.get_mem days i))).smul (pow_nonneg hγ _)
+#### system_posDef
+/-- Auxiliary: the prior `1` makes any positive semidefinite memory positive definite. -/
+lemma one_add_posDef {S : Matrix (Fin p) (Fin p) ℝ} (hS : S.PosSemidef) : (1 + S).PosDef :=
+  PosDef.one.add_posSemidef hS
+---- proof
+  exact one_add_posDef (run_posSemidef hγ hw)
+#### coef_unique_minimiser
+/-- Auxiliary: `A⁻¹ *ᵥ v` really solves the linear system when `A` is positive definite. -/
+lemma mulVec_inv_mulVec {A : Matrix (Fin p) (Fin p) ℝ} (hA : A.PosDef) (v : Fin p → ℝ) :
+    A *ᵥ (A⁻¹ *ᵥ v) = v := by
+  rw [mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det A).1 hA.isUnit), one_mulVec]
+
+/-- Auxiliary: the coefficients of a station solve its linear system `(1 + S) d = b`. -/
+lemma mulVec_coef {m : Memory p} (hS : m.S.PosSemidef) : (1 + m.S) *ᵥ m.coef = m.b :=
+  mulVec_inv_mulVec (one_add_posDef hS) _
+
+/-- Auxiliary: a symmetric matrix can be moved to the other side of a dot product. -/
+lemma dotProduct_mulVec_symm {A : Matrix (Fin p) (Fin p) ℝ} (hA : A.IsHermitian) (x y : Fin p → ℝ) :
+    x ⬝ᵥ A *ᵥ y = y ⬝ᵥ A *ᵥ x := by
+  rw [dotProduct_mulVec, ← mulVec_transpose, (isHermitian_iff_isSymm.1 hA).eq, dotProduct_comm]
+
+/-- Auxiliary: the squared error of one day is a quadratic function of the coefficients. -/
+lemma day_loss_eq (hours : List (Obs p)) (d : Fin p → ℝ) :
+    (hours.map fun o => o.weight * (o.resid - o.dir ⬝ᵥ d) ^ 2).sum =
+      d ⬝ᵥ gram hours *ᵥ d - 2 * (d ⬝ᵥ rhs hours) + (hours.map fun o => o.weight * o.resid ^ 2).sum := by
+  induction hours with
+  | nil => simp [gram, rhs]
+  | cons o hours ih =>
+    have hG : gram (o :: hours) = o.weight • vecMulVec o.dir o.dir + gram hours := by simp [gram]
+    have hr : rhs (o :: hours) = (o.weight * o.resid) • o.dir + rhs hours := by simp [rhs]
+    rw [List.map_cons, List.sum_cons, List.map_cons, List.sum_cons, ih, hG, hr]
+    simp only [add_mulVec, smul_mulVec, vecMulVec_mulVec, op_smul_eq_smul, dotProduct_add, dotProduct_smul,
+      smul_eq_mul, dotProduct_comm d o.dir]
+    ring
+
+/-- Auxiliary: the objective is `d ⬝ᵥ (1 + S) *ᵥ d - 2 * (d ⬝ᵥ b)` plus a term that does not depend on `d`. -/
+lemma loss_eq (γ : ℝ) (days : List (List (Obs p))) (d : Fin p → ℝ) :
+    loss γ days d = d ⬝ᵥ (1 + (run γ days).S) *ᵥ d - 2 * (d ⬝ᵥ (run γ days).b) +
+      ∑ i : Fin days.length,
+        γ ^ (days.length - 1 - (i : ℕ)) * ((days.get i).map fun o => o.weight * o.resid ^ 2).sum := by
+  rw [(run_eq_batch γ days).1, (run_eq_batch γ days).2]
+  simp only [loss, day_loss_eq, add_mulVec, one_mulVec, sum_mulVec, smul_mulVec, dotProduct_add, dotProduct_sum,
+    dotProduct_smul, smul_eq_mul, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    Finset.mul_sum, mul_left_comm (2 : ℝ)]
+  ring
+---- proof
+  have hA := system_posDef hγ hw
+  have hpos := hA.dotProduct_mulVec_pos (sub_ne_zero.2 hd)
+  have hsymm := dotProduct_mulVec_symm hA.isHermitian (run γ days).coef d
+  simp only [star_trivial, mulVec_sub, dotProduct_sub, sub_dotProduct] at hpos
+  rw [loss_eq γ days d, loss_eq γ days (run γ days).coef, ← mulVec_coef (run_posSemidef hγ hw)]
+  linarith
+#### coef_bounded
+/-- Auxiliary: multiplying by `1 + S` never shortens a vector. -/
+lemma dotProduct_self_le_one_add {S : Matrix (Fin p) (Fin p) ℝ} (hS : S.PosSemidef) (x : Fin p → ℝ) :
+    x ⬝ᵥ x ≤ ((1 + S) *ᵥ x) ⬝ᵥ ((1 + S) *ᵥ x) := by
+  have h₁ : 0 ≤ x ⬝ᵥ S *ᵥ x := by simpa using hS.dotProduct_mulVec_nonneg x
+  have h₂ : 0 ≤ (S *ᵥ x) ⬝ᵥ (S *ᵥ x) := by simpa using dotProduct_star_self_nonneg (S *ᵥ x)
+  simp only [add_mulVec, one_mulVec, add_dotProduct, dotProduct_add, dotProduct_comm (S *ᵥ x) x]
+  linarith
+---- proof
+  simpa only [mulVec_coef hS] using dotProduct_self_le_one_add hS m.coef
+#### certificate
+---- proof
+  simpa only [mulVec_sub, mulVec_coef hS] using dotProduct_self_le_one_add hS (d - m.coef)
+#### share_nonneg
+---- proof
+  simpa [share] using (one_add_posDef hS).posSemidef.inv.dotProduct_mulVec_nonneg φ
+#### share_le_new_station
+/-- Auxiliary: adding positive semidefinite evidence `T` to the memory never increases the variance share. -/
+lemma share_add_le {S T : Matrix (Fin p) (Fin p) ℝ} (hS : S.PosSemidef) (hT : T.PosSemidef) (φ : Fin p → ℝ) :
+    φ ⬝ᵥ (1 + (S + T))⁻¹ *ᵥ φ ≤ φ ⬝ᵥ (1 + S)⁻¹ *ᵥ φ := by
+  have hA := one_add_posDef hS
+  set x := (1 + S)⁻¹ *ᵥ φ
+  set y := (1 + (S + T))⁻¹ *ᵥ φ
+  have hx : (1 + S) *ᵥ x = φ := mulVec_inv_mulVec hA φ
+  have hy : (1 + S) *ᵥ y + T *ᵥ y = φ := by
+    rw [← add_mulVec, add_assoc]
+    exact mulVec_inv_mulVec (one_add_posDef (hS.add hT)) φ
+  have hTy : 0 ≤ y ⬝ᵥ T *ᵥ y := by simpa using hT.dotProduct_mulVec_nonneg y
+  have hsq : 0 ≤ (x - y) ⬝ᵥ (1 + S) *ᵥ (x - y) := by
+    simpa using hA.posSemidef.dotProduct_mulVec_nonneg (x - y)
+  have hyφ : y ⬝ᵥ (1 + S) *ᵥ y + y ⬝ᵥ T *ᵥ y = φ ⬝ᵥ y := by
+    rw [← dotProduct_add, hy, dotProduct_comm]
+  have hsymm := dotProduct_mulVec_symm hA.isHermitian x y
+  simp only [mulVec_sub, dotProduct_sub, sub_dotProduct, hsymm, hx, dotProduct_comm _ φ] at hsq
+  linarith
+---- proof
+  simpa [share, empty] using share_add_le PosSemidef.zero hS φ
+#### share_learn_le
+---- proof
+  exact share_add_le hS ((posSemidef_vecMulVec_self_star o.dir).smul ho) φ
+#### causal
+---- proof
+  have htake : days.take (D - 1) = days'.take (D - 1) := by
+    refine List.ext_getElem? fun i => ?_
+    rw [List.getElem?_take, List.getElem?_take]
+    split_ifs with hi
+    · exact h i hi
+    · rfl
+  rw [issue, issue, htake]
+#### new_city_gets_master
+---- proof
+  simp [issue, run, forecast, coef, empty]
+#### global_model_is_special_case
+---- proof
+  simp [forecast, dotProduct]
+#### run_append
+---- proof
+  simp [run]

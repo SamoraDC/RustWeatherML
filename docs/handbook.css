@@ -1,0 +1,45 @@
+section { overflow-wrap: anywhere; }
+.contents a { font-size: 8.8pt; line-height: 1.35; margin-top: 2pt; }
+.contents h2 { font-size: 10.3pt; margin: 8pt 0 3pt; }
+.rubric { text-transform: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #eef2f6; padding: 6pt 8pt; line-height: 1.3; }
+pre code,td code { font-size: 7.4pt; }
+li { margin-bottom: 4pt; }
+ul,ol { padding-left: 16pt; }
+li p { margin: 4pt 0; }
+td,th { text-align: left; }
+th strong,th code { color: white; background: transparent; }
+section img { display: block; max-width: 100%; max-height: 485pt; margin: 6pt auto; }
+h3 b { color: inherit; }
+#doc1 td,#doc1 th { font-size: 7.3pt; padding: 3pt; }
+#doc1 td:first-child { width: 17%; }
+#doc1 sub { font-size: 7pt; vertical-align: baseline; color: #3d4a57; }
+#doc1 h3 { break-after: avoid; }
+#doc1 h3 + p { break-before: avoid; }
+
+#doc1 th sub { color: white; }
+#doc1 img { max-height: 403pt; }
+#doc1 table { break-inside: avoid; }
+section[data-source$="/missing-count.md"] { break-before: auto; break-inside: avoid; margin-top: 18pt; }
+/* Keep the closing checks on the same page as the underlying test. */
+section:is([data-source="formal/README.md"], [data-source$="/screens.md"],
+           [data-source$="/daily-protocol.md"], [data-source$="/source-protocol.md"],
+           [data-source$="/transport-audit.md"], [data-source$="/propagation.md"],
+           [data-source$="/robustness.md"], [data-source$="/envelope.md"],
+           [data-source$="/label-revisions.md"], [data-source$="/stop-impact.md"]) {
+    line-height: 1.36;
+    --gap: 4pt;
+}
+section p { margin: var(--gap, 7pt) 0; }
+section h2 { margin: var(--gap, 14pt) 0 5pt; }
+section li { margin-bottom: var(--gap, 4pt); }
+#doc1 { line-height: 1.34; --gap: 4pt; }
+#doc1 pre { line-height: 1.14; margin: 5pt 0; padding: 4pt 6pt; }
+section:is([data-source$="/source-protocol.md"], [data-source$="/label-revisions.md"],
+           [data-source$="/stop-impact.md"], [data-source$="/envelope.md"]) {
+    font-size: 9.35pt;
+    line-height: 1.32;
+    --gap: 3pt;
+}
+section[data-source$="/stop-impact.md"] { font-size: 9.1pt; line-height: 1.30; }
+#doc1 ul { margin-top: 4pt; margin-bottom: 4pt; }

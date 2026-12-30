@@ -1,0 +1,11 @@
+[package]
+name = "thermal-bridge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Point-in-time temperature revisions with joint location and uncertainty learning"
+
+[features]
+default = []
+research = []

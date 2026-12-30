@@ -1,0 +1,36 @@
+# Amendment 51s · 2026-12-29 UTC · Delay between issuance and daily close
+
+**Question.** If a team monitors the same two forecasts daily and can stop at any time, what evidence has it accumulated for an expected advantage up to that point, without assuming independence across hours, cities, leads, or days?
+
+The project already includes the general proof in [Evidence](../../formal/Formal/Evidence.lean) and the rational calculation for up to three days in [Exact](../../formal/Formal/Exact.lean). The last observation may arrive a day after its valid time. A rule that requires everything to be known at midnight after the valid day needs to account for this delay. The goal is to connect the proof to the independent Rust verifier and extend the treatment to incomplete or uncertain readings. The private guide recommends protecting the selection process. The derivation comes from local proofs, with precedents in [Choe and Ramdas](https://arxiv.org/abs/2110.00115) and [Henzi and Ziegel](https://arxiv.org/abs/2103.08402).
+
+This step creates a tool for a future prospective study and uses **synthetic data only**. Do not calculate the bound on the dates of the current weather study. This work launches no campaign, leaves the H35, H48, and H51 rule unchanged, and assigns no retrospective significance to a choice among previously tried ideas. No publication or connection is necessary.
+
+## Schedule and timing
+
+- Fix in advance a family, two identified and immutable systems, the list of series, the first UTC valid day, the maximum number of days, the resolution, the radius r ≥ 0, the scale c > 0, and the fraction of the error budget. Use a plan identifier. All consecutive valid days have the same 24 hours, the same series, and three leads of exactly 24, 48, and 72 hours. Freeze the plan before the first delivery deadline. Timestamps are integer UTC seconds. Store the files and their digests outside the evaluator.
+- Require two complete submissions for **every** key in separate tables. For each, verify the model identity, deadline, valid time, receipt of the last input, and deposit of the forecast after registration and **before** the deadline. A late or missing forecast, a duplicate, or a grid change invalidates the run. No retrospective exclusions or corrections are allowed. Missing thermometer readings follow a separate rule.
+- Finalize each reading by its valid time plus 24 hours. Explicitly mark a missing reading as NA. Keep one version within that window with no later replacement. Reject values in the scoring file received after the deadline. This procedure uses a single temperature per station and valid time for all three leads. Represent medians and readings on an integer grid of millionths of a unit. The effect refers to this representation.
+- Include only whole days whose second UTC day has closed. For a valid day v, the first submission is due by v−3 and the last reading by 23:00 on v+1. Post the score on day v+1 so that it is known before v+2. Set the first four indices from the first issuance to zero with no variable charge. Thus the lag in the issuance theorem is **4**, with five time groups. Each day's reference information is what was available at the first issuance for that valid day. Later issuances may have additional information.
+- The absence of weather data is intentional. The program cannot authenticate provenance, new plans, third-party clocks, the immutability of deposits, or other portions of the error budget used by a team. Reading a hypothetical version of an old sample into the program gives it no prospective validity.
+
+## Robust daily score and timing rule
+
+For an hour in a series, minimize the sum of the three absolute-error advantages |a−y|−|b−y|, with a for the reference and b for the candidate, over y within the reading ± r. If the reading is missing, minimize over the entire real line. The six forecasts and interval endpoints suffice because the function is affine between them and constant outside the forecast range. Assume no independence of errors across leads. Sum these minima over the day's N/3 readings to obtain n in millionths of a unit. Define D = max(cN, sum of |a−b|) on the same scale, with N scheduled cases. The score is x = n/D. Record the numerator, denominator, missing count, alternative scale used, and effect at the observed values. Even a day with no readings counts, and the candidate cannot gain by omission.
+
+The triangle inequality places the score in [−1,1]. It measures a fixed comparison with potentially missing outcomes, divided by a daily scale. A day's weight may depend on disagreement. Winning on this score **does not** imply lower raw MAE, an advantage in every city, or future superiority. Preserve the paired metrics report in the original unit. Never optimize the predictor for this monitoring score.
+
+For an integer k from 0 to 32, reserve α = 1/(20·2ᵏ) for the comparison and fix the bet size at 1/2. The sum of the fractions 2⁻ᵏ for all comparisons, restarts, and questions sharing the budget must be at most 1. Examples include a single comparison with k=0 or four comparisons with k=2. Along a path, the sum of gains expected conditionally at first issuance exceeds the bound simultaneously at all closes with probability at least 1−α, under the measurability conditions of the proof. This is a one-sided bound on a cumulative sum. A nonpositive value is inconclusive. The bound gives no probability that the model is better.
+
+Use T = 10¹⁰, p = 1931471808/T, and u = floor(T·x), rounding division toward negative infinity. The contribution in integer units is
+
+    u − ceil(2·1931471808·u²/T²).
+
+Sum the contributions and subtract T·(46.06+6.932k) exactly once. The fixed term dominates 2·5·ln(100·2ᵏ). The constant p dominates ln(2)−1/2. Prove in Lean the passage from the issuance theorem to the conservative calculation, including rounding, the bound on the shift due to disagreement, and the minimum effect of the closing delay. Reading the score cannot replenish an allocation of the error budget.
+
+## Attempts at falsification specified before execution
+
+1. Use daily gains of +1, 0, and −1 and mixtures with negative noninteger x. Compare every prefix with a second rational implementation that uses no floating-point division. Verify that each rounding preserves the lower bound and loses less than 3/T per day relative to the same expression with rational constants. Check the first optimistic crossing for k=0 on days 75 and 76 and determine the cost of k>0.
+2. Recompute minima by independently enumerating breakpoints. Include a shared thermometer, missing observations, delays up to the limit, a model change, late input, a late forecast, a removed day, a wrong key, a plan changed from the records, and late registration. Reject partial outputs. A future file must never alter a closed prefix.
+3. Verify by simulation that changing the disagreement scale can reverse the raw MAE ordering. Also test the pitfall of applying the three-day charge to the four-day delay scenario. These examples are mathematical or software counterexamples and measure no weather forecasting performance.
+4. Expose the method through the independent audit library. Rebuild the isolated distribution offline, compare the existing mode with the reference version, and preserve files, failures, and proofs.

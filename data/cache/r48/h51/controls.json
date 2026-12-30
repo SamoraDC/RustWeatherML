@@ -1,0 +1,116 @@
+{
+  "0": {
+    "full": {
+      "association": 0.7822705318548756,
+      "between": -0.6939853501529979,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.03186705199229406,
+      "mean_all_pairs": -1.2475934654487801,
+      "overall": -0.4653229335938998,
+      "rows": 124971,
+      "variation_cost": -0.5217410633034882
+    },
+    "magnitude": {
+      "association": -0.06461858266882918,
+      "between": -0.0645718051825572,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.04895732408659406,
+      "mean_all_pairs": -0.26121483941037793,
+      "overall": -0.32583342207921984,
+      "rows": 124971,
+      "variation_cost": -0.14768571014122664
+    },
+    "old": {
+      "association": 0.01710067522593975,
+      "between": -0.0908478112767803,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.062204915419789814,
+      "mean_all_pairs": -0.21218996448199295,
+      "overall": -0.19508928925605762,
+      "rows": 124971,
+      "variation_cost": -0.05913723778542284
+    },
+    "residual": {
+      "association": -0.14315932362153438,
+      "between": 0.2712459804207267,
+      "explicit": null,
+      "groups": 5028,
+      "level": 0.007415593452181998,
+      "mean_all_pairs": 0.07897914829600952,
+      "overall": -0.06418017532551576,
+      "rows": 124971,
+      "variation_cost": -0.19968242557689916
+    },
+    "static": {
+      "association": -0.001737822641192351,
+      "between": -0.006294530294690344,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.05836416975062621,
+      "mean_all_pairs": -0.0655203958138496,
+      "overall": -0.06725821845503141,
+      "rows": 124971,
+      "variation_cost": -0.0008616957685330355
+    }
+  },
+  "1": {
+    "full": {
+      "association": 0.7684884687546233,
+      "between": -0.6955099107074715,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.03181143113727158,
+      "mean_all_pairs": -1.2486448287884566,
+      "overall": -0.4801563600338276,
+      "rows": 124971,
+      "variation_cost": -0.5213234869437134
+    },
+    "magnitude": {
+      "association": -0.06358656269043653,
+      "between": -0.06404326379230642,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.04880330716473609,
+      "mean_all_pairs": -0.26056375523142317,
+      "overall": -0.3241503179218503,
+      "rows": 124971,
+      "variation_cost": -0.14771718427438063
+    },
+    "old": {
+      "association": 0.01860614074891839,
+      "between": -0.0896410897894604,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.0618928594719088,
+      "mean_all_pairs": -0.21066586623938688,
+      "overall": -0.1920597254904706,
+      "rows": 124971,
+      "variation_cost": -0.05913191697801766
+    },
+    "residual": {
+      "association": -0.1541251221558306,
+      "between": 0.27111824965234377,
+      "explicit": null,
+      "groups": 5028,
+      "level": 0.007375198561491585,
+      "mean_all_pairs": 0.07837173013829762,
+      "overall": -0.0757533920175247,
+      "rows": 124971,
+      "variation_cost": -0.20012171807553775
+    },
+    "static": {
+      "association": -0.0015030043982685514,
+      "between": -0.006289645183654979,
+      "explicit": null,
+      "groups": 5028,
+      "level": -0.05813784493517289,
+      "mean_all_pairs": -0.06528777876848046,
+      "overall": -0.06679078316674081,
+      "rows": 124971,
+      "variation_cost": -0.0008602886496525963
+    }
+  }
+}

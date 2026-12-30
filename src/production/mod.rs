@@ -1,21 +1,18 @@
-//! Production pipeline for daily weather predictions.
-//!
-//! This module is the runtime counterpart of Notebooks 01-05. It fetches
-//! fresh weather data from the Open-Meteo API, applies the exact same
-//! feature engineering the notebooks did, loads the Ridge model that was
-//! serialized in Notebook 05, and emits both a JSON report and a README
-//! update.
-//!
-//! The equivalence between notebook and production is guaranteed by the
-//! integration test `tests/integration_loadmodel.rs`, which replays the
-//! 50 golden samples persisted in `models/golden_test.json` within a
-//! tolerance of `1e-9`.
+//! The scheduled job: fetch, forecast, verify and publish.
 
-pub mod config;
-pub mod open_meteo;
-pub mod pipeline;
-pub mod artifacts;
-pub mod predict;
-pub mod drift_monitor;
-pub mod report;
-pub mod dashboard;
+pub mod alerts;
+pub mod charts;
+pub mod forecast;
+pub mod live;
+pub mod metrics;
+pub mod readme;
+pub mod release;
+pub mod store;
+
+/// Whole degrees as people write them: "−3°", never "-0°".
+fn degrees(value: f64) -> String {
+    match value.round() {
+        v if v < 0.0 => format!("−{:.0}°", -v),
+        v => format!("{:.0}°", v.abs()),
+    }
+}

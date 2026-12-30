@@ -1,0 +1,24 @@
+
+set_option pp.all true
+set_option pp.maxSteps 1000000
+set_option pp.deepTerms true
+#print Exact.ObsQ
+#print Exact.MemoryQ
+#print Exact.CaseZ
+#print Exact.ObsQ.toReal
+#print Exact.MemoryQ.toReal
+#print Exact.MemoryQ.empty
+#print Exact.MemoryQ.learn
+#print Exact.MemoryQ.fade
+#print Exact.runQ
+#print Exact.solves
+#print Exact.eliminate
+#print Exact.solve
+#print Exact.CaseZ.toReal
+#print Exact.gainQ
+#print Exact.certifiedGain
+#check @Exact.runQ_correct
+#check @Exact.solve_correct
+#check @Exact.gainQ_correct
+#check @Exact.certifiedGain_le
+#check @Exact.certifiedGain_valid

@@ -1,0 +1,165 @@
+Evidence.Case : Type
+Evidence.Case.mk : (old new obs : Real) → Evidence.Case
+Evidence.disagreement : (day : List.{0} Evidence.Case) → Real
+Evidence.gain : (c : Real) → (day : List.{0} Evidence.Case) → Real
+Evidence.price : (l : Real) → Real
+Evidence.lowerBound : (l α : Real) → (x : Nat → Real) → (t : Nat) → Real
+@Evidence.gain_bounded : ∀ {c : Real}
+  (hc : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+  (day : List.{0} Evidence.Case),
+  @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (Evidence.gain c day))
+    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+@Evidence.exp_le_one_add : ∀ {l x : Real}
+  (hl0 : @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) l)
+  (hl1 : @LT.lt.{0} Real Real.instLT l (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hx :
+    @LE.le.{0} Real Real.instLE
+      (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) x),
+  @LE.le.{0} Real Real.instLE
+    (Real.exp
+      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) l x)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (Evidence.price l)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) x
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) l x))
+@Evidence.lowerBound_valid.{u_1} : ∀ {Ω : Type u_1} {m0 : MeasurableSpace.{u_1} Ω}
+  {μ : @MeasureTheory.Measure.{u_1} Ω m0} [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω m0 μ]
+  (ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder m0) {X : Nat → Ω → Real}
+  (hX :
+    ∀ (i : Nat),
+      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (X i))
+  (hb :
+    ∀ (i : Nat) (ω : Ω),
+      @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (X i ω))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  {l : Real}
+  (hl0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) l)
+  (hl1 : @LT.lt.{0} Real Real.instLT l (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  {α : Real}
+  (hα : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) α),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω m0) (Set.{u_1} Ω)
+      (fun (x : Set.{u_1} Ω) => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω m0) μ
+      (@Set.ofPred.{u_1} Ω fun (ω : Ω) =>
+        @Exists.{1} Nat fun (t : Nat) =>
+          @LE.le.{0} Real Real.instLE
+            (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range t) fun (i : Nat) =>
+              @MeasureTheory.condExp.{u_1, 0} Ω Real
+                (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ i) m0 Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                μ (X i) ω)
+            (Evidence.lowerBound l α (fun (i : Nat) => X i ω) t)))
+    (ENNReal.ofReal α)
+@Evidence.false_promotion.{u_1} : ∀ {Ω : Type u_1} {m0 : MeasurableSpace.{u_1} Ω}
+  {μ : @MeasureTheory.Measure.{u_1} Ω m0} [@MeasureTheory.IsProbabilityMeasure.{u_1} Ω m0 μ]
+  (ℱ : @MeasureTheory.Filtration.{u_1, 0} Ω Nat Nat.instPreorder m0) {X : Nat → Ω → Real}
+  (hX :
+    ∀ (i : Nat),
+      @MeasureTheory.StronglyMeasurable.{u_1, 0} Ω Real
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (X i))
+  (hb :
+    ∀ (i : Nat) (ω : Ω),
+      @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup (X i ω))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  {l : Real}
+  (hl0 : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) l)
+  (hl1 : @LT.lt.{0} Real Real.instLT l (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  {α : Real}
+  (hα : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) α)
+  (hnull :
+    ∀ (t : Nat),
+      @Filter.Eventually.{u_1} Ω
+        (fun (ω : Ω) =>
+          @LE.le.{0} Real Real.instLE
+            (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range t) fun (i : Nat) =>
+              @MeasureTheory.condExp.{u_1, 0} Ω Real
+                (@MeasureTheory.Filtration.seq.{u_1, 0} Ω Nat Nat.instPreorder m0 ℱ i) m0 Real.normedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                μ (X i) ω)
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        (@MeasureTheory.ae.{u_1, u_1} Ω (@MeasureTheory.Measure.{u_1} Ω m0)
+          (@MeasureTheory.Measure.instFunLike.{u_1} Ω m0) (@MeasureTheory.Measure.instOuterMeasureClass.{u_1} Ω m0) μ)),
+  @LE.le.{0} ENNReal ENNReal.instLE
+    (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1} (@MeasureTheory.Measure.{u_1} Ω m0) (Set.{u_1} Ω)
+      (fun (x : Set.{u_1} Ω) => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_1} Ω m0) μ
+      (@Set.ofPred.{u_1} Ω fun (ω : Ω) =>
+        @Exists.{1} Nat fun (t : Nat) =>
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (Evidence.lowerBound l α (fun (i : Nat) => X i ω) t)))
+    (ENNReal.ofReal α)
+structure Evidence.Case : Type
+number of parameters: 0
+fields:
+  Evidence.Case.old : Real
+  Evidence.Case.new : Real
+  Evidence.Case.obs : Real
+constructor:
+  Evidence.Case.mk (old new obs : Real) : Evidence.Case
+def Evidence.disagreement : (day : List.{0} Evidence.Case) → Real :=
+fun (day : List.{0} Evidence.Case) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@List.sum.{0} Real Real.instAdd Real.instZero
+      (@List.map.{0, 0} Evidence.Case Real
+        (fun (k : Evidence.Case) =>
+          @abs.{0} Real Real.lattice Real.instAddGroup
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (Evidence.Case.old k)
+              (Evidence.Case.new k)))
+        day))
+    (@Nat.cast.{0} Real Real.instNatCast (@List.length.{0} Evidence.Case day))
+def Evidence.gain : (c : Real) → (day : List.{0} Evidence.Case) → Real :=
+fun (c : Real) (day : List.{0} Evidence.Case) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@List.sum.{0} Real Real.instAdd Real.instZero
+        (@List.map.{0, 0} Evidence.Case Real
+          (fun (k : Evidence.Case) =>
+            @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (Evidence.Case.old k)
+                  (Evidence.Case.obs k)))
+              (@abs.{0} Real Real.lattice Real.instAddGroup
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (Evidence.Case.new k)
+                  (Evidence.Case.obs k))))
+          day))
+      (@Nat.cast.{0} Real Real.instNatCast (@List.length.{0} Evidence.Case day)))
+    (@Max.max.{0} Real Real.instMax c (Evidence.disagreement day))
+def Evidence.price : (l : Real) → Real :=
+fun (l : Real) =>
+  @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+    (@Neg.neg.{0} Real Real.instNeg
+      (Real.log
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) l)))
+    l
+def Evidence.lowerBound : (l α : Real) → (x : Nat → Real) → (t : Nat) → Real :=
+fun (l α : Real) (x : Nat → Real) (t : Nat) =>
+  @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+    (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range t) fun (i : Nat) => x i)
+    (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (Real.log
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) α))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (Evidence.price l)
+          (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range t) fun (i : Nat) =>
+            @HPow.hPow.{0, 0, 0} Real Nat Real
+              (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) (x i)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+      l)

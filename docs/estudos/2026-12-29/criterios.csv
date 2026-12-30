@@ -1,0 +1,41 @@
+group,id,criterion,result
+mae,minimum,Mean reduction of at least 0.50%,Failed
+mae,student,Lower t interval bound above zero,Failed
+mae,bootstrap,Lower bootstrap bound above zero,Failed
+mae,cities,Improvement in at least 10 cities,Failed
+mae,weeks,Improvement in at least 12 weeks,Failed
+mae,br,Gain in Brazil,Failed
+mae,each_lead,Gain at all three leads,Failed
+mae,pilot,Beats the Gaussian pilot,Failed
+mae,logistic,Beats the logistic pilot,Failed
+mae,static,Beats lead-specific correction,Failed
+mae,magnitude,Beats the fit without disagreement signs,Failed
+mae,no_old_gain,Using inputs from 31 days earlier does not beat the lead-specific fit,Passed
+mae,no_residual_gain,Permuting training residuals does not beat the logistic pilot,Passed
+mae,delayed,No loss with additional delay,Failed
+crps,minimum,Mean reduction of at least 0.50%,Failed
+crps,student,Lower t interval bound above zero,Failed
+crps,bootstrap,Lower bootstrap bound above zero,Failed
+crps,cities,Improvement in at least 10 cities,Failed
+crps,weeks,Improvement in at least 12 weeks,Failed
+crps,br,Gain in Brazil,Failed
+crps,each_lead,Gain at all three leads,Failed
+crps,pilot,Beats the Gaussian pilot,Failed
+crps,logistic,Beats the logistic pilot,Failed
+crps,static,Beats lead-specific correction,Failed
+crps,magnitude,Beats the fit without disagreement signs,Failed
+crps,no_old_gain,Using inputs from 31 days earlier does not beat the lead-specific fit,Passed
+crps,no_residual_gain,Permuting training residuals does not beat the logistic pilot,Failed
+crps,delayed,No loss with additional delay,Failed
+joint,p_threshold,Largest one-sided p-value below 0.01,Failed
+joint,both_in_ten_cities,Both MAE and CRPS improve in at least 10 of the same cities,Failed
+joint,both_in_twelve_weeks,Both MAE and CRPS improve in at least 12 of the same weeks,Failed
+joint,v3,MAE at least 0.50% better than V3,Passed
+joint,J1,MAE at least as good as J1,Failed
+joint,rmse,Mean city RMSE does not increase,Failed
+joint,within_one,Hit rate within 1 °C does not fall,Failed
+joint,complete,Complete forecasts on the fixed schedule,Passed
+joint,p80_score,No deterioration in the 80% interval score,Failed
+joint,p80_coverage,80% coverage at least as close to nominal,Passed
+joint,p95_score,No deterioration in the 95% interval score,Passed
+joint,p95_coverage,95% coverage at least as close to nominal,Passed

@@ -1,0 +1,17 @@
+{
+  "bootstrap_sha256": "443acd70adfc8a31f605071592f96ef9d83e65a41c1ef3c33fb75d80202aceab",
+  "cell_and_student": {
+    "checks": 730,
+    "max_error": 6.075140390748857e-13
+  },
+  "mode": "synthetic",
+  "paired_rows": 115050,
+  "planted": 6,
+  "reference": {
+    "checks": 4002,
+    "max_normal": 1.0658141036401503e-14,
+    "max_t": 2.220446049250313e-16
+  },
+  "rust_sha256": "cd4299c3caa5676f1c45e5c8e5d3265aa759c6c5338bdfc7e7906aefab04fa8f",
+  "scheduled": 127008
+}

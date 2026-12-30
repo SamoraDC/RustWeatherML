@@ -1,0 +1,52 @@
+{
+  "bootstrap_sha256": "443acd70adfc8a31f605071592f96ef9d83e65a41c1ef3c33fb75d80202aceab",
+  "cell_and_student": {
+    "checks": 730,
+    "max_error": 3.297362383136715e-14
+  },
+  "decision": {
+    "checks": 174,
+    "criteria": 40,
+    "failed": [
+      "crps.bootstrap",
+      "crps.br",
+      "crps.cities",
+      "crps.delayed",
+      "crps.each_lead",
+      "crps.logistic",
+      "crps.magnitude",
+      "crps.minimum",
+      "crps.no_residual_gain",
+      "crps.pilot",
+      "crps.static",
+      "crps.student",
+      "crps.weeks",
+      "joint.J1",
+      "joint.both_in_ten_cities",
+      "joint.both_in_twelve_weeks",
+      "joint.p80_score",
+      "joint.p_threshold",
+      "joint.rmse",
+      "joint.within_one",
+      "mae.bootstrap",
+      "mae.br",
+      "mae.cities",
+      "mae.delayed",
+      "mae.each_lead",
+      "mae.logistic",
+      "mae.magnitude",
+      "mae.minimum",
+      "mae.pilot",
+      "mae.static",
+      "mae.student",
+      "mae.weeks"
+    ],
+    "max_error": 8.132383655379272e-14,
+    "release": false,
+    "verdict": "reject"
+  },
+  "mode": "separated",
+  "paired_rows": 124971,
+  "rust_sha256": "cd4299c3caa5676f1c45e5c8e5d3265aa759c6c5338bdfc7e7906aefab04fa8f",
+  "scheduled": 127008
+}

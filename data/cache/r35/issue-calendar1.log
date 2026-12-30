@@ -1,0 +1,57 @@
+   Compiling rust_weather_ml v3.0.0 (/home/samoradc/SamoraDC/RustWeatherML)
+[CPU +90s] 89.5°C, peak 99.4°C, 461 MiB, pauses 78s
+[CPU +180s] 89.1°C, peak 99.4°C, 470 MiB, pauses 156s
+    Finished `release` profile [optimized] target(s) in 4m 01s
+     Running tests/issue_calendar.rs (target/release/deps/issue_calendar-d892ab41463d0b5a)
+
+running 3 tests
+test independent_wall_calendar_covers_empty_directory_and_all_phases ... ok
+test invalid_grid_duration_and_ambiguous_hour_do_not_enter_scores ... ok
+test same_count_with_one_replacement_cannot_look_complete ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/readme.rs (target/release/deps/readme-d60c5eb01c33cfed)
+
+running 11 tests
+test a_sharp_change_is_announced_with_its_size_and_day ... ok
+test accuracy_is_told_for_the_numbers_people_read ... ok
+test cold_and_missing_values_are_readable ... ok
+test estimates_are_never_passed_off_as_measurements ... ok
+test only_the_live_block_is_rewritten ... ok
+test rain_only_returns_after_a_dry_spell ... ok
+test several_stormy_days_share_one_note_and_never_hide_a_cold_front ... ok
+test sources_that_failed_are_disclosed ... ok
+test storms_come_before_everything_else ... ok
+test the_first_table_answers_now_today_and_tomorrow_for_every_city ... ok
+test the_live_check_compares_tomorrow_with_last_complete_day ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/store.rs (target/release/deps/store-ecfe9fc1a30a8442)
+
+running 3 tests
+test archived_runs_come_back_and_foreign_files_are_ignored ... ok
+test as_issued_benchmarks_are_never_recomputed_from_revised_history ... ok
+test station_order_clock_and_truncation_cannot_shift_scores ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/verification.rs (target/release/deps/verification-3cc8c9d69a4ea16f)
+
+running 11 tests
+test a_baseline_never_scores_extra_rows_when_predictions_are_missing ... ok
+test a_day_that_is_not_over_yet_is_not_judged ... ok
+test a_measurement_rounded_into_tomorrow_is_excluded_from_forecast_accuracy ... ok
+test health_compares_live_error_with_the_hold_out ... ok
+test hours_that_have_not_happened_yet_are_not_scored ... ok
+test losing_a_single_hour_cannot_leave_health_good ... ok
+test missing_daily_predictions_cannot_remove_an_observed_target ... ok
+test scores_are_split_by_lead_and_compared_with_simple_alternatives ... ok
+test the_end_of_today_is_unknown_when_tomorrow_is_issued ... ok
+test the_last_report_cannot_be_used_before_it_arrives ... ok
+test tomorrow_is_judged_by_the_local_day_and_against_last_complete_day ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[CPU] 249.4s, peak sampled 99.4°C, pauses 211s

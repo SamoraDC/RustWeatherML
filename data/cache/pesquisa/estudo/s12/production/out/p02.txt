@@ -1,0 +1,6 @@
+scaling 0s unit 1.5656410455703735 dead ['d_ecmwf_aifs025_single']
+stations 541 folds [(460, 76), (464, 68), (337, 174), (448, 83), (384, 140)]
+fold 0 longo: rows 28151 same mask True | mean diff max 0.00093 C, mean 0.000094 C | spread diff max 0.00065 C | MAE base 1.0572 MA 0.7011 | features 1s forward 1s
+fold 0 base: rows 28151 same mask True | mean diff max 0.00081 C, mean 0.000065 C | spread diff max 0.00042 C | MAE base 1.0572 MA 0.7045 | features 1s forward 1s
+fold 3 longo: rows 27402 same mask True | mean diff max 0.00098 C, mean 0.000109 C | spread diff max 0.00067 C | MAE base 1.1619 MA 0.8023 | features 0s forward 1s
+fold 3 base: rows 27402 same mask True | mean diff max 0.00076 C, mean 0.000073 C | spread diff max 0.00044 C | MAE base 1.1619 MA 0.8074 | features 0s forward 1s

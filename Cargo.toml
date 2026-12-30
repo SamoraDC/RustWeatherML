@@ -1,13 +1,18 @@
+[workspace]
+members = ["crates/thermal-contrast", "crates/thermal-bridge", "crates/revision-regression", "crates/front-transport", "crates/probability-flux", "crates/forecast-audit"]
+default-members = [".", "crates/thermal-contrast", "crates/thermal-bridge", "crates/revision-regression", "crates/front-transport", "crates/probability-flux", "crates/forecast-audit"]
+resolver = "2"
+
 [package]
 name = "rust_weather_ml"
-version = "0.1.0"
+version = "3.0.0"
 edition = "2021"
-authors = ["Your Name <your.email@example.com>"]
-description = "A production-grade machine learning system for weather prediction built entirely in Rust"
+rust-version = "1.88"
+description = "Hourly and daily weather forecasts for 14 cities: native Rust network, station memories and gradient boosting"
 license = "MIT"
-repository = "https://github.com/yourusername/RustForMachineLearning"
-keywords = ["machine-learning", "weather", "rust", "prediction"]
-categories = ["science", "algorithms"]
+repository = "https://github.com/SamoraDC/RustWeatherML"
+keywords = ["machine-learning", "weather", "forecast", "gradient-boosting"]
+categories = ["science"]
 
 [lib]
 name = "rust_weather_ml"
@@ -17,59 +22,133 @@ path = "src/lib.rs"
 name = "daily_predictions"
 path = "src/bin/daily_predictions.rs"
 
+[[bin]]
+name = "train"
+path = "src/bin/train.rs"
+required-features = ["train"]
+
+[[example]]
+name = "contrast"
+required-features = ["train"]
+
+[[example]]
+name = "short_range"
+required-features = ["train"]
+
+[[example]]
+name = "ages"
+required-features = ["train"]
+
+[[example]]
+name = "paths"
+required-features = ["train"]
+
+[[example]]
+name = "regions"
+required-features = ["train"]
+
+[[example]]
+name = "regional_extremes"
+required-features = ["train"]
+
+[[example]]
+name = "bridge"
+required-features = ["train"]
+
+[[example]]
+name = "transfer"
+required-features = ["train"]
+
+[[example]]
+name = "rain_diagnostic"
+required-features = ["train"]
+
+[[example]]
+name = "native_audit"
+required-features = ["train"]
+
+[[example]]
+name = "source_panel"
+required-features = ["train"]
+
+[[example]]
+name = "revisions"
+required-features = ["train"]
+
+[[example]]
+name = "prepare_pool"
+required-features = ["train"]
+
+[[example]]
+name = "peers"
+required-features = ["train"]
+
+[[example]]
+name = "fit_stability"
+required-features = ["train"]
+
+[[example]]
+name = "training_labels"
+required-features = ["train"]
+
+[[example]]
+name = "explain_weather"
+required-features = ["train"]
+
+[[example]]
+name = "sensor_gaps"
+required-features = ["train"]
+
+[[example]]
+name = "distribution_gaps"
+required-features = ["train"]
+
+[[example]]
+name = "flux_envelope"
+required-features = ["train"]
+
+[[example]]
+name = "flux"
+required-features = ["train"]
+
+[[example]]
+name = "receipts"
+required-features = ["train"]
+
 [dependencies]
-# ML libraries (smartcore with serde for model serialization)
-linfa = "0.7"
-linfa-trees = "0.7"
-linfa-linear = "0.7"
-linfa-logistic = "0.7"
-linfa-preprocessing = "0.7"
-smartcore = { version = "0.3", features = ["serde"] }
-
-# Model serialization / hashing
-bincode = "1.3"
-sha2 = "0.10"
-
-# Data handling
-polars = { version = "0.46", features = [
-    "lazy", "parquet", "csv", "json",
-    "dtype-datetime", "dtype-duration",
-    "rolling_window", "strings", "temporal",
-    "rank", "abs", "log", "trigonometry",
-    "round_series", "cum_agg", "is_in"
-] }
-ndarray = { version = "0.16", features = ["serde"] }
-ndarray-stats = "0.6"
-
-# API & serialization
-reqwest = { version = "0.12", features = ["json", "blocking"] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-
-# Utilities
-chrono = { version = "0.4", features = ["serde"] }
-tokio = { version = "1.0", features = ["full"] }
+probability-flux = { version = "0.6.0", path = "crates/probability-flux" }
+front-transport = { version = "0.1.0", path = "crates/front-transport", optional = true }
+revision-regression = { version = "0.1.0", path = "crates/revision-regression" }
+thermal-bridge = { version = "0.1.0", path = "crates/thermal-bridge" }
+thermal-contrast = { version = "0.1.0", path = "crates/thermal-contrast" }
 anyhow = "1.0"
-thiserror = "2.0"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10.4"
+clap = { version = "4.6", features = ["derive"] }
+flate2 = "1.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ureq = "3.6"
+# Already present via TLS. Verify SHA-256 of the exact bytes of a reviewed release.
+ring = { version = "0.17.14", default-features = false }
 
-# Statistics
-statrs = "0.18"
-
-# CLI
-clap = { version = "4.0", features = ["derive"] }
-
-# Logging
-tracing = "0.1"
-tracing-subscriber = "0.3"
+# Only needed to fit models. The scheduled forecast job never compiles these.
+rayon = { version = "1.12", optional = true }
 
 [dev-dependencies]
-criterion = "0.5"
-tempfile = "3.0"
-
-[profile.release]
-opt-level = 3
-lto = true
+tempfile = "3"
 
 [features]
 default = []
-neural = []  # Enable neural network support with Burn
+train = ["probability-flux/research", "dep:front-transport", "front-transport/research", "dep:rayon", "thermal-contrast/research", "thermal-bridge/research", "revision-regression/research"]
+
+[profile.release]
+opt-level = 3
+
+# Some tests train small networks.
+[profile.test]
+opt-level = 3
+
+[lints.clippy]
+# An hour is a position shared by several series, so loops over positions are the clear way to write it.
+needless_range_loop = "allow"

@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "error: the compiled proofs are missing"; exit 1

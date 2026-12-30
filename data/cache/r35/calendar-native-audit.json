@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "v3": {
+      "reported": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": 0.03456594181650122,
+        "achievement": 1.734723475976807e-17,
+        "critical": null,
+        "positive_weeks": 18
+      },
+      "lower": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": -0.04420777812555893,
+        "achievement": 2.7755575615628914e-17,
+        "critical": 0.0,
+        "positive_weeks": 0
+      },
+      "rounding": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": 0.03274715138015608,
+        "achievement": 6.938893903907228e-18,
+        "critical": null,
+        "positive_weeks": 18
+      }
+    },
+    "J1": {
+      "reported": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": -0.0011496018821731304,
+        "achievement": 1.734723475976807e-18,
+        "critical": 0.0,
+        "positive_weeks": 7
+      },
+      "lower": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": -0.030362430917536418,
+        "achievement": 6.938893903907228e-18,
+        "critical": 0.0,
+        "positive_weeks": 0
+      },
+      "rounding": {
+        "eligible": 124971,
+        "fallback": 0,
+        "average": -0.0011203850567335183,
+        "achievement": 5.204170427930421e-18,
+        "critical": 0.0,
+        "positive_weeks": 7
+      }
+    }
+  },
+  "sha": "205dc7696c787fbf3b64851471c47748840edac3217ff8119489e7064933fd18"
+}

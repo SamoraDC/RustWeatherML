@@ -1,0 +1,14 @@
+#!/bin/bash
+# sequential GPU queue, one process at a time, by priority
+cd /home/samoradc/SamoraDC/RustWeatherML/data/cache/pesquisa/estudo; export FIOS=6 MOTOR=gpu; P="../venv/bin/python -u -I"; L=l1/gpu.log
+for v in v3 agn; do $P l1/a4_rede.py $v 1,2,3 >> $L 2>&1; done
+for s in 1 2 3; do $P l1/a2_mestre.py mestre v3 $s real >> $L 2>&1; done
+for s in 1 2 3; do $P l1/a2_mestre.py aluno v3 $s real pool_0,pool_0.5,pool_1 >> $L 2>&1; done
+$P l1/a1_simples.py seed:v3:1 seed:v3:2 seed:v3:3 l1:v3:1 l1:v3:2 l1:v3:3 mono:v3:1 mono:v3:2 mono:v3:3 rec6:v3:1 rec6:v3:2 rec6:v3:3 rec12:v3:1 rec12:v3:2 rec12:v3:3 lr025:v3:1 lr025:v3:2 lr025:v3:3 seed:agn:1 seed:agn:2 seed:agn:3 l1:agn:1 l1:agn:2 l1:agn:3 >> $L 2>&1
+for s in 1 2 3; do $P l1/a2_mestre.py aluno v3 $s real reg_0,reg_0.5,reg_1,cid_0,cid_0.5,cid_1 >> $L 2>&1; done
+for s in 1 2 3; do $P l1/a2_mestre.py mestre v3 $s falso >> $L 2>&1; $P l1/a2_mestre.py aluno v3 $s falso pool_0.5,pool_1 >> $L 2>&1; done
+$P l1/a2b_variancia.py 1,2,3 >> $L 2>&1
+$P l1/a1_simples.py seed:v3:4 seed:v3:5 seed:v3:6 seed:v3:7 seed:v3:8 seed:v3:9 seed:v3:10 >> $L 2>&1
+for v in v3 agn; do $P l1/a4_rede.py $v 1,2,3 falso >> $L 2>&1; done
+for s in 1 2 3; do $P l1/a2_mestre.py mestre agn $s real >> $L 2>&1; $P l1/a2_mestre.py aluno agn $s real pool_0,pool_0.5,pool_1 >> $L 2>&1; done
+echo FIM >> $L

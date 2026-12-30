@@ -1,14 +1,15 @@
-# RustWeatherML
+# 🌤️ RustWeatherML
 
-A production-grade machine learning system for weather prediction built entirely in Rust. This project demonstrates the complete ML lifecycle from data collection to model monitoring, using Evcxr Jupyter kernel for interactive exploration.
+**RustWeatherML forecasts temperature and rain for 14 cities every three hours.** Six Rust notebooks grew into a [V2 production service](production/README.md) and a separate research workspace. Six new libraries now support experiments from correcting a single temperature to estimating its full probability distribution.
 
----
+[Latest forecast JSON](data/predictions/latest.json) · [Dashboard](docs/dashboard/index.html) · [Operations guide](production/README.md) · [Research results](research/2026-12-29/RESULTADOS.md) · [Technical report (PDF)](docs/estudos/2026-12-29/RustWeatherML.pdf) · [Handbook (PDF)](docs/RustWeatherML-Handbook.pdf)
 
 ## 🌍 Live Weather Predictions
 
 > Auto-updated every 3 h via GitHub Actions | Last run: 2026-12-29 21:55 UTC
 
-
+<details>
+<summary><b>View the V2 forecast for all 14 cities</b> · 24, 48, and 72 hours ahead, hourly tables, test scores, and drift</summary>
 
 <!-- BEGIN:LIVE_PREDICTIONS -->
 ### 24-Hour, 48-Hour & 72-Hour Forecast
@@ -505,221 +506,119 @@ Click a city to expand. Each row is one hour; `temp` is our Ridge 24 h model rol
 
 <!-- END:LIVE_PREDICTIONS -->
 
----
+</details>
+
+Forecasts start at each city's **As of** time. Confidence shows historical 24-hour root mean squared error (RMSE). A drift alert indicates a change in model inputs. Measuring forecast error requires later observations.
 
 ## 📋 Project Overview
 
-### Features
+### From notebooks to a forecast service
 
-- **Complete ML Pipeline**: Data collection → Preprocessing → Feature Engineering → Model Training → Evaluation → Monitoring
-- **Multiple ML Libraries**: Side-by-side comparison of linfa, smartcore, rustyml, and Burn
-- **10 Years of Data**: Historical weather data from 2016-2025 for 14 cities worldwide
-- **4 Prediction Tasks**:
-  - Rain prediction (binary classification)
-  - Weather condition classification (6 classes)
-  - Temperature forecasting (24h, 48h, 72h)
-  - Multi-target forecasting (temp + humidity + wind)
-- **Drift Detection**: Automated monitoring for data and concept drift
-- **Live Dashboard**: Daily auto-updated predictions via GitHub Actions
+| Stage | What changed | Status |
+|---|---|---|
+| [Six Jupyter notebooks](notebooks/) | Collect hourly weather, build features, compare models, tune on time splits, evaluate, and monitor drift. | The original experiments and the source of the V2 artifacts. |
+| [V2 production](production/v2/) | Three Ridge regressors predict temperature. A calibrated tree ensemble and Open-Meteo guidance estimate rain risk. Each run saves forecasts and monitors input drift. | **Publishes the forecast above.** The [production contract](models/production_contract.json) identifies the expected artifacts. |
+| [V3 and subsequent trials](research/README.md) | Correct forecasts from up to seven weather models using a shared network, station history, and trees written in Rust. Test the corrections across places and time. | [V3](models/v3/) is a historical benchmark. H35 and H48 are retrospective experiments. |
+| [H51 distribution experiment](research/2026-12-29/flux.md) | Learn how much probability to move between temperature ranges. Evaluate the median, the full distribution, and sensitivity to missing readings. | **Rejected.** H51 met 8 of 40 adoption criteria. |
+| [V4 candidate interface](src/production/release.rs) | Check model and data fingerprints, receipt coverage, independent evaluation, and negative controls before requesting a forecast. | Requires separate review. The [release configuration](production/active.json) keeps V2 active and disables automatic promotion. |
 
-### Data Source
+### Did the new models improve the forecasts?
 
-- **API**: [Open-Meteo](https://open-meteo.com/) (free, unlimited, no API key required)
-- **Historical Data**: 2016-2025 (10 years)
-- **Granularity**: Hourly observations
-- **Total Records**: ~1.2 million
+In the [126-day comparison](research/2026-12-29/RESULTADOS.md) ending January 31, 2026, **124,971 of 127,008 forecasts** had a matching observation. Resampling the 18 weeks kept all cities and lead times together.
 
-### Cities Covered
+| Comparison | What the researchers found |
+|---|---|
+| H48 vs. historical V3 | Mean absolute error fell **3.949%** (weekly 95% interval 3.083% to 4.815%). The gain in Brazil was 2.322%. |
+| H48 vs. the stronger J1 benchmark | The estimated gain was **−0.091%** (−0.354% to +0.171%). The data did not establish an improvement. |
+| H51 vs. H48 with the same nominal reporting delays | Mean absolute error (MAE) rose **0.359%** and the continuous ranked probability score (CRPS) rose **0.314%**. Lower is better for both. Only 5 cities and 3 weeks improved on both measures. |
 
+These percentages average relative changes by city. The study reused development dates and reconstructed nominal issue times. **These results do not establish an improvement over live V2.** V2's test RMSE and the study's MAE measure different quantities on different samples.
 
-| Region              | Cities                                                   |
-| ------------------- | -------------------------------------------------------- |
-| Brazil 🇧🇷         | São Paulo, Rio de Janeiro, São José dos Campos, Campinas |
-| USA 🇺🇸            | New York, Los Angeles                                    |
-| Europe 🇬🇧🇩🇪🇳🇴 | London, Berlin, Oslo                                     |
-| Asia 🇯🇵🇨🇳🇦🇪   | Tokyo, Shanghai, Chongqing, Nanjing, Dubai               |
+H51 brought coverage of the central 80% interval closer to its target, from 78.44% to 80.14%. The interval widened enough to worsen its overall score. Can [disagreement between models warn of overconfidence](research/2026-12-29/VALOR_DO_SINAL.md) without moving the median? The [interactive examples](docs/estudos/2026-12-29/Sinais.html) are synthetic. A weather test still needs fresh observations and actual receipt times.
 
+<details>
+<summary><b>How the research models work</b> · Inputs, corrections, uncertainty, and checks</summary>
 
----
+1. **Align observations and forecasts.** Physical weather models provide guidance at each station. The [timing rules](research/2026-12-29/window-clock.md) distinguish when a forecast was issued, when it arrived, and which hour it predicts. An observation can affect a forecast only after it becomes available.
+2. **Learn local corrections.** A shared network estimates a correction and its uncertainty. Each station tracks errors by lead time. A second memory recalls similar weather while excluding reports that would arrive too late.
+3. **Combine models.** A native Rust tree ensemble learns a global correction. Local models must pass a chronological comparison. Earlier out-of-sample forecasts determine the blend weights.
+4. **Check each product.** Recent observations update the first few hours. Separate components estimate daily highs, lows, rain, and storms. The evaluation tracks point error, interval width, and coverage separately. See the [archived Brazil](assets/outlook-brazil.svg) and [world](assets/outlook-world.svg) charts for examples of the research display.
+5. **Challenge the result.** The [independent audit](research/2026-12-29/verdict.md) checks all 40 criteria against the same forecast keys. [Lean proofs and counterexamples](formal/README.md) establish properties under specific assumptions. Numerical tests and station observations address separate questions.
+
+</details>
+
+### Data sources and coverage
+
+| Source | Role |
+|---|---|
+| [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) | V2 weather inputs and numerical forecasts. Research also uses archived model runs at nominal lead times of one, two, and three days. |
+| [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) and [Aviation Weather Center](https://aviationweather.gov/data/api/) | Station reports (METAR) and a backup source for the research pipeline. |
+| [Meteostat](https://meteostat.net/) | Readings for Oslo-Blindern, which does not issue METAR. |
+| [INMET](https://portal.inmet.gov.br/) | Additional Brazilian stations for the [geographic transfer study](research/2026-12-29/transfer-protocol.md). |
+
+Local conditions can differ from a station or model grid point, especially near the coast or during storms. Many airport stations round temperatures to whole degrees. Forecasts cover up to three days. Use your national weather service for official warnings and safety decisions.
 
 ## 🏗️ Project Structure
 
-```
-RustForMachineLearning/
-├── notebooks/                    # Jupyter notebooks (Evcxr)
-│   ├── 01_data_collection_and_exploration.ipynb
-│   ├── 02_preprocessing_and_feature_engineering.ipynb
-│   ├── 03_feature_selection_and_model_training.ipynb
-│   ├── 04_hyperparameter_tuning.ipynb
-│   ├── 05_evaluation_and_validation.ipynb
-│   └── 06_drift_detection_and_monitoring.ipynb
-├── src/                          # Production Rust code
-│   ├── lib.rs
-│   ├── data/                     # Data loading & API client
-│   ├── preprocessing/            # Data cleaning & transformation
-│   ├── features/                 # Feature engineering & selection
-│   ├── models/                   # ML model implementations
-│   ├── training/                 # Training utilities
-│   ├── evaluation/               # Metrics & visualization
-│   ├── monitoring/               # Drift detection
-│   └── bin/                      # CLI tools
-├── data/                         # Data storage
-│   ├── raw/                      # Raw API data
-│   ├── processed/                # Cleaned data
-│   └── features/                 # Engineered features
-├── models/                       # Trained model artifacts
-├── docs/                         # Documentation
-└── .github/workflows/            # GitHub Actions
-```
+| Path | Purpose |
+|---|---|
+| [production/v2/](production/v2/) | Separate Cargo workspace for operational inference, drift checks, dashboard generation, and README updates. |
+| [models/](models/) | V2 model files, calibration, and reference inputs. The `v3/` subdirectory holds historical research artifacts. |
+| [data/predictions/](data/predictions/) and [data/monitoring_history/](data/monitoring_history/) | Timestamped forecasts and drift snapshots used by the [dashboard](docs/dashboard/README.md). |
+| [src/](src/) and [examples/](examples/) | Candidate data pipeline, features, training, evaluation, inference, and experiment drivers. |
+| [research/](research/) and [formal/](formal/) | Study protocols, independent Python checks, and Lean 4 specifications. |
 
----
+[thermal-contrast](crates/thermal-contrast/README.md) compares providers, [thermal-bridge](crates/thermal-bridge/README.md) uses recent observations, [revision-regression](crates/revision-regression/) studies changes between runs, and [front-transport](crates/front-transport/) studies temperature changes across stations. [probability-flux](crates/probability-flux/README.md) learns distributions. [forecast-audit](crates/forecast-audit/README.md) scores exported forecasts independently of the model that made them.
 
 ## 🚀 Getting Started
 
-### Prerequisites
+Use stable Rust 1.88 or later from the repository root. **Both workspaces have a `daily_predictions` binary. The manifest selects which one runs.**
 
-- Rust (1.70+)
-- Jupyter with Evcxr kernel
-- Git
-
-### Installation
+### Check and run V2
 
 ```bash
-# Clone the repository
-git clone https://github.com/SamoraDC/RustForMachineLearning.git
-cd RustForMachineLearning
-
-# Build the project
-cargo build --release
-
-# Install Evcxr Jupyter kernel (if not already installed)
-cargo install evcxr_jupyter
-evcxr_jupyter --install
+cargo test --locked --manifest-path production/v2/Cargo.toml --test integration_loadmodel
+cargo test --locked --manifest-path production/v2/Cargo.toml --test integration_readme
 ```
 
-### Running the Notebooks
+These suites check model artifacts and safe README updates. For a live run, follow the [operations guide](production/README.md). The V2 command below contacts Open-Meteo and updates local JSON files, the dashboard, and this README. Even V2's `--dry-run` writes JSON.
 
 ```bash
-# Start Jupyter
-jupyter lab
-
-# Navigate to notebooks/ and open the notebooks in order
+cargo run --locked --release --manifest-path production/v2/Cargo.toml --bin daily_predictions
 ```
 
-### Running Daily Predictions
+### Try the research code without the private archive
 
 ```bash
-cargo run --release --bin daily_predictions
+cargo test --locked --release -p probability-flux -p forecast-audit
+cargo test --locked --release --workspace --features train
 ```
 
----
+Tests use fixtures and generated data. Add `--offline` if dependencies are cached.
 
-## 📊 ML Pipeline
+<details>
+<summary><b>Research only</b> · Check private study inputs or validate a reviewed V4 package</summary>
 
-```
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│    DATA     │───▶│  PREPROC    │───▶│  FEATURES   │
-│ COLLECTION  │    │ & WRANGLING │    │ ENGINEERING │
-└─────────────┘    └─────────────┘    └─────────────┘
-       │                 │                   │
-       ▼                 ▼                   ▼
-  Open-Meteo API   Missing values      Lag features
-  14 cities        Outliers            Rolling stats
-  10 years         Normalization       Cyclical encoding
-
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  FEATURE    │───▶│   MODEL     │───▶│  TRAINING   │
-│ SELECTION   │    │ COMPARISON  │    │             │
-└─────────────┘    └─────────────┘    └─────────────┘
-       │                 │                   │
-       ▼                 ▼                   ▼
-  Correlation       linfa            Train/Val/Test
-  Importance        smartcore        Cross-validation
-  Recursive elim    Burn             Early stopping
-
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│   TUNING    │───▶│ EVALUATION  │───▶│ MONITORING  │
-│             │    │             │    │ & DRIFT     │
-└─────────────┘    └─────────────┘    └─────────────┘
-       │                 │                   │
-       ▼                 ▼                   ▼
-  Grid search       Accuracy/F1       Data drift
-  Random search     RMSE/MAE          Concept drift
-  Cross-val         ROC/AUC           Auto-retrain
+```bash
+cargo run --locked --offline --release --features train --bin train -- --preflight --judge-only
+cargo run --locked --offline --release --bin daily_predictions -- --validate-only
 ```
 
----
+The first command needs the private, isolated study export through January 31, 2026 UTC and a local training file. It exits before fitting. Training runs offline and keeps research outputs in the local cache.
 
-## 📈 Model Performance
+The second command checks `bundle.json.gz`, `metrics.json`, and `review.json` under `models/v4/` by default. A missing or inconsistent review stops execution before any weather request. Selecting `--candidate v3` still requires a compatible, reviewed package. The archived V3 weights alone do not qualify. With a valid review, the candidate's `--dry-run` can fetch inputs and print a preview without changing forecast files.
 
-### Classification Tasks
-
-
-| Model               | Rain (Acc) | Rain (F1) | Condition (Acc) | Condition (F1) |
-| ------------------- | ---------- | --------- | --------------- | -------------- |
-| Logistic Regression | --         | --        | --              | --             |
-| Decision Tree       | --         | --        | --              | --             |
-| Random Forest       | --         | --        | --              | --             |
-| Gradient Boosting   | --         | --        | --              | --             |
-| Neural Network      | --         | --        | --              | --             |
-| **Ensemble**        | --         | --        | --              | --             |
-
-
-### Regression Tasks
-
-
-| Model             | Temp 24h (RMSE) | Temp 48h (RMSE) | Temp 72h (RMSE) |
-| ----------------- | --------------- | --------------- | --------------- |
-| Linear Regression | --              | --              | --              |
-| Decision Tree     | --              | --              | --              |
-| Random Forest     | --              | --              | --              |
-| Gradient Boosting | --              | --              | --              |
-| Neural Network    | --              | --              | --              |
-| **Ensemble**      | --              | --              | --              |
-
-
----
-
-## 🔧 Technologies
-
-### ML Libraries
-
-
-| Library                                                | Purpose       | Status |
-| ------------------------------------------------------ | ------------- | ------ |
-| [linfa](https://github.com/rust-ml/linfa)              | Classical ML  | ✅      |
-| [smartcore](https://github.com/smartcorelib/smartcore) | Classical ML  | ✅      |
-| [rustyml](https://github.com/rustyml/rustyml)          | Classical ML  | 🔄     |
-| [Burn](https://github.com/tracel-ai/burn)              | Deep Learning | 🔄     |
-
-
-### Data & Utilities
-
-- **polars**: DataFrame operations
-- **ndarray**: N-dimensional arrays
-- **reqwest**: HTTP client
-- **chrono**: Date/time handling
-- **plotters**: Visualization
-- **statrs**: Statistical functions
-
----
+</details>
 
 ## 📚 Documentation
 
-- [Design Document](docs/plans/2026-01-23-rust-weather-ml-design.md)
-- [API Reference](docs/api.md) *(coming soon)*
-- [Contributing Guide](CONTRIBUTING.md) *(coming soon)*
+- [Technical report (PDF)](docs/estudos/2026-12-29/RustWeatherML.pdf) · [Results by city and week](docs/estudos/2026-12-29/Comparacoes.html) · [Reproduction guide](research/2026-12-29/REPRODUCAO.md)
+- [Documentation handbook (PDF)](docs/RustWeatherML-Handbook.pdf) · [Research index](research/README.md) · [Literature review](research/2026-12-29/LITERATURA.md)
+- [Machine learning guide (PDF)](docs/metodologia/The%20System%20Behind%20Winning%20Models.pdf) · [How the guide applies to weather](docs/metodologia/README.md) · [Original design](docs/plans/2026-01-23-rust-weather-ml-design.md)
+- [Notebook setup](docs/NOTEBOOK_EXECUTION_GUIDE.txt) · [Evcxr Rust kernel](https://github.com/evcxr/evcxr) · [Dashboard and Grafana setup](docs/dashboard/README.md)
 
----
+For the interactive pages, serve the repository root locally with `python3 -m http.server 8000 --bind 127.0.0.1`. Visit `http://127.0.0.1:8000/docs/dashboard/` for V2. For the [December 29 study](docs/estudos/2026-12-29/Inicio.html), you can also extract the [offline package](docs/estudos/2026-12-29/RustWeatherML-local.zip) and open `Inicio.html`. To rebuild the handbook, install markdown-it-py, Beautiful Soup, WeasyPrint, and the Noto fonts, then run `python3 docs/handbook.py`.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- [Open-Meteo](https://open-meteo.com/) for providing free weather data
-- [Rust ML Community](https://github.com/rust-ml) for the excellent ML libraries
-- [Evcxr](https://github.com/evcxr/evcxr) for the Rust Jupyter kernel
+The project code is licensed under the MIT License. Weather data remain subject to each provider's terms.

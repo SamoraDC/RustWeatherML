@@ -1,0 +1,109 @@
+{
+  "generated_at_utc": "2026-12-23T22:22:58Z",
+  "health": {
+    "Berlin": "too_early",
+    "Campinas": "too_early",
+    "Chongqing": "too_early",
+    "Dubai": "too_early",
+    "London": "too_early",
+    "Los Angeles": "too_early",
+    "Nanjing": "too_early",
+    "New York": "too_early",
+    "Oslo": "too_early",
+    "Rio de Janeiro": "too_early",
+    "Sao Jose dos Campos": "too_early",
+    "Sao Paulo": "too_early",
+    "Shanghai": "too_early",
+    "Tokyo": "too_early"
+  },
+  "scoreboard": {
+    "by_city": [
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      },
+      {
+        "forecast": null,
+        "hours": 0
+      }
+    ],
+    "by_lead": [
+      {
+        "forecast": null,
+        "lead_days": 1,
+        "models_mean": null,
+        "same_as_last_known_day": null
+      },
+      {
+        "forecast": null,
+        "lead_days": 2,
+        "models_mean": null,
+        "same_as_last_known_day": null
+      },
+      {
+        "forecast": null,
+        "lead_days": 3,
+        "models_mean": null,
+        "same_as_last_known_day": null
+      }
+    ],
+    "runs": 1,
+    "tomorrow": {
+      "max": null,
+      "max_same_as_today": null,
+      "min": null,
+      "min_same_as_today": null,
+      "rain": null,
+      "rain_same_as_today": null
+    }
+  },
+  "window_days": 30
+}

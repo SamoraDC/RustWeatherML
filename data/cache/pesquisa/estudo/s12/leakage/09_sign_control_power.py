@@ -1,0 +1,12 @@
+"""Leakage lens, 9: can the sign control (claim C6) see a leak? The control draws the sign of every station-day and keeps the INPUTS built from the true errors.
+If s is an independent random sign, E[s y | inputs] = 0 for ANY inputs, even when the inputs contain the answer y itself. So a gain near zero cannot clear the inputs.
+(a) trees on raw rows, with the true error of the target hour itself added as an input (a perfect leak): real target and sign-drawn target; (b) the memory path, where the control does have power: saved raw network, sign-drawn target, delay 2 (legal) and delay 0 (the answer is in the memory)."""
+from common import *; import lightgbm as lgb,time; t0=time.time(); d=dtab('cru_temp'); s,h,y=(np.load(d+k+'.npy') for k in('s','h','y')); X=np.load(d+'X.npy',mmap_mode='r'); F,cel=D.folds(U); tr,te=F[0]; rng=np.random.default_rng(101); a=np.isin(s,U[tr])&(h<LIM*24); b=np.isin(s,U[te])&(h>=A0); i=np.sort(rng.choice(np.flatnonzero(a),160000,False)); j=np.sort(rng.choice(np.flatnonzero(b),80000,False)); sg=rng.choice([-1.,1.],(int(s.max())+1,int(h.max())//24+1)); f=sg[s,h//24]; Xi,Xj=np.asarray(X[i]),np.asarray(X[j]); par=dict(objective='regression_l1',learning_rate=.1,num_leaves=31,min_data_in_leaf=100,verbosity=-1,num_threads=2,seed=1)
+for n,leak in(('honest inputs',False),('inputs + the error of the target hour itself',True)):
+    A_,B_=(np.column_stack([Xi,y[i]]),np.column_stack([Xj,y[j]])) if leak else (Xi,Xj)
+    for t,g in(('real target',np.ones_like(f)),('sign-drawn target (control C6)',f)): m=lgb.train(par,lgb.Dataset(A_,(y*g)[i]),120); p=m.predict(B_,num_threads=2); q=(y*g)[j]; print(f'(a) {n:46} {t:32} gain over zero {100*(1-np.abs(q-p).mean()/np.abs(q).mean()):+.2f}%',f'{time.time()-t0:.0f}s',flush=True)
+me,dp,ey,N,ix=scale('cru_temp'); C=[]; E={}
+for k in range(5):
+    g=F[k][1][2::12]; q=np.flatnonzero(np.isin(s,U[g])); Zr,Y,Mk=ma.denso(np.asarray(X[q])[:,ix],y[q],s[q],h[q],U[g],len(ix)); Ys=Y*sg[U[g]][:,:Y.shape[1],None].astype(np.float32); m=net(f's8/m_cru_temp_longo_s1_k{k}.pt')[0]; f0=run(m,norm(Zr,me,dp)*Mk[...,None],Ys/ey,0*Mk)[0]*ey; C.append(cel[g])
+    for L in(0,1,2): p=run(m,norm(Zr,me,dp)*Mk[...,None],Ys/ey,Mk,atraso=L)[0]*ey-f0; ok=Mk[:,a2:]>0; E.setdefault(L,[]).append((np.abs(Ys)[:,a2:][ok].sum(),np.abs(Ys-np.clip(p,-5,5))[:,a2:][ok].sum()))
+for L,v in E.items(): v=np.array(v).sum(0); print(f'(b) memory part alone on the sign-drawn target, delay {L}: gain over zero {100*(1-v[1]/v[0]):+.2f}%')

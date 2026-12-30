@@ -1,0 +1,18 @@
+    Finished `release` profile [optimized] target(s) in 0.27s
+     Running tests/forward.rs (target/release/deps/forward-4b5eea05cb5424d3)
+
+running 1 test
+test all_secondary_learners_fit_and_replay_past_the_embargo ... [CPU +90s] 87.1°C, peak 88.9°C, 218 MiB, pauses 0s
+[CPU +180s] 88.1°C, peak 92.1°C, 246 MiB, pauses 24s
+[CPU +270s] 87.8°C, peak 98.4°C, 255 MiB, pauses 43s
+[CPU +360s] 87.2°C, peak 98.4°C, 208 MiB, pauses 47s
+[CPU +450s] 88.8°C, peak 98.9°C, 199 MiB, pauses 68s
+[CPU +540s] 88.6°C, peak 98.9°C, 204 MiB, pauses 90s
+[CPU +630s] 87.1°C, peak 98.9°C, 237 MiB, pauses 99s
+[CPU +720s] 86.6°C, peak 98.9°C, 228 MiB, pauses 100s
+synthetic 8064 rows, protected 2127 forecasts including 42 first, 5937 later forecasts changed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 748.09s
+
+[CPU] 748.6s, peak sampled 98.9°C, pauses 100s

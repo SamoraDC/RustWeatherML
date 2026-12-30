@@ -1,0 +1,14 @@
+[package]
+name = "revision-regression"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Learn the incremental response to a revision of a forecast across groups"
+publish = false
+
+[features]
+default = []
+research = []
+
+[lints.clippy]
+needless_range_loop = "allow"

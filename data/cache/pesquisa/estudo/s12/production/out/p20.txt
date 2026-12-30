@@ -1,0 +1,29 @@
+pool, month since training | MAE base, trees on the filter, raw 600 steps, raw 1800 steps | gain % raw 1800 over base, over trees
+   1 (month  2) 1.1354 0.8189 0.8038 0.7975 | +27.20 [24.101, 30.293] | +2.24 [0.944, 3.54]
+   2 (month  3) 1.0936 0.7970 0.7831 0.7779 | +26.67 [24.16, 29.18] | +2.33 [1.623, 3.047]
+   3 (month  4) 1.0140 0.7486 0.7350 0.7309 | +23.94 [19.785, 28.086] | +1.73 [0.698, 2.767]
+   4 (month  5) 1.0654 0.7299 0.7125 0.7088 | +29.34 [24.927, 33.762] | +2.30 [1.001, 3.607]
+   5 (month  6) 1.1296 0.7633 0.7518 0.7468 | +29.31 [25.567, 33.055] | +1.60 [0.157, 3.048]
+   6 (month  7) 1.1695 0.7715 0.7593 0.7521 | +31.26 [26.631, 35.887] | +1.93 [0.464, 3.397]
+   7 (month  8) 1.1559 0.7662 0.7499 0.7419 | +31.11 [26.757, 35.468] | +2.76 [1.363, 4.156]
+   8 (month  9) 1.1180 0.7710 0.7565 0.7497 | +28.79 [25.373, 32.202] | +2.35 [0.928, 3.765]
+   9 (month 10) 1.0765 0.7639 0.7548 0.7479 | +27.55 [23.412, 31.68] | +1.85 [0.415, 3.287]
+  10 (month 11) 1.0950 0.7958 0.7877 0.7830 | +25.95 [22.59, 29.299] | +1.55 [0.786, 2.306]
+  11 (month 12) 1.1084 0.8206 0.8172 0.8126 | +24.38 [20.654, 28.099] | +0.97 [0.35, 1.581]
+  12 (month  1) 1.1077 0.8233 0.8174 0.8106 | +24.86 [20.892, 28.817] | +1.48 [0.799, 2.151]
+  slope of the gain over the trees per month of age -0.074
+  months 1-4 over trees +2.32 [1.876, 2.773] | over base +27.65 [26.097, 29.2]
+  5-8        over trees +2.21 [1.353, 3.077] | over base +30.62 [28.133, 33.106]
+  9-12       over trees +1.50 [1.099, 1.89] | over base +26.29 [24.221, 28.363]
+saved forecasts reproduced, block 8784 max diff C 0.00078
+saved forecasts reproduced, block 11664 max diff C 0.00077
+saved forecasts reproduced, block 14592 max diff C 0.00055
+cities, days 1-3: gain % of the refitted network over the frozen one (positive = refit helps)
+  block 11664: network of hour 8784 -> refitted: +1.594 [1.212, 1.976] | Brazil +0.780 [-0.103, 1.663] | MAE [0.8063 0.8998 0.9908] -> [0.7993 0.8833 0.9674]
+  block 14592: network of hour 8784 -> refitted: +2.531 [1.562, 3.501] | Brazil +2.542 [1.397, 3.688] | MAE [0.8181 0.9047 0.9977] -> [0.804  0.8793 0.9639]
+  block 14592: network of hour 11664 -> refitted: +0.547 [0.145, 0.949] | Brazil +0.786 [0.306, 1.267] | MAE [0.8081 0.8855 0.9698] -> [0.804  0.8793 0.9639]
+  frozen since Jan 2025      against v3 -1.41 [-2.094, -0.732] | half-half blend against v3 +1.39 [1.059, 1.723]
+  refitted every 4 months    against v3 +0.02 [-0.508, 0.54] | half-half blend against v3 +1.86 [1.583, 2.128]
+single against double precision, last block: max 8.784834374608863e-06 C, mean 4.93779713540339e-07
+memory one day older: gain -0.006 [-0.027, 0.015] | Oslo -0.12
+151s

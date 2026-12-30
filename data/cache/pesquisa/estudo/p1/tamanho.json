@@ -1,0 +1,2621 @@
+{
+ "coef_all": {
+  "names": [
+   "spread",
+   "jump",
+   "growth",
+   "dt3",
+   "dt24",
+   "cloud",
+   "cloud_dis",
+   "wind",
+   "cape",
+   "own3",
+   "own20",
+   "timing",
+   "spread24"
+  ],
+  "by_block": [
+   [
+    0.1065,
+    0.0681,
+    -0.0008,
+    0.0301,
+    0.0194,
+    0.0153,
+    0.0105,
+    -0.0644,
+    0.0567,
+    0.0164,
+    -0.008,
+    0.0819,
+    0.0214
+   ],
+   [
+    0.1043,
+    0.0679,
+    0.0013,
+    0.0236,
+    0.0215,
+    0.0154,
+    0.0137,
+    -0.0664,
+    0.0562,
+    0.028,
+    0.0035,
+    0.0849,
+    0.0204
+   ],
+   [
+    0.1001,
+    0.0678,
+    0.0005,
+    0.0252,
+    0.0194,
+    0.0147,
+    0.0087,
+    -0.0648,
+    0.0642,
+    0.0241,
+    0.0074,
+    0.0824,
+    0.026
+   ],
+   [
+    0.1008,
+    0.0673,
+    0.0015,
+    0.0218,
+    0.0182,
+    0.0207,
+    0.0061,
+    -0.058,
+    0.0643,
+    0.0213,
+    0.0214,
+    0.0843,
+    0.0284
+   ],
+   [
+    0.0996,
+    0.0685,
+    0.0006,
+    0.0212,
+    0.0214,
+    0.0218,
+    0.0058,
+    -0.0599,
+    0.0663,
+    0.017,
+    0.0324,
+    0.0835,
+    0.0315
+   ],
+   [
+    0.1,
+    0.0687,
+    0.0016,
+    0.027,
+    0.0184,
+    0.0207,
+    0.0084,
+    -0.0598,
+    0.0693,
+    0.0146,
+    0.0458,
+    0.0824,
+    0.0356
+   ]
+  ]
+ },
+ "all": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1326,
+    "ic": [
+     0.114,
+     0.152
+    ]
+   },
+   "crps": [
+    1.59,
+    [
+     1.289,
+     1.918
+    ]
+   ],
+   "interval": [
+    4.763,
+    [
+     3.945,
+     5.615
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.892,
+    4.982,
+    4.435
+   ],
+   "cover": 0.803,
+   "crps_abs": [
+    0.7104,
+    0.6987
+   ],
+   "by_city": {
+    "sao_paulo": 5.49,
+    "rio_de_janeiro": 1.96,
+    "sao_jose_dos_campos": 5.91,
+    "campinas": 5.68
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.1115,
+    "ic": [
+     0.097,
+     0.126
+    ]
+   },
+   "crps": [
+    1.189,
+    [
+     1.047,
+     1.333
+    ]
+   ],
+   "interval": [
+    3.594,
+    [
+     3.176,
+     4.008
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.879,
+    3.714,
+    3.259
+   ],
+   "cover": 0.811,
+   "crps_abs": [
+    0.678,
+    0.6699
+   ],
+   "by_city": {
+    "new_york": 3.69,
+    "los_angeles": 4.41,
+    "london": 3.8,
+    "berlin": 2.08,
+    "oslo": 6.37,
+    "tokyo": 2.46,
+    "shanghai": 3.62,
+    "chongqing": 3.22,
+    "nanjing": 3.77,
+    "dubai": 2.51
+   }
+  }
+ },
+ "all_no_own": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1276,
+    "ic": [
+     0.109,
+     0.146
+    ]
+   },
+   "crps": [
+    1.49,
+    [
+     1.197,
+     1.805
+    ]
+   ],
+   "interval": [
+    4.441,
+    [
+     3.642,
+     5.271
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.584,
+    4.674,
+    4.088
+   ],
+   "cover": 0.807,
+   "crps_abs": [
+    0.7104,
+    0.6994
+   ],
+   "by_city": {
+    "sao_paulo": 5.34,
+    "rio_de_janeiro": 1.67,
+    "sao_jose_dos_campos": 5.62,
+    "campinas": 5.13
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.1077,
+    "ic": [
+     0.094,
+     0.122
+    ]
+   },
+   "crps": [
+    1.111,
+    [
+     0.972,
+     1.248
+    ]
+   ],
+   "interval": [
+    3.354,
+    [
+     2.949,
+     3.756
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.595,
+    3.444,
+    3.082
+   ],
+   "cover": 0.815,
+   "crps_abs": [
+    0.678,
+    0.6704
+   ],
+   "by_city": {
+    "new_york": 3.4,
+    "los_angeles": 3.77,
+    "london": 3.36,
+    "berlin": 1.95,
+    "oslo": 6.21,
+    "tokyo": 2.37,
+    "shanghai": 3.61,
+    "chongqing": 3.02,
+    "nanjing": 3.51,
+    "dubai": 2.33
+   }
+  }
+ },
+ "only_spread": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.077,
+    "ic": [
+     0.065,
+     0.089
+    ]
+   },
+   "crps": [
+    0.844,
+    [
+     0.675,
+     1.025
+    ]
+   ],
+   "interval": [
+    2.54,
+    [
+     2.068,
+     3.04
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    2.416,
+    2.531,
+    2.659
+   ],
+   "cover": 0.813,
+   "crps_abs": [
+    0.7104,
+    0.7043
+   ],
+   "by_city": {
+    "sao_paulo": 3.0,
+    "rio_de_janeiro": 1.6,
+    "sao_jose_dos_campos": 2.73,
+    "campinas": 2.83
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0712,
+    "ic": [
+     0.062,
+     0.082
+    ]
+   },
+   "crps": [
+    0.64,
+    [
+     0.561,
+     0.723
+    ]
+   ],
+   "interval": [
+    1.971,
+    [
+     1.714,
+     2.218
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    2.056,
+    1.813,
+    2.046
+   ],
+   "cover": 0.823,
+   "crps_abs": [
+    0.678,
+    0.6737
+   ],
+   "by_city": {
+    "new_york": 1.66,
+    "los_angeles": 2.2,
+    "london": 2.6,
+    "berlin": 1.35,
+    "oslo": 4.17,
+    "tokyo": 1.57,
+    "shanghai": 1.69,
+    "chongqing": 2.22,
+    "nanjing": 0.99,
+    "dubai": 1.27
+   }
+  }
+ },
+ "only_jump": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0494,
+    "ic": [
+     0.037,
+     0.062
+    ]
+   },
+   "crps": [
+    0.513,
+    [
+     0.378,
+     0.677
+    ]
+   ],
+   "interval": [
+    1.494,
+    [
+     1.136,
+     1.904
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    2.2,
+    2.187,
+    0.191
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.7104,
+    0.7066
+   ],
+   "by_city": {
+    "sao_paulo": 1.82,
+    "rio_de_janeiro": 0.44,
+    "sao_jose_dos_campos": 2.02,
+    "campinas": 1.7
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0468,
+    "ic": [
+     0.039,
+     0.054
+    ]
+   },
+   "crps": [
+    0.384,
+    [
+     0.31,
+     0.46
+    ]
+   ],
+   "interval": [
+    1.164,
+    [
+     0.949,
+     1.376
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.623,
+    1.727,
+    0.291
+   ],
+   "cover": 0.823,
+   "crps_abs": [
+    0.678,
+    0.6754
+   ],
+   "by_city": {
+    "new_york": 0.73,
+    "los_angeles": 1.44,
+    "london": 1.15,
+    "berlin": 0.6,
+    "oslo": 2.57,
+    "tokyo": 0.71,
+    "shanghai": 1.33,
+    "chongqing": 1.34,
+    "nanjing": 0.23,
+    "dubai": 1.54
+   }
+  }
+ },
+ "only_growth": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0002,
+    "ic": [
+     -0.001,
+     0.001
+    ]
+   },
+   "crps": [
+    0.011,
+    [
+     0.0,
+     0.021
+    ]
+   ],
+   "interval": [
+    0.022,
+    [
+     -0.009,
+     0.053
+    ]
+   ],
+   "blocks": 0.67,
+   "cities": 0.75,
+   "interval_by_lead": [
+    -0.145,
+    0.233,
+    -0.029
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.7104,
+    0.7103
+   ],
+   "by_city": {
+    "sao_paulo": 0.03,
+    "rio_de_janeiro": -0.03,
+    "sao_jose_dos_campos": 0.01,
+    "campinas": 0.07
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0016,
+    "ic": [
+     0.001,
+     0.002
+    ]
+   },
+   "crps": [
+    0.011,
+    [
+     0.005,
+     0.017
+    ]
+   ],
+   "interval": [
+    0.032,
+    [
+     0.012,
+     0.051
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 0.9,
+   "interval_by_lead": [
+    -0.15,
+    0.187,
+    0.041
+   ],
+   "cover": 0.825,
+   "crps_abs": [
+    0.678,
+    0.678
+   ],
+   "by_city": {
+    "new_york": 0.07,
+    "los_angeles": 0.01,
+    "london": 0.04,
+    "berlin": -0.04,
+    "oslo": 0.11,
+    "tokyo": 0.04,
+    "shanghai": 0.05,
+    "chongqing": 0.03,
+    "nanjing": 0.01,
+    "dubai": 0.01
+   }
+  }
+ },
+ "only_dt3": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0037,
+    "ic": [
+     -0.0,
+     0.007
+    ]
+   },
+   "crps": [
+    0.027,
+    [
+     -0.013,
+     0.067
+    ]
+   ],
+   "interval": [
+    0.099,
+    [
+     -0.016,
+     0.212
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 0.75,
+   "interval_by_lead": [
+    0.057,
+    0.11,
+    0.126
+   ],
+   "cover": 0.818,
+   "crps_abs": [
+    0.7104,
+    0.7102
+   ],
+   "by_city": {
+    "sao_paulo": 0.22,
+    "rio_de_janeiro": -0.04,
+    "sao_jose_dos_campos": 0.07,
+    "campinas": 0.15
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0029,
+    "ic": [
+     0.0,
+     0.006
+    ]
+   },
+   "crps": [
+    0.042,
+    [
+     0.018,
+     0.069
+    ]
+   ],
+   "interval": [
+    0.09,
+    [
+     0.016,
+     0.171
+    ]
+   ],
+   "blocks": 0.67,
+   "cities": 0.7,
+   "interval_by_lead": [
+    0.104,
+    0.07,
+    0.097
+   ],
+   "cover": 0.825,
+   "crps_abs": [
+    0.678,
+    0.6777
+   ],
+   "by_city": {
+    "new_york": 0.02,
+    "los_angeles": 0.66,
+    "london": 0.02,
+    "berlin": -0.05,
+    "oslo": 0.0,
+    "tokyo": 0.01,
+    "shanghai": -0.11,
+    "chongqing": 0.18,
+    "nanjing": 0.37,
+    "dubai": -0.2
+   }
+  }
+ },
+ "only_dt24": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0059,
+    "ic": [
+     0.002,
+     0.011
+    ]
+   },
+   "crps": [
+    0.045,
+    [
+     -0.001,
+     0.096
+    ]
+   ],
+   "interval": [
+    0.145,
+    [
+     0.018,
+     0.28
+    ]
+   ],
+   "blocks": 0.67,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.096,
+    0.169,
+    0.167
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.7104,
+    0.7101
+   ],
+   "by_city": {
+    "sao_paulo": 0.16,
+    "rio_de_janeiro": 0.24,
+    "sao_jose_dos_campos": 0.04,
+    "campinas": 0.14
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0057,
+    "ic": [
+     0.002,
+     0.01
+    ]
+   },
+   "crps": [
+    0.029,
+    [
+     0.001,
+     0.059
+    ]
+   ],
+   "interval": [
+    0.103,
+    [
+     0.022,
+     0.188
+    ]
+   ],
+   "blocks": 0.67,
+   "cities": 0.7,
+   "interval_by_lead": [
+    0.111,
+    0.105,
+    0.097
+   ],
+   "cover": 0.826,
+   "crps_abs": [
+    0.678,
+    0.6778
+   ],
+   "by_city": {
+    "new_york": 0.12,
+    "los_angeles": 0.36,
+    "london": 0.08,
+    "berlin": -0.03,
+    "oslo": 0.1,
+    "tokyo": 0.08,
+    "shanghai": -0.03,
+    "chongqing": 0.22,
+    "nanjing": -0.03,
+    "dubai": 0.17
+   }
+  }
+ },
+ "only_cloud": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0051,
+    "ic": [
+     0.002,
+     0.008
+    ]
+   },
+   "crps": [
+    0.05,
+    [
+     0.01,
+     0.092
+    ]
+   ],
+   "interval": [
+    0.151,
+    [
+     0.046,
+     0.263
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.189,
+    0.142,
+    0.123
+   ],
+   "cover": 0.823,
+   "crps_abs": [
+    0.7104,
+    0.71
+   ],
+   "by_city": {
+    "sao_paulo": 0.07,
+    "rio_de_janeiro": 0.07,
+    "sao_jose_dos_campos": 0.16,
+    "campinas": 0.3
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0001,
+    "ic": [
+     -0.003,
+     0.003
+    ]
+   },
+   "crps": [
+    -0.015,
+    [
+     -0.039,
+     0.008
+    ]
+   ],
+   "interval": [
+    -0.02,
+    [
+     -0.088,
+     0.047
+    ]
+   ],
+   "blocks": 0.5,
+   "cities": 0.5,
+   "interval_by_lead": [
+    -0.063,
+    -0.02,
+    0.016
+   ],
+   "cover": 0.826,
+   "crps_abs": [
+    0.678,
+    0.6781
+   ],
+   "by_city": {
+    "new_york": 0.24,
+    "los_angeles": -0.37,
+    "london": -0.1,
+    "berlin": 0.06,
+    "oslo": -0.23,
+    "tokyo": 0.02,
+    "shanghai": 0.21,
+    "chongqing": -0.04,
+    "nanjing": -0.23,
+    "dubai": 0.24
+   }
+  }
+ },
+ "only_cloud_dis": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": -0.0001,
+    "ic": [
+     -0.001,
+     0.001
+    ]
+   },
+   "crps": [
+    -0.007,
+    [
+     -0.015,
+     -0.0
+    ]
+   ],
+   "interval": [
+    -0.021,
+    [
+     -0.042,
+     -0.001
+    ]
+   ],
+   "blocks": 0.17,
+   "cities": 0.25,
+   "interval_by_lead": [
+    -0.005,
+    -0.034,
+    -0.022
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.7104,
+    0.7104
+   ],
+   "by_city": {
+    "sao_paulo": -0.03,
+    "rio_de_janeiro": -0.03,
+    "sao_jose_dos_campos": 0.03,
+    "campinas": -0.04
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0001,
+    "ic": [
+     -0.001,
+     0.001
+    ]
+   },
+   "crps": [
+    0.004,
+    [
+     -0.002,
+     0.011
+    ]
+   ],
+   "interval": [
+    0.016,
+    [
+     -0.003,
+     0.036
+    ]
+   ],
+   "blocks": 0.67,
+   "cities": 0.6,
+   "interval_by_lead": [
+    0.026,
+    -0.001,
+    0.024
+   ],
+   "cover": 0.825,
+   "crps_abs": [
+    0.678,
+    0.678
+   ],
+   "by_city": {
+    "new_york": -0.03,
+    "los_angeles": -0.05,
+    "london": 0.08,
+    "berlin": 0.04,
+    "oslo": 0.06,
+    "tokyo": -0.02,
+    "shanghai": -0.02,
+    "chongqing": 0.02,
+    "nanjing": 0.05,
+    "dubai": 0.04
+   }
+  }
+ },
+ "only_wind": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0138,
+    "ic": [
+     0.007,
+     0.02
+    ]
+   },
+   "crps": [
+    0.078,
+    [
+     0.011,
+     0.149
+    ]
+   ],
+   "interval": [
+    0.226,
+    [
+     0.02,
+     0.438
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 0.75,
+   "interval_by_lead": [
+    0.286,
+    0.251,
+    0.149
+   ],
+   "cover": 0.824,
+   "crps_abs": [
+    0.7104,
+    0.7098
+   ],
+   "by_city": {
+    "sao_paulo": 0.81,
+    "rio_de_janeiro": -0.46,
+    "sao_jose_dos_campos": 0.07,
+    "campinas": 0.49
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.016,
+    "ic": [
+     0.011,
+     0.021
+    ]
+   },
+   "crps": [
+    0.119,
+    [
+     0.07,
+     0.169
+    ]
+   ],
+   "interval": [
+    0.269,
+    [
+     0.132,
+     0.414
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 0.7,
+   "interval_by_lead": [
+    0.34,
+    0.252,
+    0.227
+   ],
+   "cover": 0.826,
+   "crps_abs": [
+    0.678,
+    0.6772
+   ],
+   "by_city": {
+    "new_york": 0.59,
+    "los_angeles": 0.15,
+    "london": 0.73,
+    "berlin": 0.05,
+    "oslo": 0.62,
+    "tokyo": -0.25,
+    "shanghai": 0.37,
+    "chongqing": -0.74,
+    "nanjing": 1.26,
+    "dubai": -0.09
+   }
+  }
+ },
+ "only_cape": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0243,
+    "ic": [
+     0.017,
+     0.031
+    ]
+   },
+   "crps": [
+    0.293,
+    [
+     0.204,
+     0.395
+    ]
+   ],
+   "interval": [
+    0.828,
+    [
+     0.571,
+     1.092
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.876,
+    0.877,
+    0.739
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.7104,
+    0.7082
+   ],
+   "by_city": {
+    "sao_paulo": 0.75,
+    "rio_de_janeiro": 0.44,
+    "sao_jose_dos_campos": 1.32,
+    "campinas": 0.81
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": -0.0033,
+    "ic": [
+     -0.01,
+     0.003
+    ]
+   },
+   "crps": [
+    0.025,
+    [
+     -0.041,
+     0.088
+    ]
+   ],
+   "interval": [
+    0.077,
+    [
+     -0.092,
+     0.246
+    ]
+   ],
+   "blocks": 0.5,
+   "cities": 0.5,
+   "interval_by_lead": [
+    0.096,
+    0.109,
+    0.032
+   ],
+   "cover": 0.822,
+   "crps_abs": [
+    0.678,
+    0.6778
+   ],
+   "by_city": {
+    "new_york": 0.28,
+    "los_angeles": -0.04,
+    "london": -0.01,
+    "berlin": 0.17,
+    "oslo": 0.25,
+    "tokyo": -0.24,
+    "shanghai": -0.05,
+    "chongqing": -0.69,
+    "nanjing": 0.8,
+    "dubai": 0.31
+   }
+  }
+ },
+ "only_own3": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0114,
+    "ic": [
+     0.005,
+     0.017
+    ]
+   },
+   "crps": [
+    0.167,
+    [
+     0.106,
+     0.236
+    ]
+   ],
+   "interval": [
+    0.477,
+    [
+     0.294,
+     0.675
+    ]
+   ],
+   "blocks": 0.83,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.551,
+    0.435,
+    0.45
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.7104,
+    0.7092
+   ],
+   "by_city": {
+    "sao_paulo": 0.31,
+    "rio_de_janeiro": 0.32,
+    "sao_jose_dos_campos": 0.6,
+    "campinas": 0.68
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0094,
+    "ic": [
+     0.005,
+     0.013
+    ]
+   },
+   "crps": [
+    0.173,
+    [
+     0.142,
+     0.205
+    ]
+   ],
+   "interval": [
+    0.509,
+    [
+     0.418,
+     0.612
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.669,
+    0.477,
+    0.411
+   ],
+   "cover": 0.822,
+   "crps_abs": [
+    0.678,
+    0.6769
+   ],
+   "by_city": {
+    "new_york": 0.2,
+    "los_angeles": 1.2,
+    "london": 0.85,
+    "berlin": 0.18,
+    "oslo": 0.83,
+    "tokyo": 0.19,
+    "shanghai": 0.0,
+    "chongqing": 0.43,
+    "nanjing": 0.6,
+    "dubai": 0.6
+   }
+  }
+ },
+ "only_own20": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0069,
+    "ic": [
+     0.003,
+     0.011
+    ]
+   },
+   "crps": [
+    0.178,
+    [
+     0.119,
+     0.238
+    ]
+   ],
+   "interval": [
+    0.519,
+    [
+     0.349,
+     0.694
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.398,
+    0.475,
+    0.671
+   ],
+   "cover": 0.816,
+   "crps_abs": [
+    0.7104,
+    0.7091
+   ],
+   "by_city": {
+    "sao_paulo": 0.19,
+    "rio_de_janeiro": 0.48,
+    "sao_jose_dos_campos": 0.49,
+    "campinas": 0.91
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0085,
+    "ic": [
+     0.005,
+     0.012
+    ]
+   },
+   "crps": [
+    0.167,
+    [
+     0.132,
+     0.206
+    ]
+   ],
+   "interval": [
+    0.5,
+    [
+     0.392,
+     0.624
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.618,
+    0.493,
+    0.415
+   ],
+   "cover": 0.821,
+   "crps_abs": [
+    0.678,
+    0.6769
+   ],
+   "by_city": {
+    "new_york": 0.25,
+    "los_angeles": 1.51,
+    "london": 0.84,
+    "berlin": 0.26,
+    "oslo": 0.58,
+    "tokyo": 0.19,
+    "shanghai": 0.0,
+    "chongqing": 0.38,
+    "nanjing": 0.5,
+    "dubai": 0.48
+   }
+  }
+ },
+ "only_timing": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0581,
+    "ic": [
+     0.048,
+     0.068
+    ]
+   },
+   "crps": [
+    0.702,
+    [
+     0.554,
+     0.852
+    ]
+   ],
+   "interval": [
+    2.077,
+    [
+     1.664,
+     2.481
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.952,
+    2.093,
+    2.175
+   ],
+   "cover": 0.813,
+   "crps_abs": [
+    0.7104,
+    0.7052
+   ],
+   "by_city": {
+    "sao_paulo": 2.51,
+    "rio_de_janeiro": 0.62,
+    "sao_jose_dos_campos": 2.52,
+    "campinas": 2.65
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0576,
+    "ic": [
+     0.049,
+     0.066
+    ]
+   },
+   "crps": [
+    0.527,
+    [
+     0.458,
+     0.598
+    ]
+   ],
+   "interval": [
+    1.638,
+    [
+     1.438,
+     1.836
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.617,
+    1.583,
+    1.71
+   ],
+   "cover": 0.822,
+   "crps_abs": [
+    0.678,
+    0.6744
+   ],
+   "by_city": {
+    "new_york": 1.36,
+    "los_angeles": 1.54,
+    "london": 1.22,
+    "berlin": 1.46,
+    "oslo": 2.69,
+    "tokyo": 1.32,
+    "shanghai": 1.89,
+    "chongqing": 2.0,
+    "nanjing": 1.77,
+    "dubai": 1.14
+   }
+  }
+ },
+ "only_spread24": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0439,
+    "ic": [
+     0.03,
+     0.057
+    ]
+   },
+   "crps": [
+    0.486,
+    [
+     0.312,
+     0.681
+    ]
+   ],
+   "interval": [
+    1.488,
+    [
+     1.004,
+     2.017
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.302,
+    1.528,
+    1.617
+   ],
+   "cover": 0.811,
+   "crps_abs": [
+    0.7104,
+    0.7069
+   ],
+   "by_city": {
+    "sao_paulo": 1.83,
+    "rio_de_janeiro": 0.9,
+    "sao_jose_dos_campos": 1.37,
+    "campinas": 1.85
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0485,
+    "ic": [
+     0.038,
+     0.061
+    ]
+   },
+   "crps": [
+    0.481,
+    [
+     0.378,
+     0.584
+    ]
+   ],
+   "interval": [
+    1.463,
+    [
+     1.153,
+     1.775
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.583,
+    1.307,
+    1.511
+   ],
+   "cover": 0.822,
+   "crps_abs": [
+    0.678,
+    0.6748
+   ],
+   "by_city": {
+    "new_york": 1.03,
+    "los_angeles": 2.59,
+    "london": 1.73,
+    "berlin": 0.11,
+    "oslo": 3.58,
+    "tokyo": 0.61,
+    "shanghai": 1.04,
+    "chongqing": 2.36,
+    "nanjing": 0.04,
+    "dubai": 1.53
+   }
+  }
+ },
+ "greedy": [
+  [
+   "baseline",
+   0.7089648657815131
+  ],
+  [
+   "spread",
+   0.7039886148558157
+  ],
+  [
+   "timing",
+   0.702092258076299
+  ],
+  [
+   "jump",
+   0.7011306896383972
+  ],
+  [
+   "cape",
+   0.7003788852551719
+  ],
+  [
+   "own3",
+   0.6998737359454905
+  ]
+ ],
+ "all_late": {
+  "BR": {
+   "rank_ref": 0.1782,
+   "rank_gain": {
+    "v": 0.1321,
+    "ic": [
+     0.1,
+     0.159
+    ]
+   },
+   "crps": [
+    1.854,
+    [
+     1.38,
+     2.347
+    ]
+   ],
+   "interval": [
+    5.594,
+    [
+     4.329,
+     6.9
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    5.551,
+    5.9,
+    5.336
+   ],
+   "cover": 0.825,
+   "crps_abs": [
+    0.7429,
+    0.729
+   ],
+   "by_city": {
+    "sao_paulo": 5.88,
+    "rio_de_janeiro": 4.48,
+    "sao_jose_dos_campos": 5.84,
+    "campinas": 6.18
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.0993,
+   "rank_gain": {
+    "v": 0.1094,
+    "ic": [
+     0.089,
+     0.131
+    ]
+   },
+   "crps": [
+    1.037,
+    [
+     0.855,
+     1.225
+    ]
+   ],
+   "interval": [
+    3.259,
+    [
+     2.771,
+     3.763
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.801,
+    3.442,
+    2.671
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.635,
+    0.6284
+   ],
+   "by_city": {
+    "new_york": 2.94,
+    "los_angeles": 3.5,
+    "london": 4.58,
+    "berlin": 2.33,
+    "oslo": 6.27,
+    "tokyo": 3.3,
+    "shanghai": 4.27,
+    "chongqing": 2.42,
+    "nanjing": 0.59,
+    "dubai": 2.39
+   }
+  }
+ },
+ "small2_late": {
+  "BR": {
+   "rank_ref": 0.1782,
+   "rank_gain": {
+    "v": 0.0987,
+    "ic": [
+     0.074,
+     0.121
+    ]
+   },
+   "crps": [
+    1.307,
+    [
+     0.962,
+     1.646
+    ]
+   ],
+   "interval": [
+    3.959,
+    [
+     2.982,
+     4.925
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.512,
+    4.157,
+    4.176
+   ],
+   "cover": 0.835,
+   "crps_abs": [
+    0.7429,
+    0.7331
+   ],
+   "by_city": {
+    "sao_paulo": 4.31,
+    "rio_de_janeiro": 3.44,
+    "sao_jose_dos_campos": 3.98,
+    "campinas": 4.11
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.0993,
+   "rank_gain": {
+    "v": 0.0891,
+    "ic": [
+     0.071,
+     0.108
+    ]
+   },
+   "crps": [
+    0.762,
+    [
+     0.647,
+     0.878
+    ]
+   ],
+   "interval": [
+    2.426,
+    [
+     2.078,
+     2.749
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 0.9,
+   "interval_by_lead": [
+    2.545,
+    2.226,
+    2.512
+   ],
+   "cover": 0.828,
+   "crps_abs": [
+    0.635,
+    0.6301
+   ],
+   "by_city": {
+    "new_york": 1.84,
+    "los_angeles": 2.89,
+    "london": 3.5,
+    "berlin": 2.31,
+    "oslo": 5.23,
+    "tokyo": 2.68,
+    "shanghai": 2.76,
+    "chongqing": 1.97,
+    "nanjing": -0.03,
+    "dubai": 1.12
+   }
+  }
+ },
+ "small2": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.093,
+    "ic": [
+     0.079,
+     0.106
+    ]
+   },
+   "crps": [
+    1.097,
+    [
+     0.885,
+     1.323
+    ]
+   ],
+   "interval": [
+    3.288,
+    [
+     2.674,
+     3.902
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.129,
+    3.282,
+    3.437
+   ],
+   "cover": 0.809,
+   "crps_abs": [
+    0.7104,
+    0.7024
+   ],
+   "by_city": {
+    "sao_paulo": 3.9,
+    "rio_de_janeiro": 1.61,
+    "sao_jose_dos_campos": 3.76,
+    "campinas": 3.89
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0898,
+    "ic": [
+     0.078,
+     0.102
+    ]
+   },
+   "crps": [
+    0.874,
+    [
+     0.779,
+     0.973
+    ]
+   ],
+   "interval": [
+    2.692,
+    [
+     2.395,
+     2.987
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    2.713,
+    2.547,
+    2.809
+   ],
+   "cover": 0.82,
+   "crps_abs": [
+    0.678,
+    0.672
+   ],
+   "by_city": {
+    "new_york": 2.36,
+    "los_angeles": 2.96,
+    "london": 2.8,
+    "berlin": 2.03,
+    "oslo": 5.05,
+    "tokyo": 2.19,
+    "shanghai": 2.73,
+    "chongqing": 3.16,
+    "nanjing": 2.02,
+    "dubai": 1.62
+   }
+  }
+ },
+ "small3_late": {
+  "BR": {
+   "rank_ref": 0.1782,
+   "rank_gain": {
+    "v": 0.1066,
+    "ic": [
+     0.08,
+     0.131
+    ]
+   },
+   "crps": [
+    1.44,
+    [
+     1.046,
+     1.846
+    ]
+   ],
+   "interval": [
+    4.329,
+    [
+     3.193,
+     5.444
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.252,
+    4.802,
+    3.941
+   ],
+   "cover": 0.832,
+   "crps_abs": [
+    0.7429,
+    0.7321
+   ],
+   "by_city": {
+    "sao_paulo": 4.65,
+    "rio_de_janeiro": 3.59,
+    "sao_jose_dos_campos": 4.64,
+    "campinas": 4.43
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.0993,
+   "rank_gain": {
+    "v": 0.0946,
+    "ic": [
+     0.076,
+     0.113
+    ]
+   },
+   "crps": [
+    0.838,
+    [
+     0.713,
+     0.969
+    ]
+   ],
+   "interval": [
+    2.647,
+    [
+     2.274,
+     3.014
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 0.9,
+   "interval_by_lead": [
+    2.897,
+    2.719,
+    2.386
+   ],
+   "cover": 0.826,
+   "crps_abs": [
+    0.635,
+    0.6296
+   ],
+   "by_city": {
+    "new_york": 1.86,
+    "los_angeles": 2.99,
+    "london": 3.47,
+    "berlin": 2.22,
+    "oslo": 5.44,
+    "tokyo": 3.15,
+    "shanghai": 3.24,
+    "chongqing": 2.44,
+    "nanjing": -0.04,
+    "dubai": 1.68
+   }
+  }
+ },
+ "small3": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1057,
+    "ic": [
+     0.09,
+     0.122
+    ]
+   },
+   "crps": [
+    1.248,
+    [
+     1.007,
+     1.505
+    ]
+   ],
+   "interval": [
+    3.711,
+    [
+     3.043,
+     4.419
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.823,
+    3.969,
+    3.362
+   ],
+   "cover": 0.808,
+   "crps_abs": [
+    0.7104,
+    0.7012
+   ],
+   "by_city": {
+    "sao_paulo": 4.46,
+    "rio_de_janeiro": 1.65,
+    "sao_jose_dos_campos": 4.49,
+    "campinas": 4.24
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0991,
+    "ic": [
+     0.087,
+     0.112
+    ]
+   },
+   "crps": [
+    0.974,
+    [
+     0.859,
+     1.093
+    ]
+   ],
+   "interval": [
+    3.003,
+    [
+     2.662,
+     3.349
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.191,
+    3.082,
+    2.783
+   ],
+   "cover": 0.819,
+   "crps_abs": [
+    0.678,
+    0.6714
+   ],
+   "by_city": {
+    "new_york": 2.59,
+    "los_angeles": 3.49,
+    "london": 3.05,
+    "berlin": 2.11,
+    "oslo": 5.73,
+    "tokyo": 2.35,
+    "shanghai": 3.04,
+    "chongqing": 3.6,
+    "nanjing": 2.01,
+    "dubai": 2.06
+   }
+  }
+ },
+ "small4_late": {
+  "BR": {
+   "rank_ref": 0.1782,
+   "rank_gain": {
+    "v": 0.1173,
+    "ic": [
+     0.089,
+     0.142
+    ]
+   },
+   "crps": [
+    1.614,
+    [
+     1.193,
+     2.05
+    ]
+   ],
+   "interval": [
+    4.81,
+    [
+     3.604,
+     6.002
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.809,
+    5.232,
+    4.402
+   ],
+   "cover": 0.831,
+   "crps_abs": [
+    0.7429,
+    0.7308
+   ],
+   "by_city": {
+    "sao_paulo": 5.03,
+    "rio_de_janeiro": 4.24,
+    "sao_jose_dos_campos": 5.21,
+    "campinas": 4.76
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.0993,
+   "rank_gain": {
+    "v": 0.0983,
+    "ic": [
+     0.079,
+     0.119
+    ]
+   },
+   "crps": [
+    0.85,
+    [
+     0.706,
+     1.004
+    ]
+   ],
+   "interval": [
+    2.703,
+    [
+     2.301,
+     3.122
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    2.991,
+    2.801,
+    2.385
+   ],
+   "cover": 0.827,
+   "crps_abs": [
+    0.635,
+    0.6296
+   ],
+   "by_city": {
+    "new_york": 1.9,
+    "los_angeles": 2.73,
+    "london": 3.42,
+    "berlin": 2.25,
+    "oslo": 5.43,
+    "tokyo": 3.15,
+    "shanghai": 3.73,
+    "chongqing": 2.33,
+    "nanjing": 0.35,
+    "dubai": 1.75
+   }
+  }
+ },
+ "small4": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1186,
+    "ic": [
+     0.101,
+     0.135
+    ]
+   },
+   "crps": [
+    1.417,
+    [
+     1.159,
+     1.694
+    ]
+   ],
+   "interval": [
+    4.202,
+    [
+     3.475,
+     4.957
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.371,
+    4.434,
+    3.825
+   ],
+   "cover": 0.807,
+   "crps_abs": [
+    0.7104,
+    0.7
+   ],
+   "by_city": {
+    "sao_paulo": 4.83,
+    "rio_de_janeiro": 1.93,
+    "sao_jose_dos_campos": 5.4,
+    "campinas": 4.65
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0998,
+    "ic": [
+     0.087,
+     0.113
+    ]
+   },
+   "crps": [
+    1.019,
+    [
+     0.9,
+     1.141
+    ]
+   ],
+   "interval": [
+    3.128,
+    [
+     2.777,
+     3.481
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.305,
+    3.246,
+    2.881
+   ],
+   "cover": 0.816,
+   "crps_abs": [
+    0.678,
+    0.6711
+   ],
+   "by_city": {
+    "new_york": 2.77,
+    "los_angeles": 3.42,
+    "london": 3.02,
+    "berlin": 2.23,
+    "oslo": 5.8,
+    "tokyo": 2.58,
+    "shanghai": 3.53,
+    "chongqing": 3.09,
+    "nanjing": 2.83,
+    "dubai": 2.02
+   }
+  }
+ },
+ "small5_late": {
+  "BR": {
+   "rank_ref": 0.1782,
+   "rank_gain": {
+    "v": 0.119,
+    "ic": [
+     0.091,
+     0.143
+    ]
+   },
+   "crps": [
+    1.695,
+    [
+     1.275,
+     2.133
+    ]
+   ],
+   "interval": [
+    5.116,
+    [
+     3.938,
+     6.297
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    5.136,
+    5.466,
+    4.758
+   ],
+   "cover": 0.827,
+   "crps_abs": [
+    0.7429,
+    0.7302
+   ],
+   "by_city": {
+    "sao_paulo": 5.2,
+    "rio_de_janeiro": 4.4,
+    "sao_jose_dos_campos": 5.4,
+    "campinas": 5.46
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.0993,
+   "rank_gain": {
+    "v": 0.1003,
+    "ic": [
+     0.081,
+     0.121
+    ]
+   },
+   "crps": [
+    0.911,
+    [
+     0.763,
+     1.079
+    ]
+   ],
+   "interval": [
+    2.899,
+    [
+     2.476,
+     3.34
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.302,
+    3.015,
+    2.475
+   ],
+   "cover": 0.823,
+   "crps_abs": [
+    0.635,
+    0.6292
+   ],
+   "by_city": {
+    "new_york": 2.16,
+    "los_angeles": 3.14,
+    "london": 3.87,
+    "berlin": 2.41,
+    "oslo": 5.74,
+    "tokyo": 3.22,
+    "shanghai": 3.71,
+    "chongqing": 2.38,
+    "nanjing": 0.39,
+    "dubai": 1.97
+   }
+  }
+ },
+ "small5": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.1231,
+    "ic": [
+     0.105,
+     0.14
+    ]
+   },
+   "crps": [
+    1.487,
+    [
+     1.22,
+     1.783
+    ]
+   ],
+   "interval": [
+    4.447,
+    [
+     3.706,
+     5.227
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    4.642,
+    4.654,
+    4.072
+   ],
+   "cover": 0.805,
+   "crps_abs": [
+    0.7104,
+    0.6995
+   ],
+   "by_city": {
+    "sao_paulo": 4.93,
+    "rio_de_janeiro": 2.15,
+    "sao_jose_dos_campos": 5.68,
+    "campinas": 5.02
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.1032,
+    "ic": [
+     0.09,
+     0.118
+    ]
+   },
+   "crps": [
+    1.088,
+    [
+     0.964,
+     1.217
+    ]
+   ],
+   "interval": [
+    3.339,
+    [
+     2.981,
+     3.712
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    3.583,
+    3.453,
+    3.044
+   ],
+   "cover": 0.813,
+   "crps_abs": [
+    0.678,
+    0.6706
+   ],
+   "by_city": {
+    "new_york": 2.93,
+    "los_angeles": 4.03,
+    "london": 3.43,
+    "berlin": 2.3,
+    "oslo": 5.98,
+    "tokyo": 2.64,
+    "shanghai": 3.52,
+    "chongqing": 3.31,
+    "nanjing": 3.08,
+    "dubai": 2.19
+   }
+  }
+ },
+ "control0": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0412,
+    "ic": [
+     0.031,
+     0.051
+    ]
+   },
+   "crps": [
+    0.436,
+    [
+     0.335,
+     0.556
+    ]
+   ],
+   "interval": [
+    1.266,
+    [
+     0.982,
+     1.575
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.141,
+    1.35,
+    1.298
+   ],
+   "cover": 0.82,
+   "crps_abs": [
+    0.7106,
+    0.7075
+   ],
+   "by_city": {
+    "sao_paulo": 1.2,
+    "rio_de_janeiro": 1.19,
+    "sao_jose_dos_campos": 1.22,
+    "campinas": 1.45
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0288,
+    "ic": [
+     0.021,
+     0.036
+    ]
+   },
+   "crps": [
+    0.335,
+    [
+     0.287,
+     0.385
+    ]
+   ],
+   "interval": [
+    0.989,
+    [
+     0.86,
+     1.123
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.007,
+    0.96,
+    1.006
+   ],
+   "cover": 0.822,
+   "crps_abs": [
+    0.6781,
+    0.6758
+   ],
+   "by_city": {
+    "new_york": 0.88,
+    "los_angeles": 1.16,
+    "london": 1.45,
+    "berlin": 0.62,
+    "oslo": 1.65,
+    "tokyo": 0.48,
+    "shanghai": 0.55,
+    "chongqing": 0.94,
+    "nanjing": 1.19,
+    "dubai": 0.95
+   }
+  }
+ },
+ "control1": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0391,
+    "ic": [
+     0.027,
+     0.051
+    ]
+   },
+   "crps": [
+    0.459,
+    [
+     0.35,
+     0.572
+    ]
+   ],
+   "interval": [
+    1.329,
+    [
+     1.005,
+     1.637
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.107,
+    1.401,
+    1.458
+   ],
+   "cover": 0.818,
+   "crps_abs": [
+    0.7102,
+    0.7069
+   ],
+   "by_city": {
+    "sao_paulo": 0.85,
+    "rio_de_janeiro": 1.27,
+    "sao_jose_dos_campos": 1.4,
+    "campinas": 1.8
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0329,
+    "ic": [
+     0.025,
+     0.041
+    ]
+   },
+   "crps": [
+    0.377,
+    [
+     0.321,
+     0.43
+    ]
+   ],
+   "interval": [
+    1.108,
+    [
+     0.952,
+     1.267
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.08,
+    1.064,
+    1.178
+   ],
+   "cover": 0.823,
+   "crps_abs": [
+    0.6782,
+    0.6756
+   ],
+   "by_city": {
+    "new_york": 0.66,
+    "los_angeles": 1.68,
+    "london": 1.7,
+    "berlin": 0.76,
+    "oslo": 1.93,
+    "tokyo": 0.79,
+    "shanghai": 0.51,
+    "chongqing": 0.8,
+    "nanjing": 1.13,
+    "dubai": 1.13
+   }
+  }
+ },
+ "control2": {
+  "BR": {
+   "rank_ref": 0.1397,
+   "rank_gain": {
+    "v": 0.0382,
+    "ic": [
+     0.028,
+     0.047
+    ]
+   },
+   "crps": [
+    0.418,
+    [
+     0.328,
+     0.513
+    ]
+   ],
+   "interval": [
+    1.208,
+    [
+     0.936,
+     1.472
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    1.066,
+    1.27,
+    1.277
+   ],
+   "cover": 0.82,
+   "crps_abs": [
+    0.7104,
+    0.7074
+   ],
+   "by_city": {
+    "sao_paulo": 1.04,
+    "rio_de_janeiro": 1.32,
+    "sao_jose_dos_campos": 1.25,
+    "campinas": 1.23
+   }
+  },
+  "OUT": {
+   "rank_ref": 0.1083,
+   "rank_gain": {
+    "v": 0.0285,
+    "ic": [
+     0.021,
+     0.037
+    ]
+   },
+   "crps": [
+    0.311,
+    [
+     0.259,
+     0.367
+    ]
+   ],
+   "interval": [
+    0.923,
+    [
+     0.766,
+     1.083
+    ]
+   ],
+   "blocks": 1.0,
+   "cities": 1.0,
+   "interval_by_lead": [
+    0.926,
+    0.945,
+    0.909
+   ],
+   "cover": 0.824,
+   "crps_abs": [
+    0.6782,
+    0.6761
+   ],
+   "by_city": {
+    "new_york": 0.73,
+    "los_angeles": 1.4,
+    "london": 1.43,
+    "berlin": 0.81,
+    "oslo": 1.27,
+    "tokyo": 0.42,
+    "shanghai": 0.62,
+    "chongqing": 0.87,
+    "nanjing": 0.74,
+    "dubai": 0.95
+   }
+  }
+ }
+}

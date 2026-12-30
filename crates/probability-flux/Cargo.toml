@@ -1,0 +1,13 @@
+[package]
+name = "probability-flux"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Learn conservative probability transfers over a continuous forecast distribution"
+readme = "README.md"
+[features]
+default = []
+research = []
+[lints.clippy]
+needless_range_loop = "allow"
