@@ -41,6 +41,8 @@ jobs:
           key: ${{ runner.os }}-test-v2-${{ hashFiles('production/v2/Cargo.lock') }}
       - run: bash -n .github/publish.sh
       - run: python3 -I -B production/test_gate.py
+      - name: Preserve the V2 feed and live README markers on every channel
+        run: python3 -I -B production/v2_check.py
       - run: cargo test --release --locked --manifest-path production/v2/Cargo.toml --lib --test integration_loadmodel
       - name: Replay the active V2 feed in a temporary directory
         run: |
