@@ -120,6 +120,28 @@ class ReleaseChecks(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 gate.transition("v4")
 
+    def test_v2_requires_no_network_or_approval_lookup(self):
+        with patch.object(gate, "merged_change") as lookup:
+            gate.authorize("v2")
+            lookup.assert_not_called()
+
+    def test_reject_direct_push_and_combined_submission(self):
+        with patch.object(gate.subprocess, "check_output", side_effect=["a"*40, b"[]"]):
+            with self.assertRaises(ValueError):
+                gate.authorize("v3")
+        with patch.object(gate, "merged_change", return_value="b"*40):
+            with self.assertRaises(ValueError):
+                gate.authorize("v4")
+
+    def test_distinct_merged_pull_requests_in_order(self):
+        def merged(sha):
+            return json.dumps([dict(merged_at="2026-12-29", base=dict(ref="main"), merge_commit_sha=sha)])
+        replies = ["a"*40, merged("a"*40), "b"*40, merged("b"*40)]
+        with patch.object(gate.subprocess, "check_output", side_effect=replies), patch.object(gate.subprocess, "run") as run:
+            gate.authorize("v4")
+            run.assert_called_once_with(["git", "merge-base", "--is-ancestor", "b"*40, "a"*40+"^1"],
+                                        cwd=self.root, check=True)
+
     def test_no_symlink_substitution(self):
         (self.root / "production/alias").symlink_to("active.json")
         with self.assertRaises(ValueError):
