@@ -1,191 +1,624 @@
 # 🌤️ RustWeatherML
 
-Temperature, rain and storm forecasts for 14 cities. This local research checkout keeps the last saved public forecast below, with its original timestamp. The experimental models have no release approval.
+**RustWeatherML forecasts temperature and rain for 14 cities every three hours.** Six Rust notebooks grew into a [V2 production service](production/README.md) and a separate research workspace. Six new libraries now support experiments from correcting a single temperature to estimating its full probability distribution.
 
-[Technical report](docs/estudos/2026-12-29/RustWeatherML.pdf) · [Documentation handbook](docs/RustWeatherML-Handbook.pdf) · [Study and replication](research/README.md) · [Distribution learner](crates/probability-flux/README.md) · [Independent verifier](crates/forecast-audit/README.md) · [Formal checks](formal/README.md)
+[Latest forecast JSON](data/predictions/latest.json) · [Dashboard](docs/dashboard/index.html) · [Operations guide](production/README.md) · [Research results](research/2026-12-29/RESULTADOS.md) · [Technical report (PDF)](docs/estudos/2026-12-29/RustWeatherML.pdf) · [Handbook (PDF)](docs/RustWeatherML-Handbook.pdf)
+
+## 🌍 Live Weather Predictions
+
+> Auto-updated every 3 h via GitHub Actions | Last run: 2026-12-29 21:55 UTC
+
+<details>
+<summary><b>View the V2 forecast for all 14 cities</b> · 24, 48, and 72 hours ahead, hourly tables, test scores, and drift</summary>
 
 <!-- BEGIN:LIVE_PREDICTIONS -->
-**Updated Wed 23 Dec 2026, 22:22 UTC (19:22 in São Paulo).** Forecast for each city's own calendar day.
+### 24-Hour, 48-Hour & 72-Hour Forecast
 
-| City | Now | Today<br><sub>max&nbsp;/&nbsp;min,&nbsp;rain</sub> | Tomorrow<br><sub>max&nbsp;/&nbsp;min,&nbsp;rain</sub> | In 2 days<br><sub>max&nbsp;/&nbsp;min,&nbsp;rain</sub> | Heads-up |
-|:--|:--|:--|:--|:--|:--|
-| 🇧🇷 **São Paulo** | **27°**<br><sub>19:00</sub> | **34°** / 22°<br>⛅ 4% | **36°** / 24°<br>⛈️ 41% | **35°** / 24°<br>⛈️ 66% | ⛈️ storms tomorrow, in&nbsp;2&nbsp;days |
-| 🇧🇷 **Rio de Janeiro** | **32°**&nbsp;⛅<br><sub>19:00</sub> | **35°** / 27°<br>⛅ 6% | **35°** / 27°<br>☀️ 5% | **35°** / 27°<br>☀️ 1% | |
-| 🇧🇷 **São José dos Campos** | **24°**&nbsp;☁️<br><sub>19:00</sub> | **36°** / 21°<br>⛅ 9% | **36°** / 23°<br>⛈️ 46% | **37°** / 23°<br>⛈️ 36% | ⛈️ storms tomorrow, in&nbsp;2&nbsp;days |
-| 🇧🇷 **Campinas** | **31°**&nbsp;⛅<br><sub>19:00</sub> | **34°** / 22°<br>☀️ 3% | **36°** / 24°<br>⛅ 23% | **36°** / 24°<br>⛈️ 42% | ⛈️ storms in&nbsp;2&nbsp;days |
-| 🇺🇸 **New York** | **16°**&nbsp;☁️<br><sub>16:51</sub> | **17°** / 7°<br>🌧️ 82% | **18°** / 14°<br>🌧️ 100% | **13°** / 1°<br>🌧️ 99% | 📉 −5° in&nbsp;2&nbsp;days |
-| 🇺🇸 **Los Angeles** | **16°**&nbsp;☀️<br><sub>13:53</sub> | **16°** / 7°<br>☀️ 1% | **19°** / 6°<br>⛅ 1% | **18°** / 7°<br>⛅ 1% | |
-| 🇬🇧 **London** | **12°**&nbsp;☀️<br><sub>21:50</sub> | **12°** / 7°<br>☁️ 2% | **14°** / 10°<br>☁️ 40% | **15°** / 13°<br>☁️ 35% | |
-| 🇩🇪 **Berlin** | **5°**&nbsp;☁️<br><sub>22:50</sub> | **5°** / 0°<br>— | **10°** / 5°<br>🌧️ 100% | **8°** / 4°<br>🌧️ 80% | 📈 +5° tomorrow |
-| 🇳🇴 **Oslo** | ≈ **4°**<br><sub>23:22</sub> | **5°** / 4°<br>— | **4°** / 3°<br>🌧️ 96% | **6°** / 3°<br>🌧️ 97% | |
-| 🇯🇵 **Tokyo** | **8°**&nbsp;☁️<br><sub>07:00</sub> | **15°** / 7°<br>⛅ 47% | **10°** / 6°<br>🌧️ 100% | **8°** / 3°<br>🌧️ 83% | 📉 −5° tomorrow |
-| 🇨🇳 **Shanghai** | **7°**&nbsp;☁️<br><sub>06:00</sub> | **9°** / 7°<br>🌧️ 99% | **9°** / 3°<br>🌧️ 85% | **3°** / −2°<br>☀️ 2% | 📉 −6° in&nbsp;2&nbsp;days |
-| 🇨🇳 **Chongqing** | **7°**&nbsp;☀️<br><sub>06:00</sub> | **10°** / 6°<br>☁️ 20% | **10°** / 6°<br>☁️ 46% | **9°** / 5°<br>🌧️ 51% | |
-| 🇨🇳 **Nanjing** | **5°**&nbsp;☁️<br><sub>06:00</sub> | **7°** / 5°<br>🌧️ 95% | **8°** / 0°<br>☀️ 21% | **3°** / −5°<br>☀️ 1% | 📉 −5° in&nbsp;2&nbsp;days |
-| 🇦🇪 **Dubai** | **18°**<br><sub>02:00</sub> | **24°** / 15°<br>☀️ 0% | **24°** / 16°<br>☀️ 0% | **24°** / 15°<br>☀️ 0% | |
+| City | Country | As of (local) | Current | +24h | +48h | +72h | Rain 24h | NWP precip | ML only | Confidence |
+|------|---------|---------------|---------|------|------|------|----------|------------|---------|------------|
+| Sao Paulo | 🇧🇷 | 23:00 | +24.1°C | +26.1°C | +26.6°C | +26.3°C |  50% | 0.7 mm (2h) |  96% | ±3.5°C |
+| Rio de Janeiro | 🇧🇷 | 23:00 | +27.0°C | +28.9°C | +29.7°C | +29.6°C |  12% | 0.0 mm (0h) |  71% | ±3.5°C |
+| Sao Jose dos Campos | 🇧🇷 | 23:00 | +23.8°C | +25.8°C | +26.5°C | +26.3°C |  25% | 0.1 mm (0h) |  65% | ±3.5°C |
+| Campinas | 🇧🇷 | 23:00 | +23.8°C | +25.4°C | +25.8°C | +25.9°C |  28% | 0.1 mm (0h) |  96% | ±3.5°C |
+| New York | 🇺🇸 | 23:00 | +4.5°C | +1.4°C | +1.6°C | +3.5°C |  26% | 0.4 mm (1h) |  81% | ±3.5°C |
+| Los Angeles | 🇺🇸 | 23:00 | +14.7°C | +14.3°C | +14.3°C | +15.4°C |  62% | 1.5 mm (3h) |  35% | ±3.5°C |
+| London | 🇬🇧 | 23:00 | +7.7°C | +9.4°C | +10.2°C | +9.8°C |  28% | 0.1 mm (0h) |  96% | ±3.5°C |
+| Berlin | 🇩🇪 | 23:00 | +6.7°C | +6.0°C | +7.0°C | +6.9°C |  14% | 0.0 mm (0h) |  96% | ±3.5°C |
+| Oslo | 🇳🇴 | 23:00 | +5.1°C | +4.3°C | +4.9°C | +5.7°C |  11% | 0.0 mm (0h) |  65% | ±3.5°C |
+| Tokyo | 🇯🇵 | 23:00 | +4.3°C | +5.4°C | +6.7°C | +7.9°C |   6% | 0.0 mm (0h) |  12% | ±3.5°C |
+| Shanghai | 🇨🇳 | 23:00 | +4.2°C | +5.9°C | +6.4°C | +7.2°C |   6% | 0.0 mm (0h) |  20% | ±3.5°C |
+| Chongqing | 🇨🇳 | 23:00 | +9.6°C | +9.9°C | +10.1°C | +10.6°C |  11% | 0.0 mm (0h) |  65% | ±3.5°C |
+| Nanjing | 🇨🇳 | 23:00 | +3.8°C | +5.5°C | +6.0°C | +7.1°C |   6% | 0.0 mm (0h) |  11% | ±3.5°C |
+| Dubai | 🇦🇪 | 23:00 | +19.3°C | +19.8°C | +19.9°C | +20.4°C |  13% | 0.0 mm (0h) |  81% | ±3.5°C |
 
-<sub>°C and chance of rain at the station (today: from now until midnight). Now is the last station reading, in local time; ≈ marks a model estimate where the station reports late.</sub>
+> **How to read the rain columns.** `Rain 24h` is the **blended** probability that there will be any rain at all in the next 24 h, computed as `α·p_NWP + (1−α)·p_ML` with `α = 0.9`. The physical NWP signal dominates because the ML classifier was trained on a target (`precip_sum_next_24h > 0 mm`) that was 73.6 % positive in the training set and therefore has a positive prior bias. `NWP precip` shows the *actual* predicted rainfall in millimetres from Open-Meteo's numerical weather model, plus how many hours will have any precipitation. `ML only` shows the bagging-ensemble probability in isolation so you can see the drift. `+24h`, `+48h`, `+72h` come from dedicated Ridge (α=10) regressors trained in Notebook 05 on `temp_next_{24,48,72}h` with RMSE 3.5 / 4.5 / 5.1 °C. `Confidence` is ±1σ = ±RMSE of the 24 h test. `As of (local)` is the city's local timestamp of the last observed hour that anchors the forecast (end of the Open-Meteo past window, typically 23:00 of the previous day).
 
-### Next 72 hours in Brazil
+### Hourly Predictions (next 24 h, per city)
 
-<img src="assets/outlook-brazil.svg" width="100%" alt="Temperature and chance of rain in the Brazilian cities">
+Click a city to expand. Each row is one hour; `temp` is our Ridge 24 h model rolled across the past 24 hours, `rain %` is the calibrated bagging probability, `precip` and `clouds` and `wind` come from Open-Meteo's own NWP forecast.
 
-<details>
-<summary><b>Next 72 hours in the other cities</b></summary>
+<details><summary><strong>🇧🇷 Sao Paulo</strong> — Cfa, America/Sao_Paulo</summary>
 
-<img src="assets/outlook-world.svg" width="100%" alt="Temperature and chance of rain in the other cities">
-
-</details>
-
-<details>
-<summary><b>Hour by hour, next 24 h</b></summary>
-
-| City | +3 h | +6 h | +9 h | +12 h | +15 h | +18 h | +21 h | +24 h |
-|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| 🇧🇷 São Paulo | <sub>22h</sub> **27°** · 3% | <sub>01h</sub> **26°** · 1% | <sub>04h</sub> **25°** · 1% | <sub>07h</sub> **26°** · 1% | <sub>10h</sub> **32°** · 1% | <sub>13h</sub> **35°** · 2% | <sub>16h</sub> **32°** · 14% | <sub>19h</sub> **29°** · 17% |
-| 🇧🇷 Rio de Janeiro | <sub>22h</sub> **30°** · 4% | <sub>01h</sub> **28°** · 4% | <sub>04h</sub> **28°** · 3% | <sub>07h</sub> **29°** · 1% | <sub>10h</sub> **32°** · 0% | <sub>13h</sub> **34°** · 0% | <sub>16h</sub> **33°** · 0% | <sub>19h</sub> **31°** · 0% |
-| 🇧🇷 São José dos Campos | <sub>22h</sub> **24°** · 7% | <sub>01h</sub> **23°** · 5% | <sub>04h</sub> **22°** · 2% | <sub>07h</sub> **24°** · 1% | <sub>10h</sub> **31°** · 1% | <sub>13h</sub> **35°** · 1% | <sub>16h</sub> **34°** · 10% | <sub>19h</sub> **28°** · 19% |
-| 🇧🇷 Campinas | <sub>22h</sub> **28°** · 2% | <sub>01h</sub> **25°** · 1% | <sub>04h</sub> **24°** · 2% | <sub>07h</sub> **26°** · 1% | <sub>10h</sub> **32°** · 1% | <sub>13h</sub> **35°** · 1% | <sub>16h</sub> **36°** · 2% | <sub>19h</sub> **30°** · 14% |
-| 🇺🇸 New York | <sub>20h</sub> **16°** · 42% | <sub>23h</sub> **16°** · 78% | <sub>02h</sub> **16°** · 98% | <sub>05h</sub> **16°** · 99% | <sub>08h</sub> **16°** · 99% | <sub>11h</sub> **17°** · 99% | <sub>14h</sub> **17°** · 98% | <sub>17h</sub> **17°** · 96% |
-| 🇺🇸 Los Angeles | <sub>17h</sub> **15°** · 0% | <sub>20h</sub> **13°** · 0% | <sub>23h</sub> **10°** · 0% | <sub>02h</sub> **8°** · 0% | <sub>05h</sub> **7°** · 0% | <sub>08h</sub> **9°** · 0% | <sub>11h</sub> **16°** · 0% | <sub>14h</sub> **18°** · 1% |
-| 🇬🇧 London | <sub>01h</sub> **12°** · 2% | <sub>04h</sub> **11°** · 2% | <sub>07h</sub> **11°** · 2% | <sub>10h</sub> **11°** · 3% | <sub>13h</sub> **13°** · 5% | <sub>16h</sub> **14°** · 13% | <sub>19h</sub> **14°** · 14% | <sub>22h</sub> **14°** · 7% |
-| 🇩🇪 Berlin | <sub>02h</sub> **6°** · 94% | <sub>05h</sub> **7°** · 98% | <sub>08h</sub> **8°** · 96% | <sub>11h</sub> **9°** · 88% | <sub>14h</sub> **9°** · 69% | <sub>17h</sub> **8°** · 66% | <sub>20h</sub> **8°** · 65% | <sub>23h</sub> **7°** · 32% |
-| 🇳🇴 Oslo | <sub>02h</sub> **4°** · 66% | <sub>05h</sub> **4°** · 80% | <sub>08h</sub> **3°** · 73% | <sub>11h</sub> **3°** · 60% | <sub>14h</sub> **4°** · 59% | <sub>17h</sub> **4°** · 23% | <sub>20h</sub> **3°** · 27% | <sub>23h</sub> **3°** · 35% |
-| 🇯🇵 Tokyo | <sub>10h</sub> **11°** · 29% | <sub>13h</sub> **13°** · 2% | <sub>16h</sub> **14°** · 2% | <sub>19h</sub> **13°** · 3% | <sub>22h</sub> **11°** · 4% | <sub>01h</sub> **10°** · 8% | <sub>04h</sub> **9°** · 62% | <sub>07h</sub> **8°** · 86% |
-| 🇨🇳 Shanghai | <sub>09h</sub> **9°** · 86% | <sub>12h</sub> **9°** · 98% | <sub>15h</sub> **9°** · 97% | <sub>18h</sub> **8°** · 93% | <sub>21h</sub> **8°** · 97% | <sub>00h</sub> **8°** · 96% | <sub>03h</sub> **7°** · 82% | <sub>06h</sub> **6°** · 26% |
-| 🇨🇳 Chongqing | <sub>09h</sub> **7°** · 5% | <sub>12h</sub> **8°** · 6% | <sub>15h</sub> **9°** · 3% | <sub>18h</sub> **9°** · 2% | <sub>21h</sub> **8°** · 1% | <sub>00h</sub> **7°** · 4% | <sub>03h</sub> **7°** · 4% | <sub>06h</sub> **7°** · 12% |
-| 🇨🇳 Nanjing | <sub>09h</sub> **6°** · 35% | <sub>12h</sub> **6°** · 61% | <sub>15h</sub> **6°** · 55% | <sub>18h</sub> **6°** · 87% | <sub>21h</sub> **6°** · 82% | <sub>00h</sub> **5°** · 60% | <sub>03h</sub> **4°** · 21% | <sub>06h</sub> **2°** · 2% |
-| 🇦🇪 Dubai | <sub>05h</sub> **16°** · 0% | <sub>08h</sub> **16°** · 0% | <sub>11h</sub> **23°** · 0% | <sub>14h</sub> **24°** · 0% | <sub>17h</sub> **23°** · 0% | <sub>20h</sub> **22°** · 0% | <sub>23h</sub> **20°** · 0% | <sub>02h</sub> **18°** · 0% |
-
-<sub>Local time · temperature · chance of rain in the three hours up to it</sub>
-
-</details>
-
-### How accurate is it?
-
-Average error one day ahead, measured at the stations on days the models never saw (15 Apr to 22 Dec 2026):
-
-| | Brazil | All 14 cities | 7 models averaged, uncorrected |
-|:--|:--|:--|:--|
-| Temperature, hour by hour | **0.9 °C** | **0.8 °C** | 1.2 °C |
-| Maximum of the day | **0.9 °C** | **0.8 °C** | 1.2 °C |
-| Minimum of the day | **0.6 °C** | **0.6 °C** | 1.0 °C |
-| Rainy or dry day, called right | **86%** | **88%** | 84% |
-
-Hour by hour, the average error is 0.9 °C two days ahead and 1.0 °C three days ahead.
-
-<details>
-<summary><b>How good are the heads-ups?</b></summary>
-
-Same days, one day ahead, all cities:
-
-| | Happened | Announced the day before | False alarms |
-|:--|:--|:--|:--|
-| ⛈️ Storm at the station | 249 | 133 (53%) | 88 of 221 (40%) |
-| 📉 5 °C or more colder than the day before | 277 | 223 (81%) | 61 of 284 (21%) |
-| 🌧️ Rain after a dry day | 472 | 312 (66%) | 28 of 340 (8%) |
-| 📈 5 °C or more warmer than the day before | 200 | 164 (82%) | 81 of 245 (33%) |
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +24.5°C |  11% |   2% |  96% | 0.0 mm |  30% |  7.3 km/h | Clear |
+| +2 | 2026-12-29 01:00 | +23.7°C |  11% |   2% |  96% | 0.0 mm | 100% |  8.1 km/h | Cloudy |
+| +3 | 2026-12-29 02:00 | +23.5°C |  11% |   2% |  96% | 0.0 mm | 100% |  9.0 km/h | Cloudy |
+| +4 | 2026-12-29 03:00 | +23.6°C |  11% |   2% |  96% | 0.0 mm |  88% |  8.2 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +23.8°C |  11% |   2% |  96% | 0.0 mm |  38% |  8.3 km/h | Clear |
+| +6 | 2026-12-29 05:00 | +23.7°C |  11% |   2% |  96% | 0.0 mm |  51% |  8.1 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +24.0°C |  11% |   2% |  96% | 0.0 mm |  69% |  7.5 km/h | Cloudy |
+| +8 | 2026-12-29 07:00 | +24.9°C |  11% |   2% |  96% | 0.0 mm |  23% |  5.7 km/h | Clear |
+| +9 | 2026-12-29 08:00 | +26.5°C |  11% |   2% |  96% | 0.0 mm |   5% |  5.0 km/h | Clear |
+| +10 | 2026-12-29 09:00 | +28.9°C |  11% |   2% |  96% | 0.0 mm |  13% |  5.9 km/h | Clear |
+| +11 | 2026-12-29 10:00 | +30.1°C |  11% |   2% |  96% | 0.0 mm |  12% |  4.4 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +31.3°C |  11% |   2% |  96% | 0.0 mm |  16% |  5.2 km/h | Clear |
+| +13 | 2026-12-29 12:00 | +32.3°C |  11% |   2% |  96% | 0.0 mm |  12% |  6.1 km/h | Clear |
+| +14 | 2026-12-29 13:00 | +33.1°C |  11% |   2% |  96% | 0.0 mm |  17% |  5.8 km/h | Clear |
+| +15 | 2026-12-29 14:00 | +33.9°C |  11% |   2% |  96% | 0.0 mm |  38% |  7.1 km/h | Clear |
+| +16 | 2026-12-29 15:00 | +30.1°C |  11% |   2% |  96% | 0.0 mm |  98% | 12.1 km/h | Cloudy |
+| +17 | 2026-12-29 16:00 | +30.7°C |  64% |  60% |  96% | 0.4 mm |  70% |  6.7 km/h | Rainy |
+| +18 | 2026-12-29 17:00 | +29.6°C |  64% |  60% |  96% | 0.3 mm |  44% |  0.9 km/h | Rainy |
+| +19 | 2026-12-29 18:00 | +29.0°C |  11% |   2% |  96% | 0.0 mm |   9% |  1.7 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +28.0°C |  11% |   2% |  96% | 0.0 mm |  10% |  2.5 km/h | Clear |
+| +21 | 2026-12-29 20:00 | +27.1°C |  11% |   2% |  96% | 0.0 mm |  13% |  2.2 km/h | Clear |
+| +22 | 2026-12-29 21:00 | +26.7°C |  11% |   2% |  96% | 0.0 mm |   2% |  5.0 km/h | Clear |
+| +23 | 2026-12-29 22:00 | +26.4°C |  11% |   2% |  96% | 0.0 mm |   5% |  5.7 km/h | Clear |
+| +24 | 2026-12-29 23:00 | +26.1°C |  11% |   2% |  96% | 0.0 mm |  12% |  4.8 km/h | Clear |
 
 </details>
 
-<details>
-<summary><b>Error by city</b></summary>
+<details><summary><strong>🇧🇷 Rio de Janeiro</strong> — Aw, America/Sao_Paulo</summary>
 
-| City | Average error, one day ahead | Hours within 2 °C |
-|:--|:--|:--|
-| 🇧🇷 São Paulo | 0.9 °C | 91% |
-| 🇧🇷 Rio de Janeiro | 0.7 °C | 96% |
-| 🇧🇷 São José dos Campos | 1.0 °C | 87% |
-| 🇧🇷 Campinas | 0.9 °C | 91% |
-| 🇺🇸 New York | 0.8 °C | 94% |
-| 🇺🇸 Los Angeles | 0.7 °C | 97% |
-| 🇬🇧 London | 0.6 °C | 98% |
-| 🇩🇪 Berlin | 0.9 °C | 93% |
-| 🇳🇴 Oslo | 0.8 °C | 94% |
-| 🇯🇵 Tokyo | 0.7 °C | 96% |
-| 🇨🇳 Shanghai | 0.7 °C | 96% |
-| 🇨🇳 Chongqing | 0.8 °C | 93% |
-| 🇨🇳 Nanjing | 0.8 °C | 94% |
-| 🇦🇪 Dubai | 0.7 °C | 95% |
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +29.2°C |  11% |   2% |  96% | 0.0 mm |   6% |  6.7 km/h | Clear |
+| +2 | 2026-12-29 01:00 | +29.0°C |  10% |   2% |  81% | 0.0 mm |   4% |  5.8 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +28.7°C |  11% |   2% |  96% | 0.0 mm |   4% |  5.6 km/h | Clear |
+| +4 | 2026-12-29 03:00 | +28.4°C |  11% |   2% |  96% | 0.0 mm |   5% |  6.2 km/h | Clear |
+| +5 | 2026-12-29 04:00 | +28.1°C |  11% |   2% |  96% | 0.0 mm |   3% |  6.4 km/h | Clear |
+| +6 | 2026-12-29 05:00 | +27.9°C |  11% |   2% |  96% | 0.0 mm |   2% |  5.7 km/h | Clear |
+| +7 | 2026-12-29 06:00 | +28.4°C |  11% |   2% |  96% | 0.0 mm |   2% |  4.9 km/h | Clear |
+| +8 | 2026-12-29 07:00 | +29.3°C |  11% |   2% |  96% | 0.0 mm |   2% |  3.1 km/h | Clear |
+| +9 | 2026-12-29 08:00 | +30.7°C |  10% |   2% |  81% | 0.0 mm |   1% |  3.3 km/h | Clear |
+| +10 | 2026-12-29 09:00 | +32.3°C |  10% |   2% |  81% | 0.0 mm |   3% |  3.7 km/h | Clear |
+| +11 | 2026-12-29 10:00 | +33.3°C |   8% |   2% |  65% | 0.0 mm |   4% |  6.3 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +33.7°C |   9% |   2% |  71% | 0.0 mm |   2% | 10.3 km/h | Clear |
+| +13 | 2026-12-29 12:00 | +34.0°C |   9% |   2% |  71% | 0.0 mm |   1% | 12.9 km/h | Clear |
+| +14 | 2026-12-29 13:00 | +34.1°C |   9% |   2% |  71% | 0.0 mm |   0% | 14.7 km/h | Clear |
+| +15 | 2026-12-29 14:00 | +33.8°C |   9% |   2% |  71% | 0.0 mm |   0% | 15.9 km/h | Clear |
+| +16 | 2026-12-29 15:00 | +33.9°C |   5% |   2% |  35% | 0.0 mm |   1% | 16.7 km/h | Clear |
+| +17 | 2026-12-29 16:00 | +33.0°C |   3% |   2% |  11% | 0.0 mm |   1% | 15.8 km/h | Clear |
+| +18 | 2026-12-29 17:00 | +32.0°C |   4% |   2% |  20% | 0.0 mm |   1% | 14.5 km/h | Clear |
+| +19 | 2026-12-29 18:00 | +30.7°C |   5% |   2% |  35% | 0.0 mm |   0% | 13.4 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +29.9°C |   4% |   2% |  20% | 0.0 mm |   0% | 11.8 km/h | Clear |
+| +21 | 2026-12-29 20:00 | +29.5°C |   3% |   2% |  11% | 0.0 mm |   0% |  8.6 km/h | Clear |
+| +22 | 2026-12-29 21:00 | +29.2°C |   8% |   2% |  62% | 0.0 mm |   0% |  6.1 km/h | Clear |
+| +23 | 2026-12-29 22:00 | +29.1°C |   4% |   2% |  20% | 0.0 mm |   0% |  6.3 km/h | Clear |
+| +24 | 2026-12-29 23:00 | +28.9°C |   5% |   2% |  35% | 0.0 mm |   0% |  6.1 km/h | Clear |
 
 </details>
+
+<details><summary><strong>🇧🇷 Sao Jose dos Campos</strong> — Cfa, America/Sao_Paulo</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +23.7°C |  11% |   2% |  96% | 0.0 mm |  18% |  4.9 km/h | Clear |
+| +2 | 2026-12-29 01:00 | +23.3°C |  10% |   2% |  81% | 0.0 mm |  27% |  6.9 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +23.1°C |  10% |   2% |  81% | 0.0 mm |  31% |  8.6 km/h | Clear |
+| +4 | 2026-12-29 03:00 | +22.3°C |  10% |   2% |  81% | 0.0 mm |  93% |  9.4 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +22.4°C |  11% |   2% |  96% | 0.0 mm |  95% |  7.6 km/h | Cloudy |
+| +6 | 2026-12-29 05:00 | +22.5°C |  11% |   2% |  96% | 0.0 mm |  97% |  5.6 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +23.3°C |  10% |   2% |  81% | 0.0 mm |  98% |  5.9 km/h | Foggy |
+| +8 | 2026-12-29 07:00 | +24.9°C |  10% |   2% |  81% | 0.0 mm |  97% |  6.9 km/h | Foggy |
+| +9 | 2026-12-29 08:00 | +25.8°C |   8% |   2% |  65% | 0.0 mm |  53% |  4.2 km/h | Cloudy |
+| +10 | 2026-12-29 09:00 | +28.3°C |   8% |   2% |  65% | 0.0 mm |  21% |  4.4 km/h | Clear |
+| +11 | 2026-12-29 10:00 | +30.1°C |   9% |   2% |  71% | 0.0 mm |  37% |  4.9 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +31.5°C |   8% |   2% |  65% | 0.0 mm |  42% |  4.2 km/h | Clear |
+| +13 | 2026-12-29 12:00 | +32.3°C |   9% |   2% |  71% | 0.0 mm |  59% |  3.3 km/h | Cloudy |
+| +14 | 2026-12-29 13:00 | +32.8°C |   8% |   2% |  65% | 0.0 mm |  60% |  3.5 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +32.9°C |   8% |   2% |  62% | 0.0 mm |  45% |  3.2 km/h | Clear |
+| +16 | 2026-12-29 15:00 | +32.5°C |   9% |   2% |  71% | 0.0 mm |  36% |  1.7 km/h | Clear |
+| +17 | 2026-12-29 16:00 | +31.2°C |  38% |  35% |  65% | 0.1 mm |  34% |  2.0 km/h | Rainy |
+| +18 | 2026-12-29 17:00 | +30.5°C |   8% |   2% |  65% | 0.0 mm |  22% |  4.3 km/h | Clear |
+| +19 | 2026-12-29 18:00 | +28.8°C |  11% |   2% |  96% | 0.0 mm |   8% |  0.9 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +28.0°C |   8% |   2% |  65% | 0.0 mm |  10% |  4.5 km/h | Clear |
+| +21 | 2026-12-29 20:00 | +27.5°C |   8% |   2% |  62% | 0.0 mm |   4% |  4.1 km/h | Clear |
+| +22 | 2026-12-29 21:00 | +27.0°C |   8% |   2% |  62% | 0.0 mm |   1% |  3.6 km/h | Clear |
+| +23 | 2026-12-29 22:00 | +26.3°C |   8% |   2% |  62% | 0.0 mm |   0% |  3.0 km/h | Clear |
+| +24 | 2026-12-29 23:00 | +25.8°C |   9% |   2% |  71% | 0.0 mm |   0% |  3.0 km/h | Clear |
+
+</details>
+
+<details><summary><strong>🇧🇷 Campinas</strong> — Cfa, America/Sao_Paulo</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +23.6°C |  11% |   2% |  96% | 0.0 mm |  10% | 15.6 km/h | Clear |
+| +2 | 2026-12-29 01:00 | +23.2°C |  11% |   2% |  96% | 0.0 mm |   6% | 14.2 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +23.3°C |  11% |   2% |  96% | 0.0 mm |   2% | 13.0 km/h | Clear |
+| +4 | 2026-12-29 03:00 | +23.0°C |  11% |   2% |  96% | 0.0 mm |   7% | 10.7 km/h | Clear |
+| +5 | 2026-12-29 04:00 | +23.2°C |  11% |   2% |  96% | 0.0 mm |   2% |  8.6 km/h | Clear |
+| +6 | 2026-12-29 05:00 | +22.9°C |  11% |   2% |  96% | 0.0 mm |   0% |  7.4 km/h | Clear |
+| +7 | 2026-12-29 06:00 | +23.3°C |  11% |   2% |  96% | 0.0 mm |  14% |  8.0 km/h | Clear |
+| +8 | 2026-12-29 07:00 | +24.9°C |  11% |   2% |  96% | 0.0 mm |   2% |  6.4 km/h | Clear |
+| +9 | 2026-12-29 08:00 | +27.0°C |  11% |   2% |  96% | 0.0 mm |   0% |  6.5 km/h | Clear |
+| +10 | 2026-12-29 09:00 | +28.9°C |  10% |   2% |  81% | 0.0 mm |  40% | 10.5 km/h | Clear |
+| +11 | 2026-12-29 10:00 | +30.5°C |  11% |   2% |  96% | 0.0 mm |  43% |  9.8 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +31.7°C |  11% |   2% |  96% | 0.0 mm |  38% |  8.6 km/h | Clear |
+| +13 | 2026-12-29 12:00 | +32.6°C |  10% |   2% |  81% | 0.0 mm |  16% |  8.4 km/h | Clear |
+| +14 | 2026-12-29 13:00 | +32.7°C |  11% |   2% |  96% | 0.0 mm |  11% |  6.7 km/h | Clear |
+| +15 | 2026-12-29 14:00 | +33.6°C |  11% |   2% |  96% | 0.0 mm |  11% |  3.9 km/h | Clear |
+| +16 | 2026-12-29 15:00 | +33.9°C |  11% |   2% |  96% | 0.0 mm |  19% |  4.0 km/h | Clear |
+| +17 | 2026-12-29 16:00 | +33.4°C |  11% |   2% |  96% | 0.0 mm |  27% |  0.6 km/h | Clear |
+| +18 | 2026-12-29 17:00 | +32.3°C |  11% |   2% |  96% | 0.0 mm |  35% |  3.7 km/h | Clear |
+| +19 | 2026-12-29 18:00 | +27.8°C |  10% |   2% |  81% | 0.0 mm |  35% | 10.4 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +27.1°C |  40% |  35% |  81% | 0.1 mm |  12% |  8.8 km/h | Rainy |
+| +21 | 2026-12-29 20:00 | +26.7°C |  10% |   2% |  81% | 0.0 mm |  13% |  9.9 km/h | Clear |
+| +22 | 2026-12-29 21:00 | +26.6°C |  11% |   2% |  96% | 0.0 mm |   5% |  9.8 km/h | Clear |
+| +23 | 2026-12-29 22:00 | +26.0°C |  11% |   2% |  96% | 0.0 mm |   4% | 10.6 km/h | Clear |
+| +24 | 2026-12-29 23:00 | +25.4°C |  11% |   2% |  96% | 0.0 mm |   0% | 11.7 km/h | Clear |
+
+</details>
+
+<details><summary><strong>🇺🇸 New York</strong> — Dfa, America/New_York</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +4.9°C |  10% |   2% |  81% | 0.0 mm | 100% | 20.5 km/h | Cloudy |
+| +2 | 2026-12-29 01:00 | +5.2°C |  62% |  60% |  81% | 0.4 mm | 100% | 22.6 km/h | Rainy |
+| +3 | 2026-12-29 02:00 | +4.6°C |  11% |   2% |  96% | 0.0 mm | 100% | 11.1 km/h | Cloudy |
+| +4 | 2026-12-29 03:00 | +3.8°C |  11% |   2% |  96% | 0.0 mm | 100% | 11.1 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +3.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 20.7 km/h | Cloudy |
+| +6 | 2026-12-29 05:00 | +2.6°C |  11% |   2% |  96% | 0.0 mm | 100% | 21.3 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +2.2°C |  11% |   2% |  96% | 0.0 mm | 100% | 18.5 km/h | Cloudy |
+| +8 | 2026-12-29 07:00 | +2.6°C |  11% |   2% |  96% | 0.0 mm |  99% | 21.4 km/h | Cloudy |
+| +9 | 2026-12-29 08:00 | +2.5°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.1 km/h | Cloudy |
+| +10 | 2026-12-29 09:00 | +2.0°C |  11% |   2% |  96% | 0.0 mm |  15% | 17.7 km/h | Clear |
+| +11 | 2026-12-29 10:00 | +2.6°C |  11% |   2% |  96% | 0.0 mm |   5% | 23.5 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +3.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 22.9 km/h | Cloudy |
+| +13 | 2026-12-29 12:00 | +2.9°C |  11% |   2% |  96% | 0.0 mm | 100% | 21.6 km/h | Cloudy |
+| +14 | 2026-12-29 13:00 | +3.5°C |  10% |   2% |  81% | 0.0 mm | 100% | 22.2 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +3.6°C |  11% |   2% |  96% | 0.0 mm | 100% | 18.7 km/h | Cloudy |
+| +16 | 2026-12-29 15:00 | +3.1°C |  11% |   2% |  96% | 0.0 mm | 100% | 16.7 km/h | Cloudy |
+| +17 | 2026-12-29 16:00 | +3.4°C |   8% |   2% |  65% | 0.0 mm |  32% | 10.8 km/h | Clear |
+| +18 | 2026-12-29 17:00 | +3.3°C |  10% |   2% |  81% | 0.0 mm |   7% |  8.6 km/h | Clear |
+| +19 | 2026-12-29 18:00 | +3.4°C |  11% |   2% |  96% | 0.0 mm |  19% |  9.0 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +2.2°C |   8% |   2% |  65% | 0.0 mm | 100% |  6.8 km/h | Cloudy |
+| +21 | 2026-12-29 20:00 | +2.5°C |   9% |   2% |  71% | 0.0 mm | 100% |  6.0 km/h | Cloudy |
+| +22 | 2026-12-29 21:00 | +2.0°C |   9% |   2% |  71% | 0.0 mm | 100% |  3.3 km/h | Cloudy |
+| +23 | 2026-12-29 22:00 | +1.7°C |   9% |   2% |  71% | 0.0 mm | 100% |  5.5 km/h | Cloudy |
+| +24 | 2026-12-29 23:00 | +1.4°C |   8% |   2% |  62% | 0.0 mm | 100% |  6.4 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇺🇸 Los Angeles</strong> — Csb, America/Los_Angeles</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +12.8°C |  58% |  60% |  35% | 0.4 mm | 100% |  1.8 km/h | Rainy |
+| +2 | 2026-12-29 01:00 | +11.8°C |   5% |   2% |  35% | 0.0 mm |   2% |  8.3 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +12.1°C |   5% |   2% |  35% | 0.0 mm | 100% |  6.5 km/h | Cloudy |
+| +4 | 2026-12-29 03:00 | +11.9°C |   4% |   2% |  20% | 0.0 mm | 100% |  2.7 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +10.6°C |   5% |   2% |  35% | 0.0 mm | 100% |  1.5 km/h | Cloudy |
+| +6 | 2026-12-29 05:00 | +10.6°C |   8% |   2% |  62% | 0.0 mm | 100% |  9.7 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +10.0°C |   8% |   2% |  62% | 0.0 mm |  33% |  2.3 km/h | Clear |
+| +8 | 2026-12-29 07:00 | +10.0°C |   5% |   2% |  35% | 0.0 mm |   9% |  4.7 km/h | Clear |
+| +9 | 2026-12-29 08:00 | +11.4°C |   8% |   2% |  62% | 0.0 mm |  25% |  1.5 km/h | Clear |
+| +10 | 2026-12-29 09:00 | +13.9°C |   5% |   2% |  35% | 0.0 mm |  57% |  7.9 km/h | Cloudy |
+| +11 | 2026-12-29 10:00 | +16.1°C |   8% |   2% |  62% | 0.0 mm | 100% |  5.2 km/h | Cloudy |
+| +12 | 2026-12-29 11:00 | +19.0°C |   8% |   2% |  62% | 0.0 mm | 100% |  3.3 km/h | Cloudy |
+| +13 | 2026-12-29 12:00 | +21.3°C |   8% |   2% |  62% | 0.0 mm |  98% |  5.2 km/h | Cloudy |
+| +14 | 2026-12-29 13:00 | +21.7°C |   5% |   2% |  35% | 0.0 mm | 100% |  3.1 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +22.1°C |  60% |  60% |  62% | 0.4 mm | 100% |  7.6 km/h | Rainy |
+| +16 | 2026-12-29 15:00 | +22.2°C |   5% |   2% |  35% | 0.0 mm | 100% |  8.4 km/h | Cloudy |
+| +17 | 2026-12-29 16:00 | +19.8°C |   8% |   2% |  62% | 0.0 mm | 100% |  5.4 km/h | Cloudy |
+| +18 | 2026-12-29 17:00 | +17.5°C |   5% |   2% |  35% | 0.0 mm | 100% |  9.0 km/h | Cloudy |
+| +19 | 2026-12-29 18:00 | +16.1°C |   8% |   2% |  62% | 0.0 mm | 100% |  8.4 km/h | Cloudy |
+| +20 | 2026-12-29 19:00 | +15.9°C |   8% |   2% |  65% | 0.0 mm | 100% |  9.8 km/h | Cloudy |
+| +21 | 2026-12-29 20:00 | +15.8°C |  58% |  60% |  35% | 0.7 mm | 100% | 10.0 km/h | Rainy |
+| +22 | 2026-12-29 21:00 | +15.3°C |   4% |   2% |  20% | 0.0 mm | 100% |  9.9 km/h | Cloudy |
+| +23 | 2026-12-29 22:00 | +16.3°C |   8% |   2% |  62% | 0.0 mm | 100% | 10.5 km/h | Cloudy |
+| +24 | 2026-12-29 23:00 | +14.3°C |   9% |   2% |  71% | 0.0 mm | 100% |  9.8 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇬🇧 London</strong> — Cfb, Europe/London</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +11.5°C |  11% |   2% |  96% | 0.0 mm |   0% |  8.6 km/h | Clear |
+| +2 | 2026-12-29 01:00 | +10.7°C |  11% |   2% |  96% | 0.0 mm |  48% |  9.4 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +10.5°C |  11% |   2% |  96% | 0.0 mm |   5% |  9.7 km/h | Clear |
+| +4 | 2026-12-29 03:00 | +10.4°C |  11% |   2% |  96% | 0.0 mm |  95% | 10.1 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +10.2°C |  11% |   2% |  96% | 0.0 mm |  29% |  9.7 km/h | Clear |
+| +6 | 2026-12-29 05:00 | +10.3°C |  11% |   2% |  96% | 0.0 mm |  70% | 11.2 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +10.1°C |  11% |   2% |  96% | 0.0 mm |  67% | 10.1 km/h | Cloudy |
+| +8 | 2026-12-29 07:00 | +9.6°C |  11% |   2% |  96% | 0.0 mm |  66% | 11.2 km/h | Cloudy |
+| +9 | 2026-12-29 08:00 | +9.3°C |  11% |   2% |  96% | 0.0 mm |  30% |  8.3 km/h | Clear |
+| +10 | 2026-12-29 09:00 | +10.0°C |  11% |   2% |  96% | 0.0 mm |  67% | 12.2 km/h | Cloudy |
+| +11 | 2026-12-29 10:00 | +10.2°C |  11% |   2% |  96% | 0.0 mm |   0% | 11.9 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +10.2°C |  11% |   2% |  96% | 0.0 mm |  11% | 13.7 km/h | Clear |
+| +13 | 2026-12-29 12:00 | +10.8°C |  11% |   2% |  96% | 0.0 mm | 100% | 14.8 km/h | Cloudy |
+| +14 | 2026-12-29 13:00 | +10.5°C |  11% |   2% |  96% | 0.0 mm |  90% | 13.7 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +10.6°C |  11% |   2% |  96% | 0.0 mm |  96% | 13.7 km/h | Cloudy |
+| +16 | 2026-12-29 15:00 | +11.0°C |  11% |   2% |  96% | 0.0 mm |  97% | 16.9 km/h | Cloudy |
+| +17 | 2026-12-29 16:00 | +10.6°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.6 km/h | Cloudy |
+| +18 | 2026-12-29 17:00 | +9.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.6 km/h | Cloudy |
+| +19 | 2026-12-29 18:00 | +9.5°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.6 km/h | Cloudy |
+| +20 | 2026-12-29 19:00 | +9.4°C |  41% |  35% |  96% | 0.1 mm |  99% | 18.4 km/h | Rainy |
+| +21 | 2026-12-29 20:00 | +9.4°C |  11% |   2% |  96% | 0.0 mm | 100% | 20.9 km/h | Cloudy |
+| +22 | 2026-12-29 21:00 | +9.2°C |  11% |   2% |  96% | 0.0 mm | 100% | 21.2 km/h | Cloudy |
+| +23 | 2026-12-29 22:00 | +9.0°C |  11% |   2% |  96% | 0.0 mm | 100% | 21.2 km/h | Cloudy |
+| +24 | 2026-12-29 23:00 | +9.4°C |  11% |   2% |  96% | 0.0 mm |  98% | 19.8 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇩🇪 Berlin</strong> — Cfb, Europe/Berlin</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +5.2°C |   9% |   2% |  71% | 0.0 mm |  88% | 19.9 km/h | Cloudy |
+| +2 | 2026-12-29 01:00 | +5.4°C |   9% |   2% |  71% | 0.0 mm |  84% | 19.5 km/h | Cloudy |
+| +3 | 2026-12-29 02:00 | +5.3°C |   9% |   2% |  71% | 0.0 mm |  96% | 18.6 km/h | Cloudy |
+| +4 | 2026-12-29 03:00 | +5.1°C |   9% |   2% |  71% | 0.0 mm | 100% | 18.2 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +5.0°C |  11% |   2% |  96% | 0.0 mm |  98% | 18.1 km/h | Cloudy |
+| +6 | 2026-12-29 05:00 | +4.8°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.6 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +4.6°C |  11% |   2% |  96% | 0.0 mm |  99% | 18.9 km/h | Cloudy |
+| +8 | 2026-12-29 07:00 | +4.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.0 km/h | Cloudy |
+| +9 | 2026-12-29 08:00 | +4.9°C |  11% |   2% |  96% | 0.0 mm | 100% | 20.4 km/h | Cloudy |
+| +10 | 2026-12-29 09:00 | +5.8°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.5 km/h | Cloudy |
+| +11 | 2026-12-29 10:00 | +6.3°C |  11% |   2% |  96% | 0.0 mm | 100% | 21.2 km/h | Cloudy |
+| +12 | 2026-12-29 11:00 | +6.8°C |  11% |   2% |  96% | 0.0 mm | 100% | 20.0 km/h | Cloudy |
+| +13 | 2026-12-29 12:00 | +6.8°C |  11% |   2% |  96% | 0.0 mm |  95% | 21.0 km/h | Cloudy |
+| +14 | 2026-12-29 13:00 | +7.0°C |  11% |   2% |  96% | 0.0 mm |  94% | 22.2 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +6.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 22.3 km/h | Cloudy |
+| +16 | 2026-12-29 15:00 | +7.0°C |  11% |   2% |  96% | 0.0 mm |  99% | 19.5 km/h | Rainy |
+| +17 | 2026-12-29 16:00 | +7.3°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.6 km/h | Cloudy |
+| +18 | 2026-12-29 17:00 | +7.2°C |  11% |   2% |  96% | 0.0 mm | 100% | 19.3 km/h | Cloudy |
+| +19 | 2026-12-29 18:00 | +6.9°C |  11% |   2% |  96% | 0.0 mm | 100% | 18.5 km/h | Cloudy |
+| +20 | 2026-12-29 19:00 | +6.7°C |  11% |   2% |  96% | 0.0 mm | 100% | 18.8 km/h | Cloudy |
+| +21 | 2026-12-29 20:00 | +6.5°C |  11% |   2% |  96% | 0.0 mm | 100% | 18.8 km/h | Cloudy |
+| +22 | 2026-12-29 21:00 | +6.6°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.7 km/h | Cloudy |
+| +23 | 2026-12-29 22:00 | +6.3°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.2 km/h | Cloudy |
+| +24 | 2026-12-29 23:00 | +6.0°C |  11% |   2% |  96% | 0.0 mm | 100% | 17.1 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇳🇴 Oslo</strong> — Dfb, Europe/Oslo</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-29 00:00 | +4.1°C |   8% |   2% |  65% | 0.0 mm |  86% | 13.7 km/h | Cloudy |
+| +2 | 2026-12-29 01:00 | +3.7°C |   9% |   2% |  71% | 0.0 mm |  35% | 12.6 km/h | Clear |
+| +3 | 2026-12-29 02:00 | +3.6°C |   8% |   2% |  65% | 0.0 mm |  51% | 13.0 km/h | Cloudy |
+| +4 | 2026-12-29 03:00 | +3.2°C |   8% |   2% |  65% | 0.0 mm | 100% | 10.8 km/h | Cloudy |
+| +5 | 2026-12-29 04:00 | +3.0°C |   8% |   2% |  65% | 0.0 mm | 100% | 11.9 km/h | Cloudy |
+| +6 | 2026-12-29 05:00 | +2.5°C |  10% |   2% |  81% | 0.0 mm | 100% | 11.2 km/h | Cloudy |
+| +7 | 2026-12-29 06:00 | +2.4°C |   8% |   2% |  65% | 0.0 mm | 100% |  9.7 km/h | Cloudy |
+| +8 | 2026-12-29 07:00 | +2.0°C |  10% |   2% |  81% | 0.0 mm |  62% |  9.7 km/h | Cloudy |
+| +9 | 2026-12-29 08:00 | +1.6°C |  10% |   2% |  81% | 0.0 mm |  99% | 10.4 km/h | Cloudy |
+| +10 | 2026-12-29 09:00 | +1.1°C |  10% |   2% |  81% | 0.0 mm |  81% | 11.5 km/h | Cloudy |
+| +11 | 2026-12-29 10:00 | +1.1°C |  10% |   2% |  81% | 0.0 mm |  44% |  9.0 km/h | Clear |
+| +12 | 2026-12-29 11:00 | +1.3°C |  10% |   2% |  81% | 0.0 mm |  64% |  7.9 km/h | Cloudy |
+| +13 | 2026-12-29 12:00 | +1.8°C |  10% |   2% |  81% | 0.0 mm |  46% |  7.2 km/h | Clear |
+| +14 | 2026-12-29 13:00 | +1.9°C |  10% |   2% |  81% | 0.0 mm |  77% |  6.5 km/h | Cloudy |
+| +15 | 2026-12-29 14:00 | +2.3°C |  10% |   2% |  81% | 0.0 mm |  81% |  6.5 km/h | Cloudy |
+| +16 | 2026-12-29 15:00 | +2.8°C |  10% |   2% |  81% | 0.0 mm |  56% |  7.9 km/h | Cloudy |
+| +17 | 2026-12-29 16:00 | +2.5°C |  10% |   2% |  81% | 0.0 mm |  84% |  8.3 km/h | Cloudy |
+| +18 | 2026-12-29 17:00 | +2.7°C |   8% |   2% |  65% | 0.0 mm |  49% |  7.6 km/h | Clear |
+| +19 | 2026-12-29 18:00 | +2.6°C |   8% |   2% |  65% | 0.0 mm |  19% |  7.6 km/h | Clear |
+| +20 | 2026-12-29 19:00 | +3.1°C |  10% |   2% |  81% | 0.0 mm |  94% |  5.4 km/h | Cloudy |
+| +21 | 2026-12-29 20:00 | +4.1°C |  10% |   2% |  81% | 0.0 mm |  34% |  5.0 km/h | Clear |
+| +22 | 2026-12-29 21:00 | +4.4°C |  10% |   2% |  81% | 0.0 mm |  30% |  4.3 km/h | Clear |
+| +23 | 2026-12-29 22:00 | +4.9°C |   8% |   2% |  65% | 0.0 mm |  43% |  4.7 km/h | Clear |
+| +24 | 2026-12-29 23:00 | +4.3°C |   8% |   2% |  65% | 0.0 mm |   9% |  5.4 km/h | Clear |
+
+</details>
+
+<details><summary><strong>🇯🇵 Tokyo</strong> — Cfa, Asia/Tokyo</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-30 00:00 | +5.0°C |   3% |   2% |  12% | 0.0 mm |   0% |  3.6 km/h | Clear |
+| +2 | 2026-12-30 01:00 | +4.6°C |   3% |   2% |  12% | 0.0 mm |   3% |  4.4 km/h | Clear |
+| +3 | 2026-12-30 02:00 | +4.4°C |   2% |   2% |   5% | 0.0 mm |   0% |  8.4 km/h | Clear |
+| +4 | 2026-12-30 03:00 | +4.1°C |   3% |   2% |  12% | 0.0 mm |   0% |  4.9 km/h | Clear |
+| +5 | 2026-12-30 04:00 | +3.5°C |   3% |   2% |  12% | 0.0 mm |   4% |  3.4 km/h | Clear |
+| +6 | 2026-12-30 05:00 | +3.3°C |   3% |   2% |  12% | 0.0 mm |   3% |  2.3 km/h | Clear |
+| +7 | 2026-12-30 06:00 | +3.0°C |   3% |   2% |  12% | 0.0 mm |   0% |  2.3 km/h | Clear |
+| +8 | 2026-12-30 07:00 | +3.1°C |   3% |   2% |  12% | 0.0 mm |   0% |  3.9 km/h | Clear |
+| +9 | 2026-12-30 08:00 | +3.7°C |   2% |   2% |   5% | 0.0 mm |   0% |  2.5 km/h | Clear |
+| +10 | 2026-12-30 09:00 | +5.2°C |   3% |   2% |  12% | 0.0 mm |   0% |  2.6 km/h | Clear |
+| +11 | 2026-12-30 10:00 | +7.0°C |   3% |   2% |  12% | 0.0 mm |   0% |  5.1 km/h | Clear |
+| +12 | 2026-12-30 11:00 | +8.6°C |   2% |   2% |   5% | 0.0 mm |   0% |  6.6 km/h | Clear |
+| +13 | 2026-12-30 12:00 | +10.3°C |   3% |   2% |  12% | 0.0 mm |   0% |  6.6 km/h | Clear |
+| +14 | 2026-12-30 13:00 | +10.8°C |   3% |   2% |  12% | 0.0 mm |   0% |  5.8 km/h | Clear |
+| +15 | 2026-12-30 14:00 | +11.2°C |   3% |   2% |  12% | 0.0 mm |   0% |  4.3 km/h | Clear |
+| +16 | 2026-12-30 15:00 | +11.3°C |   3% |   2% |  11% | 0.0 mm |   2% |  2.5 km/h | Clear |
+| +17 | 2026-12-30 16:00 | +10.6°C |   3% |   2% |  11% | 0.0 mm |   4% |  1.9 km/h | Clear |
+| +18 | 2026-12-30 17:00 | +9.3°C |   4% |   2% |  20% | 0.0 mm |   8% |  3.6 km/h | Clear |
+| +19 | 2026-12-30 18:00 | +8.6°C |   4% |   2% |  20% | 0.0 mm |  32% |  3.1 km/h | Clear |
+| +20 | 2026-12-30 19:00 | +8.0°C |   3% |   2% |  11% | 0.0 mm |  41% |  3.0 km/h | Clear |
+| +21 | 2026-12-30 20:00 | +7.0°C |   3% |   2% |  12% | 0.0 mm |  43% |  2.6 km/h | Clear |
+| +22 | 2026-12-30 21:00 | +6.5°C |   3% |   2% |  11% | 0.0 mm |  53% |  3.5 km/h | Cloudy |
+| +23 | 2026-12-30 22:00 | +6.0°C |   3% |   2% |  11% | 0.0 mm |  50% |  2.6 km/h | Cloudy |
+| +24 | 2026-12-30 23:00 | +5.4°C |   3% |   2% |  11% | 0.0 mm |  63% |  2.9 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇨🇳 Shanghai</strong> — Cfa, Asia/Shanghai</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-30 00:00 | +4.1°C |   3% |   2% |  11% | 0.0 mm |  77% |  7.3 km/h | Cloudy |
+| +2 | 2026-12-30 01:00 | +3.8°C |   3% |   2% |  11% | 0.0 mm |  78% |  7.6 km/h | Cloudy |
+| +3 | 2026-12-30 02:00 | +3.3°C |   3% |   2% |  11% | 0.0 mm |  58% |  7.8 km/h | Cloudy |
+| +4 | 2026-12-30 03:00 | +2.5°C |   3% |   2% |  12% | 0.0 mm |  66% |  8.3 km/h | Cloudy |
+| +5 | 2026-12-30 04:00 | +2.4°C |   2% |   2% |   5% | 0.0 mm |  86% |  8.3 km/h | Cloudy |
+| +6 | 2026-12-30 05:00 | +1.8°C |   3% |   2% |  11% | 0.0 mm |  98% |  8.7 km/h | Cloudy |
+| +7 | 2026-12-30 06:00 | +2.7°C |   3% |   2% |  11% | 0.0 mm |  48% |  8.9 km/h | Clear |
+| +8 | 2026-12-30 07:00 | +3.0°C |   3% |   2% |  12% | 0.0 mm |  77% |  8.6 km/h | Cloudy |
+| +9 | 2026-12-30 08:00 | +4.7°C |   3% |   2% |  11% | 0.0 mm | 100% |  8.0 km/h | Cloudy |
+| +10 | 2026-12-30 09:00 | +6.7°C |   3% |   2% |  11% | 0.0 mm |  95% |  6.4 km/h | Cloudy |
+| +11 | 2026-12-30 10:00 | +8.2°C |   3% |   2% |  11% | 0.0 mm | 100% |  4.8 km/h | Cloudy |
+| +12 | 2026-12-30 11:00 | +9.3°C |   3% |   2% |  11% | 0.0 mm | 100% |  5.2 km/h | Cloudy |
+| +13 | 2026-12-30 12:00 | +10.1°C |   4% |   2% |  20% | 0.0 mm | 100% |  4.1 km/h | Cloudy |
+| +14 | 2026-12-30 13:00 | +10.7°C |   4% |   2% |  20% | 0.0 mm | 100% |  3.4 km/h | Cloudy |
+| +15 | 2026-12-30 14:00 | +10.9°C |   4% |   2% |  20% | 0.0 mm | 100% |  3.6 km/h | Cloudy |
+| +16 | 2026-12-30 15:00 | +10.5°C |   4% |   2% |  20% | 0.0 mm |  95% |  3.1 km/h | Cloudy |
+| +17 | 2026-12-30 16:00 | +9.5°C |   4% |   2% |  20% | 0.0 mm |  69% |  2.9 km/h | Cloudy |
+| +18 | 2026-12-30 17:00 | +8.1°C |   5% |   2% |  35% | 0.0 mm |   9% |  4.2 km/h | Clear |
+| +19 | 2026-12-30 18:00 | +7.4°C |   8% |   2% |  62% | 0.0 mm |   7% |  4.4 km/h | Clear |
+| +20 | 2026-12-30 19:00 | +6.7°C |   9% |   2% |  71% | 0.0 mm |  10% |  4.6 km/h | Clear |
+| +21 | 2026-12-30 20:00 | +6.9°C |   9% |   2% |  71% | 0.0 mm |   9% |  5.3 km/h | Clear |
+| +22 | 2026-12-30 21:00 | +6.3°C |   9% |   2% |  71% | 0.0 mm |   7% |  6.2 km/h | Clear |
+| +23 | 2026-12-30 22:00 | +6.2°C |   8% |   2% |  62% | 0.0 mm |   1% |  5.9 km/h | Clear |
+| +24 | 2026-12-30 23:00 | +5.9°C |   8% |   2% |  62% | 0.0 mm |   2% |  4.7 km/h | Clear |
+
+</details>
+
+<details><summary><strong>🇨🇳 Chongqing</strong> — Cwa, Asia/Shanghai</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-30 00:00 | +10.2°C |   8% |   2% |  65% | 0.0 mm |  99% |  6.5 km/h | Cloudy |
+| +2 | 2026-12-30 01:00 | +10.1°C |   8% |   2% |  65% | 0.0 mm | 100% |  5.7 km/h | Cloudy |
+| +3 | 2026-12-30 02:00 | +10.0°C |   8% |   2% |  65% | 0.0 mm | 100% |  5.3 km/h | Cloudy |
+| +4 | 2026-12-30 03:00 | +9.7°C |   8% |   2% |  65% | 0.0 mm |  95% |  4.3 km/h | Cloudy |
+| +5 | 2026-12-30 04:00 | +9.5°C |   8% |   2% |  65% | 0.0 mm |  65% |  3.4 km/h | Cloudy |
+| +6 | 2026-12-30 05:00 | +9.3°C |   9% |   2% |  71% | 0.0 mm |  65% |  3.2 km/h | Cloudy |
+| +7 | 2026-12-30 06:00 | +9.3°C |   9% |   2% |  71% | 0.0 mm |  46% |  3.6 km/h | Clear |
+| +8 | 2026-12-30 07:00 | +9.6°C |   9% |   2% |  71% | 0.0 mm |  20% |  3.6 km/h | Clear |
+| +9 | 2026-12-30 08:00 | +10.0°C |   9% |   2% |  71% | 0.0 mm |  20% |  4.2 km/h | Clear |
+| +10 | 2026-12-30 09:00 | +10.5°C |   9% |   2% |  71% | 0.0 mm |  16% |  5.7 km/h | Clear |
+| +11 | 2026-12-30 10:00 | +11.1°C |   8% |   2% |  65% | 0.0 mm |  13% |  4.6 km/h | Clear |
+| +12 | 2026-12-30 11:00 | +11.8°C |   8% |   2% |  65% | 0.0 mm |  12% |  4.4 km/h | Clear |
+| +13 | 2026-12-30 12:00 | +12.6°C |   8% |   2% |  65% | 0.0 mm |  14% |  4.7 km/h | Clear |
+| +14 | 2026-12-30 13:00 | +13.3°C |   8% |   2% |  65% | 0.0 mm |  16% |  5.3 km/h | Clear |
+| +15 | 2026-12-30 14:00 | +13.7°C |   8% |   2% |  65% | 0.0 mm |  15% |  6.3 km/h | Clear |
+| +16 | 2026-12-30 15:00 | +14.0°C |   8% |   2% |  65% | 0.0 mm |  12% |  6.4 km/h | Clear |
+| +17 | 2026-12-30 16:00 | +13.8°C |   8% |   2% |  65% | 0.0 mm |  12% |  4.3 km/h | Clear |
+| +18 | 2026-12-30 17:00 | +13.4°C |   8% |   2% |  65% | 0.0 mm |  27% |  3.1 km/h | Clear |
+| +19 | 2026-12-30 18:00 | +13.1°C |   8% |   2% |  65% | 0.0 mm |  29% |  8.4 km/h | Clear |
+| +20 | 2026-12-30 19:00 | +11.7°C |   8% |   2% |  65% | 0.0 mm |  33% |  9.8 km/h | Clear |
+| +21 | 2026-12-30 20:00 | +11.2°C |   8% |   2% |  65% | 0.0 mm |  38% |  9.7 km/h | Clear |
+| +22 | 2026-12-30 21:00 | +10.7°C |   8% |   2% |  65% | 0.0 mm |  99% |  9.0 km/h | Cloudy |
+| +23 | 2026-12-30 22:00 | +10.5°C |   8% |   2% |  65% | 0.0 mm | 100% |  8.5 km/h | Cloudy |
+| +24 | 2026-12-30 23:00 | +9.9°C |   8% |   2% |  65% | 0.0 mm | 100% |  8.1 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇨🇳 Nanjing</strong> — Cfa, Asia/Shanghai</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-30 00:00 | +3.7°C |   3% |   2% |  11% | 0.0 mm |  72% | 11.9 km/h | Cloudy |
+| +2 | 2026-12-30 01:00 | +3.4°C |   3% |   2% |  12% | 0.0 mm |  68% | 11.9 km/h | Cloudy |
+| +3 | 2026-12-30 02:00 | +3.1°C |   2% |   2% |   5% | 0.0 mm |  38% | 12.1 km/h | Clear |
+| +4 | 2026-12-30 03:00 | +2.5°C |   2% |   2% |   5% | 0.0 mm |  14% | 11.7 km/h | Clear |
+| +5 | 2026-12-30 04:00 | +1.9°C |   3% |   2% |  12% | 0.0 mm |   0% | 11.2 km/h | Clear |
+| +6 | 2026-12-30 05:00 | +1.8°C |   3% |   2% |  12% | 0.0 mm |   0% | 11.2 km/h | Clear |
+| +7 | 2026-12-30 06:00 | +1.8°C |   3% |   2% |  12% | 0.0 mm |  29% | 10.8 km/h | Clear |
+| +8 | 2026-12-30 07:00 | +1.8°C |   3% |   2% |  12% | 0.0 mm | 100% | 10.6 km/h | Cloudy |
+| +9 | 2026-12-30 08:00 | +2.8°C |   3% |   2% |  12% | 0.0 mm | 100% | 10.7 km/h | Cloudy |
+| +10 | 2026-12-30 09:00 | +4.5°C |   3% |   2% |  12% | 0.0 mm | 100% | 10.6 km/h | Cloudy |
+| +11 | 2026-12-30 10:00 | +6.3°C |   3% |   2% |  11% | 0.0 mm |  97% |  6.6 km/h | Cloudy |
+| +12 | 2026-12-30 11:00 | +8.1°C |   5% |   2% |  35% | 0.0 mm | 100% |  6.8 km/h | Cloudy |
+| +13 | 2026-12-30 12:00 | +9.5°C |   5% |   2% |  35% | 0.0 mm | 100% |  5.4 km/h | Cloudy |
+| +14 | 2026-12-30 13:00 | +10.6°C |   4% |   2% |  20% | 0.0 mm | 100% |  4.1 km/h | Cloudy |
+| +15 | 2026-12-30 14:00 | +11.1°C |   5% |   2% |  35% | 0.0 mm |  99% |  3.1 km/h | Cloudy |
+| +16 | 2026-12-30 15:00 | +10.8°C |   4% |   2% |  20% | 0.0 mm |  87% |  2.7 km/h | Cloudy |
+| +17 | 2026-12-30 16:00 | +10.2°C |   5% |   2% |  35% | 0.0 mm |  80% |  2.2 km/h | Cloudy |
+| +18 | 2026-12-30 17:00 | +8.5°C |   4% |   2% |  20% | 0.0 mm |  77% |  1.0 km/h | Cloudy |
+| +19 | 2026-12-30 18:00 | +7.2°C |   5% |   2% |  35% | 0.0 mm |  92% |  2.1 km/h | Cloudy |
+| +20 | 2026-12-30 19:00 | +6.9°C |   5% |   2% |  35% | 0.0 mm |  81% |  3.7 km/h | Cloudy |
+| +21 | 2026-12-30 20:00 | +6.8°C |   5% |   2% |  35% | 0.0 mm |  98% |  5.0 km/h | Cloudy |
+| +22 | 2026-12-30 21:00 | +6.1°C |   5% |   2% |  35% | 0.0 mm | 100% |  5.4 km/h | Cloudy |
+| +23 | 2026-12-30 22:00 | +5.8°C |   5% |   2% |  35% | 0.0 mm | 100% |  2.9 km/h | Cloudy |
+| +24 | 2026-12-30 23:00 | +5.5°C |   4% |   2% |  20% | 0.0 mm | 100% |  2.3 km/h | Cloudy |
+
+</details>
+
+<details><summary><strong>🇦🇪 Dubai</strong> — BWh, Asia/Dubai</summary>
+
+| +h | local time | temp | rain % | (NWP) | (ML) | precip | clouds | wind | conditions |
+|----|------------|------|--------|-------|------|--------|--------|------|------------|
+| +1 | 2026-12-30 00:00 | +17.2°C |   8% |   2% |  65% | 0.0 mm |  98% |  5.1 km/h | Clear |
+| +2 | 2026-12-30 01:00 | +16.6°C |  11% |   2% |  96% | 0.0 mm |  94% |  4.4 km/h | Clear |
+| +3 | 2026-12-30 02:00 | +16.3°C |  11% |   2% |  96% | 0.0 mm |  94% |  4.4 km/h | Clear |
+| +4 | 2026-12-30 03:00 | +16.4°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.0 km/h | Clear |
+| +5 | 2026-12-30 04:00 | +16.2°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.0 km/h | Clear |
+| +6 | 2026-12-30 05:00 | +16.5°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.0 km/h | Clear |
+| +7 | 2026-12-30 06:00 | +16.5°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.1 km/h | Clear |
+| +8 | 2026-12-30 07:00 | +16.9°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.1 km/h | Clear |
+| +9 | 2026-12-30 08:00 | +17.4°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.2 km/h | Clear |
+| +10 | 2026-12-30 09:00 | +19.0°C |  11% |   2% |  96% | 0.0 mm | 100% |  4.0 km/h | Clear |
+| +11 | 2026-12-30 10:00 | +21.0°C |  10% |   2% |  81% | 0.0 mm | 100% |  6.4 km/h | Clear |
+| +12 | 2026-12-30 11:00 | +23.2°C |  10% |   2% |  81% | 0.0 mm | 100% |  8.2 km/h | Clear |
+| +13 | 2026-12-30 12:00 | +25.1°C |  10% |   2% |  81% | 0.0 mm | 100% |  8.7 km/h | Clear |
+| +14 | 2026-12-30 13:00 | +25.9°C |   9% |   2% |  71% | 0.0 mm | 100% |  7.8 km/h | Clear |
+| +15 | 2026-12-30 14:00 | +26.3°C |   5% |   2% |  35% | 0.0 mm | 100% |  7.7 km/h | Clear |
+| +16 | 2026-12-30 15:00 | +25.6°C |   9% |   2% |  71% | 0.0 mm | 100% |  6.4 km/h | Clear |
+| +17 | 2026-12-30 16:00 | +24.7°C |  10% |   2% |  81% | 0.0 mm | 100% |  6.4 km/h | Clear |
+| +18 | 2026-12-30 17:00 | +23.5°C |  10% |   2% |  81% | 0.0 mm | 100% |  7.2 km/h | Clear |
+| +19 | 2026-12-30 18:00 | +22.4°C |  10% |   2% |  81% | 0.0 mm | 100% |  7.1 km/h | Clear |
+| +20 | 2026-12-30 19:00 | +22.0°C |  11% |   2% |  96% | 0.0 mm | 100% |  7.6 km/h | Clear |
+| +21 | 2026-12-30 20:00 | +21.7°C |  11% |   2% |  96% | 0.0 mm |  73% |  7.4 km/h | Clear |
+| +22 | 2026-12-30 21:00 | +21.0°C |  11% |   2% |  96% | 0.0 mm | 100% |  6.7 km/h | Clear |
+| +23 | 2026-12-30 22:00 | +20.1°C |  11% |   2% |  96% | 0.0 mm | 100% |  6.6 km/h | Clear |
+| +24 | 2026-12-30 23:00 | +19.8°C |  11% |   2% |  96% | 0.0 mm | 100% |  6.3 km/h | Clear |
+
+</details>
+
+
+### Model Performance (held-out test set)
+
+| Metric | Value |
+|--------|-------|
+| 24 h model | Ridge (alpha=10) |
+| 48 h model | Ridge 48h (alpha=10) |
+| 72 h model | Ridge 72h (alpha=10) |
+| Rain model | Bagging ensemble (30 DT trees) + histogram calibration |
+| Test RMSE (24 h) | 3.53 °C |
+| Test RMSE (48 h) | 4.46 °C |
+| Test RMSE (72 h) | 5.07 °C |
+| Bias correction (24 h) | +0.69 °C |
+| Contract version | 2.0.0 |
+| Successful cities | 14 / 14 |
+
+### Drift Monitor (last run)
+
+⚠ Max PSI = 0.595  |  observations = 2352  |  cities = 14  |  status = drift detected
+
+| Feature | PSI | KS | Mean shift (σ_ref) | Status |
+|---------|-----|----|--------------------|--------|
+| `clearness_index` | 0.092 | 0.081 | -0.12 | ok |
+| `cloudcover` | 0.078 | 0.128 | -0.24 | ok |
+| `dewpoint_2m` | 0.595 | 0.314 | -0.47 | severe |
+| `precipitation` | 0.007 | 0.027 | +0.01 | ok |
+| `pressure_msl` | 0.200 | 0.100 | +0.16 | severe |
+| `relativehumidity_2m` | 0.103 | 0.120 | -0.32 | moderate |
+| `temp_lag24h` | 0.517 | 0.282 | -0.31 | severe |
+| `temperature_2m` | 0.511 | 0.284 | -0.33 | severe |
+| `vpd` | 0.092 | 0.057 | +0.04 | ok |
+| `windspeed_10m` | 0.155 | 0.148 | -0.34 | moderate |
+
 <!-- END:LIVE_PREDICTIONS -->
 
----
+</details>
 
-## How the local models work
+Forecasts start at each city's **As of** time. Confidence shows historical 24-hour root mean squared error (RMSE). A drift alert indicates a change in model inputs. Measuring forecast error requires later observations.
 
-1. Weather services solve the atmospheric equations. Up to seven model forecasts at the station supply the initial guidance. A station report has a separate role and may influence a forecast only if it was available at issue time.
-2. A shared network learns a correction and its uncertainty. Each station has separate memories for the three forecast horizons. A second memory recalls errors in similar weather. It excludes observations that would arrive too late for the query.
-3. A native Rust tree ensemble learns a global correction. Local students must pass a chronological comparison. The published point in the local trial is a blend calibrated from earlier forecasts outside the networks' training period.
-4. Recent observations update the first few hours. Other components estimate extremes, precipitation and storm events. The study measures accuracy, interval coverage and interval width separately.
-5. The [probability-flux](crates/probability-flux/README.md) experiment learns a full distribution by moving probability among rank intervals. It is a separate candidate. Its measurements and controls are kept apart from the native mixture.
+## 📋 Project Overview
 
-## Data
+### From notebooks to a forecast service
 
-The table describes the provider roles. Archived nominal lead times do not establish the actual time of receipt. Network requests are outside the offline training path.
+| Stage | What changed | Status |
+|---|---|---|
+| [Six Jupyter notebooks](notebooks/) | Collect hourly weather, build features, compare models, tune on time splits, evaluate, and monitor drift. | The original experiments and the source of the V2 artifacts. |
+| [V2 production](production/v2/) | Three Ridge regressors predict temperature. A calibrated tree ensemble and Open-Meteo guidance estimate rain risk. Each run saves forecasts and monitors input drift. | **Publishes the forecast above.** The [production contract](models/production_contract.json) identifies the expected artifacts. |
+| [V3 and subsequent trials](research/README.md) | Correct forecasts from up to seven weather models using a shared network, station history, and trees written in Rust. Test the corrections across places and time. | [V3](models/v3/) is a historical benchmark. H35 and H48 are retrospective experiments. |
+| [H51 distribution experiment](research/2026-12-29/flux.md) | Learn how much probability to move between temperature ranges. Evaluate the median, the full distribution, and sensitivity to missing readings. | **Rejected.** H51 met 8 of 40 adoption criteria. |
+| [V4 candidate interface](src/production/release.rs) | Check model and data fingerprints, receipt coverage, independent evaluation, and negative controls before requesting a forecast. | Requires separate review. The [release configuration](production/active.json) keeps V2 active and disables automatic promotion. |
 
-| Source | Used for |
-|:--|:--|
-| [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) | Live runs of the seven models, and what they had said 1, 2 and 3 days before each hour since 2024 |
-| [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) | Airport and city station reports (METAR), history and live |
-| [aviationweather.gov](https://aviationweather.gov/data/api/) | Backup for the station reports |
-| [Meteostat](https://meteostat.net/) | Oslo-Blindern, which does not issue METAR |
+### Did the new models improve the forecasts?
 
-## Run locally
+In the [126-day comparison](research/2026-12-29/RESULTADOS.md) ending January 31, 2026, **124,971 of 127,008 forecasts** had a matching observation. Resampling the 18 weeks kept all cities and lead times together.
 
-Use this checkout with its lockfile. The library tests require no meteorological archive. Offline Cargo commands assume that the required Rust dependencies are already cached.
+| Comparison | What the researchers found |
+|---|---|
+| H48 vs. historical V3 | Mean absolute error fell **3.949%** (weekly 95% interval 3.083% to 4.815%). The gain in Brazil was 2.322%. |
+| H48 vs. the stronger J1 benchmark | The estimated gain was **−0.091%** (−0.354% to +0.171%). The data did not establish an improvement. |
+| H51 vs. H48 with the same nominal reporting delays | Mean absolute error (MAE) rose **0.359%** and the continuous ranked probability score (CRPS) rose **0.314%**. Lower is better for both. Only 5 cities and 3 weeks improved on both measures. |
+
+These percentages average relative changes by city. The study reused development dates and reconstructed nominal issue times. **These results do not establish an improvement over live V2.** V2's test RMSE and the study's MAE measure different quantities on different samples.
+
+H51 brought coverage of the central 80% interval closer to its target, from 78.44% to 80.14%. The interval widened enough to worsen its overall score. Can [disagreement between models warn of overconfidence](research/2026-12-29/VALOR_DO_SINAL.md) without moving the median? The [interactive examples](docs/estudos/2026-12-29/Sinais.html) are synthetic. A weather test still needs fresh observations and actual receipt times.
+
+<details>
+<summary><b>How the research models work</b> · Inputs, corrections, uncertainty, and checks</summary>
+
+1. **Align observations and forecasts.** Physical weather models provide guidance at each station. The [timing rules](research/2026-12-29/window-clock.md) distinguish when a forecast was issued, when it arrived, and which hour it predicts. An observation can affect a forecast only after it becomes available.
+2. **Learn local corrections.** A shared network estimates a correction and its uncertainty. Each station tracks errors by lead time. A second memory recalls similar weather while excluding reports that would arrive too late.
+3. **Combine models.** A native Rust tree ensemble learns a global correction. Local models must pass a chronological comparison. Earlier out-of-sample forecasts determine the blend weights.
+4. **Check each product.** Recent observations update the first few hours. Separate components estimate daily highs, lows, rain, and storms. The evaluation tracks point error, interval width, and coverage separately. See the [archived Brazil](assets/outlook-brazil.svg) and [world](assets/outlook-world.svg) charts for examples of the research display.
+5. **Challenge the result.** The [independent audit](research/2026-12-29/verdict.md) checks all 40 criteria against the same forecast keys. [Lean proofs and counterexamples](formal/README.md) establish properties under specific assumptions. Numerical tests and station observations address separate questions.
+
+</details>
+
+### Data sources and coverage
+
+| Source | Role |
+|---|---|
+| [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) | V2 weather inputs and numerical forecasts. Research also uses archived model runs at nominal lead times of one, two, and three days. |
+| [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) and [Aviation Weather Center](https://aviationweather.gov/data/api/) | Station reports (METAR) and a backup source for the research pipeline. |
+| [Meteostat](https://meteostat.net/) | Readings for Oslo-Blindern, which does not issue METAR. |
+| [INMET](https://portal.inmet.gov.br/) | Additional Brazilian stations for the [geographic transfer study](research/2026-12-29/transfer-protocol.md). |
+
+Local conditions can differ from a station or model grid point, especially near the coast or during storms. Many airport stations round temperatures to whole degrees. Forecasts cover up to three days. Use your national weather service for official warnings and safety decisions.
+
+## 🏗️ Project Structure
+
+| Path | Purpose |
+|---|---|
+| [production/v2/](production/v2/) | Separate Cargo workspace for operational inference, drift checks, dashboard generation, and README updates. |
+| [models/](models/) | V2 model files, calibration, and reference inputs. The `v3/` subdirectory holds historical research artifacts. |
+| [data/predictions/](data/predictions/) and [data/monitoring_history/](data/monitoring_history/) | Timestamped forecasts and drift snapshots used by the [dashboard](docs/dashboard/README.md). |
+| [src/](src/) and [examples/](examples/) | Candidate data pipeline, features, training, evaluation, inference, and experiment drivers. |
+| [research/](research/) and [formal/](formal/) | Study protocols, independent Python checks, and Lean 4 specifications. |
+
+[thermal-contrast](crates/thermal-contrast/README.md) compares providers, [thermal-bridge](crates/thermal-bridge/README.md) uses recent observations, [revision-regression](crates/revision-regression/) studies changes between runs, and [front-transport](crates/front-transport/) studies temperature changes across stations. [probability-flux](crates/probability-flux/README.md) learns distributions. [forecast-audit](crates/forecast-audit/README.md) scores exported forecasts independently of the model that made them.
+
+## 🚀 Getting Started
+
+Use stable Rust 1.88 or later from the repository root. **Both workspaces have a `daily_predictions` binary. The manifest selects which one runs.**
+
+### Check and run V2
 
 ```bash
-cargo test --locked --offline --release -p probability-flux -p forecast-audit
-cargo test --locked --offline --release --workspace --features train
-cargo run --locked --offline --release --features train --bin train -- --preflight --judge-only
+cargo test --locked --manifest-path production/v2/Cargo.toml --test integration_loadmodel
+cargo test --locked --manifest-path production/v2/Cargo.toml --test integration_readme
 ```
 
-The last command requires the private open study export and local lesson file. The training command works offline. Its study window ends on January 31, 2026 UTC. A model for research stays in the local cache. [Replication notes](research/README.md) describe the independent data preparation and how to audit the comparisons.
+These suites check model artifacts and safe README updates. For a live run, follow the [operations guide](production/README.md). The V2 command below contacts Open-Meteo and updates local JSON files, the dashboard, and this README. Even V2's `--dry-run` writes JSON.
 
 ```bash
+cargo run --locked --release --manifest-path production/v2/Cargo.toml --bin daily_predictions
+```
+
+### Try the research code without the private archive
+
+```bash
+cargo test --locked --release -p probability-flux -p forecast-audit
+cargo test --locked --release --workspace --features train
+```
+
+Tests use fixtures and generated data. Add `--offline` if dependencies are cached.
+
+<details>
+<summary><b>Research only</b> · Check private study inputs or validate a reviewed V4 package</summary>
+
+```bash
+cargo run --locked --offline --release --features train --bin train -- --preflight --judge-only
 cargo run --locked --offline --release --bin daily_predictions -- --validate-only
 ```
 
-Validation requires a separately reviewed package under `models/v4` with `bundle.json.gz`, `metrics.json` and `review.json`. An absent or inconsistent package stops the command before any forecast request. The historical `models/v3` is incompatible with this interface. With a valid review, `--dry-run` requests current inputs and prints the preview without changing forecast files.
+The first command needs the private, isolated study export through January 31, 2026 UTC and a local training file. It exits before fitting. Training runs offline and keeps research outputs in the local cache.
 
-## Documentation
+The second command checks `bundle.json.gz`, `metrics.json`, and `review.json` under `models/v4/` by default. A missing or inconsistent review stops execution before any weather request. Selecting `--candidate v3` still requires a compatible, reviewed package. The archived V3 weights alone do not qualify. With a valid review, the candidate's `--dry-run` can fetch inputs and print a preview without changing forecast files.
 
-The [December 29 study](docs/estudos/2026-12-29/Inicio.html) includes the decision, city comparisons and the synthetic signal lab. The [methodology notes](docs/metodologia/README.md) explain how the private reference guide applies to forecasting. Keep this edition local.
+</details>
 
-To rebuild the handbook from the Markdown files, run `rtk proxy python3 docs/handbook.py` with markdown-it-py, Beautiful Soup, WeasyPrint and the Noto fonts installed. The historical design and dashboard instructions describe an earlier version. See the [reproduction guide](research/2026-12-29/REPRODUCAO.md) for the report and interactive package.
+## 📚 Documentation
 
-## Repository
+- [Technical report (PDF)](docs/estudos/2026-12-29/RustWeatherML.pdf) · [Results by city and week](docs/estudos/2026-12-29/Comparacoes.html) · [Reproduction guide](research/2026-12-29/REPRODUCAO.md)
+- [Documentation handbook (PDF)](docs/RustWeatherML-Handbook.pdf) · [Research index](research/README.md) · [Literature review](research/2026-12-29/LITERATURA.md)
+- [Machine learning guide (PDF)](docs/metodologia/The%20System%20Behind%20Winning%20Models.pdf) · [How the guide applies to weather](docs/metodologia/README.md) · [Original design](docs/plans/2026-01-23-rust-weather-ml-design.md)
+- [Notebook setup](docs/NOTEBOOK_EXECUTION_GUIDE.txt) · [Evcxr Rust kernel](https://github.com/evcxr/evcxr) · [Dashboard and Grafana setup](docs/dashboard/README.md)
 
-```
-src/
-├── data/         weather models and station readings on one hourly grid per city
-├── features/     model inputs, shared by training and forecasting
-├── models/       weather networks, memories, trees and bundle format
-├── training/     fitting and hold-out evaluation (only with --features train)
-├── evaluation/   error metrics and the check of published forecasts
-├── production/   forecast, warnings, charts and this README
-└── bin/          daily_predictions, train
-crates/           standalone Rust learners, an independent verifier and tests
-formal/           Lean specifications and proof checks
-research/         study plans and independent audits
-models/v3/        historical model artifacts
-data/predictions/ saved forecasts and the latest local snapshot
-notebooks/        the first version of the project (2024 data, Ridge and random forests)
-```
+For the interactive pages, serve the repository root locally with `python3 -m http.server 8000 --bind 127.0.0.1`. Visit `http://127.0.0.1:8000/docs/dashboard/` for V2. For the [December 29 study](docs/estudos/2026-12-29/Inicio.html), you can also extract the [offline package](docs/estudos/2026-12-29/RustWeatherML-local.zip) and open `Inicio.html`. To rebuild the handbook, install markdown-it-py, Beautiful Soup, WeasyPrint, and the Noto fonts, then run `python3 docs/handbook.py`.
 
-Training stays local. The local workflow definitions cover forecast publication and inference checks. Changes in this checkout do not update the deployed workflow.
+## 📄 License
 
-## Limits
-
-- The forecast is for the station, usually the airport. Your street can be a couple of degrees different, more so on calm nights and near the sea.
-- Airport stations report whole degrees in most countries, so part of the remaining error is rounding.
-- A storm can hit one side of the city and miss the station.
-- There are no wind warnings: in Brazil, the ones we tried were wrong eight times out of ten.
-- Beyond three days nothing is published.
-- This is a study project. For decisions that matter, use your national weather service.
-
-## License
-
-MIT
+The project code is licensed under the MIT License. Weather data remain subject to each provider's terms.
