@@ -47,7 +47,7 @@ pub struct Model {
 #[inline(always)]
 fn dot<const N: usize>(a: &[f64; N], b: &[f64; N]) -> f64 {
     let mut accum = [0.; 8];
-    for (x, y) in a.chunks_exact(8).zip(b.chunks_exact(8)) {
+    for (x, y) in a.as_chunks::<8>().0.iter().zip(b.as_chunks::<8>().0) {
         for i in 0..8 {
             accum[i] += x[i] * y[i];
         }
@@ -339,9 +339,9 @@ impl Model {
             .x
             .iter_mut()
             .chain(&mut weights.z)
-            .zip(bytes[19..].chunks_exact(8))
+            .zip(bytes[19..].as_chunks::<8>().0)
         {
-            *a = f64::from_le_bytes(b.try_into().unwrap());
+            *a = f64::from_le_bytes(*b);
         }
         if !weights.valid() {
             return Err(Error::InvalidEncoding);
