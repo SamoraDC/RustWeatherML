@@ -27,7 +27,11 @@ pub fn summaries(errors: &[f32], last: usize, ahead: usize) -> [f32; SUMMARIES] 
             .filter_map(|back| Some(errors[last.checked_sub(back)?]))
             .filter(|e| !e.is_nan());
         let (sum, n) = known.fold((0.0, 0), |(sum, n), e| (sum + e, n + 1));
-        (n >= least).then(|| sum / n as f32)
+        if n >= least {
+            Some(sum / n as f32)
+        } else {
+            None
+        }
     };
     let newest = mean(0, 1, 1);
     let yesterday = REACH.checked_sub(ahead).and_then(|back| mean(back, back + 1, 1));
