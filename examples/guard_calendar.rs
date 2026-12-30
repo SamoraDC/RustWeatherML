@@ -45,7 +45,7 @@ fn assess_pairs(series: &[Point], hours: usize) -> Result<Calendar> {
     ensure!(w > 1 && series.len() == hours * LEADS * n);
     for (city, block) in series.chunks_exact(hours * LEADS).enumerate() {
         let mut sums = vec![[0.; 3]; w];
-        for (t, row) in block.chunks_exact(LEADS).take(w * WEEK).enumerate() {
+        for (t, row) in block.as_chunks::<LEADS>().0.iter().take(w * WEEK).enumerate() {
             let y = row[0].y;
             ensure!(row.iter().all(|p| p.y.to_bits() == y.to_bits()), "lead-dependent truth");
             if y.is_nan() {
