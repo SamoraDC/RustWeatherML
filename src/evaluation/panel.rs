@@ -192,7 +192,13 @@ impl Plan {
         let count = self.stations as f64;
         let mean =
             |f: fn(&Cell, f64) -> f64| stations.iter().map(|s| f(s, s.counts.eligible as f64)).sum::<f64>() / count;
-        let percent = |s: &Cell| (s.reference > 0.).then(|| 100. * (1. - s.absolute / s.reference));
+        let percent = |s: &Cell| {
+            if s.reference > 0. {
+                Some(100. * (1. - s.absolute / s.reference))
+            } else {
+                None
+            }
+        };
         let station_percent: Vec<_> = stations.iter().map(percent).collect();
         let relative_percent = station_percent.iter().copied().sum::<Option<f64>>().map(|v| v / count);
         let week_percent = (0..self.weeks)
