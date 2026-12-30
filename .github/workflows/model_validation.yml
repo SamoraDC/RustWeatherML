@@ -1,0 +1,58 @@
+name: Model readiness
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Require a reviewed package for this channel
+        required: true
+        type: choice
+        options: [v3, v4]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Independent release checks (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ${{ runner.os }}-readiness-${{ hashFiles('Cargo.lock') }}
+      - name: Check deployment settings and rejection cases
+        run: python3 -I -B production/test_gate.py
+      - name: Test evidence, embargo and artifact validation
+        run: |
+          cargo test --release --locked --no-default-features -p rust_weather_ml --test forecast a_release_depends_on_bytes_dates_and_out_of_time_evidence
+          cargo test --release --locked --no-default-features -p rust_weather_ml --test metrics
+          cargo build --release --locked --no-default-features --bin daily_predictions
+      - name: Check approved and proposed versions
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          python3 -I -B production/gate.py validate
+          if [[ -n "$BASE" ]]; then
+            python3 -I -B production/gate.py promotion --base "$BASE"
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            python3 -I -B production/gate.py "$CANDIDATE" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python3 -I -B production/gate.py inventory | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
