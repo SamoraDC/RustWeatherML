@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = ("v3", "v4")
 BASELINE = "production/v2.sha256"
+PACKAGE = ("review.json", "transition.json", "protocol.md", "metrics.json", "bundle.json.gz")
 RUNTIME = "target/release/daily_predictions"
 
 
@@ -128,15 +129,40 @@ def promotion(model, base):
     require(base and re.fullmatch("[a-f0-9]{40}", base), "expected the pull request base commit")
     if model == "v2":
         return  # Initial integration or rollback to the frozen V2 baseline.
-    for name in ("review.json", "transition.json", "protocol.md", "metrics.json", "bundle.json.gz"):
+    for name in PACKAGE:
         path = f"models/{model}/{name}"
         old = subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=ROOT)
         require(old == read(path), f"submit {path} separately before selecting it")
 
 
+def merged_change(paths):
+    """Require the change on main to be the result of a GitHub PR merge."""
+    commit = subprocess.check_output(
+        ["git", "log", "--first-parent", "-1", "--format=%H", "--", *paths],
+        cwd=ROOT, text=True).strip()
+    require(re.fullmatch("[0-9a-f]{40}", commit), "missing deployment history")
+    reviews = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/SamoraDC/RustWeatherML/commits/{commit}/pulls"], cwd=ROOT))
+    require(any(pr["merged_at"] and pr["base"]["ref"] == "main" and pr["merge_commit_sha"] == commit
+                for pr in reviews), f"no merged main PR for {commit}")
+    return commit
+
+
+def authorize(model):
+    # Only the successor production step has an API token. Never consult
+    # GitHub for the existing V2 job, offline validation or PR checks.
+    if model == "v2":
+        return
+    selected = merged_change(["production/active.json"])
+    submitted = merged_change([f"models/{model}/{name}" for name in PACKAGE])
+    require(selected != submitted, "selection and submission must be separate merges")
+    subprocess.run(["git", "merge-base", "--is-ancestor", submitted, selected + "^1"],
+                   cwd=ROOT, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["active", "inventory", "validate", "promotion", *CANDIDATES])
+    parser.add_argument("command", choices=["active", "inventory", "validate", "authorize", "promotion", *CANDIDATES])
     parser.add_argument("--base")
     args = parser.parse_args()
     verify_v2()
@@ -145,6 +171,8 @@ def main():
         print(active)
     elif args.command == "promotion":
         promotion(active, args.base)
+    elif args.command == "authorize":
+        authorize(active)
     elif args.command == "validate":
         if active != "v2":
             transition(active)
